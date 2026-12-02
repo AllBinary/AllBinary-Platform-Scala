@@ -12,7 +12,7 @@ import _root_.org.allbinary.math.AngleIncrementInfo
 
 class LurchRotationAI(param_ownerLayerInterface : AllBinaryLayer, param_gameInput : GameInput) extends LurchAI(param_ownerLayerInterface, param_gameInput) {
 
-    private var rotationAnimationInterface : IndexedAnimation = null
+    private var rotationAnimationInterface : IndexedAnimation = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -43,6 +43,9 @@ class LurchRotationAI(param_ownerLayerInterface : AllBinaryLayer, param_gameInpu
         }
     }
 
+}
+
+object LurchRotationAI {
 }
 
 

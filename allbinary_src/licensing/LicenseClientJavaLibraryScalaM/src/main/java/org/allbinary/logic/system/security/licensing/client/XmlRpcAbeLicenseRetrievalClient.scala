@@ -20,6 +20,7 @@ import _root_.org.apache.xmlrpc.XmlRpcClient
 import _root_.org.apache.xmlrpc.XmlRpcException
 
 class XmlRpcAbeLicenseRetrievalClient(param_clientInfo : AbeClientInformationInterface) extends XmlRpcAbeClient(param_clientInfo, "LicServ.getLicense") {
+    import _root_.org.allbinary.logic.system.security.licensing.client.XmlRpcAbeLicenseRetrievalClient.*
 
     val logUtil_XmlRpcAbeLicenseRetrievalClient : LogUtil = LogUtil.getInstance()
 
@@ -96,6 +97,10 @@ class XmlRpcAbeLicenseRetrievalClient(param_clientInfo : AbeClientInformationInt
         throw new IllegalStateException()
     }
 
+}
+
+object XmlRpcAbeLicenseRetrievalClient {
+    export XmlRpcAbeClient.{*}
 }
 
 

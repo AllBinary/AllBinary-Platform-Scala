@@ -21,6 +21,7 @@ class ABCustomGaugeItem(param_label : String, param_maxValue : Int, param_initia
 }
 
 object ABCustomGaugeItem {
+    export ABCustomItem.{*}
     val NULL_GAUGE_ITEM : ABCustomGaugeItem = new ABCustomGaugeItem(StringUtil.getInstance().EMPTY_STRING, 1, 0, BasicColorFactory.getInstance().BLACK, BasicColorFactory.getInstance().WHITE)
 
 }

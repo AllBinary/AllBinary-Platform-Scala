@@ -13,7 +13,7 @@ class AndroidGameStatistics() extends BaseGameStatistics {
     //protected final LogUtil logUtil = LogUtil.getInstance();
     private var view : BaseViewWrapper = BaseViewWrapper.NULL_VIEW_WRAPPER
 
-    private var totalOnDraws : Long = 0L
+    private var totalOnDraws : Long = scala.compiletime.uninitialized
 
     private val ANDROID_STRING_ARRAY : Array[String] = new Array[String](14)
 
@@ -88,6 +88,9 @@ class AndroidGameStatistics() extends BaseGameStatistics {
         throw new IllegalStateException()
     }
 
+}
+
+object AndroidGameStatistics {
 }
 
 

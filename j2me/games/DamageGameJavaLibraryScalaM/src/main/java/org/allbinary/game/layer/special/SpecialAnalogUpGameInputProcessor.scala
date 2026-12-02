@@ -18,4 +18,7 @@ class SpecialAnalogUpGameInputProcessor(param_collidableDestroyableDamageableLay
 
 }
 
+object SpecialAnalogUpGameInputProcessor {
+}
+
 

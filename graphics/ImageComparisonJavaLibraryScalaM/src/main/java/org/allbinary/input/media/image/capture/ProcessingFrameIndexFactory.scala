@@ -12,7 +12,7 @@ object ProcessingFrameIndexFactory {
     private var currentFrame : Long = 0L
 
     def next() : Long = this.synchronized {
-        return { val value_N65675 = ProcessingFrameIndexFactory.currentFrame; ProcessingFrameIndexFactory.currentFrame += 1; value_N65675 }
+        return { val value_N65676 = ProcessingFrameIndexFactory.currentFrame; ProcessingFrameIndexFactory.currentFrame += 1; value_N65676 }
     }
 
 }

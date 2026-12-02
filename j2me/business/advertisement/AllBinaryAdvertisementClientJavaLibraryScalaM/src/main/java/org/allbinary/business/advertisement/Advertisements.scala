@@ -92,4 +92,7 @@ class Advertisements {
 
 }
 
+object Advertisements {
+}
+
 

@@ -9,9 +9,9 @@ import _root_.org.allbinary.animation.AnimationBehavior
 class AdjustedImageArrayAnimation(param_imageArray : Array[Image], param_dx : Int, param_dy : Int, param_animationBehavior : AnimationBehavior) extends ImageArrayAnimation(param_imageArray, param_animationBehavior) {
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    private var dx : Int = 0
+    private var dx : Int = scala.compiletime.uninitialized
 
-    private var dy : Int = 0
+    private var dy : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -48,6 +48,9 @@ class AdjustedImageArrayAnimation(param_imageArray : Array[Image], param_dx : In
         return this.dy
     }
 
+}
+
+object AdjustedImageArrayAnimation {
 }
 
 

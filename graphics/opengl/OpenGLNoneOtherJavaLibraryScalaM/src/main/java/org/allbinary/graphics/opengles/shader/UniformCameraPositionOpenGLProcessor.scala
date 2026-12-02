@@ -18,4 +18,7 @@ class UniformCameraPositionOpenGLProcessor(param_shaderComposite : ShaderComposi
 
 }
 
+object UniformCameraPositionOpenGLProcessor {
+}
+
 

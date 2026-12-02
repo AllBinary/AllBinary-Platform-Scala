@@ -18,19 +18,19 @@ class CountedLayersHudPaintable(param_partInterfaceArray : Array[PartInterface],
 
     private val displayInfoSingleton : DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
 
-    private var partInterfaceArray : Array[PartInterface] = null
+    private var partInterfaceArray : Array[PartInterface] = scala.compiletime.uninitialized
 
-    private var countedTotalStringColor : Int = 0
+    private var countedTotalStringColor : Int = scala.compiletime.uninitialized
 
-    private var countedPartsBorder : Int = 0
+    private var countedPartsBorder : Int = scala.compiletime.uninitialized
 
-    private var startIndex : Int = 0
+    private var startIndex : Int = scala.compiletime.uninitialized
 
-    private var dropSize : Int = 0
+    private var dropSize : Int = scala.compiletime.uninitialized
 
     private var myFontProcessor : MyFontProcessor = new UpdateMyFontProcessor(this)
 
-    private var height : Int = 0
+    private var height : Int = scala.compiletime.uninitialized
 
     //Constructor
     {

@@ -15,6 +15,8 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.string.StringMaker
 import _root_.tags.HelperTag
 import _root_.views.admin.inventory.InventoryItemView
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class InventoryRequestHelper(param_propertiesHashMap : HashMap[Object, Object], param_pageContext : PageContext) extends ModifyTable {
 
@@ -23,7 +25,7 @@ class InventoryRequestHelper(param_propertiesHashMap : HashMap[Object, Object], 
     val basicItemData : BasicItemData = BasicItemData.getInstance()
 
     //private final HttpServletRequest request;
-    private var itemInterface : ItemInterface = null
+    private var itemInterface : ItemInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -41,14 +43,14 @@ class InventoryRequestHelper(param_propertiesHashMap : HashMap[Object, Object], 
             var values : BasicArrayList = dataMappingInterface.toVector()
             InventoryEntityFactory.getInstance().getInventoryEntityInstance().insert(values)
             var success : String = "Successfully Added Product"
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "insert()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to add item to Inventory"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "insert()", e)
                 }
                 return error
@@ -69,14 +71,14 @@ class InventoryRequestHelper(param_propertiesHashMap : HashMap[Object, Object], 
             stringBuffer.append(id)
             stringBuffer.append(" from to the Inventory table")
             var success : String = stringBuffer.toString()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, tagStrings.DO_START_TAG)
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to remove item with from Inventory"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, tagStrings.DO_START_TAG, e)
                 }
                 return error
@@ -92,14 +94,14 @@ class InventoryRequestHelper(param_propertiesHashMap : HashMap[Object, Object], 
             this.insert()
             /*             TableMappingInterface dataMappingInterface =                 (TableMappingInterface) this.getItemInterface();              HashMap hashMap = dataMappingInterface.toHashMap();             InventoryEntityFactory.getInstance().getInventoryEntityInstance().update(hashMap);              String number = this.getItemInterface().getNumber();             if (number != null && !StringValidationUtil.isNumber(number))             {                 Long numberLong = new Long(number);                 long number_long = numberLong.longValue();                 if (number_long == 0)                 {                     //send event when product is unavailable                 } else if (number_long > 0)                 {                     //send event when product is unavailable                 } else                 {                     throw new Exception("Sanity Check On Number Of Items In Stock");                 }             }             */
             var success : String = "Item Successfully Updated"
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "update()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed To Update Item"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "update()", e)
                 }
                 return error
@@ -112,6 +114,9 @@ class InventoryRequestHelper(param_propertiesHashMap : HashMap[Object, Object], 
         return this.itemInterface
     }
 
+}
+
+object InventoryRequestHelper {
 }
 
 

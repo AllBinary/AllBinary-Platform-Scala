@@ -5,6 +5,7 @@ package org.allbinary.logic.io.path
 import _root_.org.allbinary.logic.string.StringUtil
 
 class AbFilePath(param_aPath : String) extends AbPath(StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING) {
+    import _root_.org.allbinary.logic.io.path.AbFilePath.*
 
     //Constructor
     {
@@ -16,6 +17,10 @@ class AbFilePath(param_aPath : String) extends AbPath(StringUtil.getInstance().E
         this.setPath(abPathUtil.adjust(this.getPathFromPath(abPathUtil.removeNameFromPath(aPath).toString())))
     }
 
+}
+
+object AbFilePath {
+    export AbPath.{*}
 }
 
 

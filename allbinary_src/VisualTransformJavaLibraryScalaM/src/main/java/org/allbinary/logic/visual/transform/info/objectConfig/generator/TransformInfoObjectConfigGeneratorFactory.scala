@@ -6,6 +6,8 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.io.InputOutputTypeData
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class TransformInfoObjectConfigGeneratorFactory private() extends TransformInfoObjectConfigGeneratorFactoryInterface {
     import _root_.org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactory.{*}
@@ -14,7 +16,7 @@ class TransformInfoObjectConfigGeneratorFactory private() extends TransformInfoO
 
     def getInstance(transformInfoInterface : TransformInfoInterface) : TransformInfoObjectConfigGenerator = {
         var `type` : String = transformInfoInterface.getObjectConfigInterface().getOutputTypeName().asInstanceOf[String]
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             val commonStrings : CommonStrings = CommonStrings.getInstance()
             this.logUtil.putF("Generating Instance for type: " + `type`, this, commonStrings.GET_INSTANCE)
         }

@@ -16,9 +16,9 @@ class CanvasDrawLineString(param_x : Int, param_y : Int) extends UpdateMyFontInt
 
     private var myFontProcessor : MyFontProcessor = new UpdateMyFontProcessor(this)
 
-    private var x : Int = 0
+    private var x : Int = scala.compiletime.uninitialized
 
-    private var y : Int = 0
+    private var y : Int = scala.compiletime.uninitialized
 
     private var fontHeight : Int = 0
 

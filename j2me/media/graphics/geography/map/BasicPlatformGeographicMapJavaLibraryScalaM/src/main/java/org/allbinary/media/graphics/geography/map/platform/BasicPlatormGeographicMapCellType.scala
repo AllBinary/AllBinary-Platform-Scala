@@ -10,7 +10,7 @@ import _root_.org.allbinary.util.BasicArrayListS
 class BasicPlatormGeographicMapCellType(param_types : BasicArrayList) {
     import _root_.org.allbinary.media.graphics.geography.map.platform.BasicPlatormGeographicMapCellType.{*}
 
-    private var types : Array[Int] = null
+    private var types : Array[Int] = scala.compiletime.uninitialized
 
     //    }
     //Constructor

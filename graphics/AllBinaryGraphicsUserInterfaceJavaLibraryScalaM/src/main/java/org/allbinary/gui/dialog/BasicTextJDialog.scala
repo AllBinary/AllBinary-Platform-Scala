@@ -3,27 +3,37 @@
 package org.allbinary.gui.dialog
 
 import _root_.org.allbinary.thread.ARunnable
+import _root_.java.awt.EventQueue
+import _root_.java.awt.Frame
+import _root_.java.awt.event.ActionEvent
+import _root_.java.awt.event.ActionListener
+import _root_.javax.swing.GroupLayout
+import _root_.javax.swing.JButton
+import _root_.javax.swing.JDialog
+import _root_.javax.swing.JFrame
+import _root_.javax.swing.JLabel
+import _root_.javax.swing.WindowConstants
 
 /**  *  * @author  USER  */
-class BasicTextJDialog private (super_1 : _root_.java.awt.Frame, super_2 : Boolean, constructor_ : Unit) extends _root_.javax.swing.JDialog(super_1, super_2) {
+class BasicTextJDialog private (super_1 : Frame, super_2 : Boolean, constructor_ : Unit) extends JDialog(super_1, super_2) {
     import _root_.org.allbinary.gui.dialog.BasicTextJDialog.{*}
 
-    private var closeListenerInterface : CloseJDialogListenerInterface = null
+    private var closeListenerInterface : CloseJDialogListenerInterface = scala.compiletime.uninitialized
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private var jButton1 : _root_.javax.swing.JButton = null
+    private var jButton1 : JButton = scala.compiletime.uninitialized
 
-    private var textJLabel : _root_.javax.swing.JLabel = null
+    private var textJLabel : JLabel = scala.compiletime.uninitialized
 
     /** Creates new form BasicTextJDialog */
-    def this(parent : _root_.java.awt.Frame, modal : Boolean, text : String) = {
+    def this(parent : Frame, modal : Boolean, text : String) = {
         this(parent, modal, ())
         this.initComponents()
         this.setText(text)
     }
 
     def this(text : String) = {
-        this(null, false, ())
+        this(null.asInstanceOf[Frame], false, ())
         this.initComponents()
         this.textJLabel.setText(text)
     }
@@ -38,26 +48,26 @@ class BasicTextJDialog private (super_1 : _root_.java.awt.Frame, super_2 : Boole
 
     // <editor-fold defaultstate="collapsed" desc=" Generated Code ">//GEN-BEGIN:initComponents
     private def initComponents() : Unit = {
-        this.jButton1 = new _root_.javax.swing.JButton()
-        this.textJLabel = new _root_.javax.swing.JLabel()
-        setDefaultCloseOperation(_root_.javax.swing.WindowConstants.DISPOSE_ON_CLOSE)
+        this.jButton1 = new JButton()
+        this.textJLabel = new JLabel()
+        setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE)
         this.jButton1.setText("OK")
-        jButton1.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        jButton1.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     jButton1ActionPerformed(evt)
                 }
 
             })
         this.textJLabel.setText("No Text Set")
-        var layout : _root_.javax.swing.GroupLayout = new _root_.javax.swing.GroupLayout(getContentPane())
+        var layout : GroupLayout = new GroupLayout(getContentPane())
         getContentPane().setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addGap(80, 80, 80).addComponent(jButton1)).addGroup(layout.createSequentialGroup().addContainerGap().addComponent(textJLabel, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 184, _root_.java.lang.Short.MAX_VALUE))).addContainerGap()))
-        layout.setVerticalGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addGap(20, 20, 20).addComponent(textJLabel, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, 20, _root_.javax.swing.GroupLayout.PREFERRED_SIZE).addGap(30, 30, 30).addComponent(jButton1)))
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addGap(80, 80, 80).addComponent(jButton1)).addGroup(layout.createSequentialGroup().addContainerGap().addComponent(textJLabel, GroupLayout.DEFAULT_SIZE, 184, _root_.java.lang.Short.MAX_VALUE))).addContainerGap()))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addGap(20, 20, 20).addComponent(textJLabel, GroupLayout.PREFERRED_SIZE, 20, GroupLayout.PREFERRED_SIZE).addGap(30, 30, 30).addComponent(jButton1)))
         pack()
     }
 
     // </editor-fold>//GEN-END:initComponents
-    private def jButton1ActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def jButton1ActionPerformed(evt : ActionEvent) : Unit = {
         //GEN-HEADEREND:event_jButton1ActionPerformed
         this.setVisible(false)
         if (this.closeListenerInterface != null) {
@@ -70,9 +80,9 @@ class BasicTextJDialog private (super_1 : _root_.java.awt.Frame, super_2 : Boole
 object BasicTextJDialog {
     /**      * @param args the command line arguments      */
     def main(args : Array[String]) : Unit = {
-        _root_.java.awt.EventQueue.invokeLater(new ARunnable {
+        EventQueue.invokeLater(new ARunnable {
                 override def run() : Unit = {
-                    new BasicTextJDialog(new _root_.javax.swing.JFrame(), true, "Test").setVisible(true)
+                    new BasicTextJDialog(new JFrame(), true, "Test").setVisible(true)
                 }
 
             })

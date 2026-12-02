@@ -6,11 +6,11 @@ package org.allbinary.game
 class BasicGameInfoFactory private() {
     import _root_.org.allbinary.game.BasicGameInfoFactory.{*}
 
-    var currentReleaseIndex : Int = 0
+    var currentReleaseIndex : Int = scala.compiletime.uninitialized
 
-    var currentDestroyIndex : Int = 0
+    var currentDestroyIndex : Int = scala.compiletime.uninitialized
 
-    var total : Int = 0
+    var total : Int = scala.compiletime.uninitialized
 
     def init(total : Int) : Unit = {
         this.currentReleaseIndex = 0

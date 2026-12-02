@@ -11,6 +11,8 @@ import _root_.org.allbinary.business.context.modules.storefront.StoreFrontData
 import _root_.org.allbinary.logic.communication.http.request.AbResponseHandler
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.system.security.licensing.LicensingException
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class StoreFrontsTag() extends TableTag {
 
@@ -34,7 +36,7 @@ class StoreFrontsTag() extends TableTag {
             }
             case e : Exception => {
                 var error : String = "Failed to generate storefronts select"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil_StoreFrontsTag.put(this.commonStrings.EXCEPTION, this, "generateSelect()", e)
                 }
                 return error
@@ -55,7 +57,7 @@ class StoreFrontsTag() extends TableTag {
             }
             case e : Exception => {
                 var error : String = "Failed to generate storefronts select"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil_StoreFrontsTag.put(this.commonStrings.EXCEPTION, this, "generateSelect()", e)
                 }
                 return error
@@ -76,7 +78,7 @@ class StoreFrontsTag() extends TableTag {
             }
             case e : Exception => {
                 var error : String = "Failed to send email"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil_StoreFrontsTag.put(this.commonStrings.EXCEPTION, this, "sendStoreCreatedEmails()", e)
                 }
                 return error
@@ -107,20 +109,23 @@ class StoreFrontsTag() extends TableTag {
                     }
                 }
             }
-            return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+            return SKIP_BODY
         } catch {
             case e : LicensingException => {
                 AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
             case e : Exception => {
                 AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
         }
         throw new IllegalStateException()
     }
 
+}
+
+object StoreFrontsTag {
 }
 
 

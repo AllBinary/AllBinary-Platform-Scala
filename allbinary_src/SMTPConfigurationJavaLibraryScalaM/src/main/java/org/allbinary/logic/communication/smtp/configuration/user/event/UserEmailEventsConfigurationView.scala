@@ -13,6 +13,8 @@ import _root_.org.allbinary.string.CommonStrings
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.org.w3c.dom.NodeList
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class UserEmailEventsConfigurationView private () extends DomNodeInterface {
 
@@ -20,7 +22,7 @@ class UserEmailEventsConfigurationView private () extends DomNodeInterface {
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var userEmailEventsConfigurationInterface : UserEmailEventsConfigurationInterface = null
+    private var userEmailEventsConfigurationInterface : UserEmailEventsConfigurationInterface = scala.compiletime.uninitialized
 
     def this(node : Node) = {
         this()
@@ -55,7 +57,7 @@ class UserEmailEventsConfigurationView private () extends DomNodeInterface {
         var node : Node = document.createElement(UserEmailEventsConfigurationData.NAME)
         var emailEventHashMap : HashMap[Object, Object] = this.getUserEmailEventsConfigurationInterface().getEventConfigurationHashMap().asInstanceOf[HashMap[Object, Object]]
         var set : Set[Object] = emailEventHashMap.keySet().asInstanceOf[Set[Object]]
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             this.logUtil.putF("Number Of Email Events Specified in file: " + set.size(), this, this.commonStrings.CONSTRUCTOR)
         }
         val eventNameArray : Array[Object] = set.toArray()
@@ -74,6 +76,9 @@ class UserEmailEventsConfigurationView private () extends DomNodeInterface {
         return node
     }
 
+}
+
+object UserEmailEventsConfigurationView {
 }
 
 

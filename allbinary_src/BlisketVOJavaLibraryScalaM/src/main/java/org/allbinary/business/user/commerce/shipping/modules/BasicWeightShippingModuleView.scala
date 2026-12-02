@@ -9,6 +9,8 @@ import _root_.org.allbinary.data.tree.dom.document.DomDocumentHelper
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class BasicWeightShippingModuleView() extends BasicWeightShippingModule with DomNodeInterface {
 
@@ -18,11 +20,11 @@ class BasicWeightShippingModuleView() extends BasicWeightShippingModule with Dom
         return null
     }
 
-    def toValidationInfoDoc() : _root_.org.w3c.dom.Document = {
+    def toValidationInfoDoc() : Document = {
         return null
     }
 
-    def toValidationInfoNode(document : _root_.org.w3c.dom.Document) : _root_.org.w3c.dom.Node = {
+    def toValidationInfoNode(document : Document) : Node = {
         return null
     }
 
@@ -30,7 +32,7 @@ class BasicWeightShippingModuleView() extends BasicWeightShippingModule with Dom
         return null
     }
 
-    def toXmlNode(document : _root_.org.w3c.dom.Document) : _root_.org.w3c.dom.Node = {
+    def toXmlNode(document : Document) : Node = {
         try {
             var shippingMethodNode : Node = document.createElement(ShippingMethodData.NAME)
             shippingMethodNode.appendChild(ModDomHelper.createNameValueNodes(document, ShippingMethodData.NAME, this.getName()))
@@ -38,7 +40,7 @@ class BasicWeightShippingModuleView() extends BasicWeightShippingModule with Dom
             return shippingMethodNode
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "toXmlNode", e)
                 }
                 //throw e;
@@ -48,14 +50,14 @@ class BasicWeightShippingModuleView() extends BasicWeightShippingModule with Dom
         throw new IllegalStateException()
     }
 
-    def toXmlDoc() : _root_.org.w3c.dom.Document = {
+    def toXmlDoc() : Document = {
         try {
             var document : Document = DomDocumentHelper.create()
             /*          Node contentTypeNode =          document.createElement(this.contentType);          document.appendChild(contentTypeNode);                     contentTypeNode.appendChild(this.storeFrontInterface.toXmlNode(document));          contentTypeNode.appendChild(this.toXmlNode(document));           */
             return document
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "toXmlDoc", e)
                 }
                 //throw e;
@@ -70,7 +72,7 @@ class BasicWeightShippingModuleView() extends BasicWeightShippingModule with Dom
             return commonStrings.NOT_IMPLEMENTED
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "view", e)
                 }
                 //throw e;
@@ -80,6 +82,9 @@ class BasicWeightShippingModuleView() extends BasicWeightShippingModule with Dom
         throw new IllegalStateException()
     }
 
+}
+
+object BasicWeightShippingModuleView {
 }
 
 

@@ -27,7 +27,7 @@ import _root_.org.allbinary.media.graphics.geography.map.drop.DropCellPositionHi
 /**  *  * @author user  */
 class BuildingAdvancedRTSFormInput(param_groupInterface : Array[Group], param_isUnitProducer : Boolean) extends BuildingRTSFormInput(param_groupInterface, param_isUnitProducer) {
 
-    var atLeastOneHouseGameNotificationEvent : GameNotificationEvent = null
+    var atLeastOneHouseGameNotificationEvent : GameNotificationEvent = scala.compiletime.uninitialized
 
     private val BUILD_BUILDING_RTS_LAYER_EVENT : RTSLayerEvent = new RTSLayerEvent(NullPathFindingLayer.NULL_PATH_FINDING_LAYER)
 
@@ -80,6 +80,9 @@ class BuildingAdvancedRTSFormInput(param_groupInterface : Array[Group], param_is
         super.add(rtsPlayerLayerInterface, layerManager, layerInterface)
     }
 
+}
+
+object BuildingAdvancedRTSFormInput {
 }
 
 

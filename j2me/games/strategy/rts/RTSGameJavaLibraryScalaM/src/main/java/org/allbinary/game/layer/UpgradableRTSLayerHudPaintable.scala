@@ -18,26 +18,26 @@ class UpgradableRTSLayerHudPaintable private() extends SelectionHudPaintable {
 
     private var rtsLayer : CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer.getNullInstance()
 
-    var costY : Int = 0
+    var costY : Int = scala.compiletime.uninitialized
 
-    var costY1 : Int = 0
+    var costY1 : Int = scala.compiletime.uninitialized
 
-    private var percentCompleteX2 : Int = 0
+    private var percentCompleteX2 : Int = scala.compiletime.uninitialized
 
-    private var rtsLayerCompositePaintableLateInit : RTSLayerCompositePaintable = null
+    private var rtsLayerCompositePaintableLateInit : RTSLayerCompositePaintable = scala.compiletime.uninitialized
 
-    private var charHeight : Int = 0
+    private var charHeight : Int = scala.compiletime.uninitialized
 
-    private var charWidth : Int = 0
+    private var charWidth : Int = scala.compiletime.uninitialized
 
-    private var percentComplete : Int = 0
+    private var percentComplete : Int = scala.compiletime.uninitialized
 
-    private var percentCompleteX : Int = 0
+    private var percentCompleteX : Int = scala.compiletime.uninitialized
 
     //private String percentComplete = StringUtil.getInstance();
     private var percentCompleteArray : Array[Char] = CharArrayFactory.getInstance().getZeroCharArray()
 
-    private var currentTotalDigits : Int = 0
+    private var currentTotalDigits : Int = scala.compiletime.uninitialized
 
     override def updateMeasurement(graphics : Graphics) : Unit = {
         super.updateMeasurement(graphics)

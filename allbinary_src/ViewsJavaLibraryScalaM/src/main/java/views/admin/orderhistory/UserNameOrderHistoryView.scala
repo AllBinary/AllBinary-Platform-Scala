@@ -20,24 +20,26 @@ import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.views.business.context.modules.storefront.HttpStoreComponentView
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class UserNameOrderHistoryView(param_transformInfoInterface : TransformInfoInterface) extends HttpStoreComponentView(param_transformInfoInterface) with ValidationComponentInterface with DomNodeInterface {
 
     val logUtil_UserNameOrderHistoryView : LogUtil = LogUtil.getInstance()
 
-    private var request : HttpServletRequest = null
+    private var request : HttpServletRequest = scala.compiletime.uninitialized
 
-    private var userName : String = null
+    private var userName : String = scala.compiletime.uninitialized
 
-    private var shipped : String = null
+    private var shipped : String = scala.compiletime.uninitialized
 
-    private var partiallyShipped : String = null
+    private var partiallyShipped : String = scala.compiletime.uninitialized
 
-    private var processing : String = null
+    private var processing : String = scala.compiletime.uninitialized
 
-    private var preprocessing : String = null
+    private var preprocessing : String = scala.compiletime.uninitialized
 
-    private var cancelled : String = null
+    private var cancelled : String = scala.compiletime.uninitialized
 
     private val ON : String = "on"
 
@@ -63,7 +65,7 @@ class UserNameOrderHistoryView(param_transformInfoInterface : TransformInfoInter
             return super.view()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil_UserNameOrderHistoryView.put(this.commonStrings.EXCEPTION, this, "view()", e)
                 }
                 throw e
@@ -90,7 +92,7 @@ class UserNameOrderHistoryView(param_transformInfoInterface : TransformInfoInter
                     index += 1
                 }
             }
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil_UserNameOrderHistoryView.putF("Attempt to View a users order history", this, "view")
             }
             node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.PREPROCESSINGNAME, OrderHistoryData.PREPROCESSING))
@@ -102,7 +104,7 @@ class UserNameOrderHistoryView(param_transformInfoInterface : TransformInfoInter
             return node
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
                     this.logUtil_UserNameOrderHistoryView.put(this.commonStrings.FAILURE, this, "toXmlNode", e)
                 }
                 return null
@@ -112,7 +114,7 @@ class UserNameOrderHistoryView(param_transformInfoInterface : TransformInfoInter
     }
 
     def isValid() : _root_.java.lang.Boolean = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil_UserNameOrderHistoryView.putF("Started", this, this.commonStrings.IS_VALID)
         }
         if (UserName.getInstance().isValid(this.userName) == _root_.java.lang.Boolean.TRUE) {
@@ -144,6 +146,9 @@ class UserNameOrderHistoryView(param_transformInfoInterface : TransformInfoInter
         return super.getTransformInfoInterface()
     }
 
+}
+
+object UserNameOrderHistoryView {
 }
 
 

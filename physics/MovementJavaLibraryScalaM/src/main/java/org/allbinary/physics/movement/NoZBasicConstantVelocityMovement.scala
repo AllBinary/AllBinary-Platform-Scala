@@ -13,7 +13,7 @@ import _root_.org.allbinary.math.AngleFactory
 /**  *   * @author user  */
 class NoZBasicConstantVelocityMovement(param_basicDecimal : BasicDecimal, param_velocityProperties : BasicVelocityProperties) extends Movement with VelocityInterfaceCompositeInterface {
 
-    private var velocityProperties : BasicVelocityProperties = null
+    private var velocityProperties : BasicVelocityProperties = scala.compiletime.uninitialized
 
     private var speedBasicDecimal : BasicDecimal = BasicDecimal.ZERO_BIGDECIMAL
 
@@ -69,6 +69,9 @@ class NoZBasicConstantVelocityMovement(param_basicDecimal : BasicDecimal, param_
         return this.speedBasicDecimal
     }
 
+}
+
+object NoZBasicConstantVelocityMovement {
 }
 
 

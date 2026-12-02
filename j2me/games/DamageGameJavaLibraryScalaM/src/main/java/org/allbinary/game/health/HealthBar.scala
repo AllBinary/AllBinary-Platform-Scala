@@ -8,12 +8,12 @@ import _root_.org.allbinary.layer.AllBinaryLayer
 
 class HealthBar(param_layerInterface : AllBinaryLayer, param_healthInterface : Health, param_animationInterface : HealthBarAnimation, param_direction : Int) extends Paintable with HealthListenerInterface {
 
-    private var animationInterface : HealthBarAnimation = null
+    private var animationInterface : HealthBarAnimation = scala.compiletime.uninitialized
 
-    private var healthInterface : HealthInterface = null
+    private var healthInterface : HealthInterface = scala.compiletime.uninitialized
 
     // private int direction;
-    var allbinaryLayer : AllBinaryLayer = null
+    var allbinaryLayer : AllBinaryLayer = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -40,6 +40,9 @@ class HealthBar(param_layerInterface : AllBinaryLayer, param_healthInterface : H
         this.animationInterface.paintThreedXYZ(graphics, 0, 0, 0)
     }
 
+}
+
+object HealthBar {
 }
 
 

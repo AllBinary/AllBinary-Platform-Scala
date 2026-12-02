@@ -22,19 +22,19 @@ class XmlRpcAbeClient(param_clientInfo : AbeClientInformationInterface, param_re
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var remoteMethod : String = null
+    private var remoteMethod : String = scala.compiletime.uninitialized
 
-    private var clientInfo : AbeClientInformationInterface = null
+    private var clientInfo : AbeClientInformationInterface = scala.compiletime.uninitialized
 
     private var client : XmlRpcHandler = NullXmlRpcHandler.NULL_XML_RPC_HANDLER
 
-    private var server : Int = 0
+    private var server : Int = scala.compiletime.uninitialized
 
-    private var start : Int = 0
+    private var start : Int = scala.compiletime.uninitialized
 
-    private var maxServers : Int = 0
+    private var maxServers : Int = scala.compiletime.uninitialized
 
-    private var isDone : Boolean = false
+    private var isDone : Boolean = scala.compiletime.uninitialized
 
     private val START_SERVER : String = "Start With Server #"
 

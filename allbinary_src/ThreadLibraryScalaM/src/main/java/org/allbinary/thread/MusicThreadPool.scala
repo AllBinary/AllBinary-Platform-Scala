@@ -33,6 +33,7 @@ class MusicThreadPool(param_poolName : String, param_numThreads : Int, param_pri
 }
 
 object MusicThreadPool {
+    export ThreadPool.{*}
     //Watch out for the Android/J2ME thread limit
     private val THREAD_POOL : ThreadPool = new ThreadPool("Music", 2, ThreadPool.NORMAL_PRIORITY)
 

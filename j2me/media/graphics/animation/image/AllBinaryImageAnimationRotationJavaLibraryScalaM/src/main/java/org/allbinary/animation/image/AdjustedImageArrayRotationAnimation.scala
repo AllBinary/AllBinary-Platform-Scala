@@ -12,9 +12,9 @@ class AdjustedImageArrayRotationAnimation(param_imageArray : Array[Image], param
     import _root_.org.allbinary.animation.image.AdjustedImageArrayRotationAnimation.{*}
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    private var dx : Int = 0
+    private var dx : Int = scala.compiletime.uninitialized
 
-    private var dy : Int = 0
+    private var dy : Int = scala.compiletime.uninitialized
 
     //    }
     //Constructor
@@ -57,6 +57,7 @@ class AdjustedImageArrayRotationAnimation(param_imageArray : Array[Image], param
 }
 
 object AdjustedImageArrayRotationAnimation {
+    export ImageArrayRotationAnimation.{*}
     //protected
     def createAdjustedImageArrayRotationAnimationInfo(anyType : Object, animationBehavior : AnimationBehavior) : AdjustedImageArrayRotationAnimation = {
         val imageRotationAnimationInfo : ImageArrayRotationAnimationInfo = anyType.asInstanceOf[ImageArrayRotationAnimationInfo]

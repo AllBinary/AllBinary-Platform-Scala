@@ -11,7 +11,7 @@ import _root_.org.w3c.dom.Node
 
 class TimeCreatedView private () extends DomNodeInterface {
 
-    private var timeCreated : TimeCreated = null
+    private var timeCreated : TimeCreated = scala.compiletime.uninitialized
 
     def this(timeCreated : TimeCreated) = {
         this()
@@ -35,6 +35,9 @@ class TimeCreatedView private () extends DomNodeInterface {
         this.timeCreated = timeCreated
     }
 
+}
+
+object TimeCreatedView {
 }
 
 

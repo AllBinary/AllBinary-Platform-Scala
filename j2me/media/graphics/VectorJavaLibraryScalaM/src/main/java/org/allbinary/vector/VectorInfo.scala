@@ -5,13 +5,13 @@ package org.allbinary.vector
 
 class VectorInfo(param_width : Int, param_height : Int, param_points : Array[Array[Int]], param_totalFrames : Int) {
 
-    private var width : Int = 0
+    private var width : Int = scala.compiletime.uninitialized
 
-    private var height : Int = 0
+    private var height : Int = scala.compiletime.uninitialized
 
-    private var points : Array[Array[Int]] = null
+    private var points : Array[Array[Int]] = scala.compiletime.uninitialized
 
-    private var totalFrames : Int = 0
+    private var totalFrames : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -57,6 +57,9 @@ class VectorInfo(param_width : Int, param_height : Int, param_points : Array[Arr
         this.totalFrames = totalFrames
     }
 
+}
+
+object VectorInfo {
 }
 
 

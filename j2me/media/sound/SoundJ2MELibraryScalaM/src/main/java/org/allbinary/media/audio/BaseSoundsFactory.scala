@@ -5,7 +5,7 @@ package org.allbinary.media.audio
 
 class BaseSoundsFactory extends SoundsFactoryInterface {
 
-    private var initialized : Boolean = false
+    private var initialized : Boolean = scala.compiletime.uninitialized
 
     override def init() : Unit = {
     }
@@ -22,6 +22,9 @@ class BaseSoundsFactory extends SoundsFactoryInterface {
         return this.initialized
     }
 
+}
+
+object BaseSoundsFactory {
 }
 
 

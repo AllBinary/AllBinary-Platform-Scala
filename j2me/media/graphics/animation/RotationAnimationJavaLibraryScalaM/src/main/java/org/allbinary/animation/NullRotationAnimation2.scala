@@ -8,10 +8,15 @@ import _root_.org.allbinary.math.AngleInfo
 import _root_.org.allbinary.util.CircularIndexUtil
 
 class NullRotationAnimation2() extends NullRotationAnimation(AngleInfo.getInstance(AngleFactory.getInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil.createInstance(4), new IndexedAnimationBehavior(1, 250)) {
+    import _root_.org.allbinary.animation.NullRotationAnimation2.*
 
     override def paintXY(graphics : Graphics, x : Int, y : Int) : Unit = {
     }
 
+}
+
+object NullRotationAnimation2 {
+    export NullRotationAnimation.{*}
 }
 
 

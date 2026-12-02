@@ -7,6 +7,9 @@ import _root_.org.allbinary.data.tree.dom.DomNodeInterface
 import _root_.org.allbinary.data.tree.dom.ModDomHelper
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
+import _root_.org.w3c.dom.Document
 
 class NoShippingModuleView() extends NoShippingModule with DomNodeInterface {
 
@@ -16,19 +19,19 @@ class NoShippingModuleView() extends NoShippingModule with DomNodeInterface {
         return null
     }
 
-    def toValidationInfoDoc() : _root_.org.w3c.dom.Document = {
+    def toValidationInfoDoc() : Document = {
         return null
     }
 
-    def toValidationInfoNode(document : _root_.org.w3c.dom.Document) : _root_.org.w3c.dom.Node = {
+    def toValidationInfoNode(document : Document) : Node = {
         return null
     }
 
-    def toXmlDoc() : _root_.org.w3c.dom.Document = {
+    def toXmlDoc() : Document = {
         return null
     }
 
-    def toXmlNode(document : _root_.org.w3c.dom.Document) : _root_.org.w3c.dom.Node = {
+    def toXmlNode(document : Document) : Node = {
         try {
             var shippingMethodNode : Node = document.createElement(ShippingMethodData.NAME)
             shippingMethodNode.appendChild(ModDomHelper.createNameValueNodes(document, ShippingMethodData.NAME, this.getName()))
@@ -36,7 +39,7 @@ class NoShippingModuleView() extends NoShippingModule with DomNodeInterface {
             return shippingMethodNode
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "toXmlNode", e)
                 }
                 //throw e;
@@ -54,6 +57,9 @@ class NoShippingModuleView() extends NoShippingModule with DomNodeInterface {
         return null
     }
 
+}
+
+object NoShippingModuleView {
 }
 
 

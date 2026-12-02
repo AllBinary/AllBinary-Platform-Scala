@@ -36,7 +36,7 @@ class HashtableUtil {
 
         {
             while (this.enumerationUtil.hasMoreElements(enumeration)) {
-                objectArray({ val value_N67452 = index; index += 1; value_N67452 }) = this.enumerationUtil.nextElement(enumeration)
+                objectArray({ val value_N67633 = index; index += 1; value_N67633 }) = this.enumerationUtil.nextElement(enumeration)
             }
         }
         return objectArray

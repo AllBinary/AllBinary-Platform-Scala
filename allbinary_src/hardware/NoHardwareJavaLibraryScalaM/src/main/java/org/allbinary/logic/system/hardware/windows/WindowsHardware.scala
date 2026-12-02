@@ -83,4 +83,7 @@ class WindowsHardware() extends HardwareInterface {
 
 }
 
+object WindowsHardware {
+}
+
 

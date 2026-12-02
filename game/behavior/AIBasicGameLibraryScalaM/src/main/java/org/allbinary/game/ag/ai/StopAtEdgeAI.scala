@@ -11,6 +11,7 @@ import _root_.org.allbinary.layer.AllBinaryLayer
 import _root_.org.allbinary.layer.AllBinaryLayerManager
 
 class StopAtEdgeAI(param_ownerLayerInterface : AllBinaryLayer, param_gameInput : GameInput) extends BasicAI(param_ownerLayerInterface, param_gameInput) {
+    import _root_.org.allbinary.game.ag.ai.StopAtEdgeAI.*
 
     //Constructor
     {
@@ -49,6 +50,10 @@ class StopAtEdgeAI(param_ownerLayerInterface : AllBinaryLayer, param_gameInput :
         }
     }
 
+}
+
+object StopAtEdgeAI {
+    export BasicAI.{*}
 }
 
 

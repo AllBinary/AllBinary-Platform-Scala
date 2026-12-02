@@ -11,60 +11,75 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.string.StringValidationUtil
 import _root_.org.allbinary.string.CommonPhoneStrings
 import _root_.org.allbinary.string.CommonStrings
+import _root_.java.awt.Dimension
+import _root_.java.awt.Insets
+import _root_.java.awt.event.ActionEvent
+import _root_.java.awt.event.ActionListener
+import _root_.javax.swing.BorderFactory
+import _root_.javax.swing.GroupLayout
+import _root_.javax.swing.JButton
+import _root_.javax.swing.JComboBox
+import _root_.javax.swing.JDialog
+import _root_.javax.swing.JLabel
+import _root_.javax.swing.JPanel
+import _root_.javax.swing.JRadioButton
+import _root_.javax.swing.JTextField
+import _root_.javax.swing.LayoutStyle
+import _root_.javax.swing.SwingConstants
 
 /**  *  * @author  USER  */
-class KeyboardActionScriptInputJPanel(param_keyActionScriptInputInterface : KeyboardActionScriptInputInterface) extends _root_.javax.swing.JPanel {
+class KeyboardActionScriptInputJPanel(param_keyActionScriptInputInterface : KeyboardActionScriptInputInterface) extends JPanel {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var keyActionScriptInputInterface : KeyboardActionScriptInputInterface = null
+    private var keyActionScriptInputInterface : KeyboardActionScriptInputInterface = scala.compiletime.uninitialized
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private var addKeyJLabel : _root_.javax.swing.JLabel = null
+    private var addKeyJLabel : JLabel = scala.compiletime.uninitialized
 
-    private var delayBetweenJLabel : _root_.javax.swing.JLabel = null
+    private var delayBetweenJLabel : JLabel = scala.compiletime.uninitialized
 
-    private var delayJTextField : _root_.javax.swing.JTextField = null
+    private var delayJTextField : JTextField = scala.compiletime.uninitialized
 
-    private var holdTimeJLabel : _root_.javax.swing.JLabel = null
+    private var holdTimeJLabel : JLabel = scala.compiletime.uninitialized
 
-    private var inputAutomationTypeJComboBox : _root_.javax.swing.JComboBox[Object] = null
+    private var inputAutomationTypeJComboBox : JComboBox[Object] = scala.compiletime.uninitialized
 
-    private var inputTypeJLabel : _root_.javax.swing.JLabel = null
+    private var inputTypeJLabel : JLabel = scala.compiletime.uninitialized
 
-    private var jLabel1 : _root_.javax.swing.JLabel = null
+    private var jLabel1 : JLabel = scala.compiletime.uninitialized
 
-    private var jPanel1 : _root_.javax.swing.JPanel = null
+    private var jPanel1 : JPanel = scala.compiletime.uninitialized
 
-    private var keyActionJButton : _root_.javax.swing.JButton = null
+    private var keyActionJButton : JButton = scala.compiletime.uninitialized
 
-    private var keyActionJDialog : _root_.javax.swing.JDialog = null
+    private var keyActionJDialog : JDialog = scala.compiletime.uninitialized
 
-    private var keyIntegerJComboBox : _root_.javax.swing.JComboBox[Object] = null
+    private var keyIntegerJComboBox : JComboBox[Object] = scala.compiletime.uninitialized
 
-    private var keyNameJComboBox : _root_.javax.swing.JComboBox[Object] = null
+    private var keyNameJComboBox : JComboBox[Object] = scala.compiletime.uninitialized
 
-    private var normalJRadioButton : _root_.javax.swing.JRadioButton = null
+    private var normalJRadioButton : JRadioButton = scala.compiletime.uninitialized
 
-    private var okJButton : _root_.javax.swing.JButton = null
+    private var okJButton : JButton = scala.compiletime.uninitialized
 
-    private var pressJRadioButton : _root_.javax.swing.JRadioButton = null
+    private var pressJRadioButton : JRadioButton = scala.compiletime.uninitialized
 
-    private var releaseJRadioButton : _root_.javax.swing.JRadioButton = null
+    private var releaseJRadioButton : JRadioButton = scala.compiletime.uninitialized
 
-    private var sequenceJRadioButton : _root_.javax.swing.JRadioButton = null
+    private var sequenceJRadioButton : JRadioButton = scala.compiletime.uninitialized
 
-    private var simultaneousJRadioButton : _root_.javax.swing.JRadioButton = null
+    private var simultaneousJRadioButton : JRadioButton = scala.compiletime.uninitialized
 
-    private var testJLabel : _root_.javax.swing.JLabel = null
+    private var testJLabel : JLabel = scala.compiletime.uninitialized
 
-    private var textJTextField : _root_.javax.swing.JTextField = null
+    private var textJTextField : JTextField = scala.compiletime.uninitialized
 
-    private var timeJTextField : _root_.javax.swing.JTextField = null
+    private var timeJTextField : JTextField = scala.compiletime.uninitialized
 
-    private var titleJLabel : _root_.javax.swing.JLabel = null
+    private var titleJLabel : JLabel = scala.compiletime.uninitialized
 
     /** Creates new form ColorAtActionJPanel */
     //Constructor
@@ -73,7 +88,7 @@ class KeyboardActionScriptInputJPanel(param_keyActionScriptInputInterface : Keyb
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
         this.initComponents()
         this.keyActionScriptInputInterface = keyActionScriptInputInterface
-        var defaultComboBoxModel : DefaultComboBoxModel[Object] = new DefaultComboBoxModel[Object]()
+        var defaultComboBoxModel : DefaultComboBoxModel[Object] = new DefaultComboBoxModel()
         defaultComboBoxModel.addElement(TempInputRobotNames.DX_NAME)
         defaultComboBoxModel.addElement(InputRobot.NAME)
         this.inputAutomationTypeJComboBox.setModel(defaultComboBoxModel)
@@ -134,44 +149,44 @@ class KeyboardActionScriptInputJPanel(param_keyActionScriptInputInterface : Keyb
         this.keyActionScriptInputInterface.log()
     }
 
-    def getKeyActionJDialog() : _root_.javax.swing.JDialog = {
+    def getKeyActionJDialog() : JDialog = {
         return this.keyActionJDialog
     }
 
-    def setKeyActionJDialog(keyActionJDialog : _root_.javax.swing.JDialog) : Unit = {
+    def setKeyActionJDialog(keyActionJDialog : JDialog) : Unit = {
         this.keyActionJDialog = keyActionJDialog
     }
 
     // <editor-fold defaultstate="collapsed" desc=" Generated Code ">//GEN-BEGIN:initComponents
     private def initComponents() : Unit = {
-        this.keyActionJDialog = new _root_.javax.swing.JDialog()
-        this.titleJLabel = new _root_.javax.swing.JLabel()
-        this.addKeyJLabel = new _root_.javax.swing.JLabel()
-        this.keyNameJComboBox = new _root_.javax.swing.JComboBox[Object]()
-        this.timeJTextField = new _root_.javax.swing.JTextField()
-        this.holdTimeJLabel = new _root_.javax.swing.JLabel()
-        this.inputAutomationTypeJComboBox = new _root_.javax.swing.JComboBox[Object]()
-        this.inputTypeJLabel = new _root_.javax.swing.JLabel()
-        this.delayJTextField = new _root_.javax.swing.JTextField()
-        this.delayBetweenJLabel = new _root_.javax.swing.JLabel()
-        this.testJLabel = new _root_.javax.swing.JLabel()
-        this.textJTextField = new _root_.javax.swing.JTextField()
-        this.pressJRadioButton = new _root_.javax.swing.JRadioButton()
-        this.releaseJRadioButton = new _root_.javax.swing.JRadioButton()
-        this.normalJRadioButton = new _root_.javax.swing.JRadioButton()
-        this.simultaneousJRadioButton = new _root_.javax.swing.JRadioButton()
-        this.sequenceJRadioButton = new _root_.javax.swing.JRadioButton()
-        this.jPanel1 = new _root_.javax.swing.JPanel()
-        this.okJButton = new _root_.javax.swing.JButton()
-        this.keyIntegerJComboBox = new _root_.javax.swing.JComboBox[Object]()
-        this.keyActionJButton = new _root_.javax.swing.JButton()
-        this.jLabel1 = new _root_.javax.swing.JLabel()
-        this.keyActionJDialog.setMinimumSize(new _root_.java.awt.Dimension(255, 280))
-        this.titleJLabel.setHorizontalAlignment(_root_.javax.swing.SwingConstants.CENTER)
+        this.keyActionJDialog = new JDialog()
+        this.titleJLabel = new JLabel()
+        this.addKeyJLabel = new JLabel()
+        this.keyNameJComboBox = new JComboBox()
+        this.timeJTextField = new JTextField()
+        this.holdTimeJLabel = new JLabel()
+        this.inputAutomationTypeJComboBox = new JComboBox()
+        this.inputTypeJLabel = new JLabel()
+        this.delayJTextField = new JTextField()
+        this.delayBetweenJLabel = new JLabel()
+        this.testJLabel = new JLabel()
+        this.textJTextField = new JTextField()
+        this.pressJRadioButton = new JRadioButton()
+        this.releaseJRadioButton = new JRadioButton()
+        this.normalJRadioButton = new JRadioButton()
+        this.simultaneousJRadioButton = new JRadioButton()
+        this.sequenceJRadioButton = new JRadioButton()
+        this.jPanel1 = new JPanel()
+        this.okJButton = new JButton()
+        this.keyIntegerJComboBox = new JComboBox()
+        this.keyActionJButton = new JButton()
+        this.jLabel1 = new JLabel()
+        this.keyActionJDialog.setMinimumSize(new Dimension(255, 280))
+        this.titleJLabel.setHorizontalAlignment(SwingConstants.CENTER)
         this.titleJLabel.setText("Keyboard Input Options")
         this.addKeyJLabel.setText("Add Key:")
-        this.keyNameJComboBox.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.keyNameJComboBox.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     keyNameJComboBoxActionPerformed(evt)
                 }
 
@@ -184,84 +199,84 @@ class KeyboardActionScriptInputJPanel(param_keyActionScriptInputInterface : Keyb
         this.testJLabel.setText("Text:")
         this.textJTextField.setText(CommonPhoneStrings.getInstance().ZERO)
         this.pressJRadioButton.setText("Press")
-        this.pressJRadioButton.setBorder(_root_.javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0))
-        this.pressJRadioButton.setMargin(new _root_.java.awt.Insets(0, 0, 0, 0))
-        this.pressJRadioButton.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.pressJRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
+        this.pressJRadioButton.setMargin(new Insets(0, 0, 0, 0))
+        this.pressJRadioButton.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     pressJRadioButtonActionPerformed(evt)
                 }
 
             })
         this.releaseJRadioButton.setText("Release")
-        this.releaseJRadioButton.setBorder(_root_.javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0))
-        this.releaseJRadioButton.setMargin(new _root_.java.awt.Insets(0, 0, 0, 0))
-        this.releaseJRadioButton.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.releaseJRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
+        this.releaseJRadioButton.setMargin(new Insets(0, 0, 0, 0))
+        this.releaseJRadioButton.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     releaseJRadioButtonActionPerformed(evt)
                 }
 
             })
         this.normalJRadioButton.setSelected(true)
         this.normalJRadioButton.setText("Normal")
-        this.normalJRadioButton.setBorder(_root_.javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0))
-        this.normalJRadioButton.setMargin(new _root_.java.awt.Insets(0, 0, 0, 0))
-        this.normalJRadioButton.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.normalJRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
+        this.normalJRadioButton.setMargin(new Insets(0, 0, 0, 0))
+        this.normalJRadioButton.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     normalJRadioButtonActionPerformed(evt)
                 }
 
             })
         this.simultaneousJRadioButton.setSelected(true)
         this.simultaneousJRadioButton.setText("Simultaneous")
-        this.simultaneousJRadioButton.setBorder(_root_.javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0))
-        this.simultaneousJRadioButton.setMargin(new _root_.java.awt.Insets(0, 0, 0, 0))
-        this.simultaneousJRadioButton.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.simultaneousJRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
+        this.simultaneousJRadioButton.setMargin(new Insets(0, 0, 0, 0))
+        this.simultaneousJRadioButton.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     simultaneousJRadioButtonActionPerformed(evt)
                 }
 
             })
         this.sequenceJRadioButton.setText("Sequence")
-        this.sequenceJRadioButton.setBorder(_root_.javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0))
-        this.sequenceJRadioButton.setMargin(new _root_.java.awt.Insets(0, 0, 0, 0))
-        this.sequenceJRadioButton.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.sequenceJRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
+        this.sequenceJRadioButton.setMargin(new Insets(0, 0, 0, 0))
+        this.sequenceJRadioButton.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     sequenceJRadioButtonActionPerformed(evt)
                 }
 
             })
         this.okJButton.setText("OK")
-        this.okJButton.setHorizontalTextPosition(_root_.javax.swing.SwingConstants.CENTER)
-        this.okJButton.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.okJButton.setHorizontalTextPosition(SwingConstants.CENTER)
+        this.okJButton.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     okJButtonActionPerformed(evt)
                 }
 
             })
         this.jPanel1.add(this.okJButton)
-        this.keyIntegerJComboBox.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.keyIntegerJComboBox.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     keyIntegerJComboBoxActionPerformed(evt)
                 }
 
             })
-        var keyActionJDialogLayout : _root_.javax.swing.GroupLayout = new _root_.javax.swing.GroupLayout(this.keyActionJDialog.getContentPane())
+        var keyActionJDialogLayout : GroupLayout = new GroupLayout(this.keyActionJDialog.getContentPane())
         this.keyActionJDialog.getContentPane().setLayout(keyActionJDialogLayout)
-        keyActionJDialogLayout.setHorizontalGroup(keyActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(keyActionJDialogLayout.createSequentialGroup().addContainerGap().addGroup(keyActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(keyActionJDialogLayout.createSequentialGroup().addGroup(keyActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING, false).addComponent(addKeyJLabel, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.java.lang.Short.MAX_VALUE).addComponent(inputTypeJLabel, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.java.lang.Short.MAX_VALUE)).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.TRAILING).addComponent(inputAutomationTypeJComboBox, 0, 148, _root_.java.lang.Short.MAX_VALUE).addComponent(textJTextField, _root_.javax.swing.GroupLayout.Alignment.LEADING, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 148, _root_.java.lang.Short.MAX_VALUE).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(keyNameJComboBox, 0, 101, _root_.java.lang.Short.MAX_VALUE).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(keyIntegerJComboBox, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, 41, _root_.javax.swing.GroupLayout.PREFERRED_SIZE)))).addComponent(testJLabel, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, 60, _root_.javax.swing.GroupLayout.PREFERRED_SIZE).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(normalJRadioButton).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(pressJRadioButton).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(releaseJRadioButton).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED, 48, _root_.javax.swing.GroupLayout.PREFERRED_SIZE)).addGroup(_root_.javax.swing.GroupLayout.Alignment.TRAILING, keyActionJDialogLayout.createSequentialGroup().addComponent(holdTimeJLabel).addGap(22, 22, 22).addComponent(timeJTextField, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 113, _root_.java.lang.Short.MAX_VALUE)).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(delayBetweenJLabel).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED, 15, _root_.java.lang.Short.MAX_VALUE).addComponent(delayJTextField, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, 68, _root_.javax.swing.GroupLayout.PREFERRED_SIZE)).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(simultaneousJRadioButton).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(sequenceJRadioButton))).addContainerGap()).addComponent(titleJLabel, _root_.javax.swing.GroupLayout.Alignment.TRAILING, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 229, _root_.java.lang.Short.MAX_VALUE).addComponent(jPanel1, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 229, _root_.java.lang.Short.MAX_VALUE))
-        keyActionJDialogLayout.setVerticalGroup(keyActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(titleJLabel).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.BASELINE).addComponent(inputTypeJLabel).addComponent(inputAutomationTypeJComboBox, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE)).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.BASELINE).addComponent(addKeyJLabel).addComponent(keyIntegerJComboBox, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE).addComponent(keyNameJComboBox, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE)).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.BASELINE).addComponent(testJLabel).addComponent(textJTextField, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE)).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.BASELINE).addComponent(pressJRadioButton).addComponent(normalJRadioButton).addComponent(releaseJRadioButton)).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.BASELINE).addComponent(holdTimeJLabel).addComponent(timeJTextField, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE)).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.BASELINE).addComponent(delayBetweenJLabel).addComponent(delayJTextField, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE)).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.BASELINE).addComponent(simultaneousJRadioButton).addComponent(sequenceJRadioButton)).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(jPanel1, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE).addContainerGap()))
-        setMinimumSize(new _root_.java.awt.Dimension(100, 0))
+        keyActionJDialogLayout.setHorizontalGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(keyActionJDialogLayout.createSequentialGroup().addContainerGap().addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(keyActionJDialogLayout.createSequentialGroup().addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING, false).addComponent(addKeyJLabel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, _root_.java.lang.Short.MAX_VALUE).addComponent(inputTypeJLabel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, _root_.java.lang.Short.MAX_VALUE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.TRAILING).addComponent(inputAutomationTypeJComboBox, 0, 148, _root_.java.lang.Short.MAX_VALUE).addComponent(textJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 148, _root_.java.lang.Short.MAX_VALUE).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(keyNameJComboBox, 0, 101, _root_.java.lang.Short.MAX_VALUE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(keyIntegerJComboBox, GroupLayout.PREFERRED_SIZE, 41, GroupLayout.PREFERRED_SIZE)))).addComponent(testJLabel, GroupLayout.PREFERRED_SIZE, 60, GroupLayout.PREFERRED_SIZE).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(normalJRadioButton).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(pressJRadioButton).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(releaseJRadioButton).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 48, GroupLayout.PREFERRED_SIZE)).addGroup(GroupLayout.Alignment.TRAILING, keyActionJDialogLayout.createSequentialGroup().addComponent(holdTimeJLabel).addGap(22, 22, 22).addComponent(timeJTextField, GroupLayout.DEFAULT_SIZE, 113, _root_.java.lang.Short.MAX_VALUE)).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(delayBetweenJLabel).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 15, _root_.java.lang.Short.MAX_VALUE).addComponent(delayJTextField, GroupLayout.PREFERRED_SIZE, 68, GroupLayout.PREFERRED_SIZE)).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(simultaneousJRadioButton).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(sequenceJRadioButton))).addContainerGap()).addComponent(titleJLabel, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 229, _root_.java.lang.Short.MAX_VALUE).addComponent(jPanel1, GroupLayout.DEFAULT_SIZE, 229, _root_.java.lang.Short.MAX_VALUE))
+        keyActionJDialogLayout.setVerticalGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(keyActionJDialogLayout.createSequentialGroup().addComponent(titleJLabel).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(inputTypeJLabel).addComponent(inputAutomationTypeJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(addKeyJLabel).addComponent(keyIntegerJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addComponent(keyNameJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(testJLabel).addComponent(textJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(pressJRadioButton).addComponent(normalJRadioButton).addComponent(releaseJRadioButton)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(holdTimeJLabel).addComponent(timeJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(delayBetweenJLabel).addComponent(delayJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(keyActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(simultaneousJRadioButton).addComponent(sequenceJRadioButton)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(jPanel1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addContainerGap()))
+        setMinimumSize(new Dimension(100, 0))
         this.keyActionJButton.setText("Edit")
-        this.keyActionJButton.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.keyActionJButton.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     keyActionJButtonActionPerformed(evt)
                 }
 
             })
         this.jLabel1.setText("Key:")
-        var layout : _root_.javax.swing.GroupLayout = new _root_.javax.swing.GroupLayout(this)
+        var layout : GroupLayout = new GroupLayout(this)
         this.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(jLabel1).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED, 49, _root_.java.lang.Short.MAX_VALUE).addComponent(keyActionJButton)))
-        layout.setVerticalGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.BASELINE).addComponent(jLabel1).addComponent(keyActionJButton)))
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(jLabel1).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 49, _root_.java.lang.Short.MAX_VALUE).addComponent(keyActionJButton)))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(jLabel1).addComponent(keyActionJButton)))
     }
 
     // </editor-fold>//GEN-END:initComponents
@@ -272,14 +287,14 @@ class KeyboardActionScriptInputJPanel(param_keyActionScriptInputInterface : Keyb
         }
     }
 
-    private def keyIntegerJComboBoxActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def keyIntegerJComboBoxActionPerformed(evt : ActionEvent) : Unit = {
         //GEN-HEADEREND:event_keyIntegerJComboBoxActionPerformed
         this.keyIntegerJComboBox.getSelectedIndex()
         this.keyNameJComboBox.setSelectedIndex(this.keyIntegerJComboBox.getSelectedIndex())
     }
 
     //GEN-LAST:event_keyIntegerJComboBoxActionPerformed
-    private def sequenceJRadioButtonActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def sequenceJRadioButtonActionPerformed(evt : ActionEvent) : Unit = {
         //GEN-HEADEREND:event_sequenceJRadioButtonActionPerformed
         if (this.sequenceJRadioButton.isSelected()) {
             this.delayJTextField.setText(CommonPhoneStrings.getInstance().ONE)
@@ -288,7 +303,7 @@ class KeyboardActionScriptInputJPanel(param_keyActionScriptInputInterface : Keyb
     }
 
     //GEN-LAST:event_sequenceJRadioButtonActionPerformed
-    private def simultaneousJRadioButtonActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def simultaneousJRadioButtonActionPerformed(evt : ActionEvent) : Unit = {
         //GEN-HEADEREND:event_simultaneousJRadioButtonActionPerformed
         if (this.simultaneousJRadioButton.isSelected()) {
             this.delayJTextField.setText(CommonPhoneStrings.getInstance().ZERO)
@@ -297,7 +312,7 @@ class KeyboardActionScriptInputJPanel(param_keyActionScriptInputInterface : Keyb
     }
 
     //GEN-LAST:event_simultaneousJRadioButtonActionPerformed
-    private def keyNameJComboBoxActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def keyNameJComboBoxActionPerformed(evt : ActionEvent) : Unit = {
         //GEN-HEADEREND:event_keyNameJComboBoxActionPerformed
         var integer : Integer = this.getSelectedKey()
         this.prependText(integer)
@@ -305,7 +320,7 @@ class KeyboardActionScriptInputJPanel(param_keyActionScriptInputInterface : Keyb
     }
 
     //GEN-LAST:event_keyNameJComboBoxActionPerformed
-    private def okJButtonActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def okJButtonActionPerformed(evt : ActionEvent) : Unit = {
         //GEN-HEADEREND:event_okJButtonActionPerformed
         try {
             this.update()
@@ -318,13 +333,13 @@ class KeyboardActionScriptInputJPanel(param_keyActionScriptInputInterface : Keyb
     }
 
     //GEN-LAST:event_okJButtonActionPerformed
-    private def keyActionJButtonActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def keyActionJButtonActionPerformed(evt : ActionEvent) : Unit = {
         //GEN-HEADEREND:event_keyActionJButtonActionPerformed
         this.getKeyActionJDialog().setVisible(true)
     }
 
     //GEN-LAST:event_keyActionJButtonActionPerformed
-    private def normalJRadioButtonActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def normalJRadioButtonActionPerformed(evt : ActionEvent) : Unit = {
         //GEN-FIRST:event_normalJRadioButtonActionPerformed
         if (this.normalJRadioButton.isSelected()) {
             this.keyActionScriptInputInterface.setNormal()
@@ -333,7 +348,7 @@ class KeyboardActionScriptInputJPanel(param_keyActionScriptInputInterface : Keyb
         }
     }
 
-    private def releaseJRadioButtonActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def releaseJRadioButtonActionPerformed(evt : ActionEvent) : Unit = {
         //GEN-FIRST:event_releaseJRadioButtonActionPerformed
         if (this.releaseJRadioButton.isSelected()) {
             this.keyActionScriptInputInterface.setRelease(true)
@@ -344,7 +359,7 @@ class KeyboardActionScriptInputJPanel(param_keyActionScriptInputInterface : Keyb
     }
 
     //GEN-LAST:event_releaseJRadioButtonActionPerformed
-    private def pressJRadioButtonActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def pressJRadioButtonActionPerformed(evt : ActionEvent) : Unit = {
         //GEN-FIRST:event_pressJRadioButtonActionPerformed
         if (this.pressJRadioButton.isSelected()) {
             this.keyActionScriptInputInterface.setPress(true)
@@ -354,6 +369,9 @@ class KeyboardActionScriptInputJPanel(param_keyActionScriptInputInterface : Keyb
         }
     }
 
+}
+
+object KeyboardActionScriptInputJPanel {
 }
 
 

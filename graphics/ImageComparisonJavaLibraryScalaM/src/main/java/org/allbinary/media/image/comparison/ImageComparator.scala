@@ -14,7 +14,7 @@ import _root_.org.allbinary.media.image.comparison.pixel.PixelDeltaFactory
 
 class ImageComparator(param_imageComparatorConstraintsInterface : ImageComparatorConstraintsInterface) {
 
-    private var imageComparatorConstraintsInterface : ImageComparatorConstraintsInterface = null
+    private var imageComparatorConstraintsInterface : ImageComparatorConstraintsInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -66,11 +66,11 @@ class ImageComparator(param_imageComparatorConstraintsInterface : ImageComparato
 
                 {
                     var indexX : Int = 0
-                    scala.util.boundary { (break_N72296 : scala.util.boundary.Label[Unit]) ?=>
+                    scala.util.boundary { (break_N70453 : scala.util.boundary.Label[Unit]) ?=>
                         while (indexX < imageComparisonInfo.imageWidth) {
                             this.process(imageComparisonInfo, PointFactory.getInstance().createXY(indexX, indexY))
                             if (imageComparisonInfo.getNonMatchingPixelVector().size() > this.imageComparatorConstraintsInterface.getMaxNonMatchingPixelDeltas()) {
-                                scala.util.boundary.break()(using break_N72296)
+                                scala.util.boundary.break()(using break_N70453)
                             }
                             indexX += 1
                         }
@@ -83,6 +83,9 @@ class ImageComparator(param_imageComparatorConstraintsInterface : ImageComparato
         return imageComparisonInfo
     }
 
+}
+
+object ImageComparator {
 }
 
 

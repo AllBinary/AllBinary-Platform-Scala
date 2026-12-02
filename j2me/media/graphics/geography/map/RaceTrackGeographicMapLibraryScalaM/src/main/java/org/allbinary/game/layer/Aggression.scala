@@ -49,4 +49,7 @@ class Aggression(param_ram : Integer, param_projectile : Integer, param_drops : 
 
 }
 
+object Aggression {
+}
+
 

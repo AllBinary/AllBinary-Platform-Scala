@@ -17,6 +17,7 @@ class LinePathRelativeAnimation extends LinePathAnimation {
 }
 
 object LinePathRelativeAnimation {
+    export LinePathAnimation.{getInstance as _, *}
     private val instanceC : LinePathRelativeAnimation = new LinePathRelativeAnimation()
 
     /**      * @return the instance      */

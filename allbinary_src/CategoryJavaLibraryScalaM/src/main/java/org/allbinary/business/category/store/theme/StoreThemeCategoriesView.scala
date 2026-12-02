@@ -9,7 +9,7 @@ import _root_.org.w3c.dom.Node
 
 class StoreThemeCategoriesView(param_categoryInterface : StoreThemeCategoryInterface) extends DomNodeInterface {
 
-    private var categoryInterface : StoreThemeCategoryInterface = null
+    private var categoryInterface : StoreThemeCategoryInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -34,6 +34,9 @@ class StoreThemeCategoriesView(param_categoryInterface : StoreThemeCategoryInter
         return node
     }
 
+}
+
+object StoreThemeCategoriesView {
 }
 
 

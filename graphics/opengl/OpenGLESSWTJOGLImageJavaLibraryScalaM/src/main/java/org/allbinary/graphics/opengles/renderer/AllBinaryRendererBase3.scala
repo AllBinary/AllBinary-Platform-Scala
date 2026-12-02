@@ -32,4 +32,7 @@ class AllBinaryRendererBase3 {
 
 }
 
+object AllBinaryRendererBase3 {
+}
+
 

@@ -8,6 +8,7 @@ import _root_.org.allbinary.time.TimeDelayHelper
 
 /**  *  * @author user  */
 class TimedVectorAnimation(param_currentPoints : Array[Array[Array[Int]]], param_basicColor : BasicColor, param_animationBehavior : AnimationBehavior) extends VectorAnimation(param_currentPoints, param_basicColor, param_animationBehavior) {
+    import _root_.org.allbinary.animation.TimedVectorAnimation.*
 
     private var timeElapsedHelper : TimeDelayHelper = new TimeDelayHelper(200)
 
@@ -25,6 +26,10 @@ class TimedVectorAnimation(param_currentPoints : Array[Array[Array[Int]]], param
         }
     }
 
+}
+
+object TimedVectorAnimation {
+    export VectorAnimation.{*}
 }
 
 

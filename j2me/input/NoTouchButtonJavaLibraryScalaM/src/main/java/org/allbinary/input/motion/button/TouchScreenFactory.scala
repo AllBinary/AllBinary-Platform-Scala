@@ -6,9 +6,9 @@ package org.allbinary.input.motion.button
 class TouchScreenFactory private() {
     import _root_.org.allbinary.input.motion.button.TouchScreenFactory.{*}
 
-    private var multiTouch : Boolean = false
+    private var multiTouch : Boolean = scala.compiletime.uninitialized
 
-    private var touch : Boolean = false
+    private var touch : Boolean = scala.compiletime.uninitialized
 
     private var touchScreenType : TouchScreenType = TouchScreenTypesFactory.getInstance().NOTOUCH
 

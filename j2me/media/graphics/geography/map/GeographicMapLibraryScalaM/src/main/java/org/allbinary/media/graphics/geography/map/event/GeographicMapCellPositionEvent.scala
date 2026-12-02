@@ -10,6 +10,7 @@ import _root_.org.allbinary.logic.util.event.AllBinaryEventObject
 import _root_.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
 
 class GeographicMapCellPositionEvent(param_anyType : Object, param_geographicMapCellPosition : CellPosition) extends AllBinaryEventObject(param_anyType) {
+    import _root_.org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEvent.*
 
     private var geographicMapCellPosition : CellPosition = CellPositionFactory.getInstance().NONE
 
@@ -40,6 +41,10 @@ class GeographicMapCellPositionEvent(param_anyType : Object, param_geographicMap
         return stringBuffer.toString()
     }
 
+}
+
+object GeographicMapCellPositionEvent {
+    export AllBinaryEventObject.{*}
 }
 
 

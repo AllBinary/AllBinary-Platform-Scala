@@ -33,4 +33,7 @@ class ExcludeFileExtensionsBooleanFileVisitor(param_filterStringBasicArrayList :
 
 }
 
+object ExcludeFileExtensionsBooleanFileVisitor {
+}
+
 

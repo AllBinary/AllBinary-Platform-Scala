@@ -9,9 +9,9 @@ import _root_.org.allbinary.graphics.color.ColorCompositeInterface
 
 class RectangleAnimation(param_width : Int, param_height : Int, param_basicColor : BasicColor) extends Animation with ColorCompositeInterface {
 
-    private var width : Int = 0
+    private var width : Int = scala.compiletime.uninitialized
 
-    private var height : Int = 0
+    private var height : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -51,6 +51,9 @@ class RectangleAnimation(param_width : Int, param_height : Int, param_basicColor
         super.setBasicColorP(basicColor)
     }
 
+}
+
+object RectangleAnimation {
 }
 
 

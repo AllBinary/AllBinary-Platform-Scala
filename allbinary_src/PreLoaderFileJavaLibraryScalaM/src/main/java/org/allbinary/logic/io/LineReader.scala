@@ -13,15 +13,15 @@ class LineReader(param_fileName : String) {
 
     private val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var fileName : String = null
+    private var fileName : String = scala.compiletime.uninitialized
 
-    private var string : String = null
+    private var string : String = scala.compiletime.uninitialized
 
     private var index : Int = 0
 
-    private var idFile : AbFileInputStream = null
+    private var idFile : AbFileInputStream = scala.compiletime.uninitialized
 
-    private var idData : DataInputStream = null
+    private var idData : DataInputStream = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -85,6 +85,9 @@ class LineReader(param_fileName : String) {
         throw new IllegalStateException()
     }
 
+}
+
+object LineReader {
 }
 
 

@@ -13,7 +13,7 @@ class AbstractArrayListPool(param_cacheableInterfaceFactoryInterface : Cacheable
     var buffers : BasicArrayList = new BasicArrayListD()
 
     //protected int pos = -1;
-    var cacheableInterfaceFactoryInterface : CacheableInterfaceFactoryInterface = null
+    var cacheableInterfaceFactoryInterface : CacheableInterfaceFactoryInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -46,6 +46,9 @@ class AbstractArrayListPool(param_cacheableInterfaceFactoryInterface : Cacheable
         }
     }
 
+}
+
+object AbstractArrayListPool {
 }
 
 

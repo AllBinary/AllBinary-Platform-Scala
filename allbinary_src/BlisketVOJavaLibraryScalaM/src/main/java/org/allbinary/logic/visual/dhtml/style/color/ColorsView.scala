@@ -163,4 +163,7 @@ class ColorsView() extends DomNodeInterface {
 
 }
 
+object ColorsView {
+}
+
 

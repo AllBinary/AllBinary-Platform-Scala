@@ -2,6 +2,8 @@
 /* Generated Code Do Not Modify */
 package org.allbinary.graphics.j2me.workarea.tools.event
 
+import _root_.java.util.EventListener
+import _root_.javax.swing.event.EventListenerList
 
 class MyGraphicItemEventService private() {
     import _root_.org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEventService.{*}
@@ -9,7 +11,7 @@ class MyGraphicItemEventService private() {
 }
 
 object MyGraphicItemEventService {
-    private var listenerList : _root_.javax.swing.event.EventListenerList = new _root_.javax.swing.event.EventListenerList()
+    private var listenerList : EventListenerList = new EventListenerList()
 
     var DELETE : String = "delete"
 
@@ -23,12 +25,12 @@ object MyGraphicItemEventService {
 
     def addListener(listener : MyGraphicItemEventListener) : Unit = this.synchronized {
         //MyGraphicItemEventListener.class
-        MyGraphicItemEventService.listenerList.add((listener.getClass().asInstanceOf[Class[?]]).asInstanceOf[Class[_root_.java.util.EventListener]], listener.asInstanceOf[_root_.java.util.EventListener])
+        MyGraphicItemEventService.listenerList.add((listener.getClass().asInstanceOf[Class[?]]).asInstanceOf[Class[EventListener]], listener.asInstanceOf[EventListener])
     }
 
     def removeListener(listener : MyGraphicItemEventListener) : Unit = this.synchronized {
         //MyGraphicItemEventListener.class
-        MyGraphicItemEventService.listenerList.remove((listener.getClass().asInstanceOf[Class[?]]).asInstanceOf[Class[_root_.java.util.EventListener]], listener.asInstanceOf[_root_.java.util.EventListener])
+        MyGraphicItemEventService.listenerList.remove((listener.getClass().asInstanceOf[Class[?]]).asInstanceOf[Class[EventListener]], listener.asInstanceOf[EventListener])
     }
 
     def fire(evt : MyGraphicItemEvent) : Unit = this.synchronized {

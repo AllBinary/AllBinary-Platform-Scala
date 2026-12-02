@@ -5,7 +5,7 @@ package org.allbinary.business.user.commerce.money.payment.gateway.transaction
 
 class PaymentTransactionKeys(param_value : String) {
 
-    private var key : String = null
+    private var key : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -17,6 +17,9 @@ class PaymentTransactionKeys(param_value : String) {
         return this.key
     }
 
+}
+
+object PaymentTransactionKeys {
 }
 
 

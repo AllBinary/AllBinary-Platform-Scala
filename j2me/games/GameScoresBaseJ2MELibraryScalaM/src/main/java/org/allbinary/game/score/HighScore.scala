@@ -11,15 +11,15 @@ import _root_.org.allbinary.string.CommonSeps
 class HighScore(param_id : Int, param_name : String, param_gameInfo : GameInfo, param_score : Long) {
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    private var id : Int = 0
+    private var id : Int = scala.compiletime.uninitialized
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var gameInfo : GameInfo = null
+    private var gameInfo : GameInfo = scala.compiletime.uninitialized
 
-    private var score : Long = 0L
+    private var score : Long = scala.compiletime.uninitialized
 
-    private var scoreString : String = null
+    private var scoreString : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -71,6 +71,9 @@ class HighScore(param_id : Int, param_name : String, param_gameInfo : GameInfo, 
         return new StringMaker().append(this.name).append(commonSeps.COLON).appendlong(this.score).append(commonSeps.FORWARD_SLASH).append(this.scoreString).toString()
     }
 
+}
+
+object HighScore {
 }
 
 

@@ -14,4 +14,7 @@ class PlatformBitmapBase {
 
 }
 
+object PlatformBitmapBase {
+}
+
 

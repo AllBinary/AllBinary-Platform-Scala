@@ -7,7 +7,7 @@ import _root_.org.allbinary.logic.system.hardware.components.interfaces.VideoInt
 
 class PCI(param_data : String) extends HardwareComponentInterface with VideoInterface {
 
-    private var data : String = null
+    private var data : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -23,6 +23,9 @@ class PCI(param_data : String) extends HardwareComponentInterface with VideoInte
         return this.data
     }
 
+}
+
+object PCI {
 }
 
 

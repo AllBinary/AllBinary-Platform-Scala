@@ -19,4 +19,7 @@ class Movement() extends MovementInterface {
 
 }
 
+object Movement {
+}
+
 

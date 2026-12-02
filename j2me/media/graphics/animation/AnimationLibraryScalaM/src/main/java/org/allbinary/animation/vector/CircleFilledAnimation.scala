@@ -9,9 +9,9 @@ import _root_.org.allbinary.graphics.color.ColorCompositeInterface
 
 class CircleFilledAnimation(param_width : Int, param_height : Int, param_basicColor : BasicColor) extends Animation() with ColorCompositeInterface {
 
-    private var width : Int = 0
+    private var width : Int = scala.compiletime.uninitialized
 
-    private var height : Int = 0
+    private var height : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -42,6 +42,9 @@ class CircleFilledAnimation(param_width : Int, param_height : Int, param_basicCo
         super.setBasicColorP(basicColor)
     }
 
+}
+
+object CircleFilledAnimation {
 }
 
 

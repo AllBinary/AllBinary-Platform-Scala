@@ -13,6 +13,8 @@ import _root_.org.allbinary.logic.visual.transform.data.TransformDocumentInterfa
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.allbinary.string.CommonStrings
 import _root_.org.w3c.dom.Document
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class ViewHelper(param_hashMap : HashMap[Object, Object], param_pageContext : PageContext) extends TransformInterface {
 
@@ -22,7 +24,7 @@ class ViewHelper(param_hashMap : HashMap[Object, Object], param_pageContext : Pa
 
     private val abeClientInformation : AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
 
-    private var componentInterface : TransformInterface = null
+    private var componentInterface : TransformInterface = scala.compiletime.uninitialized
 
     var NO_TYPE : Int = 0
 
@@ -48,7 +50,7 @@ class ViewHelper(param_hashMap : HashMap[Object, Object], param_pageContext : Pa
                 } else {
                     error += "Unknown"
                 }
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e)
                 }
                 throw e
@@ -68,7 +70,7 @@ class ViewHelper(param_hashMap : HashMap[Object, Object], param_pageContext : Pa
                 } else {
                     error += "Unknown"
                 }
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e)
                 }
                 throw e
@@ -94,6 +96,9 @@ class ViewHelper(param_hashMap : HashMap[Object, Object], param_pageContext : Pa
         return
     }
 
+}
+
+object ViewHelper {
 }
 
 

@@ -5,7 +5,7 @@ package org.allbinary.game.layer.capital
 
 class Capital() {
 
-    private var value : Int = 0
+    private var value : Int = scala.compiletime.uninitialized
 
     def getTotalMoney() : Int = {
         return this.value
@@ -19,6 +19,9 @@ class Capital() {
         this.value += points
     }
 
+}
+
+object Capital {
 }
 
 

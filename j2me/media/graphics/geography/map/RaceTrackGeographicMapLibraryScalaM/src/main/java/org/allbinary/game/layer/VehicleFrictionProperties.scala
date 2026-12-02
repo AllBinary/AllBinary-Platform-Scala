@@ -7,13 +7,13 @@ import _root_.org.allbinary.game.physics.friction.FrictionData
 
 class VehicleFrictionProperties(param_tireFriction : Int, param_brakeFriction : Int, param_airFriction : Int, param_crashFriction : Int) extends FrictionProperties {
 
-    private var TIRE_FRICTION_NOMINATOR : Int = 0
+    private var TIRE_FRICTION_NOMINATOR : Int = scala.compiletime.uninitialized
 
-    private var BRAKE_FRICTION_NOMINATOR : Int = 0
+    private var BRAKE_FRICTION_NOMINATOR : Int = scala.compiletime.uninitialized
 
-    private var AIR_FRICTION_NOMINATOR : Int = 0
+    private var AIR_FRICTION_NOMINATOR : Int = scala.compiletime.uninitialized
 
-    private var CRASH_FRICTION_NOMINATOR : Int = 0
+    private var CRASH_FRICTION_NOMINATOR : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -43,6 +43,9 @@ class VehicleFrictionProperties(param_tireFriction : Int, param_brakeFriction : 
         return this.CRASH_FRICTION_NOMINATOR
     }
 
+}
+
+object VehicleFrictionProperties {
 }
 
 

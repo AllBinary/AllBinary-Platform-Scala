@@ -14,7 +14,7 @@ import _root_.org.allbinary.math.AngleInfo
 class AllBinaryHTMLImageRotationAnimationFactory(param_image : Image, param_width : Int, param_height : Int, param_angleIncrement : Short, param_animationBehaviorFactory : AnimationBehaviorFactory) extends BaseImageAnimationFactory(param_image, PrimitiveIntUtil.getArrayInstance(), param_width, param_height, 0, 0, param_animationBehaviorFactory) {
     import _root_.org.allbinary.animation.image.AllBinaryHTMLImageRotationAnimationFactory.{*}
 
-    var angleIncrement : Short = 0
+    var angleIncrement : Short = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -54,6 +54,7 @@ class AllBinaryHTMLImageRotationAnimationFactory(param_image : Image, param_widt
 }
 
 object AllBinaryHTMLImageRotationAnimationFactory {
+    export BaseImageAnimationFactory.{*}
     //    }
     def createFactoryADXY(image : Image, width : Int, height : Int, dx : Int, dy : Int, angleIncrement : Short, animationBehaviorFactory : AnimationBehaviorFactory) : AllBinaryHTMLImageRotationAnimationFactory = {
         val htmlImageRotationAnimationFactory : AllBinaryHTMLImageRotationAnimationFactory = new AllBinaryHTMLImageRotationAnimationFactory(image, width, height, angleIncrement, animationBehaviorFactory)

@@ -10,9 +10,9 @@ import _root_.org.allbinary.graphics.color.BasicColor
 class AdjustedCircleAnimation(param_width : Int, param_height : Int, param_basicColor : BasicColor) extends CircleAnimation(param_width, param_height, param_basicColor) {
     import _root_.org.allbinary.animation.vector.AdjustedCircleAnimation.{*}
 
-    private var xAdjustment : Int = 0
+    private var xAdjustment : Int = scala.compiletime.uninitialized
 
-    private var yAdjustment : Int = 0
+    private var yAdjustment : Int = scala.compiletime.uninitialized
 
     //Constructor
     {

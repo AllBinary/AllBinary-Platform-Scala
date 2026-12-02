@@ -33,7 +33,7 @@ class AndroidTitleProgressBar(param_title : String, param_backgroundBasicColor :
 
     class TitleProgressBarSetProgressRunnable(param_androidTitleProgressBar : AndroidTitleProgressBar) extends Runnable {
 
-        private[TitleProgressBarSetProgressRunnable] var androidTitleProgressBar : AndroidTitleProgressBar = null
+        private[AndroidTitleProgressBar] var androidTitleProgressBar : AndroidTitleProgressBar = scala.compiletime.uninitialized
 
         //Constructor
         {
@@ -58,7 +58,7 @@ class AndroidTitleProgressBar(param_title : String, param_backgroundBasicColor :
 
     class TitleProgressBarPortionSetProgressRunnable(param_androidTitleProgressBar : AndroidTitleProgressBar) extends Runnable {
 
-        private[TitleProgressBarPortionSetProgressRunnable] var androidTitleProgressBar : AndroidTitleProgressBar = null
+        private[AndroidTitleProgressBar] var androidTitleProgressBar : AndroidTitleProgressBar = scala.compiletime.uninitialized
 
         //Constructor
         {
@@ -83,7 +83,7 @@ class AndroidTitleProgressBar(param_title : String, param_backgroundBasicColor :
 
     class ShowTitleProgressBarRunnable(param_androidTitleProgressBar : AndroidTitleProgressBar) extends Runnable {
 
-        private[ShowTitleProgressBarRunnable] var androidTitleProgressBar : AndroidTitleProgressBar = null
+        private[AndroidTitleProgressBar] var androidTitleProgressBar : AndroidTitleProgressBar = scala.compiletime.uninitialized
 
         //Constructor
         {
@@ -108,7 +108,7 @@ class AndroidTitleProgressBar(param_title : String, param_backgroundBasicColor :
 
     class DismissTitleProgressBarRunnable(param_androidTitleProgressBar : AndroidTitleProgressBar) extends Runnable {
 
-        private[DismissTitleProgressBarRunnable] var androidTitleProgressBar : AndroidTitleProgressBar = null
+        private[AndroidTitleProgressBar] var androidTitleProgressBar : AndroidTitleProgressBar = scala.compiletime.uninitialized
 
         //Constructor
         {
@@ -214,6 +214,9 @@ class AndroidTitleProgressBar(param_title : String, param_backgroundBasicColor :
     override def paint(graphics : Graphics) : Unit = {
     }
 
+}
+
+object AndroidTitleProgressBar {
 }
 
 

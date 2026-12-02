@@ -8,6 +8,8 @@ import _root_.org.allbinary.util.BasicArrayListD
 import _root_.org.allbinary.business.init.db.DbConnectionInfo
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.string.StringMaker
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class AbSqlColumn(param_databaseConnectionInfoInterface : DbConnectionInfo) extends AbSqlTable(param_databaseConnectionInfoInterface) {
 
@@ -53,7 +55,7 @@ class AbSqlColumn(param_databaseConnectionInfoInterface : DbConnectionInfo) exte
                 }
             }
             var largestAsString : String = new Integer(largest).toString()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 stringBuffer.delete(0, stringBuffer.length())
                 stringBuffer.append(this.sqlStrings.SQL_STATEMENT_LABEL)
                 stringBuffer.append(sqlStatement)
@@ -64,7 +66,7 @@ class AbSqlColumn(param_databaseConnectionInfoInterface : DbConnectionInfo) exte
             return largestAsString
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                     this.logUtil_AbSqlColumn.put(this.FAILED_SQL_STATEMENT + sqlStatement, this, METHOD_GET_LARGETS_INTEGER_IN_COLUMN, e)
                 }
                 return this.INVALID_RESULT
@@ -90,7 +92,7 @@ class AbSqlColumn(param_databaseConnectionInfoInterface : DbConnectionInfo) exte
                     column.add(field)
                 }
             }
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 stringBuffer.delete(0, stringBuffer.length())
                 stringBuffer.append(this.sqlStrings.SQL_STATEMENT_LABEL)
                 stringBuffer.append(sqlStatement)
@@ -101,7 +103,7 @@ class AbSqlColumn(param_databaseConnectionInfoInterface : DbConnectionInfo) exte
             return column
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                     this.logUtil_AbSqlColumn.put(this.FAILED_SQL_STATEMENT + sqlStatement, this, METHOD_GET_COLUMN, e)
                 }
                 return column
@@ -134,7 +136,7 @@ class AbSqlColumn(param_databaseConnectionInfoInterface : DbConnectionInfo) exte
                     column.add(field)
                 }
             }
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 stringBuffer.delete(0, stringBuffer.length())
                 stringBuffer.append(this.sqlStrings.SQL_STATEMENT_LABEL)
                 stringBuffer.append(sqlStatement)
@@ -145,7 +147,7 @@ class AbSqlColumn(param_databaseConnectionInfoInterface : DbConnectionInfo) exte
             return column
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                     this.logUtil_AbSqlColumn.put(this.FAILED_SQL_STATEMENT + sqlStatement, this, this.METHOD_GET_COLUMN_WHERE, e)
                 }
                 return column
@@ -154,6 +156,9 @@ class AbSqlColumn(param_databaseConnectionInfoInterface : DbConnectionInfo) exte
         throw new IllegalStateException()
     }
 
+}
+
+object AbSqlColumn {
 }
 
 

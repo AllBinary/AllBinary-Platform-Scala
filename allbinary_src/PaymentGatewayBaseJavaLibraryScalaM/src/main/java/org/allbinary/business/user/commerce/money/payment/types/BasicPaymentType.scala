@@ -15,13 +15,13 @@ import _root_.org.allbinary.string.CommonSeps
 
 class BasicPaymentType private () {
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var value : String = null
+    private var value : String = scala.compiletime.uninitialized
 
-    private var paymentGatewayInterfaceFactoryInterface : PaymentGatewayInterfaceFactoryInterface = null
+    private var paymentGatewayInterfaceFactoryInterface : PaymentGatewayInterfaceFactoryInterface = scala.compiletime.uninitialized
 
-    private var paymentGatewayDomNodeFactoryInterface : PaymentGatewayDomNodeFactoryInterface = null
+    private var paymentGatewayDomNodeFactoryInterface : PaymentGatewayDomNodeFactoryInterface = scala.compiletime.uninitialized
 
     def this(paymentMethod : String, paymentGatewayInterfaceFactoryInterface : PaymentGatewayInterfaceFactoryInterface, paymentGatewayDomNodeFactoryInterface : PaymentGatewayDomNodeFactoryInterface) = {
         this()
@@ -91,6 +91,9 @@ class BasicPaymentType private () {
         return this.name
     }
 
+}
+
+object BasicPaymentType {
 }
 
 

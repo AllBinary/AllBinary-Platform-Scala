@@ -17,9 +17,9 @@ class BasicTextEmailHelper(param_hashMap : HashMap[Object, Object], param_pageCo
 
     private val abeClientInformation : AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
 
-    private var hashMap : HashMap[Object, Object] = null
+    private var hashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
-    private var pageContext : PageContext = null
+    private var pageContext : PageContext = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -39,6 +39,9 @@ class BasicTextEmailHelper(param_hashMap : HashMap[Object, Object], param_pageCo
         adminUserEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.INSTALLER, adminEmailInfo)
     }
 
+}
+
+object BasicTextEmailHelper {
 }
 
 

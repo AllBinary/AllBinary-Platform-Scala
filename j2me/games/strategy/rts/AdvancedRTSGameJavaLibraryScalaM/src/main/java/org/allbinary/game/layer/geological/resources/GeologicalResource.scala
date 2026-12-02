@@ -6,9 +6,9 @@ package org.allbinary.game.layer.geological.resources
 /**  *  * @author user  */
 class GeologicalResource(param_initTotal : Int) {
 
-    private var total : Int = 0
+    private var total : Int = scala.compiletime.uninitialized
 
-    private var initTotal : Int = 0
+    private var initTotal : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -48,6 +48,9 @@ class GeologicalResource(param_initTotal : Int) {
         this.total = total
     }
 
+}
+
+object GeologicalResource {
 }
 
 

@@ -5,13 +5,13 @@ package org.allbinary.graphics
 
 class Line(param_p1 : GPoint, param_p2 : GPoint) {
 
-    private var p1 : GPoint = null
+    private var p1 : GPoint = scala.compiletime.uninitialized
 
-    private var p2 : GPoint = null
+    private var p2 : GPoint = scala.compiletime.uninitialized
 
-    private var deltaX : Double = 0.0
+    private var deltaX : Double = scala.compiletime.uninitialized
 
-    private var deltaY : Double = 0.0
+    private var deltaY : Double = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -58,6 +58,9 @@ class Line(param_p1 : GPoint, param_p2 : GPoint) {
         this.update()
     }
 
+}
+
+object Line {
 }
 
 

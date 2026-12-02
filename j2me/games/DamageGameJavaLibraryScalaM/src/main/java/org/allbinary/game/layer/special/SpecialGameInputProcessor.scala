@@ -5,8 +5,9 @@ package org.allbinary.game.layer.special
 import _root_.org.allbinary.game.input.GameInputProcessor
 
 class SpecialGameInputProcessor(param_collidableDestroyableDamageableLayer : CollidableDestroyableDamageableLayer) extends GameInputProcessor {
+    import _root_.org.allbinary.game.layer.special.SpecialGameInputProcessor.*
 
-    var collidableDestroyableDamageableLayer : CollidableDestroyableDamageableLayer = null
+    var collidableDestroyableDamageableLayer : CollidableDestroyableDamageableLayer = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -14,6 +15,10 @@ class SpecialGameInputProcessor(param_collidableDestroyableDamageableLayer : Col
         this.collidableDestroyableDamageableLayer = collidableDestroyableDamageableLayer
     }
 
+}
+
+object SpecialGameInputProcessor {
+    export GameInputProcessor.{*}
 }
 
 

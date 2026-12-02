@@ -25,4 +25,7 @@ class ImageCacheable(param_name : String, param_anyType : Object) {
 
 }
 
+object ImageCacheable {
+}
+
 

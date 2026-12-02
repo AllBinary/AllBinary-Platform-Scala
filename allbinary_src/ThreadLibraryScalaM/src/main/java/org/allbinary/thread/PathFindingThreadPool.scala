@@ -33,6 +33,7 @@ class PathFindingThreadPool(param_poolName : String, param_numThreads : Int, par
 }
 
 object PathFindingThreadPool {
+    export ThreadPool.{*}
     //1 = Thread.MIN_PRIORITY
     private val instance : ThreadPool = new PathFindingThreadPool("PathFinding", 1, 1)
 

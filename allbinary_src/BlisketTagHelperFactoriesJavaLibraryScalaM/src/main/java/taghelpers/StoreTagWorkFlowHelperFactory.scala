@@ -7,6 +7,8 @@ import _root_.javax.servlet.jsp.PageContext
 import _root_.admin.taghelpers.TagHelperFactory
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.system.security.licensing.LicensingException
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class StoreTagWorkFlowHelperFactory() extends TagHelperFactory {
 
@@ -17,7 +19,7 @@ class StoreTagWorkFlowHelperFactory() extends TagHelperFactory {
             return new StoreTagWorkFlowHelper(hashMap, pageContext)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.GET_INSTANCE, e)
                 }
                 return null
@@ -26,6 +28,9 @@ class StoreTagWorkFlowHelperFactory() extends TagHelperFactory {
         throw new IllegalStateException()
     }
 
+}
+
+object StoreTagWorkFlowHelperFactory {
 }
 
 

@@ -5,11 +5,11 @@ package org.allbinary.logic.util.cache
 
 class CachePolicy(param_name : String, param_maxTime : Long, param_maxSize : Long) {
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var maxTime : Long = 0L
+    private var maxTime : Long = scala.compiletime.uninitialized
 
-    private var maxSize : Long = 0L
+    private var maxSize : Long = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -41,6 +41,9 @@ class CachePolicy(param_name : String, param_maxTime : Long, param_maxSize : Lon
         return this.name
     }
 
+}
+
+object CachePolicy {
 }
 
 

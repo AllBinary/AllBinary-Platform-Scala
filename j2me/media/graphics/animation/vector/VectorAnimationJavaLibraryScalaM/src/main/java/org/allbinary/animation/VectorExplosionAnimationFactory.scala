@@ -11,7 +11,7 @@ class VectorExplosionAnimationFactory(param_basicColor : BasicColor, param_anima
 
     private var basicColor : BasicColor = BasicColorFactory.getInstance().WHITE
 
-    var animationBehaviorFactory : AnimationBehaviorFactory = null
+    var animationBehaviorFactory : AnimationBehaviorFactory = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -37,6 +37,9 @@ class VectorExplosionAnimationFactory(param_basicColor : BasicColor, param_anima
         return this.basicColor
     }
 
+}
+
+object VectorExplosionAnimationFactory {
 }
 
 

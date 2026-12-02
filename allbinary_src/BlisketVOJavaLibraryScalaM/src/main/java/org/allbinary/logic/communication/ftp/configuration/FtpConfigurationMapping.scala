@@ -10,7 +10,7 @@ import _root_.org.allbinary.logic.StdUtil
 
 class FtpConfigurationMapping(param_ftpConfigurationInterface : FtpConfigurationInterface) extends TableMappingInterface {
 
-    private var ftpConfigurationInterface : FtpConfigurationInterface = null
+    private var ftpConfigurationInterface : FtpConfigurationInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -40,6 +40,9 @@ class FtpConfigurationMapping(param_ftpConfigurationInterface : FtpConfiguration
         return vector
     }
 
+}
+
+object FtpConfigurationMapping {
 }
 
 

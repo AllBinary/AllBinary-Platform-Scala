@@ -13,7 +13,7 @@ import _root_.org.w3c.dom.NodeList
 
 class UserEmailEventConfigurationView private () extends DomNodeInterface {
 
-    private var userEmailEventConfigurationInterface : UserEmailEventConfigurationInterface = null
+    private var userEmailEventConfigurationInterface : UserEmailEventConfigurationInterface = scala.compiletime.uninitialized
 
     def this(node : Node) = {
         this()
@@ -46,6 +46,9 @@ class UserEmailEventConfigurationView private () extends DomNodeInterface {
         this.userEmailEventConfigurationInterface = userEmailEventConfigurationInterface
     }
 
+}
+
+object UserEmailEventConfigurationView {
 }
 
 

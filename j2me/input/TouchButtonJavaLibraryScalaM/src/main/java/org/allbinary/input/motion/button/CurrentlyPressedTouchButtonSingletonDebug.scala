@@ -98,6 +98,7 @@ class CurrentlyPressedTouchButtonSingletonDebug extends CurrentlyPressedTouchBut
 }
 
 object CurrentlyPressedTouchButtonSingletonDebug {
+    export CurrentlyPressedTouchButtonSingleton.{getInstance as _, *}
     private val instanceC : CurrentlyPressedTouchButtonSingletonDebug = new CurrentlyPressedTouchButtonSingletonDebug()
 
     def getInstance() : CurrentlyPressedTouchButtonSingleton = {

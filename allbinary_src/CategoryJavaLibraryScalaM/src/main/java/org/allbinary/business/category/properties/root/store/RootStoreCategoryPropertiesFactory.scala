@@ -10,12 +10,14 @@ import _root_.org.allbinary.logic.io.path.AbPath
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.allbinary.string.CommonStrings
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class RootStoreCategoryPropertiesFactory private () extends CategoryPropertiesFactoryInterface {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var categoryPropertiesInterface : CategoryPropertiesInterface = null
+    private var categoryPropertiesInterface : CategoryPropertiesInterface = scala.compiletime.uninitialized
 
     def this(transformInfoInterface : TransformInfoInterface, abPath : AbPath) = {
         this()
@@ -44,7 +46,7 @@ class RootStoreCategoryPropertiesFactory private () extends CategoryPropertiesFa
         } catch {
             case e : Exception => {
                 val commonStrings : CommonStrings = CommonStrings.getInstance()
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                     this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
                 }
                 return null
@@ -53,6 +55,9 @@ class RootStoreCategoryPropertiesFactory private () extends CategoryPropertiesFa
         throw new IllegalStateException()
     }
 
+}
+
+object RootStoreCategoryPropertiesFactory {
 }
 
 

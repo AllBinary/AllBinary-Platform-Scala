@@ -13,4 +13,7 @@ class LicenseLoadingType(param_name : String) {
 
 }
 
+object LicenseLoadingType {
+}
+
 

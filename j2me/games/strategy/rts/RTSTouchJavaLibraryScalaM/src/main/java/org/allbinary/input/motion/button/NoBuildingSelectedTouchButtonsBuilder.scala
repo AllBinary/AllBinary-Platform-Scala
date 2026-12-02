@@ -29,4 +29,7 @@ class NoBuildingSelectedTouchButtonsBuilder extends BaseTouchInput {
 
 }
 
+object NoBuildingSelectedTouchButtonsBuilder {
+}
+
 

@@ -21,8 +21,23 @@ import _root_.org.allbinary.media.image.ImagesRatioUtil
 import _root_.org.allbinary.string.CommonPhoneStrings
 import _root_.org.allbinary.string.CommonSeps
 import _root_.org.allbinary.string.CommonStrings
+import _root_.java.awt.Dimension
+import _root_.java.awt.event.ActionEvent
+import _root_.java.awt.event.ActionListener
+import _root_.java.awt.event.KeyAdapter
+import _root_.java.awt.event.KeyEvent
+import _root_.java.beans.PropertyChangeEvent
+import _root_.java.beans.PropertyChangeListener
+import _root_.javax.swing.GroupLayout
+import _root_.javax.swing.JButton
+import _root_.javax.swing.JLabel
+import _root_.javax.swing.JList
+import _root_.javax.swing.JPanel
+import _root_.javax.swing.JScrollPane
+import _root_.javax.swing.JTextField
+import _root_.javax.swing.LayoutStyle
 
-class ImageUnifierJPanel(param_imageProcessorInput : ImageProcessorInput) extends _root_.javax.swing.JPanel with ImageProcessorInputCompositeInterface {
+class ImageUnifierJPanel(param_imageProcessorInput : ImageProcessorInput) extends JPanel with ImageProcessorInputCompositeInterface {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
@@ -32,60 +47,60 @@ class ImageUnifierJPanel(param_imageProcessorInput : ImageProcessorInput) extend
 
     private val imagesRatioUtil : ImagesRatioUtil = ImagesRatioUtil.getInstance()
 
-    private var imageProcessorInput : ImageProcessorInput = null
+    private var imageProcessorInput : ImageProcessorInput = scala.compiletime.uninitialized
 
-    private var icon : Array[ImageIconUnique] = null
+    private var icon : Array[ImageIconUnique] = scala.compiletime.uninitialized
 
-    private var imageUnifierProperties : ImageUnifierProperties = null
+    private var imageUnifierProperties : ImageUnifierProperties = scala.compiletime.uninitialized
 
-    private var result : BufferedImage = null
+    private var result : BufferedImage = scala.compiletime.uninitialized
 
     private var isImageFillIn : Boolean = true
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private var avgRatioJTextField : _root_.javax.swing.JTextField = null
+    private var avgRatioJTextField : JTextField = scala.compiletime.uninitialized
 
-    private var cellHeightJTextField : _root_.javax.swing.JTextField = null
+    private var cellHeightJTextField : JTextField = scala.compiletime.uninitialized
 
-    private var cellRatioJTextField : _root_.javax.swing.JTextField = null
+    private var cellRatioJTextField : JTextField = scala.compiletime.uninitialized
 
-    private var cellWidthJTextField : _root_.javax.swing.JTextField = null
+    private var cellWidthJTextField : JTextField = scala.compiletime.uninitialized
 
-    private var columnsJTextField : _root_.javax.swing.JTextField = null
+    private var columnsJTextField : JTextField = scala.compiletime.uninitialized
 
-    private var downJButton : _root_.javax.swing.JButton = null
+    private var downJButton : JButton = scala.compiletime.uninitialized
 
-    private var fudgeItJButton : _root_.javax.swing.JButton = null
+    private var fudgeItJButton : JButton = scala.compiletime.uninitialized
 
-    private var imageJList : _root_.javax.swing.JList[Object] = null
+    private var imageJList : JList[Object] = scala.compiletime.uninitialized
 
-    private var jButton1 : _root_.javax.swing.JButton = null
+    private var jButton1 : JButton = scala.compiletime.uninitialized
 
-    private var jButton2 : _root_.javax.swing.JButton = null
+    private var jButton2 : JButton = scala.compiletime.uninitialized
 
-    private var jButtonOrder : _root_.javax.swing.JButton = null
+    private var jButtonOrder : JButton = scala.compiletime.uninitialized
 
-    private var jLabel1 : _root_.javax.swing.JLabel = null
+    private var jLabel1 : JLabel = scala.compiletime.uninitialized
 
-    private var jLabel2 : _root_.javax.swing.JLabel = null
+    private var jLabel2 : JLabel = scala.compiletime.uninitialized
 
-    private var jLabel3 : _root_.javax.swing.JLabel = null
+    private var jLabel3 : JLabel = scala.compiletime.uninitialized
 
-    private var jLabel4 : _root_.javax.swing.JLabel = null
+    private var jLabel4 : JLabel = scala.compiletime.uninitialized
 
-    private var jLabel5 : _root_.javax.swing.JLabel = null
+    private var jLabel5 : JLabel = scala.compiletime.uninitialized
 
-    private var jLabel6 : _root_.javax.swing.JLabel = null
+    private var jLabel6 : JLabel = scala.compiletime.uninitialized
 
-    private var jPanel1 : _root_.javax.swing.JPanel = null
+    private var jPanel1 : JPanel = scala.compiletime.uninitialized
 
-    private var jScrollPane1 : _root_.javax.swing.JScrollPane = null
+    private var jScrollPane1 : JScrollPane = scala.compiletime.uninitialized
 
-    private var jScrollPane2 : _root_.javax.swing.JScrollPane = null
+    private var jScrollPane2 : JScrollPane = scala.compiletime.uninitialized
 
-    private var rowsJTextField : _root_.javax.swing.JTextField = null
+    private var rowsJTextField : JTextField = scala.compiletime.uninitialized
 
-    private var upJButton : _root_.javax.swing.JButton = null
+    private var upJButton : JButton = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -99,7 +114,7 @@ class ImageUnifierJPanel(param_imageProcessorInput : ImageProcessorInput) extend
             val imageProcessorInput : ImageProcessorInput = this.getImageProcessorInput()
             val bufferedImageArray : Array[BufferedImage] = imageProcessorInput.getBufferedImageArray()
             this.icon = new Array[ImageIconUnique](bufferedImageArray.length)
-            val defaultListModel : DefaultListModel[Object] = new DefaultListModel[Object]()
+            val defaultListModel : DefaultListModel[Object] = new DefaultListModel()
 
             {
                 var index : Int = 0
@@ -214,104 +229,104 @@ class ImageUnifierJPanel(param_imageProcessorInput : ImageProcessorInput) extend
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private def initComponents() : Unit = {
         val commonPhoneStrings : CommonPhoneStrings = CommonPhoneStrings.getInstance()
-        this.jScrollPane1 = new _root_.javax.swing.JScrollPane()
-        this.imageJList = new _root_.javax.swing.JList[Object]()
-        this.jScrollPane2 = new _root_.javax.swing.JScrollPane()
-        this.jPanel1 = new _root_.javax.swing.JPanel()
-        this.jButton1 = new _root_.javax.swing.JButton()
-        this.upJButton = new _root_.javax.swing.JButton()
-        this.downJButton = new _root_.javax.swing.JButton()
-        this.fudgeItJButton = new _root_.javax.swing.JButton()
-        this.jLabel2 = new _root_.javax.swing.JLabel()
-        this.columnsJTextField = new _root_.javax.swing.JTextField()
-        this.jLabel1 = new _root_.javax.swing.JLabel()
-        this.rowsJTextField = new _root_.javax.swing.JTextField()
-        this.jLabel3 = new _root_.javax.swing.JLabel()
-        this.cellWidthJTextField = new _root_.javax.swing.JTextField()
-        this.jLabel4 = new _root_.javax.swing.JLabel()
-        this.cellHeightJTextField = new _root_.javax.swing.JTextField()
-        this.jLabel5 = new _root_.javax.swing.JLabel()
-        this.cellRatioJTextField = new _root_.javax.swing.JTextField()
-        this.jLabel6 = new _root_.javax.swing.JLabel()
-        this.avgRatioJTextField = new _root_.javax.swing.JTextField()
-        this.jButton2 = new _root_.javax.swing.JButton()
-        this.jButtonOrder = new _root_.javax.swing.JButton()
-        setMinimumSize(new _root_.java.awt.Dimension(500, 375))
-        setPreferredSize(new _root_.java.awt.Dimension(0, 0))
-        this.imageJList.setMinimumSize(new _root_.java.awt.Dimension(50, 0))
+        this.jScrollPane1 = new JScrollPane()
+        this.imageJList = new JList()
+        this.jScrollPane2 = new JScrollPane()
+        this.jPanel1 = new JPanel()
+        this.jButton1 = new JButton()
+        this.upJButton = new JButton()
+        this.downJButton = new JButton()
+        this.fudgeItJButton = new JButton()
+        this.jLabel2 = new JLabel()
+        this.columnsJTextField = new JTextField()
+        this.jLabel1 = new JLabel()
+        this.rowsJTextField = new JTextField()
+        this.jLabel3 = new JLabel()
+        this.cellWidthJTextField = new JTextField()
+        this.jLabel4 = new JLabel()
+        this.cellHeightJTextField = new JTextField()
+        this.jLabel5 = new JLabel()
+        this.cellRatioJTextField = new JTextField()
+        this.jLabel6 = new JLabel()
+        this.avgRatioJTextField = new JTextField()
+        this.jButton2 = new JButton()
+        this.jButtonOrder = new JButton()
+        setMinimumSize(new Dimension(500, 375))
+        setPreferredSize(new Dimension(0, 0))
+        this.imageJList.setMinimumSize(new Dimension(50, 0))
         this.jScrollPane1.setViewportView(this.imageJList)
         this.jButton1.setText("Save")
-        this.jButton1.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.jButton1.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     jButton1ActionPerformed(evt)
                 }
 
             })
         this.upJButton.setText("Up")
-        this.upJButton.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.upJButton.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     upJButtonActionPerformed(evt)
                 }
 
             })
         this.downJButton.setText("Down")
-        this.downJButton.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.downJButton.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     downJButtonActionPerformed(evt)
                 }
 
             })
         this.fudgeItJButton.setText("Fudge It!")
-        this.fudgeItJButton.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.fudgeItJButton.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     fudgeItJButtonActionPerformed(evt)
                 }
 
             })
         this.jLabel2.setText("Columns:")
         this.columnsJTextField.setText(commonPhoneStrings.TWO)
-        this.columnsJTextField.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.columnsJTextField.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     columnsJTextFieldActionPerformed(evt)
                 }
 
             })
-        this.columnsJTextField.addPropertyChangeListener(new _root_.java.beans.PropertyChangeListener {
-                override def propertyChange(evt : _root_.java.beans.PropertyChangeEvent) : Unit = {
+        this.columnsJTextField.addPropertyChangeListener(new PropertyChangeListener {
+                override def propertyChange(evt : PropertyChangeEvent) : Unit = {
                     columnsJTextFieldPropertyChange(evt)
                 }
 
             })
-        this.columnsJTextField.addKeyListener(new _root_.java.awt.event.KeyAdapter {
-                override def keyPressed(evt : _root_.java.awt.event.KeyEvent) : Unit = {
+        this.columnsJTextField.addKeyListener(new KeyAdapter {
+                override def keyPressed(evt : KeyEvent) : Unit = {
                     columnsJTextFieldKeyPressed(evt)
                 }
 
-                override def keyTyped(evt : _root_.java.awt.event.KeyEvent) : Unit = {
+                def keyTyped(evt : KeyEvent) : Unit = {
                     columnsJTextFieldKeyTyped(evt)
                 }
 
             })
         this.jLabel1.setText("Rows:")
         this.rowsJTextField.setText(commonPhoneStrings.TWO)
-        this.rowsJTextField.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.rowsJTextField.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     rowsJTextFieldActionPerformed(evt)
                 }
 
             })
         this.jLabel3.setText("Cell Width:")
         this.cellWidthJTextField.setText("200")
-        this.cellWidthJTextField.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.cellWidthJTextField.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     cellWidthJTextFieldActionPerformed(evt)
                 }
 
             })
         this.jLabel4.setText("Cell Height:")
         this.cellHeightJTextField.setText("150")
-        this.cellHeightJTextField.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.cellHeightJTextField.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     cellHeightJTextFieldActionPerformed(evt)
                 }
 
@@ -321,79 +336,79 @@ class ImageUnifierJPanel(param_imageProcessorInput : ImageProcessorInput) extend
         this.jLabel6.setText("Avg Image Ratio:")
         this.avgRatioJTextField.setEditable(false)
         this.jButton2.setText(this.commonStrings.UPDATE)
-        this.jButton2.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.jButton2.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     jButton2ActionPerformed(evt)
                 }
 
             })
         this.jButtonOrder.setText("Order")
-        this.jButtonOrder.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.jButtonOrder.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     jButtonOrderActionPerformed(evt)
                 }
 
             })
-        var jPanel1Layout : _root_.javax.swing.GroupLayout = new _root_.javax.swing.GroupLayout(this.jPanel1)
+        var jPanel1Layout : GroupLayout = new GroupLayout(this.jPanel1)
         this.jPanel1.setLayout(jPanel1Layout)
-        jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(_root_.javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup().addContainerGap().addGroup(jPanel1Layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.TRAILING).addComponent(jButton1, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 151, _root_.java.lang.Short.MAX_VALUE).addGroup(jPanel1Layout.createSequentialGroup().addComponent(upJButton, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, 71, _root_.javax.swing.GroupLayout.PREFERRED_SIZE).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED, 10, _root_.java.lang.Short.MAX_VALUE).addComponent(downJButton, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, 70, _root_.javax.swing.GroupLayout.PREFERRED_SIZE)).addComponent(fudgeItJButton, _root_.javax.swing.GroupLayout.Alignment.LEADING, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 151, _root_.java.lang.Short.MAX_VALUE).addGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup().addComponent(jLabel3).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED, 99, _root_.javax.swing.GroupLayout.PREFERRED_SIZE)).addGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup().addComponent(jLabel4).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED, 96, _root_.javax.swing.GroupLayout.PREFERRED_SIZE)).addComponent(avgRatioJTextField, _root_.javax.swing.GroupLayout.Alignment.LEADING, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 151, _root_.java.lang.Short.MAX_VALUE).addComponent(jLabel6, _root_.javax.swing.GroupLayout.Alignment.LEADING, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 151, _root_.java.lang.Short.MAX_VALUE).addComponent(cellRatioJTextField, _root_.javax.swing.GroupLayout.Alignment.LEADING, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 151, _root_.java.lang.Short.MAX_VALUE).addComponent(jLabel5, _root_.javax.swing.GroupLayout.Alignment.LEADING, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 151, _root_.java.lang.Short.MAX_VALUE).addComponent(cellHeightJTextField, _root_.javax.swing.GroupLayout.Alignment.LEADING, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 151, _root_.java.lang.Short.MAX_VALUE).addComponent(cellWidthJTextField, _root_.javax.swing.GroupLayout.Alignment.LEADING, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 151, _root_.java.lang.Short.MAX_VALUE).addComponent(jButton2, _root_.javax.swing.GroupLayout.Alignment.LEADING, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 151, _root_.java.lang.Short.MAX_VALUE).addGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup().addGroup(jPanel1Layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addComponent(jLabel2).addComponent(jLabel1)).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addComponent(rowsJTextField, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 103, _root_.java.lang.Short.MAX_VALUE).addGroup(jPanel1Layout.createSequentialGroup().addComponent(columnsJTextField, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 102, _root_.java.lang.Short.MAX_VALUE).addGap(1, 1, 1)))).addComponent(jButtonOrder, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 151, _root_.java.lang.Short.MAX_VALUE)).addContainerGap()))
-        jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(jPanel1Layout.createSequentialGroup().addContainerGap().addComponent(jButton1).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.BASELINE).addComponent(upJButton).addComponent(downJButton)).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(jButtonOrder).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(fudgeItJButton).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.BASELINE).addComponent(jLabel2).addComponent(columnsJTextField, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE)).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.BASELINE).addComponent(jLabel1).addComponent(rowsJTextField, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE)).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(jLabel3).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(cellWidthJTextField, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(jLabel4).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(cellHeightJTextField, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(jButton2).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(jLabel5).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.java.lang.Short.MAX_VALUE).addComponent(cellRatioJTextField, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE).addGap(7, 7, 7).addComponent(jLabel6).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(avgRatioJTextField, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE).addGap(66, 66, 66)))
-        var layout : _root_.javax.swing.GroupLayout = new _root_.javax.swing.GroupLayout(this)
+        jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup().addContainerGap().addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.TRAILING).addComponent(jButton1, GroupLayout.DEFAULT_SIZE, 151, _root_.java.lang.Short.MAX_VALUE).addGroup(jPanel1Layout.createSequentialGroup().addComponent(upJButton, GroupLayout.PREFERRED_SIZE, 71, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 10, _root_.java.lang.Short.MAX_VALUE).addComponent(downJButton, GroupLayout.PREFERRED_SIZE, 70, GroupLayout.PREFERRED_SIZE)).addComponent(fudgeItJButton, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, _root_.java.lang.Short.MAX_VALUE).addGroup(GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup().addComponent(jLabel3).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 99, GroupLayout.PREFERRED_SIZE)).addGroup(GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup().addComponent(jLabel4).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 96, GroupLayout.PREFERRED_SIZE)).addComponent(avgRatioJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, _root_.java.lang.Short.MAX_VALUE).addComponent(jLabel6, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, _root_.java.lang.Short.MAX_VALUE).addComponent(cellRatioJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, _root_.java.lang.Short.MAX_VALUE).addComponent(jLabel5, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, _root_.java.lang.Short.MAX_VALUE).addComponent(cellHeightJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, _root_.java.lang.Short.MAX_VALUE).addComponent(cellWidthJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, _root_.java.lang.Short.MAX_VALUE).addComponent(jButton2, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 151, _root_.java.lang.Short.MAX_VALUE).addGroup(GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup().addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(jLabel2).addComponent(jLabel1)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(rowsJTextField, GroupLayout.DEFAULT_SIZE, 103, _root_.java.lang.Short.MAX_VALUE).addGroup(jPanel1Layout.createSequentialGroup().addComponent(columnsJTextField, GroupLayout.DEFAULT_SIZE, 102, _root_.java.lang.Short.MAX_VALUE).addGap(1, 1, 1)))).addComponent(jButtonOrder, GroupLayout.DEFAULT_SIZE, 151, _root_.java.lang.Short.MAX_VALUE)).addContainerGap()))
+        jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(jPanel1Layout.createSequentialGroup().addContainerGap().addComponent(jButton1).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(upJButton).addComponent(downJButton)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(jButtonOrder).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(fudgeItJButton).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(jLabel2).addComponent(columnsJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(jLabel1).addComponent(rowsJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(jLabel3).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(cellWidthJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(jLabel4).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(cellHeightJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(jButton2).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(jLabel5).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, GroupLayout.DEFAULT_SIZE, _root_.java.lang.Short.MAX_VALUE).addComponent(cellRatioJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addGap(7, 7, 7).addComponent(jLabel6).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(avgRatioJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addGap(66, 66, 66)))
+        var layout : GroupLayout = new GroupLayout(this)
         this.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(jScrollPane1, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, 84, _root_.javax.swing.GroupLayout.PREFERRED_SIZE).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(jPanel1, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(jScrollPane2, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 527, _root_.java.lang.Short.MAX_VALUE)))
-        layout.setVerticalGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(_root_.javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup().addGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.TRAILING).addComponent(jPanel1, _root_.javax.swing.GroupLayout.Alignment.LEADING, 0, 445, _root_.java.lang.Short.MAX_VALUE).addComponent(jScrollPane2, _root_.javax.swing.GroupLayout.Alignment.LEADING, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 445, _root_.java.lang.Short.MAX_VALUE).addComponent(jScrollPane1, _root_.javax.swing.GroupLayout.Alignment.LEADING, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 445, _root_.java.lang.Short.MAX_VALUE)).addContainerGap()))
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(jScrollPane1, GroupLayout.PREFERRED_SIZE, 84, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(jPanel1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(jScrollPane2, GroupLayout.DEFAULT_SIZE, 527, _root_.java.lang.Short.MAX_VALUE)))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(GroupLayout.Alignment.TRAILING, layout.createSequentialGroup().addGroup(layout.createParallelGroup(GroupLayout.Alignment.TRAILING).addComponent(jPanel1, GroupLayout.Alignment.LEADING, 0, 445, _root_.java.lang.Short.MAX_VALUE).addComponent(jScrollPane2, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 445, _root_.java.lang.Short.MAX_VALUE).addComponent(jScrollPane1, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 445, _root_.java.lang.Short.MAX_VALUE)).addContainerGap()))
     }
 
     // </editor-fold>//GEN-END:initComponents
-    private def jButton2ActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def jButton2ActionPerformed(evt : ActionEvent) : Unit = {
         //GEN-HEADEREND:event_jButton2ActionPerformed
         this.updateOnPropertiesChange()
     }
 
     //GEN-LAST:event_jButton2ActionPerformed
-    private def columnsJTextFieldKeyPressed(evt : _root_.java.awt.event.KeyEvent) : Unit = {
+    private def columnsJTextFieldKeyPressed(evt : KeyEvent) : Unit = {
     }
 
     //GEN-LAST:event_columnsJTextFieldKeyPressed
-    private def columnsJTextFieldKeyTyped(evt : _root_.java.awt.event.KeyEvent) : Unit = {
+    private def columnsJTextFieldKeyTyped(evt : KeyEvent) : Unit = {
     }
 
     //GEN-LAST:event_columnsJTextFieldKeyTyped
-    private def columnsJTextFieldPropertyChange(evt : _root_.java.beans.PropertyChangeEvent) : Unit = {
+    private def columnsJTextFieldPropertyChange(evt : PropertyChangeEvent) : Unit = {
     }
 
     //GEN-LAST:event_columnsJTextFieldPropertyChange
-    private def fudgeItJButtonActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def fudgeItJButtonActionPerformed(evt : ActionEvent) : Unit = {
         //GEN-HEADEREND:event_fudgeItJButtonActionPerformed
         this.updateImageWithFudgedImages()
     }
 
     //GEN-LAST:event_fudgeItJButtonActionPerformed
-    private def cellHeightJTextFieldActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def cellHeightJTextFieldActionPerformed(evt : ActionEvent) : Unit = {
         //GEN-HEADEREND:event_cellHeightJTextFieldActionPerformed
         this.updateOnPropertiesChange()
     }
 
     //GEN-LAST:event_cellHeightJTextFieldActionPerformed
-    private def cellWidthJTextFieldActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def cellWidthJTextFieldActionPerformed(evt : ActionEvent) : Unit = {
         //GEN-HEADEREND:event_cellWidthJTextFieldActionPerformed
         this.updateOnPropertiesChange()
     }
 
     //GEN-LAST:event_cellWidthJTextFieldActionPerformed
-    private def columnsJTextFieldActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def columnsJTextFieldActionPerformed(evt : ActionEvent) : Unit = {
         //GEN-HEADEREND:event_columnsJTextFieldActionPerformed
         this.updateOnPropertiesChange()
     }
 
     //GEN-LAST:event_columnsJTextFieldActionPerformed
-    private def rowsJTextFieldActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def rowsJTextFieldActionPerformed(evt : ActionEvent) : Unit = {
         //GEN-HEADEREND:event_rowsJTextFieldActionPerformed
         this.updateOnPropertiesChange()
     }
 
     //GEN-LAST:event_rowsJTextFieldActionPerformed
-    private def jButton1ActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def jButton1ActionPerformed(evt : ActionEvent) : Unit = {
         // TODO add your handling code here:
         try {
             val fileArray : Array[File] = this.imageProcessorInput.getFiles()
@@ -412,7 +427,7 @@ class ImageUnifierJPanel(param_imageProcessorInput : ImageProcessorInput) extend
     }
 
     //GEN-LAST:event_jButton1ActionPerformed
-    private def downJButtonActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def downJButtonActionPerformed(evt : ActionEvent) : Unit = {
         // TODO add your handling code here:
         var index : Int = this.imageJList.getSelectedIndex()
         var defaultListModel : DefaultListModel[Object] = this.imageJList.getModel().asInstanceOf[DefaultListModel[Object]]
@@ -425,7 +440,7 @@ class ImageUnifierJPanel(param_imageProcessorInput : ImageProcessorInput) extend
     }
 
     //GEN-LAST:event_downJButtonActionPerformed
-    private def upJButtonActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def upJButtonActionPerformed(evt : ActionEvent) : Unit = {
         // TODO add your handling code here:
         var index : Int = this.imageJList.getSelectedIndex()
         if (index > 0) {
@@ -438,7 +453,7 @@ class ImageUnifierJPanel(param_imageProcessorInput : ImageProcessorInput) extend
     }
 
     //GEN-LAST:event_upJButtonActionPerformed
-    private def jButtonOrderActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def jButtonOrderActionPerformed(evt : ActionEvent) : Unit = {
         //GEN-HEADEREND:event_jButtonOrderActionPerformed
         var defaultListModel : DefaultListModel[Object] = this.imageJList.getModel().asInstanceOf[DefaultListModel[Object]]
         var size : Int = defaultListModel.size()
@@ -468,6 +483,9 @@ class ImageUnifierJPanel(param_imageProcessorInput : ImageProcessorInput) extend
         this.init()
     }
 
+}
+
+object ImageUnifierJPanel {
 }
 
 

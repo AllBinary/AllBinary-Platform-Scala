@@ -11,15 +11,15 @@ class ScaleProperties {
     def instance : ScaleProperties = _root_.org.allbinary.media.ScaleProperties.instance
 
     //    public int height = 960;
-    var scaleX : Float = 0.0f
+    var scaleX : Float = scala.compiletime.uninitialized
 
-    var scaleY : Float = 0.0f
+    var scaleY : Float = scala.compiletime.uninitialized
 
-    var scaleWidth : Int = 0
+    var scaleWidth : Int = scala.compiletime.uninitialized
 
-    var scaleHeight : Int = 0
+    var scaleHeight : Int = scala.compiletime.uninitialized
 
-    var shouldScale : Boolean = false
+    var shouldScale : Boolean = scala.compiletime.uninitialized
 
     override def toString() : String = {
         return new StringMaker().append(CommonLabels.getInstance().COLON_SEP).appendboolean(this.shouldScale).append("scaleX: ").appendfloat(this.scaleX).append("scaleY: ").appendfloat(this.scaleY).append("scaleWidth: ").appendint(this.scaleWidth).append("scaleHeight: ").appendint(this.scaleHeight).toString()

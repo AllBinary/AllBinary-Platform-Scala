@@ -13,7 +13,7 @@ class IndexedAnimation(param_animationBehavior : AnimationBehavior) extends Anim
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    var animationBehaviorP : AnimationBehavior = null
+    var animationBehaviorP : AnimationBehavior = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -80,6 +80,9 @@ class IndexedAnimation(param_animationBehavior : AnimationBehavior) extends Anim
         return 0
     }
 
+}
+
+object IndexedAnimation {
 }
 
 

@@ -33,7 +33,7 @@ class RunnableCanvas(param_commandListener : CommandListener, param_childNameLis
 
     private var currentThread : Thread = NullThread.NULL_THREAD
 
-    private var running : Boolean = false
+    private var running : Boolean = scala.compiletime.uninitialized
 
     // private int wait;
     val loopTimeHelper : TimeDelayHelper = new TimeDelayHelper(NullWaitGameRunnable.getInstance().WAIT)
@@ -250,6 +250,9 @@ class RunnableCanvas(param_commandListener : CommandListener, param_childNameLis
         return -1
     }
 
+}
+
+object RunnableCanvas {
 }
 
 

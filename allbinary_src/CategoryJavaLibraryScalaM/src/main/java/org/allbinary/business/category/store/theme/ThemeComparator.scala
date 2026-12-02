@@ -14,4 +14,7 @@ class ThemeComparator() extends Comparator[Object] {
 
 }
 
+object ThemeComparator {
+}
+
 

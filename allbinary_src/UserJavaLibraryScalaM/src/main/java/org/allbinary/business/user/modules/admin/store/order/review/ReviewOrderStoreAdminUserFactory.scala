@@ -18,4 +18,7 @@ class ReviewOrderStoreAdminUserFactory() extends UserFactoryInterface {
 
 }
 
+object ReviewOrderStoreAdminUserFactory {
+}
+
 

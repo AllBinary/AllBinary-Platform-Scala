@@ -7,6 +7,7 @@ import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.util.event.AllBinaryEventObject
 
 class TrackingEvent(param_allBinaryLayerInterface : Object) extends AllBinaryEventObject(param_allBinaryLayerInterface) {
+    import _root_.org.allbinary.game.tracking.TrackingEvent.*
 
     private var layerInterface : AllBinaryLayer = AllBinaryLayer.NULL_ALLBINARY_LAYER
 
@@ -42,6 +43,10 @@ class TrackingEvent(param_allBinaryLayerInterface : Object) extends AllBinaryEve
         return stringBuffer.toString()
     }
 
+}
+
+object TrackingEvent {
+    export AllBinaryEventObject.{*}
 }
 
 

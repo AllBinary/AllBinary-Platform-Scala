@@ -6,8 +6,9 @@ import _root_.javax.microedition.lcdui.Graphics
 import _root_.org.allbinary.graphics.form.item.ABCustomItem
 
 class ScrollSelectionFormVerticalPaintable(param_scrollSelectionForm : ScrollSelectionForm) extends ItemIndexPaintable {
+    import _root_.org.allbinary.graphics.form.ScrollSelectionFormVerticalPaintable.*
 
-    private var scrollSelectionForm : ScrollSelectionForm = null
+    private var scrollSelectionForm : ScrollSelectionForm = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -19,6 +20,10 @@ class ScrollSelectionFormVerticalPaintable(param_scrollSelectionForm : ScrollSel
         return this.scrollSelectionForm.paintItemVertical(graphics, index, item, dx, dy)
     }
 
+}
+
+object ScrollSelectionFormVerticalPaintable {
+    export ItemIndexPaintable.{*}
 }
 
 

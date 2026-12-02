@@ -11,6 +11,8 @@ import _root_.org.allbinary.logic.system.loader.AbeFactory
 import _root_.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 import _root_.org.allbinary.logic.system.security.licensing.LicensingException
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class NewWorkFlowFactory private() {
     import _root_.org.allbinary.logic.control.workflow.NewWorkFlowFactory.{*}
@@ -35,14 +37,14 @@ class NewWorkFlowFactory private() {
         } catch {
             case e : LicensingException => {
                 //String error = "Failed To Get Instance Args: HashMap=" + hashMap.toString();
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
                     val commonStrings : CommonStrings = CommonStrings.getInstance()
                     this.logUtil.put(commonStrings.EXCEPTION, this, "getInstance(HashMap)", e)
                 }
                 throw e
             }
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
                     val commonStrings : CommonStrings = CommonStrings.getInstance()
                     this.logUtil.put(commonStrings.EXCEPTION, this, "getInstance(HashMap)", e)
                 }
@@ -64,14 +66,14 @@ class NewWorkFlowFactory private() {
             }
         } catch {
             case e : LicensingException => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
                     val commonStrings : CommonStrings = CommonStrings.getInstance()
                     this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
                 }
                 throw e
             }
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
                     val commonStrings : CommonStrings = CommonStrings.getInstance()
                     this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
                 }

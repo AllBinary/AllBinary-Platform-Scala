@@ -15,4 +15,7 @@ class InputAutomationGenericModuleBundleActivator() extends InputAutomationModul
 
 }
 
+object InputAutomationGenericModuleBundleActivator {
+}
+
 

@@ -17,23 +17,23 @@ class ImageComparisonSearch(param_bufferedImage : BufferedImage, param_bufferedI
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    var isSameHeight : Boolean = false
+    var isSameHeight : Boolean = scala.compiletime.uninitialized
 
-    var isSameWidth : Boolean = false
+    var isSameWidth : Boolean = scala.compiletime.uninitialized
 
-    var pixelsThatMatch : Int = 0
+    var pixelsThatMatch : Int = scala.compiletime.uninitialized
 
-    var pixelsIgnored : Int = 0
+    var pixelsIgnored : Int = scala.compiletime.uninitialized
 
-    var imageHeight : Int = 0
+    var imageHeight : Int = scala.compiletime.uninitialized
 
-    var imageWidth : Int = 0
+    var imageWidth : Int = scala.compiletime.uninitialized
 
-    private var tolerance : Int = 0
+    private var tolerance : Int = scala.compiletime.uninitialized
 
-    private var nonMatchingPixelVector : BasicArrayList = null
+    private var nonMatchingPixelVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var bufferedImages : Array[BufferedImage] = null
+    private var bufferedImages : Array[BufferedImage] = scala.compiletime.uninitialized
 
     private var matchingPercent : Float = -1
 
@@ -107,6 +107,9 @@ class ImageComparisonSearch(param_bufferedImage : BufferedImage, param_bufferedI
         this.tolerance = tolerance
     }
 
+}
+
+object ImageComparisonSearch {
 }
 
 

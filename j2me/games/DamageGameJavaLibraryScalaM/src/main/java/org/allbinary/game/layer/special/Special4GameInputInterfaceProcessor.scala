@@ -18,4 +18,7 @@ class Special4GameInputInterfaceProcessor(param_collidableDestroyableDamageableL
 
 }
 
+object Special4GameInputInterfaceProcessor {
+}
+
 

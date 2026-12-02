@@ -17,11 +17,11 @@ class GenericProfileAction private () extends DomNodeInterface {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var genericProfileActionScript : GenericProfileActionScript = null
+    private var genericProfileActionScript : GenericProfileActionScript = scala.compiletime.uninitialized
 
-    private var genericProfileActionJPanel : GenericProfileActionJPanel = null
+    private var genericProfileActionJPanel : GenericProfileActionJPanel = scala.compiletime.uninitialized
 
     def this(genericProfileActionJPanel : GenericProfileActionJPanel, node : Node) = {
         this()
@@ -69,6 +69,9 @@ class GenericProfileAction private () extends DomNodeInterface {
         this.genericProfileActionScript = genericProfileActionScript
     }
 
+}
+
+object GenericProfileAction {
 }
 
 

@@ -27,4 +27,7 @@ class TransformInfoHttpStoreNoManipulation(param_propertiesHashMap : HashMap[Obj
 
 }
 
+object TransformInfoHttpStoreNoManipulation {
+}
+
 

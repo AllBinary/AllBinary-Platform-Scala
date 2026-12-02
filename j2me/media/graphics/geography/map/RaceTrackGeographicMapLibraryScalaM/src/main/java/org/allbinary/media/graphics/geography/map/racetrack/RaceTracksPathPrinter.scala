@@ -39,4 +39,7 @@ class RaceTracksPathPrinter {
 
 }
 
+object RaceTracksPathPrinter {
+}
+
 

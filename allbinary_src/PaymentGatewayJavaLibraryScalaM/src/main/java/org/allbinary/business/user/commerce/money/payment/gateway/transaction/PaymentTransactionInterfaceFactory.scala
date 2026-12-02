@@ -7,6 +7,8 @@ import _root_.org.allbinary.business.user.commerce.money.payment.types.PaymentTy
 import _root_.org.allbinary.business.user.commerce.money.payment.types.PaymentTypeUtil
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class PaymentTransactionInterfaceFactory private() {
     import _root_.org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterfaceFactory.{*}
@@ -26,7 +28,7 @@ class PaymentTransactionInterfaceFactory private() {
             throw new Exception(("Failed to create PaymentTransactionInterface: " + "GatewayName is: ") + gatewayName)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PAYMENTERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENTERROR)) {
                     val commonStrings : CommonStrings = CommonStrings.getInstance()
                     this.logUtil.put("Failed to generate test data", this, commonStrings.GET_INSTANCE, e)
                 }

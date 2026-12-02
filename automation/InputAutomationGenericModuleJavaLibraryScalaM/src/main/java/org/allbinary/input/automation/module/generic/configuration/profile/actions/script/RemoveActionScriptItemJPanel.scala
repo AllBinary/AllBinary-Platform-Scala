@@ -6,18 +6,23 @@ import _root_.org.allbinary.input.automation.actions.script.condition.ProfileAct
 import _root_.org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileAction
 import _root_.org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionJPanel
 import _root_.org.allbinary.logic.communication.log.LogUtil
+import _root_.java.awt.GridLayout
+import _root_.java.awt.Panel
+import _root_.java.awt.event.ActionEvent
+import _root_.java.awt.event.ActionListener
+import _root_.javax.swing.JButton
 
 /**  *  * @author  USER  */
-class RemoveActionScriptItemJPanel(param_genericProfileActionJPanel : GenericProfileActionJPanel, param_profileActionScriptConditionInterface : ProfileActionScriptConditionInterface) extends _root_.java.awt.Panel {
+class RemoveActionScriptItemJPanel(param_genericProfileActionJPanel : GenericProfileActionJPanel, param_profileActionScriptConditionInterface : ProfileActionScriptConditionInterface) extends Panel {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var genericProfileActionJPanel : GenericProfileActionJPanel = null
+    private var genericProfileActionJPanel : GenericProfileActionJPanel = scala.compiletime.uninitialized
 
-    private var profileActionScriptConditionInterface : ProfileActionScriptConditionInterface = null
+    private var profileActionScriptConditionInterface : ProfileActionScriptConditionInterface = scala.compiletime.uninitialized
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private var removeJButton : _root_.javax.swing.JButton = null
+    private var removeJButton : JButton = scala.compiletime.uninitialized
 
     /** Creates new form RemoveActionScriptItemJPanel */
     //Constructor
@@ -31,11 +36,11 @@ class RemoveActionScriptItemJPanel(param_genericProfileActionJPanel : GenericPro
 
     // <editor-fold defaultstate="collapsed" desc=" Generated Code ">//GEN-BEGIN:initComponents
     private def initComponents() : Unit = {
-        this.removeJButton = new _root_.javax.swing.JButton()
-        setLayout(new _root_.java.awt.GridLayout())
+        this.removeJButton = new JButton()
+        setLayout(new GridLayout())
         this.removeJButton.setText("Remove")
-        this.removeJButton.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.removeJButton.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     removeJButtonActionPerformed(evt)
                 }
 
@@ -44,7 +49,7 @@ class RemoveActionScriptItemJPanel(param_genericProfileActionJPanel : GenericPro
     }
 
     // </editor-fold>//GEN-END:initComponents
-    private def removeJButtonActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def removeJButtonActionPerformed(evt : ActionEvent) : Unit = {
         //GEN-HEADEREND:event_removeJButtonActionPerformed
         val genericProfileAction : GenericProfileAction = this.genericProfileActionJPanel.getGenericProfileAction()
         if (genericProfileAction == null) {
@@ -55,6 +60,9 @@ class RemoveActionScriptItemJPanel(param_genericProfileActionJPanel : GenericPro
         this.genericProfileActionJPanel.updateProfileActionUI()
     }
 
+}
+
+object RemoveActionScriptItemJPanel {
 }
 
 

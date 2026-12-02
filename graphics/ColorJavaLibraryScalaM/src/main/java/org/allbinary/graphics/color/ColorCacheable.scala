@@ -7,9 +7,9 @@ import _root_.org.allbinary.logic.util.cache.CacheableInterface
 
 class ColorCacheable(param_key : Object) extends CacheableInterface {
 
-    private var key : Object = null
+    private var key : Object = scala.compiletime.uninitialized
 
-    private var color : Color = null
+    private var color : Color = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -30,6 +30,9 @@ class ColorCacheable(param_key : Object) extends CacheableInterface {
         this.color = color
     }
 
+}
+
+object ColorCacheable {
 }
 
 

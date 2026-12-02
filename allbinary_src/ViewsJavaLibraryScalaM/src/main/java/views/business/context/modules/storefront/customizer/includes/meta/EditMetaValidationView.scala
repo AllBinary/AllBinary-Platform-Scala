@@ -8,6 +8,8 @@ import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class EditMetaValidationView(param_transformInfoInterface : TransformInfoInterface) extends MetaView(param_transformInfoInterface) with ValidationComponentInterface {
 
@@ -25,7 +27,7 @@ class EditMetaValidationView(param_transformInfoInterface : TransformInfoInterfa
             return isValid
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_EditMetaValidationView.put("Failed to validate", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -40,7 +42,7 @@ class EditMetaValidationView(param_transformInfoInterface : TransformInfoInterfa
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_EditMetaValidationView.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Getting Validation Info"
@@ -62,6 +64,9 @@ class EditMetaValidationView(param_transformInfoInterface : TransformInfoInterfa
         return super.getTransformInfoInterface()
     }
 
+}
+
+object EditMetaValidationView {
 }
 
 

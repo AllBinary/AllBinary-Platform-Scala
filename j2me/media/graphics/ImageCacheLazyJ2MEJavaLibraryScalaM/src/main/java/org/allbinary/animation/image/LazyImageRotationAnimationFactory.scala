@@ -13,9 +13,9 @@ import _root_.org.allbinary.media.ScaleProperties
 class LazyImageRotationAnimationFactory(param_layoutIndex : Int, param_associatedLazyAnimationId : Int, param_animationInterfaceFactoryInterface : BaseImageAnimationFactory) extends AnimationInterfaceFactoryInterface {
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    private var layoutIndex : Int = 0
+    private var layoutIndex : Int = scala.compiletime.uninitialized
 
-    private var animationInterfaceFactoryInterface : BaseImageAnimationFactory = null
+    private var animationInterfaceFactoryInterface : BaseImageAnimationFactory = scala.compiletime.uninitialized
 
     var scaleProperties : ScaleProperties = ScaleProperties.instance
 
@@ -47,6 +47,9 @@ class LazyImageRotationAnimationFactory(param_layoutIndex : Int, param_associate
         this.scaleProperties = scaleProperties
     }
 
+}
+
+object LazyImageRotationAnimationFactory {
 }
 
 

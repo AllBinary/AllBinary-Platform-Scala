@@ -17,31 +17,40 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
 import _root_.org.allbinary.util.BasicArrayList
 import _root_.org.allbinary.util.BasicArrayListD
+import _root_.java.awt.GridLayout
+import _root_.java.awt.event.MouseAdapter
+import _root_.java.awt.event.MouseEvent
+import _root_.javax.swing.JMenuItem
+import _root_.javax.swing.JPanel
+import _root_.javax.swing.JPopupMenu
+import _root_.javax.swing.JScrollPane
+import _root_.javax.swing.event.PopupMenuEvent
+import _root_.javax.swing.event.PopupMenuListener
 
-class WorkAreaJTreeJPanel(param_workAreaName : String) extends _root_.javax.swing.JPanel {
+class WorkAreaJTreeJPanel(param_workAreaName : String) extends JPanel {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
     private val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var rootTreeNode : DefaultMutableTreeNode = null
+    private var rootTreeNode : DefaultMutableTreeNode = scala.compiletime.uninitialized
 
-    private var workAreaJTree : JTree = null
+    private var workAreaJTree : JTree = scala.compiletime.uninitialized
 
-    private var highlightedBasicArrayList : BasicArrayList = null
+    private var highlightedBasicArrayList : BasicArrayList = scala.compiletime.uninitialized
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private var copyJMenuItem : _root_.javax.swing.JMenuItem = null
+    private var copyJMenuItem : JMenuItem = scala.compiletime.uninitialized
 
-    private var deleteJMenuItem : _root_.javax.swing.JMenuItem = null
+    private var deleteJMenuItem : JMenuItem = scala.compiletime.uninitialized
 
-    private var itemJPopupMenu : _root_.javax.swing.JPopupMenu = null
+    private var itemJPopupMenu : JPopupMenu = scala.compiletime.uninitialized
 
-    private var itemJScrollPane1 : _root_.javax.swing.JScrollPane = null
+    private var itemJScrollPane1 : JScrollPane = scala.compiletime.uninitialized
 
-    private var rotateJMenuItem : _root_.javax.swing.JMenuItem = null
+    private var rotateJMenuItem : JMenuItem = scala.compiletime.uninitialized
 
-    private var workAreaPropertiesJPanel : _root_.javax.swing.JPanel = null
+    private var workAreaPropertiesJPanel : JPanel = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -59,8 +68,8 @@ class WorkAreaJTreeJPanel(param_workAreaName : String) extends _root_.javax.swin
 
     def updateTree() : Unit = {
         this.workAreaJTree = new JTree(this.rootTreeNode)
-        this.workAreaJTree.addMouseListener(new _root_.java.awt.event.MouseAdapter {
-                override def mousePressed(evt : _root_.java.awt.event.MouseEvent) : Unit = {
+        this.workAreaJTree.addMouseListener(new MouseAdapter {
+                def mousePressed(evt : MouseEvent) : Unit = {
                     workAreaJTreeMousePressed(evt)
                 }
 
@@ -181,63 +190,63 @@ class WorkAreaJTreeJPanel(param_workAreaName : String) extends _root_.javax.swin
 
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private def initComponents() : Unit = {
-        itemJPopupMenu = new _root_.javax.swing.JPopupMenu()
-        this.deleteJMenuItem = new _root_.javax.swing.JMenuItem()
-        this.copyJMenuItem = new _root_.javax.swing.JMenuItem()
-        this.rotateJMenuItem = new _root_.javax.swing.JMenuItem()
-        this.itemJScrollPane1 = new _root_.javax.swing.JScrollPane()
-        this.workAreaPropertiesJPanel = new _root_.javax.swing.JPanel()
-        itemJPopupMenu.addPopupMenuListener(new _root_.javax.swing.event.PopupMenuListener {
-                override def popupMenuCanceled(evt : _root_.javax.swing.event.PopupMenuEvent) : Unit = {
+        itemJPopupMenu = new JPopupMenu()
+        this.deleteJMenuItem = new JMenuItem()
+        this.copyJMenuItem = new JMenuItem()
+        this.rotateJMenuItem = new JMenuItem()
+        this.itemJScrollPane1 = new JScrollPane()
+        this.workAreaPropertiesJPanel = new JPanel()
+        itemJPopupMenu.addPopupMenuListener(new PopupMenuListener {
+                override def popupMenuCanceled(evt : PopupMenuEvent) : Unit = {
                 }
 
-                override def popupMenuWillBecomeInvisible(evt : _root_.javax.swing.event.PopupMenuEvent) : Unit = {
+                override def popupMenuWillBecomeInvisible(evt : PopupMenuEvent) : Unit = {
                     itemJPopupMenuPopupMenuWillBecomeInvisible(evt)
                 }
 
-                override def popupMenuWillBecomeVisible(evt : _root_.javax.swing.event.PopupMenuEvent) : Unit = {
+                override def popupMenuWillBecomeVisible(evt : PopupMenuEvent) : Unit = {
                     itemJPopupMenuPopupMenuWillBecomeVisible(evt)
                 }
 
             })
         this.deleteJMenuItem.setText("Delete")
-        this.deleteJMenuItem.addMouseListener(new _root_.java.awt.event.MouseAdapter {
-                override def mousePressed(evt : _root_.java.awt.event.MouseEvent) : Unit = {
+        this.deleteJMenuItem.addMouseListener(new MouseAdapter {
+                def mousePressed(evt : MouseEvent) : Unit = {
                     deleteJMenuItemMousePressed(evt)
                 }
 
             })
         this.itemJPopupMenu.add(this.deleteJMenuItem)
         this.copyJMenuItem.setText("Copy")
-        this.copyJMenuItem.addMouseListener(new _root_.java.awt.event.MouseAdapter {
-                override def mousePressed(evt : _root_.java.awt.event.MouseEvent) : Unit = {
+        this.copyJMenuItem.addMouseListener(new MouseAdapter {
+                def mousePressed(evt : MouseEvent) : Unit = {
                     copyJMenuItemMousePressed(evt)
                 }
 
             })
         this.itemJPopupMenu.add(this.copyJMenuItem)
         this.rotateJMenuItem.setText("Rotate 45*")
-        this.rotateJMenuItem.addMouseListener(new _root_.java.awt.event.MouseAdapter {
-                override def mousePressed(evt : _root_.java.awt.event.MouseEvent) : Unit = {
+        this.rotateJMenuItem.addMouseListener(new MouseAdapter {
+                def mousePressed(evt : MouseEvent) : Unit = {
                     rotateJMenuItemMousePressed(evt)
                 }
 
             })
         this.itemJPopupMenu.add(this.rotateJMenuItem)
-        setLayout(new _root_.java.awt.GridLayout(1, 1))
-        this.workAreaPropertiesJPanel.addMouseListener(new _root_.java.awt.event.MouseAdapter {
-                override def mousePressed(evt : _root_.java.awt.event.MouseEvent) : Unit = {
+        setLayout(new GridLayout(1, 1))
+        this.workAreaPropertiesJPanel.addMouseListener(new MouseAdapter {
+                def mousePressed(evt : MouseEvent) : Unit = {
                     workAreaPropertiesJPanelMousePressed(evt)
                 }
 
             })
-        this.workAreaPropertiesJPanel.setLayout(new _root_.java.awt.GridLayout(1, 0))
+        this.workAreaPropertiesJPanel.setLayout(new GridLayout(1, 0))
         this.itemJScrollPane1.setViewportView(this.workAreaPropertiesJPanel)
         add(this.itemJScrollPane1)
     }
 
     // </editor-fold>//GEN-END:initComponents
-    private def rotateJMenuItemMousePressed(evt : _root_.java.awt.event.MouseEvent) : Unit = {
+    private def rotateJMenuItemMousePressed(evt : MouseEvent) : Unit = {
         //GEN-HEADEREND:event_rotateJMenuItemMousePressed
         try {
             var treePath : TreePath = this.workAreaJTree.getSelectionPath()
@@ -253,13 +262,13 @@ class WorkAreaJTreeJPanel(param_workAreaName : String) extends _root_.javax.swin
     }
 
     //GEN-LAST:event_rotateJMenuItemMousePressed
-    private def workAreaJTreeMousePressed(evt : _root_.java.awt.event.MouseEvent) : Unit = {
+    private def workAreaJTreeMousePressed(evt : MouseEvent) : Unit = {
         //GEN-HEADEREND:event_workAreaJTreeMousePressed
         try {
             var selectedTreePathArray : Array[TreePath] = this.workAreaJTree.getSelectionPaths()
             var list : BasicArrayList = this.getNode(selectedTreePathArray)
             if (list.size() > 0) {
-                if ((evt.getModifiers() & _root_.java.awt.event.MouseEvent.BUTTON3_MASK) == _root_.java.awt.event.MouseEvent.BUTTON3_MASK) {
+                if ((evt.getModifiers() & MouseEvent.BUTTON3_MASK) == MouseEvent.BUTTON3_MASK) {
 
                     {
                         var index : Int = 0
@@ -274,7 +283,7 @@ class WorkAreaJTreeJPanel(param_workAreaName : String) extends _root_.javax.swin
                         }
                     }
                 }
-                if ((evt.getModifiers() & _root_.java.awt.event.MouseEvent.BUTTON1_MASK) == _root_.java.awt.event.MouseEvent.BUTTON1_MASK) {
+                if ((evt.getModifiers() & MouseEvent.BUTTON1_MASK) == MouseEvent.BUTTON1_MASK) {
                     this.deselectAll()
 
                     {
@@ -299,15 +308,15 @@ class WorkAreaJTreeJPanel(param_workAreaName : String) extends _root_.javax.swin
     }
 
     //GEN-LAST:event_workAreaJTreeMousePressed
-    private def itemJPopupMenuPopupMenuWillBecomeInvisible(evt : _root_.javax.swing.event.PopupMenuEvent) : Unit = {
+    private def itemJPopupMenuPopupMenuWillBecomeInvisible(evt : PopupMenuEvent) : Unit = {
     }
 
     //GEN-LAST:event_itemJPopupMenuPopupMenuWillBecomeInvisible
-    private def itemJPopupMenuPopupMenuWillBecomeVisible(evt : _root_.javax.swing.event.PopupMenuEvent) : Unit = {
+    private def itemJPopupMenuPopupMenuWillBecomeVisible(evt : PopupMenuEvent) : Unit = {
     }
 
     //GEN-LAST:event_itemJPopupMenuPopupMenuWillBecomeVisible
-    private def copyJMenuItemMousePressed(evt : _root_.java.awt.event.MouseEvent) : Unit = {
+    private def copyJMenuItemMousePressed(evt : MouseEvent) : Unit = {
         //GEN-HEADEREND:event_copyJMenuItemMousePressed
         try {
             this.copy()
@@ -319,7 +328,7 @@ class WorkAreaJTreeJPanel(param_workAreaName : String) extends _root_.javax.swin
     }
 
     //GEN-LAST:event_copyJMenuItemMousePressed
-    private def deleteJMenuItemMousePressed(evt : _root_.java.awt.event.MouseEvent) : Unit = {
+    private def deleteJMenuItemMousePressed(evt : MouseEvent) : Unit = {
         //GEN-HEADEREND:event_deleteJMenuItemMousePressed
         try {
             var selectedTreePathArray : Array[TreePath] = this.workAreaJTree.getSelectionPaths()
@@ -343,9 +352,12 @@ class WorkAreaJTreeJPanel(param_workAreaName : String) extends _root_.javax.swin
     }
 
     //GEN-LAST:event_deleteJMenuItemMousePressed
-    private def workAreaPropertiesJPanelMousePressed(evt : _root_.java.awt.event.MouseEvent) : Unit = {
+    private def workAreaPropertiesJPanelMousePressed(evt : MouseEvent) : Unit = {
     }
 
+}
+
+object WorkAreaJTreeJPanel {
 }
 
 

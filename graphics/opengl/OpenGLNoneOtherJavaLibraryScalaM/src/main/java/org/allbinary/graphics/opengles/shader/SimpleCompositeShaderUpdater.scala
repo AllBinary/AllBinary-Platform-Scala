@@ -5,6 +5,7 @@ package org.allbinary.graphics.opengles.shader
 
 /**  *  * @author User  */
 class SimpleCompositeShaderUpdater(param_uniformBlockArray : Array[String], param_uniformArray : Array[String], param_attributeArray : Array[String], param_attributeHandleArray : Array[Int]) extends CompositeShaderUpdater(param_uniformBlockArray, param_uniformArray, param_attributeArray, param_attributeHandleArray) {
+    import _root_.org.allbinary.graphics.opengles.shader.SimpleCompositeShaderUpdater.*
 
     //Constructor
     {
@@ -14,6 +15,10 @@ class SimpleCompositeShaderUpdater(param_uniformBlockArray : Array[String], para
         val attributeHandleArray : Array[Int] = param_attributeHandleArray
     }
 
+}
+
+object SimpleCompositeShaderUpdater {
+    export CompositeShaderUpdater.{*}
 }
 
 

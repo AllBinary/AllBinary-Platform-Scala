@@ -28,4 +28,7 @@ class OptimizedGameInputLayerProcessorForCollidableLayer() extends LayerProcesso
 
 }
 
+object OptimizedGameInputLayerProcessorForCollidableLayer {
+}
+
 

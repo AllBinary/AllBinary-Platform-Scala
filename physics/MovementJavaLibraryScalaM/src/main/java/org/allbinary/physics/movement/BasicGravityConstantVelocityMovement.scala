@@ -24,4 +24,7 @@ class BasicGravityConstantVelocityMovement(param_speedBasicDecimal : BasicDecima
 
 }
 
+object BasicGravityConstantVelocityMovement {
+}
+
 

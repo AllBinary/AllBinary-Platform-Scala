@@ -12,9 +12,9 @@ import _root_.org.allbinary.layer.LayerInterfaceFactoryInterface
 /**  *  * @author user  */
 class LayerInterfaceFactoryImageItem(param_label : String, param_img : Image, param_layout : Int, param_altText : String, param_basicColor : BasicColor, param_animationArray : Array[Animation], param_layerInterfaceFactoryInterface : LayerInterfaceFactoryInterface) extends ABCustomImageItem(param_label, param_img, param_layout, param_altText, param_basicColor, 0) {
 
-    private var animationArray : Array[Animation] = null
+    private var animationArray : Array[Animation] = scala.compiletime.uninitialized
 
-    private var layerInterfaceFactoryInterface : LayerInterfaceFactoryInterface = null
+    private var layerInterfaceFactoryInterface : LayerInterfaceFactoryInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -45,6 +45,9 @@ class LayerInterfaceFactoryImageItem(param_label : String, param_img : Image, pa
         }
     }
 
+}
+
+object LayerInterfaceFactoryImageItem {
 }
 
 

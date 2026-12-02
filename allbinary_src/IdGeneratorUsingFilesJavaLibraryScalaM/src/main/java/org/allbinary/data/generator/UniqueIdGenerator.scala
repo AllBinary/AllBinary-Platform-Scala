@@ -12,6 +12,8 @@ import _root_.org.allbinary.logic.io.DataOutputStreamFactory
 import _root_.org.allbinary.logic.io.StreamUtil
 import _root_.org.allbinary.logic.io.file.AbFile
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class UniqueIdGenerator() extends IdGeneratorInterface {
     import _root_.org.allbinary.data.generator.UniqueIdGenerator.{EXT as _, *}
@@ -20,7 +22,7 @@ class UniqueIdGenerator() extends IdGeneratorInterface {
     val logUtil : LogUtil = LogUtil.getInstance()
 
     //private String uniqueIdFile;
-    private var newFile : AbFile = null
+    private var newFile : AbFile = scala.compiletime.uninitialized
 
     private var id : Long = 0
 
@@ -31,7 +33,7 @@ class UniqueIdGenerator() extends IdGeneratorInterface {
             idData.writeLong(value)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().IDLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().IDLOGGING)) {
                     val commonStrings : CommonStrings = CommonStrings.getInstance()
                     this.logUtil.put(commonStrings.EXCEPTION, this, "initialize", e)
                 }
@@ -58,7 +60,7 @@ class UniqueIdGenerator() extends IdGeneratorInterface {
             return idLong.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().IDLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().IDLOGGING)) {
                     val commonStrings : CommonStrings = CommonStrings.getInstance()
                     this.logUtil.put(commonStrings.EXCEPTION, this, "getNext", e)
                 }

@@ -14,4 +14,7 @@ class StaticTileLayerViewPositionFactory extends ViewPositionFactoryInterface {
 
 }
 
+object StaticTileLayerViewPositionFactory {
+}
+
 

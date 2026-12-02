@@ -4,12 +4,17 @@ package org.allbinary.game.configuration.feature
 
 
 class TouchFeature(param_name : String) extends Feature(param_name) {
+    import _root_.org.allbinary.game.configuration.feature.TouchFeature.*
 
     //Constructor
     {
         val name : String = param_name
     }
 
+}
+
+object TouchFeature {
+    export Feature.{*}
 }
 
 

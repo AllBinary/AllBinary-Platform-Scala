@@ -10,6 +10,8 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class PaymentGatewayView(param_paymentGatewayInterface : PaymentGatewayInterface) extends DomNodeInterface {
 
@@ -17,7 +19,7 @@ class PaymentGatewayView(param_paymentGatewayInterface : PaymentGatewayInterface
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var paymentGatewayInterface : PaymentGatewayInterface = null
+    private var paymentGatewayInterface : PaymentGatewayInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -36,7 +38,7 @@ class PaymentGatewayView(param_paymentGatewayInterface : PaymentGatewayInterface
 
     def toXmlNode(document : Document) : Node = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF(this.commonStrings.START, this, "toXmlNode")
             }
             val hashMap : HashMap[Object, Object] = new PaymentGatewayMapping(this.paymentGatewayInterface).toHashMap().asInstanceOf[HashMap[Object, Object]]
@@ -45,7 +47,7 @@ class PaymentGatewayView(param_paymentGatewayInterface : PaymentGatewayInterface
             return paymentGatewayNode
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "toXmlNode", e)
                 }
                 throw e
@@ -54,6 +56,9 @@ class PaymentGatewayView(param_paymentGatewayInterface : PaymentGatewayInterface
         throw new IllegalStateException()
     }
 
+}
+
+object PaymentGatewayView {
 }
 
 

@@ -18,4 +18,7 @@ class SelectedRTSLayersPlayerDowngradeGameInputProcessor(param_selectedRTSLayers
 
 }
 
+object SelectedRTSLayersPlayerDowngradeGameInputProcessor {
+}
+
 

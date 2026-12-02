@@ -7,7 +7,7 @@ import _root_.org.allbinary.graphics.paint.Paintable
 
 class ProgressPaintable(param_progressCanvas : ProgressCanvas) extends Paintable {
 
-    private var progressCanvas : ProgressCanvas = null
+    private var progressCanvas : ProgressCanvas = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -19,6 +19,9 @@ class ProgressPaintable(param_progressCanvas : ProgressCanvas) extends Paintable
         this.progressCanvas.paint2(graphics)
     }
 
+}
+
+object ProgressPaintable {
 }
 
 

@@ -12,4 +12,7 @@ class GeographicMapCellPositionBaseFactory {
 
 }
 
+object GeographicMapCellPositionBaseFactory {
+}
+
 

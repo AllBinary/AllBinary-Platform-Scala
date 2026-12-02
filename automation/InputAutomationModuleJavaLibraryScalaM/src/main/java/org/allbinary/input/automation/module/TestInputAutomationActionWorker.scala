@@ -14,7 +14,7 @@ class TestInputAutomationActionWorker(param_sleep : Int, param_inputAutomationAc
 
     val logUtil_TestInputAutomationActionWorker : LogUtil = LogUtil.getInstance()
 
-    private var sleep : Int = 0
+    private var sleep : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -52,6 +52,9 @@ class TestInputAutomationActionWorker(param_sleep : Int, param_inputAutomationAc
         }
     }
 
+}
+
+object TestInputAutomationActionWorker {
 }
 
 

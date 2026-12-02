@@ -10,6 +10,7 @@ import _root_.org.allbinary.image.opengles.OpenGLSurfaceChangedInterface
 import _root_.org.allbinary.string.CommonStrings
 
 class OpenGLESGraphics() extends Graphics with OpenGLSurfaceChangedInterface with GraphicsInterface {
+    import _root_.org.allbinary.device.OpenGLESGraphics.*
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
@@ -41,6 +42,10 @@ class OpenGLESGraphics() extends Graphics with OpenGLSurfaceChangedInterface wit
         throw new RuntimeException()
     }
 
+}
+
+object OpenGLESGraphics {
+    export Graphics.{*}
 }
 
 

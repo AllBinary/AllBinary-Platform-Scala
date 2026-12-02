@@ -10,4 +10,7 @@ class OptimizedArtificialIntelligenceLayerManager() extends LayerManager(LayerMa
 
 }
 
+object OptimizedArtificialIntelligenceLayerManager {
+}
+
 

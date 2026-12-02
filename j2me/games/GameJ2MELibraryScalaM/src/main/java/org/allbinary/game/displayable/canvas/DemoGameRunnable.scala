@@ -11,7 +11,7 @@ class DemoGameRunnable(param_demoCanvas : DemoCanvas) extends GameRunnable {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var demoCanvas : DemoCanvas = null
+    private var demoCanvas : DemoCanvas = scala.compiletime.uninitialized
 
     private val gameTickTimeDelayHelper : GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()
 
@@ -38,6 +38,9 @@ class DemoGameRunnable(param_demoCanvas : DemoCanvas) extends GameRunnable {
         this.demoCanvas.processLoopSleep()
     }
 
+}
+
+object DemoGameRunnable {
 }
 
 

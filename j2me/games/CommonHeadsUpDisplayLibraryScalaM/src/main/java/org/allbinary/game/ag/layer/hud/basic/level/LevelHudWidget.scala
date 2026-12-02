@@ -13,20 +13,20 @@ import _root_.org.allbinary.logic.math.PrimitiveLongUtil
 class LevelHudWidget(param_maxlevel : Int, param_location : Int, param_direction : Int) extends BasicHud(param_location, param_direction, 2, BasicColorFactory.getInstance().GREY) with PaintableInterface {
     import _root_.org.allbinary.game.ag.layer.hud.basic.level.LevelHudWidget.{*}
 
-    private var level : Int = 0
+    private var level : Int = scala.compiletime.uninitialized
 
-    private var maxlevel : Int = 0
+    private var maxlevel : Int = scala.compiletime.uninitialized
 
     //private String levelString;
-    private var levelString : Array[Char] = null
+    private var levelString : Array[Char] = scala.compiletime.uninitialized
 
     private var levelNumberCharArray : Array[Char] = NullUtil.getInstance().NULL_CHAR_ARRAY
 
-    private var levelNumberTotalDigits : Int = 0
+    private var levelNumberTotalDigits : Int = scala.compiletime.uninitialized
 
-    private var offset : Int = 0
+    private var offset : Int = scala.compiletime.uninitialized
 
-    private var primitiveLongUtil : PrimitiveLongUtil = null
+    private var primitiveLongUtil : PrimitiveLongUtil = scala.compiletime.uninitialized
 
     //Constructor
     {

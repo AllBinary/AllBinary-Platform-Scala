@@ -15,6 +15,8 @@ import _root_.org.allbinary.string.CommonStrings
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.org.w3c.dom.NodeList
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class StylesValidationFactory private() {
     import _root_.org.allbinary.logic.visual.dhtml.style.StylesValidationFactory.{*}
@@ -25,10 +27,10 @@ class StylesValidationFactory private() {
         val commonStrings : CommonStrings = CommonStrings.getInstance()
         //Get all styles nodes
         var nodeList : NodeList = document.getElementsByTagName(StylesData.getInstance().NAME)
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("Style Present: " + XmlDocumentHelper.toString(document), this, commonStrings.GET_INSTANCE)
         }
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("Styles Present: " + nodeList.getLength(), this, commonStrings.GET_INSTANCE)
         }
 
@@ -38,7 +40,7 @@ class StylesValidationFactory private() {
                 var stylesNode : Node = nodeList.item(index)
                 //Get all style nodes
                 var styleNodeList : BasicArrayList = DomSearchHelper.getAllNodes(StyleData.getInstance().NAME, stylesNode.getChildNodes())
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil.putF("Number Of Style Nodes Present: " + styleNodeList.size(), this, commonStrings.GET_INSTANCE)
                 }
 
@@ -49,7 +51,7 @@ class StylesValidationFactory private() {
                         var styleNode : Node = styleNodeList.get(styleNodesIndex).asInstanceOf[Node]
                         //Nodes with CssElementData.NAME
                         var cssElementStyleNodeList : BasicArrayList = DomSearchHelper.getAllNodes(CssElementData.getInstance().NAME, styleNode.getChildNodes())
-                        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                             this.logUtil.putF("Number Of Element Nodes Present: " + cssElementStyleNodeList.size(), this, commonStrings.GET_INSTANCE)
                         }
                         return CssElementsValidationFactory.getInstance(cssElementStyleNodeList)
@@ -59,7 +61,7 @@ class StylesValidationFactory private() {
                 index += 1
             }
         }
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("No Style Present", this, commonStrings.GET_INSTANCE)
         }
         return new BasicArrayListD()

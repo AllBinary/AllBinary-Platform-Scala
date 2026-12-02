@@ -13,4 +13,7 @@ class LaptopGameInputMapping extends PCGameInputMapping {
 
 }
 
+object LaptopGameInputMapping {
+}
+
 

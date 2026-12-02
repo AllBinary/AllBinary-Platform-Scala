@@ -21,31 +21,45 @@ import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.string.CommonSeps
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 //containing string values and other hashmaps of the like
-class NameSpaceRequestParams private (super_1 : HttpServletRequest, constructor_ : Unit) extends RequestParams(super_1) {
+class NameSpaceRequestParams protected (jsel_ : Unit, jsel : String, jargs : Array[Any]) extends RequestParams((), if (jsel == "") "" else if (jsel == "HttpServletRequest|") "HttpServletRequest|" else if (jsel == "PageContext|") "PageContext|" else "", if (jsel == "") { Array[Any]() } else if (jsel == "HttpServletRequest|") { val httpServletRequest : HttpServletRequest = jargs(0).asInstanceOf[HttpServletRequest]; Array[Any](httpServletRequest) } else if (jsel == "PageContext|") { val pageContext : PageContext = jargs(0).asInstanceOf[PageContext]; Array[Any](pageContext) } else null) {
 
     val logUtil_NameSpaceRequestParams : LogUtil = LogUtil.getInstance()
 
-    def this(httpServletRequest : HttpServletRequest) = {
-        this(httpServletRequest, ())
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-            this.logUtil_NameSpaceRequestParams.putF("Constructing from HttpServletRequest", this, this.commonStrings.CONSTRUCTOR)
+    //Constructor
+    {
+        if (jsel == "") {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                this.logUtil_NameSpaceRequestParams.putF("Constructing empty", this, this.commonStrings.CONSTRUCTOR)
+            }
         }
-    }
-
-    def this(pageContext : PageContext) = {
-        this(pageContext, ())
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-            this.logUtil_NameSpaceRequestParams.putF("Constructing from PageContext", this, this.commonStrings.CONSTRUCTOR)
+        if (jsel == "HttpServletRequest|") {
+            val httpServletRequest : HttpServletRequest = jargs(0).asInstanceOf[HttpServletRequest]
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                this.logUtil_NameSpaceRequestParams.putF("Constructing from HttpServletRequest", this, this.commonStrings.CONSTRUCTOR)
+            }
+        }
+        if (jsel == "PageContext|") {
+            val pageContext : PageContext = jargs(0).asInstanceOf[PageContext]
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                this.logUtil_NameSpaceRequestParams.putF("Constructing from PageContext", this, this.commonStrings.CONSTRUCTOR)
+            }
         }
     }
 
     def this() = {
-        this(null, ())
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
-            this.logUtil_NameSpaceRequestParams.putF("Constructing empty", this, this.commonStrings.CONSTRUCTOR)
-        }
+        this((), "", Array[Any]())
+    }
+
+    def this(httpServletRequest : HttpServletRequest) = {
+        this((), "HttpServletRequest|", Array[Any](httpServletRequest))
+    }
+
+    def this(pageContext : PageContext) = {
+        this((), "PageContext|", Array[Any](pageContext))
     }
 
     //make new node
@@ -78,7 +92,7 @@ class NameSpaceRequestParams private (super_1 : HttpServletRequest, constructor_
         if (propertyValue.compareTo(NameSpaceRequestParamData.VALUE) != 0) {
             selectedValue = propertyValue
         }
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
             this.logUtil_NameSpaceRequestParams.putF((((("\nAppending Multinode Element: " + multiElementPackage) + "[") + indexValue) + "] ") + selectedValue, this, "createPackageMultiNode")
         }
         var nextNode : Node = ModDomHelper.createNameValueNodes(document, multiElementPackage, selectedValue)
@@ -92,18 +106,18 @@ class NameSpaceRequestParams private (super_1 : HttpServletRequest, constructor_
         var rootNode : Node = DomSearchHelper.getNodeNoThrow(rootElementPackage, document.getChildNodes())
         if (rootNode == null) {
             //getName()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
                 this.logUtil_NameSpaceRequestParams.putF(((("\nAppending Document Root: " + "\nElementName: ") + rootElementPackage) + "\nProperties: ") + packagePropertiesHashMap.toString(), this, "getRootNode")
             }
             //make new root node
             var node : Node = this.createPackageNode(document, rootElementPackage, packagePropertiesHashMap)
             document.appendChild(node)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
                 this.logUtil_NameSpaceRequestParams.putF("\nAppended Document Created: " + XmlDocumentHelper.toString(document), this, "getRootNode")
             }
             return node
         } else {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
                 this.logUtil_NameSpaceRequestParams.putF("\nUsing Existing Root Node", this, "getRootNode")
             }
             return rootNode
@@ -112,7 +126,7 @@ class NameSpaceRequestParams private (super_1 : HttpServletRequest, constructor_
     }
 
     private def addNewProperties(document : Document, node : Node, nextPackagePropertiesHashMap : HashMap[Object, Object]) : Node = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
             this.logUtil_NameSpaceRequestParams.putF(new StringMaker().append("\nAdding Any New Properties: ").append(nextPackagePropertiesHashMap.toString()).append("\nto node: ").append(node.getNodeName()).toString(), this, "addNewProperties")
         }
         val propertyNameSet : Set[Object] = nextPackagePropertiesHashMap.keySet().asInstanceOf[Set[Object]]
@@ -128,12 +142,12 @@ class NameSpaceRequestParams private (super_1 : HttpServletRequest, constructor_
                 var valueNode : Node = DomSearchHelper.getNodeNoThrow(nextPropertyName, node.getChildNodes())
                 if (valueNode != null) {
                     var existingElementNodeTextNodeValue : String = DomNodeHelper.getTextNodeValue(valueNode)
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
                         this.logUtil_NameSpaceRequestParams.putF(((((((("\nIf property: \"" + nextPropertyName) + " is the same as:\n") + "Node: ") + node.getNodeName()) + " then: ") + propertyValue) + "==") + existingElementNodeTextNodeValue, this, "addNewProperties")
                     }
                     //Node does not have the same properties
                     if (propertyValue.compareTo(existingElementNodeTextNodeValue) != 0) {
-                        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
                             this.logUtil_NameSpaceRequestParams.putF("At least one Property from NameSpaceRequest Package was different from Node", this, "addNewProperties")
                         }
                         //found a property that does not match
@@ -141,7 +155,7 @@ class NameSpaceRequestParams private (super_1 : HttpServletRequest, constructor_
                     }
                 } else {
                     //found a new property and now add it
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
                         this.logUtil_NameSpaceRequestParams.putF((("Adding a new Property: " + nextPropertyName) + "=") + propertyValue, this, "addNewProperties")
                     }
                     var newPropertyNode : Node = ModDomHelper.createTextNode(document, nextPropertyName, propertyValue)
@@ -154,7 +168,7 @@ class NameSpaceRequestParams private (super_1 : HttpServletRequest, constructor_
     }
 
     private def isElementValueTextNodeEqual(nextPackagePropertiesHashMap : HashMap[Object, Object], node : Node) : Boolean = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
             this.logUtil_NameSpaceRequestParams.putF((("\nComparing the value property in: " + nextPackagePropertiesHashMap.toString()) + "\nto node child leaves of node: ") + node.getNodeName(), this, "isElementValueTextNodeEqual")
         }
         var propertyValue : String = nextPackagePropertiesHashMap.get(DomData.VALUE).asInstanceOf[String]
@@ -164,7 +178,7 @@ class NameSpaceRequestParams private (super_1 : HttpServletRequest, constructor_
             var existingElementNodeTextNodeValue : String = DomNodeHelper.getTextNodeValue(valueNode)
             //found a property that does not match
             if (propertyValue.compareTo(existingElementNodeTextNodeValue) == 0) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
                     this.logUtil_NameSpaceRequestParams.putF("Value Node is the same", this, "isElementValueTextNodeEqual")
                 }
                 return true
@@ -176,7 +190,7 @@ class NameSpaceRequestParams private (super_1 : HttpServletRequest, constructor_
     }
 
     private def isElementValueTextNodeUnique(nextPackagePropertiesHashMap : HashMap[Object, Object], elementNodeVector : BasicArrayList) : Int = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
             this.logUtil_NameSpaceRequestParams.putF(("\nComparing Properties of: " + elementNodeVector.size()) + " Nodes", this, "isElementValueTextNodeUnique")
         }
         //see if a value node contains unique values
@@ -206,13 +220,13 @@ class NameSpaceRequestParams private (super_1 : HttpServletRequest, constructor_
             var index : Int = 1
             while (index < size) {
                 var nextPackageName : String = packageVector.get(index).asInstanceOf[String]
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
                     this.logUtil_NameSpaceRequestParams.putF(new StringMaker().append("\nTrying to Add Child to Node: ").append(node.getNodeName()).append("\nwith new PackageName: ").append(nextPackageName).toString(), this, "addChildren")
                 }
                 var nextPackagePropertiesHashMap : HashMap[Object, Object] = nameSpaceRequestParam.getPackageProperties(index).asInstanceOf[HashMap[Object, Object]]
                 var elementNodeVector : BasicArrayList = DomSearchHelper.getAllNodesNoThrow(nextPackageName, node.getChildNodes())
                 //Document already has atleast 1 node with the same package name
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
                     this.logUtil_NameSpaceRequestParams.putF(("\nDocument Contains " + elementNodeVector.size()) + " Node(s) With Same Name", this, "addChildren")
                 }
                 //Special for value property
@@ -223,28 +237,28 @@ class NameSpaceRequestParams private (super_1 : HttpServletRequest, constructor_
                     node.appendChild(nextNode)
                     //Crazy data carry through
                     node = nextNode
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
                         this.logUtil_NameSpaceRequestParams.putF("\nAppended Package: " + node.getNodeName(), this, "addChildren")
                         this.logUtil_NameSpaceRequestParams.putF("\nAppended Document Created: " + XmlDocumentHelper.toString(document), this, "addChildren")
                     }
                 } else if (nextPackageName.endsWith(CommonSeps.getInstance().BRACKET_CLOSE)) {
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
                         this.logUtil_NameSpaceRequestParams.putF("Package is MultiNode: just append", this, "addChildren")
                     }
                     var nextNode : Node = this.createPackageMultiNode(document, nameSpaceRequestParam, nextPackageName, nextPackagePropertiesHashMap)
                     node.appendChild(nextNode)
                     node = nextNode
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
                         this.logUtil_NameSpaceRequestParams.putF("\nAppended Multinode Element: " + XmlDocumentHelper.toString(document), this, "addChildren")
                     }
                 } else {
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
                         this.logUtil_NameSpaceRequestParams.putF("Value Node already exists: Now compare (properties to leaf nodes)", this, "addChildren")
                     }
                     var nodeNameDuplicateNode : Node = elementNodeVector.get(isElementValueTextNodeUniqueIndex).asInstanceOf[Node]
                     node = this.addNewProperties(document, nodeNameDuplicateNode, nextPackagePropertiesHashMap)
                     //Not Unique so move on to duplicate
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
                         this.logUtil_NameSpaceRequestParams.putF("\nDuplicate Node Found: Moving to next child ^", this, "addChildre")
                     }
                 }
@@ -255,7 +269,7 @@ class NameSpaceRequestParams private (super_1 : HttpServletRequest, constructor_
     }
 
     private def addNameSpace(key : String, value : String, document : Document) : Document = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
             this.logUtil_NameSpaceRequestParams.putF(new StringMaker().append("NameSpace key: ").append(key).append(" Value: ").append(value).toString(), this, "addNameSpace")
         }
         val nameSpaceRequestParam : NameSpaceRequestParam = new NameSpaceRequestParam(key, value)
@@ -285,7 +299,7 @@ class NameSpaceRequestParams private (super_1 : HttpServletRequest, constructor_
         val keys : Set[Object] = this.getMap().keySet().asInstanceOf[Set[Object]]
         val keyArray : Array[Object] = keys.toArray()
         val keySize : Int = keyArray.length
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
             this.logUtil_NameSpaceRequestParams.putF("NameSpace Request Size: " + keys.size(), this, "toHashMap")
         }
 
@@ -295,13 +309,13 @@ class NameSpaceRequestParams private (super_1 : HttpServletRequest, constructor_
                 var key : String = keyArray(i).asInstanceOf[String]
                 var anyType : Object = this.getMap().get(key)
                 var className : String = anyType.getClass().getName().asInstanceOf[String]
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
                     this.logUtil_NameSpaceRequestParams.putF("Request Param Class: " + className, this, "toHashMap")
                 }
                 if (this.getMap().get(key).isInstanceOf[String]) {
                     var value : String = this.getMap().get(key).asInstanceOf[String]
                     if (key.indexOf(NameSpaceRequestParamData.NAME) < 0) {
-                        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
                             this.logUtil_NameSpaceRequestParams.putF((("Not NameSpace key: " + key) + " Value: ") + value, this, "toHashMap()")
                         }
                         hashMap.put(new String(key), new String(value))
@@ -311,7 +325,7 @@ class NameSpaceRequestParams private (super_1 : HttpServletRequest, constructor_
                 } else if (this.getMap().get(key).isInstanceOf[Array[String]]) {
                     var values : Array[String] = this.getMap().get(key).asInstanceOf[Array[String]]
                     if (key.indexOf(NameSpaceRequestParamData.NAME) < 0) {
-                        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
                             this.logUtil_NameSpaceRequestParams.putF((("Not NameSpace key: " + key) + " Value: ") + values(0), this, "toHashMap()")
                         }
                         hashMap.put(new String(key), new String(values(0)))
@@ -322,13 +336,16 @@ class NameSpaceRequestParams private (super_1 : HttpServletRequest, constructor_
                 i += 1
             }
         }
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
             this.logUtil_NameSpaceRequestParams.putF((((("NameSpaceRequestParams: " + this.getMap().toString()) + "\ntoHashMap(): ") + hashMap.toString()) + "\nDocument Created: ") + XmlDocumentHelper.toString(document), this, "toHashMap()")
         }
         hashMap.put(NameSpaceRequestParamData.DOCUMENT, document)
         return hashMap
     }
 
+}
+
+object NameSpaceRequestParams {
 }
 
 

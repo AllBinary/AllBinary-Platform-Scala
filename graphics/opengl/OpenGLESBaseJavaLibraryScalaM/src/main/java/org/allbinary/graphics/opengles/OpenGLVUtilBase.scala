@@ -18,4 +18,7 @@ class OpenGLVUtilBase {
 
 }
 
+object OpenGLVUtilBase {
+}
+
 

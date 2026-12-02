@@ -7,7 +7,7 @@ import _root_.org.allbinary.graphics.color.BasicColor
 
 class CommandTextItem(param_command : Command, param_layout : Int, param_altText : String, param_backgroundBasicColor : BasicColor, param_foregroundBasicColor : BasicColor) extends ABTextItem(param_command.getLabel(), param_layout, param_altText, param_backgroundBasicColor, param_foregroundBasicColor) {
 
-    private var command : Command = null
+    private var command : Command = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -28,6 +28,9 @@ class CommandTextItem(param_command : Command, param_layout : Int, param_altText
         return this.command
     }
 
+}
+
+object CommandTextItem {
 }
 
 

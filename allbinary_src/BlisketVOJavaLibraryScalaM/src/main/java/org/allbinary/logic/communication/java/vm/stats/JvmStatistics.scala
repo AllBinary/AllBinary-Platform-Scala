@@ -5,7 +5,7 @@ package org.allbinary.logic.communication.java.vm.stats
 
 class JvmStatistics() {
 
-    private var runtime : Runtime = null
+    private var runtime : Runtime = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -136,6 +136,9 @@ class JvmStatistics() {
         this.runtime.gc()
     }
 
+}
+
+object JvmStatistics {
 }
 
 

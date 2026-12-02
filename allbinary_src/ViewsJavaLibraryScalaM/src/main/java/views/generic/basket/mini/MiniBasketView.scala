@@ -11,6 +11,8 @@ import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.views.business.context.modules.storefront.HttpStoreComponentView
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class MiniBasketView(param_transformInfoInterface : TransformInfoInterface) extends HttpStoreComponentView(param_transformInfoInterface) with DomNodeInterface {
 
@@ -42,7 +44,7 @@ class MiniBasketView(param_transformInfoInterface : TransformInfoInterface) exte
             return basketNode
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
                     this.logUtil_MiniBasketView.put(this.commonStrings.FAILURE, this, "toXmlNode", e)
                 }
                 throw e
@@ -61,7 +63,7 @@ class MiniBasketView(param_transformInfoInterface : TransformInfoInterface) exte
             return super.view()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil_MiniBasketView.put(this.commonStrings.EXCEPTION, this, "view()", e)
                 }
                 throw e
@@ -70,6 +72,9 @@ class MiniBasketView(param_transformInfoInterface : TransformInfoInterface) exte
         throw new IllegalStateException()
     }
 
+}
+
+object MiniBasketView {
 }
 
 

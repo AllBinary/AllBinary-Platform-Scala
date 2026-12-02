@@ -20,4 +20,7 @@ class CustomTransformInfo(param_outputTypeName : String, param_inputOutputTypeNa
 
 }
 
+object CustomTransformInfo {
+}
+
 

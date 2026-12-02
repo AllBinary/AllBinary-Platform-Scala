@@ -18,4 +18,7 @@ class WebStoreAdminUserFactory() extends UserFactoryInterface {
 
 }
 
+object WebStoreAdminUserFactory {
+}
+
 

@@ -8,7 +8,7 @@ import _root_.org.allbinary.layer.AllBinaryLayerManager
 
 class SingleAnalogControllerVisitor(param_playerInputId : Int) extends AnalogControllerVisitor {
 
-    private var playerInputId : Int = 0
+    private var playerInputId : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -21,6 +21,9 @@ class SingleAnalogControllerVisitor(param_playerInputId : Int) extends AnalogCon
         analogLocationInputProcessor.process(allbinaryLayerManager, analogLocationInput)
     }
 
+}
+
+object SingleAnalogControllerVisitor {
 }
 
 

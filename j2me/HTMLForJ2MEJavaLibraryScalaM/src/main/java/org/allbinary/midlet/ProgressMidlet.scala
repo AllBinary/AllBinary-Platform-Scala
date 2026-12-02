@@ -9,8 +9,9 @@ import _root_.org.allbinary.thread.PrimaryThreadPool
 import _root_.org.allbinary.thread.ThreadPool
 
 class ProgressMidlet(param_clientInformationFactory : ClientInformationFactory) extends AllBinaryMidlet {
+    import _root_.org.allbinary.midlet.ProgressMidlet.*
 
-    var abeClientInformation : AbeClientInformationInterface = null
+    var abeClientInformation : AbeClientInformationInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -42,6 +43,10 @@ class ProgressMidlet(param_clientInformationFactory : ClientInformationFactory) 
         }
     }
 
+}
+
+object ProgressMidlet {
+    export AllBinaryMidlet.{*}
 }
 
 

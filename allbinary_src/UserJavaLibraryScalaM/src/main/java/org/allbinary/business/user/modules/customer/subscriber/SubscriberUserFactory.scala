@@ -18,4 +18,7 @@ class SubscriberUserFactory() extends UserFactoryInterface {
 
 }
 
+object SubscriberUserFactory {
+}
+
 

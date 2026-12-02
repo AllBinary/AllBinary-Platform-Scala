@@ -46,4 +46,7 @@ class JvmStatisticsMapping() extends JvmStatistics() with TableMappingInterface 
 
 }
 
+object JvmStatisticsMapping {
+}
+
 

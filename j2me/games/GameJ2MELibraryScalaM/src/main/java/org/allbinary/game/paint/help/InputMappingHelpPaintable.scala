@@ -39,7 +39,7 @@ class InputMappingHelpPaintable(param_gameInputMappingArray : Array[GameInputMap
 
     private val EMPTY_STRING : String = StringUtil.getInstance().EMPTY_STRING
 
-    private var gameInputMappingArray : Array[GameInputMapping] = null
+    private var gameInputMappingArray : Array[GameInputMapping] = scala.compiletime.uninitialized
 
     private var keyMappingArray : Array[BasicArrayList] = new Array[BasicArrayList](0)
 
@@ -47,7 +47,7 @@ class InputMappingHelpPaintable(param_gameInputMappingArray : Array[GameInputMap
 
     private var inputBasicColorArray : Array[Array[BasicColor]] = Array.ofDim[BasicColor](0, 0)
 
-    private var selectedBasicColor : BasicColor = null
+    private var selectedBasicColor : BasicColor = scala.compiletime.uninitialized
 
     private var updateMyFontProperties : UpdateMyFontProperties = new UpdateMyFontProperties()
 

@@ -9,9 +9,9 @@ class HtmlLengthInput(param_before : String, param_type : String, param_name : S
 
     private val SIZE : String = "SIZE"
 
-    private var length : String = null
+    private var length : String = scala.compiletime.uninitialized
 
-    private var size : String = null
+    private var size : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -32,6 +32,9 @@ class HtmlLengthInput(param_before : String, param_type : String, param_name : S
         addAttribute(this.MAXLENGTH, this.size)
     }
 
+}
+
+object HtmlLengthInput {
 }
 
 

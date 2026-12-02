@@ -19,4 +19,7 @@ class Paintable extends PaintableInterface {
 
 }
 
+object Paintable {
+}
+
 

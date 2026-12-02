@@ -10,6 +10,7 @@ import _root_.org.allbinary.logic.util.event.AllBinaryEventObject
 import _root_.org.allbinary.string.CommonStrings
 
 class CompleteMotionGestureInputEvent(param_name : String, param_motionGestureInput : MotionGestureInput) extends AllBinaryEventObject(param_motionGestureInput) with CompleteMotionGestureInputInterface {
+    import _root_.org.allbinary.game.input.CompleteMotionGestureInputEvent.*
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
@@ -48,6 +49,10 @@ class CompleteMotionGestureInputEvent(param_name : String, param_motionGestureIn
         return this.motionGestureInput
     }
 
+}
+
+object CompleteMotionGestureInputEvent {
+    export AllBinaryEventObject.{*}
 }
 
 

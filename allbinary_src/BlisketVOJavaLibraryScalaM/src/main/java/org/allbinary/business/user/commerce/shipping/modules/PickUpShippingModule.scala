@@ -28,4 +28,7 @@ class PickUpShippingModule() extends ShippingInterface {
 
 }
 
+object PickUpShippingModule {
+}
+
 

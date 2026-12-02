@@ -10,10 +10,11 @@ import _root_.org.allbinary.game.ai.BasicAI
 import _root_.org.allbinary.util.ABHashtable
 
 class KeyPressesAI(param_hashtable : ABHashtable[Object, Object], param_ownerLayerInterface : AllBinaryLayer, param_gameInput : GameInput) extends BasicAI(param_ownerLayerInterface, param_gameInput) {
+    import _root_.org.allbinary.game.ag.ai.KeyPressesAI.*
 
     private var on : Boolean = true
 
-    var keys : Array[Integer] = null
+    var keys : Array[Integer] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -71,6 +72,10 @@ class KeyPressesAI(param_hashtable : ABHashtable[Object, Object], param_ownerLay
         return this.on
     }
 
+}
+
+object KeyPressesAI {
+    export BasicAI.{*}
 }
 
 

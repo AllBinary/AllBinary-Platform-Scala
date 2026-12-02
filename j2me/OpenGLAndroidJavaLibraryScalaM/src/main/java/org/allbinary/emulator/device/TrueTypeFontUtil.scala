@@ -39,7 +39,7 @@ class TrueTypeFontUtil private() extends TrueTypeFontUtilBase(1) {
         try {
             val commonStrings : CommonStrings = CommonStrings.getInstance()
             val file : File = ResourceUtil.getInstance().getContext().getFilesDir()
-            val path : String = file.getAbsolutePath() + CanvasStrings.getInstance().FONT_ATLAS
+            val path : String = String.valueOf(file.getAbsolutePath()) + CanvasStrings.getInstance().FONT_ATLAS
             this.logUtil.putF(path, this, commonStrings.CONSTRUCTOR)
             val fos : FileOutputStream = new FileOutputStream(path)
             val bitmap : Bitmap = (this.fontImage.openGLBitmap.getImage().asInstanceOf[AndroidImageInterface]).getBitmap()

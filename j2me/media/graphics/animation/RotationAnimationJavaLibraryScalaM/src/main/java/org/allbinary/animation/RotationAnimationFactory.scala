@@ -10,9 +10,9 @@ import _root_.org.allbinary.media.ScaleProperties
 class RotationAnimationFactory(param_totalAngle : Short, param_angleIncrement : Short) extends AnimationInterfaceFactoryInterface with ProceduralAnimationInterfaceFactoryInterface {
     import _root_.org.allbinary.animation.RotationAnimationFactory.{*}
 
-    private var totalAngle : Short = 0
+    private var totalAngle : Short = scala.compiletime.uninitialized
 
-    private var angleIncrement : Short = 0
+    private var angleIncrement : Short = scala.compiletime.uninitialized
 
     //Constructor
     {

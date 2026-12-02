@@ -8,7 +8,7 @@ import _root_.org.allbinary.logic.util.event.AllBinaryEventObjectFactoryInterfac
 
 class DestroyEventFactory(param_combatGameCanvas : AllBinaryGameCanvas) extends AllBinaryEventObjectFactoryInterface {
 
-    private var combatGameCanvas : AllBinaryGameCanvas = null
+    private var combatGameCanvas : AllBinaryGameCanvas = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -20,6 +20,9 @@ class DestroyEventFactory(param_combatGameCanvas : AllBinaryGameCanvas) extends 
         return new DestroyedEvent(this.combatGameCanvas)
     }
 
+}
+
+object DestroyEventFactory {
 }
 
 

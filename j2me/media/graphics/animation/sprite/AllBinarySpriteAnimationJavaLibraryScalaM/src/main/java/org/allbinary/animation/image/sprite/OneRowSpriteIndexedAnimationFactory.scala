@@ -50,6 +50,7 @@ class OneRowSpriteIndexedAnimationFactory(param_image : Image, param_sequenceArr
 }
 
 object OneRowSpriteIndexedAnimationFactory {
+    export BaseImageAnimationFactory.{*}
     def createFactoryDX(image : Image, dx : Int, animationBehaviorFactory : AnimationBehaviorFactory) : OneRowSpriteIndexedAnimationFactory = {
         val oneRowSpriteIndexedAnimationFactory : OneRowSpriteIndexedAnimationFactory = new OneRowSpriteIndexedAnimationFactory(image, PrimitiveIntUtil.getArrayInstance(), image.getHeight(), image.getHeight(), 0, 0, animationBehaviorFactory)
         oneRowSpriteIndexedAnimationFactory.initW(dx)

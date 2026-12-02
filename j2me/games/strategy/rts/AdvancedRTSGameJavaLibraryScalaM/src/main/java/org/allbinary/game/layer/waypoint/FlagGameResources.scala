@@ -51,6 +51,7 @@ class FlagGameResources() extends BasicGameResources {
 }
 
 object FlagGameResources {
+    export BasicGameResources.{*}
     private val ICON : String = "_icon"
 
     private val BUILD : String = "_build"

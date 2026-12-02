@@ -30,4 +30,7 @@ class RTSTouchButtonsBuilder extends BaseTouchInput {
 
 }
 
+object RTSTouchButtonsBuilder {
+}
+
 

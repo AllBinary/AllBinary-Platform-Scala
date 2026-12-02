@@ -5,8 +5,9 @@ package org.allbinary.canvas
 import _root_.org.allbinary.graphics.displayable.MyCanvas
 
 class RunnableCanvasRefreshHelper(param_runnableCanvas : MyCanvas) extends Processor {
+    import _root_.org.allbinary.canvas.RunnableCanvasRefreshHelper.*
 
-    private var runnableCanvas : MyCanvas = null
+    private var runnableCanvas : MyCanvas = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -19,6 +20,10 @@ class RunnableCanvasRefreshHelper(param_runnableCanvas : MyCanvas) extends Proce
         this.runnableCanvas.repaint()
     }
 
+}
+
+object RunnableCanvasRefreshHelper {
+    export Processor.{*}
 }
 
 

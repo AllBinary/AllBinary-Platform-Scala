@@ -18,7 +18,7 @@ class CommandTextItemArrayFactory(param_visitorInterface : Visitor) {
     //protected final CommonStrings commonStrings = CommonStrings.getInstance();
     private val list : BasicArrayList = new BasicArrayListD()
 
-    private var visitorInterface : Visitor = null
+    private var visitorInterface : Visitor = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -68,6 +68,9 @@ class CommandTextItemArrayFactory(param_visitorInterface : Visitor) {
         return textItemArray
     }
 
+}
+
+object CommandTextItemArrayFactory {
 }
 
 

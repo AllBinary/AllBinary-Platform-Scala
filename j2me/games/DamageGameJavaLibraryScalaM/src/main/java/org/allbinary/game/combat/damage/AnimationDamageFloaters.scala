@@ -13,19 +13,20 @@ import _root_.org.allbinary.view.ViewPosition
 import _root_.org.allbinary.view.ViewPositionBase
 
 class AnimationDamageFloaters(param_layerInterface : AllBinaryLayer, param_animationInterfaceArray : Array[IndexedAnimation], param_dx : Int, param_dy : Int) extends DamageFloaters {
+    import _root_.org.allbinary.game.combat.damage.AnimationDamageFloaters.*
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var layerInterface : AllBinaryLayer = null
+    private var layerInterface : AllBinaryLayer = scala.compiletime.uninitialized
 
-    private var animationInterfaceArray : Array[IndexedAnimation] = null
+    private var animationInterfaceArray : Array[IndexedAnimation] = scala.compiletime.uninitialized
 
     //private int[] lastDamage;
-    private var circularIndexUtil : CircularIndexUtil = null
+    private var circularIndexUtil : CircularIndexUtil = scala.compiletime.uninitialized
 
-    private var dx : Int = 0
+    private var dx : Int = scala.compiletime.uninitialized
 
-    private var dy : Int = 0
+    private var dy : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -85,6 +86,10 @@ class AnimationDamageFloaters(param_layerInterface : AllBinaryLayer, param_anima
         }
     }
 
+}
+
+object AnimationDamageFloaters {
+    export DamageFloaters.{*}
 }
 
 

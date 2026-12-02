@@ -53,4 +53,7 @@ class SpecialGameInput extends SpecialGameInputInterface {
 
 }
 
+object SpecialGameInput {
+}
+
 

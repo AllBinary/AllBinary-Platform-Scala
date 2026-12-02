@@ -8,22 +8,26 @@ import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.NamedNodeMap
 import _root_.org.w3c.dom.Node
 
-class TransformInfoDomNodeView private (super_1 : TransformInfoInterface, super_2 : String, constructor_ : Unit) extends TransformInfoDomNode(super_1, super_2) with DomNodeInterface {
+class TransformInfoDomNodeView protected (jsel_ : Unit, jsel : String, jargs : Array[Any]) extends TransformInfoDomNode((), if (jsel == "TransformInfoInterface|String|") "TransformInfoInterface|String|" else if (jsel == "TransformInfoInterface|") "TransformInfoInterface|" else if (jsel == "String|String|") "String|String|" else if (jsel == "String|") "String|String|" else "", if (jsel == "TransformInfoInterface|String|") { val transformInfoInterface : TransformInfoInterface = jargs(0).asInstanceOf[TransformInfoInterface]; val mapping : String = jargs(1).asInstanceOf[String]; Array[Any](transformInfoInterface, mapping) } else if (jsel == "TransformInfoInterface|") { val transformInfoInterface : TransformInfoInterface = jargs(0).asInstanceOf[TransformInfoInterface]; Array[Any](transformInfoInterface) } else if (jsel == "String|String|") { val name : String = jargs(0).asInstanceOf[String]; val mappedName : String = jargs(1).asInstanceOf[String]; Array[Any](name, mappedName) } else if (jsel == "String|") { val name : String = jargs(0).asInstanceOf[String]; Array[Any](name, null) } else null) with DomNodeInterface {
 
-    def this(transformInfoInterface : TransformInfoInterface, mapping : String) = {
-        this(transformInfoInterface, mapping, ())
+    //Constructor
+    {
     }
 
-    def this(name : String, mappedName : String) = {
-        this(name, mappedName, ())
+    def this(transformInfoInterface : TransformInfoInterface, mapping : String) = {
+        this((), "TransformInfoInterface|String|", Array[Any](transformInfoInterface, mapping))
     }
 
     def this(transformInfoInterface : TransformInfoInterface) = {
-        this(transformInfoInterface, null, ())
+        this((), "TransformInfoInterface|", Array[Any](transformInfoInterface))
+    }
+
+    def this(name : String, mappedName : String) = {
+        this((), "String|String|", Array[Any](name, mappedName))
     }
 
     def this(name : String) = {
-        this(name, null, ())
+        this((), "String|", Array[Any](name))
     }
 
     def toXmlNode(document : Document) : Node = {
@@ -42,6 +46,9 @@ class TransformInfoDomNodeView private (super_1 : TransformInfoInterface, super_
         return subViewNode
     }
 
+}
+
+object TransformInfoDomNodeView {
 }
 
 

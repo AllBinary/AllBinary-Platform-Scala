@@ -28,7 +28,7 @@ class ProfileActionScriptItem private (super_1 : String, constructor_ : Unit) ex
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var jPopupMenu : JPopupMenu = null
+    private var jPopupMenu : JPopupMenu = scala.compiletime.uninitialized
 
     def this(label : String, node : Node) = {
         this(label, ())

@@ -18,4 +18,7 @@ class SpecialStrafeRightGameInputInterfaceProcessor(param_collidableDestroyableD
 
 }
 
+object SpecialStrafeRightGameInputInterfaceProcessor {
+}
+
 

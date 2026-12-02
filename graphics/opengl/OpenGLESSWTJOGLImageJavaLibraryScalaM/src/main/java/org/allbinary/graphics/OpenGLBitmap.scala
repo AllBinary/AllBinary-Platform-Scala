@@ -9,8 +9,9 @@ import _root_.org.microemu.device.swt.SwtMutableImage
 
 /**  *  * @author User  */
 class OpenGLBitmap(param_bitmap : Object) extends PlatformBitmapBase {
+    import _root_.org.allbinary.graphics.OpenGLBitmap.*
 
-    var image : Image = null
+    var image : Image = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -59,6 +60,10 @@ class OpenGLBitmap(param_bitmap : Object) extends PlatformBitmapBase {
         DisposalUtil.getInstance().disposeImage(this.image)
     }
 
+}
+
+object OpenGLBitmap {
+    export PlatformBitmapBase.{*}
 }
 
 

@@ -16,4 +16,7 @@ class UpDownVectorAIFactory extends ArtificialIntelligenceInterfaceFactoryInterf
 
 }
 
+object UpDownVectorAIFactory {
+}
+
 

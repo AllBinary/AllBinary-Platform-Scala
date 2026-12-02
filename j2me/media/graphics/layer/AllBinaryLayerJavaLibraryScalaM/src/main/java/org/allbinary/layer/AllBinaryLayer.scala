@@ -24,11 +24,11 @@ class AllBinaryLayer(param_name : String, param_rectangle : Rectangle, param_vie
 
     val viewPositionEvent : ViewPositionEvent = new ViewPositionEvent(this)
 
-    private var halfWidth : Int = 0
+    private var halfWidth : Int = scala.compiletime.uninitialized
 
-    private var halfHeight : Int = 0
+    private var halfHeight : Int = scala.compiletime.uninitialized
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
     private var viewPosition : ViewPositionBase = ViewPositionBase.NULL_VIEW_POSITION
 
@@ -216,6 +216,7 @@ class AllBinaryLayer(param_name : String, param_rectangle : Rectangle, param_vie
 }
 
 object AllBinaryLayer {
+    export Layer.{*}
     val NULL_ALLBINARY_LAYER : AllBinaryLayer = new AllBinaryLayer(StringUtil.getInstance().EMPTY_STRING, RectangleFactory.SINGLETON, ViewPositionBase.NULL_VIEW_POSITION)
 
     private val TYPE : String = "Type: "

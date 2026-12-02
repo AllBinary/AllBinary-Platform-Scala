@@ -10,4 +10,7 @@ class TouchButtonVisitor {
 
 }
 
+object TouchButtonVisitor {
+}
+
 

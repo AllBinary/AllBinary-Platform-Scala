@@ -14,6 +14,7 @@ import _root_.playn.core.CoreImage
 
 /**  *  * @author User  */
 class ImageWaitCompleteUtil() extends ImageCompleteUtil {
+    import _root_.org.allbinary.media.image.ImageWaitCompleteUtil.*
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
@@ -67,6 +68,10 @@ class ImageWaitCompleteUtil() extends ImageCompleteUtil {
         }
     }
 
+}
+
+object ImageWaitCompleteUtil {
+    export ImageCompleteUtil.{*}
 }
 
 

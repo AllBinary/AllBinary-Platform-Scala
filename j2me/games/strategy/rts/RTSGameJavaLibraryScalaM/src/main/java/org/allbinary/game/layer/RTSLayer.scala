@@ -68,44 +68,44 @@ class RTSLayer(param_remoteInfo : RemoteInfo, param_groupInterface : Array[Group
 
     var waypointRunnableLogHelperP : WaypointRunnableLogHelper = WaypointRunnableLogHelper.getInstance()
 
-    private var rtsFormInput : RTSFormInput = null
+    private var rtsFormInput : RTSFormInput = scala.compiletime.uninitialized
 
-    private var verticleBuildAnimationInterface : IndexedAnimation = null
+    private var verticleBuildAnimationInterface : IndexedAnimation = scala.compiletime.uninitialized
 
-    var rangeAnimation : Animation = null
+    var rangeAnimation : Animation = scala.compiletime.uninitialized
 
-    var initRangeAnimation : Animation = null
+    var initRangeAnimation : Animation = scala.compiletime.uninitialized
 
-    var sensorRangeAnimation : Animation = null
+    var sensorRangeAnimation : Animation = scala.compiletime.uninitialized
 
-    var initSensorRangeAnimation : Animation = null
+    var initSensorRangeAnimation : Animation = scala.compiletime.uninitialized
 
-    var baseAnimationInterface : Animation = null
+    var baseAnimationInterface : Animation = scala.compiletime.uninitialized
 
     private val buildFrameTimeHelper : TimeDelayHelper = new TimeDelayHelper(50)
 
-    private var buildAnimationInterface : Animation = null
+    private var buildAnimationInterface : Animation = scala.compiletime.uninitialized
 
-    private var animationInterface : Animation = null
+    private var animationInterface : Animation = scala.compiletime.uninitialized
 
-    var initAnimationInterface : IndexedAnimation = null
+    var initAnimationInterface : IndexedAnimation = scala.compiletime.uninitialized
 
-    var indexedButShouldBeRotationAnimationInterface : IndexedAnimation = null
+    var indexedButShouldBeRotationAnimationInterface : IndexedAnimation = scala.compiletime.uninitialized
 
-    var emptyAnimationInterface : IndexedAnimation = null
+    var emptyAnimationInterface : IndexedAnimation = scala.compiletime.uninitialized
 
-    var destroyAnimationInterface : IndexedAnimation = null
+    var destroyAnimationInterface : IndexedAnimation = scala.compiletime.uninitialized
 
     val fireTimeHelper : TimeDelayHelper = new TimeDelayHelper(700)
 
     /*     private static final TimeDelayHelper towersFireTimeHelper = new TimeDelayHelper(50);     if (RTSLayer.towersFireTimeHelper.isTime())     {     }      */
-    private var rootName : String = null
+    private var rootName : String = scala.compiletime.uninitialized
 
     val hashtable : ABHashtable[Object, Object] = StdUtil.getInstance().createHashtable()
 
     private val BUILD_VALUE : Int = 63
 
-    var geographicMapCellPositionAreaBase : GeographicMapCellPositionAreaBase = null
+    var geographicMapCellPositionAreaBase : GeographicMapCellPositionAreaBase = scala.compiletime.uninitialized
 
     private var healthInterface : Health = Health.NULL_HEALTH
 
@@ -119,7 +119,7 @@ class RTSLayer(param_remoteInfo : RemoteInfo, param_groupInterface : Array[Group
     //private int hackBuild = 0;
     var slightAngle : Int = 0
 
-    var percentCompleteP : Int = 0
+    var percentCompleteP : Int = scala.compiletime.uninitialized
 
     private var destroyed : Boolean = false
 

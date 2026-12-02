@@ -6,11 +6,16 @@ import _root_.org.allbinary.logic.java.bool.BooleanFactory
 import _root_.org.allbinary.logic.util.visitor.Visitor
 
 class AllCommandsVisitor() extends Visitor {
+    import _root_.org.allbinary.graphics.form.item.validation.AllCommandsVisitor.*
 
     override def visit(anyType : Object) : Object = {
         return BooleanFactory.getInstance().TRUE
     }
 
+}
+
+object AllCommandsVisitor {
+    export Visitor.{*}
 }
 
 

@@ -13,11 +13,14 @@ class UrlGlobalsView() extends DomNodeInterface {
 
     def toXmlNode(document : Document) : Node = {
         var hashMap : HashMap[Object, Object] = StdUtil.getInstance().createHashMap().asInstanceOf[HashMap[Object, Object]]
-        hashMap.put(UrlGlobalsData.WEBAPPPATH, _root_.org.allbinary.globals.URLGLOBALS.getWebappPath())
+        hashMap.put(UrlGlobalsData.WEBAPPPATH, URLGLOBALS.getWebappPath())
         var node : Node = ModDomHelper.createNameValueNodes(document, UrlGlobalsData.NAME, hashMap)
         return node
     }
 
+}
+
+object UrlGlobalsView {
 }
 
 

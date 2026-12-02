@@ -11,4 +11,7 @@ class ABHashSet[E] extends HashSet[E] {
 
 }
 
+object ABHashSet {
+}
+
 

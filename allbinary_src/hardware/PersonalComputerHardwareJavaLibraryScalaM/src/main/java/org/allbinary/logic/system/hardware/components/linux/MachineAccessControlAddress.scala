@@ -18,4 +18,7 @@ class MachineAccessControlAddress() extends HardwareComponentInterface with Mach
 
 }
 
+object MachineAccessControlAddress {
+}
+
 

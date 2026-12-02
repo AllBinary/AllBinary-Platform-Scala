@@ -19,4 +19,7 @@ class CollisionThreedProcessor extends CollisionProcessor {
 
 }
 
+object CollisionThreedProcessor {
+}
+
 

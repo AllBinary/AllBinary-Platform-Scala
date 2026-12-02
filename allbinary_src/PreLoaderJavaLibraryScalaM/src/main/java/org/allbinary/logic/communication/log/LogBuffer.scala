@@ -10,7 +10,7 @@ class LogBuffer() {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    var logEntryVector : BasicArrayList = null
+    var logEntryVector : BasicArrayList = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -35,6 +35,9 @@ class LogBuffer() {
         }
     }
 
+}
+
+object LogBuffer {
 }
 
 

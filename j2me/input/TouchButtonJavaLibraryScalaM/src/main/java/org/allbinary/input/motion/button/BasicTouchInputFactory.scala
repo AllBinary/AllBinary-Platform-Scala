@@ -16,31 +16,31 @@ class BasicTouchInputFactory private() {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    var SPECIAL_BUTTON_SEVEN_TESTING_ONLY : TouchButtonInput = null
+    var SPECIAL_BUTTON_SEVEN_TESTING_ONLY : TouchButtonInput = scala.compiletime.uninitialized
 
-    var SPECIAL_BUTTON_EIGHT_TESTING_ONLY : TouchButtonInput = null
+    var SPECIAL_BUTTON_EIGHT_TESTING_ONLY : TouchButtonInput = scala.compiletime.uninitialized
 
-    var SPECIAL_BUTTON_SIX : TouchButtonInput = null
+    var SPECIAL_BUTTON_SIX : TouchButtonInput = scala.compiletime.uninitialized
 
-    var SPECIAL_BUTTON_FIVE : TouchButtonInput = null
+    var SPECIAL_BUTTON_FIVE : TouchButtonInput = scala.compiletime.uninitialized
 
-    var SPECIAL_BUTTON_FOUR : TouchButtonInput = null
+    var SPECIAL_BUTTON_FOUR : TouchButtonInput = scala.compiletime.uninitialized
 
-    var SPECIAL_BUTTON_THREE : TouchButtonInput = null
+    var SPECIAL_BUTTON_THREE : TouchButtonInput = scala.compiletime.uninitialized
 
-    var SPECIAL_BUTTON_TWO : TouchButtonInput = null
+    var SPECIAL_BUTTON_TWO : TouchButtonInput = scala.compiletime.uninitialized
 
-    var SPECIAL_BUTTON_ONE : TouchButtonInput = null
+    var SPECIAL_BUTTON_ONE : TouchButtonInput = scala.compiletime.uninitialized
 
-    var UP : TouchButtonInput = null
+    var UP : TouchButtonInput = scala.compiletime.uninitialized
 
-    var LEFT : TouchButtonInput = null
+    var LEFT : TouchButtonInput = scala.compiletime.uninitialized
 
-    var RIGHT : TouchButtonInput = null
+    var RIGHT : TouchButtonInput = scala.compiletime.uninitialized
 
-    var DOWN : TouchButtonInput = null
+    var DOWN : TouchButtonInput = scala.compiletime.uninitialized
 
-    var NONE : TouchButtonInput = null
+    var NONE : TouchButtonInput = scala.compiletime.uninitialized
 
     private var initialized : Boolean = false
 

@@ -8,7 +8,7 @@ import _root_.org.allbinary.util.BasicArrayList
 
 class DirectoryOrIncludeFileExtensionBooleanFileVisitor private (super_1 : BasicArrayList, constructor_ : Unit) extends IncludeFileExtensionsBooleanFileVisitor(super_1) {
 
-    private var includesString : String = null
+    private var includesString : String = scala.compiletime.uninitialized
 
     def this(filterStringBasicArrayList : BasicArrayList, includesString : String) = {
         this(filterStringBasicArrayList, ())
@@ -32,6 +32,9 @@ class DirectoryOrIncludeFileExtensionBooleanFileVisitor private (super_1 : Basic
         throw new IllegalStateException()
     }
 
+}
+
+object DirectoryOrIncludeFileExtensionBooleanFileVisitor {
 }
 
 

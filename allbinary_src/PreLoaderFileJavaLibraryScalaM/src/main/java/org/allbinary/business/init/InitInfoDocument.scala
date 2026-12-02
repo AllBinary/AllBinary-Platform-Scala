@@ -6,8 +6,11 @@ import _root_.org.w3c.dom.Document
 
 class InitInfoDocument() {
 
-    private var initInfoDocument : Document = null
+    private var initInfoDocument : Document = scala.compiletime.uninitialized
 
+}
+
+object InitInfoDocument {
 }
 
 

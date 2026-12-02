@@ -25,4 +25,7 @@ class AbCrypt(param_algorithm : String, param_key : String) {
 
 }
 
+object AbCrypt {
+}
+
 

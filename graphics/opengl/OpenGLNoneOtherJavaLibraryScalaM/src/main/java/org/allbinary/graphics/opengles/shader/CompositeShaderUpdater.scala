@@ -32,6 +32,7 @@ class CompositeShaderUpdater(param_uniformBlockArray : Array[String], param_unif
 }
 
 object CompositeShaderUpdater {
+    export ShaderUpdater.{getInstance as _, *}
     private val instanceC : CompositeShaderUpdater = new CompositeShaderUpdater(StringUtil.getInstance().getArrayInstance(), StringUtil.getInstance().getArrayInstance(), StringUtil.getInstance().getArrayInstance(), NullUtil.getInstance().NULL_INT_ARRAY)
 
     /**      * @return the instance      */

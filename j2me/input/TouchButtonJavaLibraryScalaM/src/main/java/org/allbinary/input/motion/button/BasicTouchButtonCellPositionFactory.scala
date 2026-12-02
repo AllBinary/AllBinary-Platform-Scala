@@ -13,48 +13,48 @@ class BasicTouchButtonCellPositionFactory() {
 
     private val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    var TOP_RIGHT : CellPosition = null
+    var TOP_RIGHT : CellPosition = scala.compiletime.uninitialized
 
-    var TOP_LEFT : CellPosition = null
+    var TOP_LEFT : CellPosition = scala.compiletime.uninitialized
 
-    var SECOND_FROM_TOP_LEFT : CellPosition = null
+    var SECOND_FROM_TOP_LEFT : CellPosition = scala.compiletime.uninitialized
 
-    var SECOND_FROM_TOP_RIGHT : CellPosition = null
+    var SECOND_FROM_TOP_RIGHT : CellPosition = scala.compiletime.uninitialized
 
-    var TOP_SECOND_FROM_LEFT : CellPosition = null
+    var TOP_SECOND_FROM_LEFT : CellPosition = scala.compiletime.uninitialized
 
-    var TOP_SECOND_FROM_RIGHT : CellPosition = null
+    var TOP_SECOND_FROM_RIGHT : CellPosition = scala.compiletime.uninitialized
 
     //public CellPosition SECOND_FROM_BOTTOM_RIGHT;
-    var BOTTOM_RIGHT : CellPosition = null
+    var BOTTOM_RIGHT : CellPosition = scala.compiletime.uninitialized
 
-    var BOTTOM_SECOND_FROM_RIGHT : CellPosition = null
+    var BOTTOM_SECOND_FROM_RIGHT : CellPosition = scala.compiletime.uninitialized
 
-    var SECOND_FROM_BOTTOM_RIGHT : CellPosition = null
+    var SECOND_FROM_BOTTOM_RIGHT : CellPosition = scala.compiletime.uninitialized
 
-    var THIRD_FROM_BOTTOM_RIGHT : CellPosition = null
+    var THIRD_FROM_BOTTOM_RIGHT : CellPosition = scala.compiletime.uninitialized
 
-    var FOURTH_FROM_BOTTOM_RIGHT : CellPosition = null
+    var FOURTH_FROM_BOTTOM_RIGHT : CellPosition = scala.compiletime.uninitialized
 
-    var SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT : CellPosition = null
+    var SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT : CellPosition = scala.compiletime.uninitialized
 
-    var SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT : CellPosition = null
+    var SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT : CellPosition = scala.compiletime.uninitialized
 
-    var SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT : CellPosition = null
+    var SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT : CellPosition = scala.compiletime.uninitialized
 
-    var BOTTOM_THIRD_FROM_RIGHT : CellPosition = null
+    var BOTTOM_THIRD_FROM_RIGHT : CellPosition = scala.compiletime.uninitialized
 
-    var BOTTOM_FOURTH_FROM_RIGHT : CellPosition = null
+    var BOTTOM_FOURTH_FROM_RIGHT : CellPosition = scala.compiletime.uninitialized
 
-    var BOTTOM_SECOND_FROM_LEFT : CellPosition = null
+    var BOTTOM_SECOND_FROM_LEFT : CellPosition = scala.compiletime.uninitialized
 
-    var SECOND_FROM_BOTTOM_LEFT : CellPosition = null
+    var SECOND_FROM_BOTTOM_LEFT : CellPosition = scala.compiletime.uninitialized
 
-    var THIRD_FROM_BOTTOM_LEFT : CellPosition = null
+    var THIRD_FROM_BOTTOM_LEFT : CellPosition = scala.compiletime.uninitialized
 
-    var BOTTOM_LEFT : CellPosition = null
+    var BOTTOM_LEFT : CellPosition = scala.compiletime.uninitialized
 
-    var SECOND_FROM_BOTTOM_SECOND_FROM_LEFT : CellPosition = null
+    var SECOND_FROM_BOTTOM_SECOND_FROM_LEFT : CellPosition = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -105,6 +105,9 @@ class BasicTouchButtonCellPositionFactory() {
         }
     }
 
+}
+
+object BasicTouchButtonCellPositionFactory {
 }
 
 

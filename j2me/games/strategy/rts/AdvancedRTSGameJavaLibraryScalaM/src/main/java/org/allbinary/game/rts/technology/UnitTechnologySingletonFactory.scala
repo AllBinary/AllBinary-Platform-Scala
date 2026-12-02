@@ -7,15 +7,15 @@ package org.allbinary.game.rts.technology
 class UnitTechnologySingletonFactory private() {
     import _root_.org.allbinary.game.rts.technology.UnitTechnologySingletonFactory.{*}
 
-    private var damage : Int = 0
+    private var damage : Int = scala.compiletime.uninitialized
 
-    private var health : Int = 0
+    private var health : Int = scala.compiletime.uninitialized
 
-    private var reload : Int = 0
+    private var reload : Int = scala.compiletime.uninitialized
 
-    private var repair : Int = 0
+    private var repair : Int = scala.compiletime.uninitialized
 
-    private var speed : Int = 0
+    private var speed : Int = scala.compiletime.uninitialized
 
     def init() : Unit = {
         this.setDamage(0)

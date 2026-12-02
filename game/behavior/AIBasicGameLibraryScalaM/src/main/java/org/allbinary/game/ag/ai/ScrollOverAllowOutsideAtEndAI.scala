@@ -9,6 +9,7 @@ import _root_.org.allbinary.layer.AllBinaryLayer
 import _root_.org.allbinary.layer.AllBinaryLayerManager
 
 class ScrollOverAllowOutsideAtEndAI(param_ownerLayerInterface : AllBinaryLayer, param_gameInput : GameInput) extends BasicAI(param_ownerLayerInterface, param_gameInput) {
+    import _root_.org.allbinary.game.ag.ai.ScrollOverAllowOutsideAtEndAI.*
 
     //Constructor
     {
@@ -39,6 +40,10 @@ class ScrollOverAllowOutsideAtEndAI(param_ownerLayerInterface : AllBinaryLayer, 
         }
     }
 
+}
+
+object ScrollOverAllowOutsideAtEndAI {
+    export BasicAI.{*}
 }
 
 

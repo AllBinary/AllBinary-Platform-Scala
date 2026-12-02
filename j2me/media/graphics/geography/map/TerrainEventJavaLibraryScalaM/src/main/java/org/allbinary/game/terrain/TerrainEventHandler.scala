@@ -58,6 +58,7 @@ class TerrainEventHandler private() extends BasicEventHandler {
 }
 
 object TerrainEventHandler {
+    export BasicEventHandler.{*}
     private var hashtable : ABHashtable[Object, Object] = StdUtil.getInstance().NULL_TABLE
 
     def init() : Unit = {

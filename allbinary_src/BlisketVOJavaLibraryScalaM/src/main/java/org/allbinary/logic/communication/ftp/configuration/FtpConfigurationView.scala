@@ -12,7 +12,7 @@ import _root_.org.w3c.dom.NodeList
 
 class FtpConfigurationView private () extends DomNodeInterface {
 
-    private var ftpConfigurationInterface : FtpConfigurationInterface = null
+    private var ftpConfigurationInterface : FtpConfigurationInterface = scala.compiletime.uninitialized
 
     def this(node : Node) = {
         this()
@@ -48,6 +48,9 @@ class FtpConfigurationView private () extends DomNodeInterface {
         this.ftpConfigurationInterface = ftpConfigurationInterface
     }
 
+}
+
+object FtpConfigurationView {
 }
 
 

@@ -11,6 +11,8 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class EmailsNotUsed() extends DomNodeInterface {
 
@@ -18,7 +20,7 @@ class EmailsNotUsed() extends DomNodeInterface {
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    var emailInfoVector : BasicArrayList = null
+    var emailInfoVector : BasicArrayList = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -27,7 +29,7 @@ class EmailsNotUsed() extends DomNodeInterface {
 
     def toXmlNode(document : Document) : Node = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PAYMENT)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENT)) {
                 this.logUtil.putF(this.commonStrings.START, this, "toXmlNode")
             }
             var node : Node = document.createElement(EmailData.NAME)
@@ -44,13 +46,13 @@ class EmailsNotUsed() extends DomNodeInterface {
                     index += 1
                 }
             }
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PAYMENT)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENT)) {
                 this.logUtil.putF(this.commonStrings.END, this, "toXmlNode()")
             }
             return node
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "toXmlNode()", e)
                 }
                 var error : String = "Error Processing Order.  Please contact us if error persists.<p/>"
@@ -60,6 +62,9 @@ class EmailsNotUsed() extends DomNodeInterface {
         throw new IllegalStateException()
     }
 
+}
+
+object EmailsNotUsed {
 }
 
 

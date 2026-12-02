@@ -7,4 +7,7 @@ class HtmlCheckBoxInput() {
 
 }
 
+object HtmlCheckBoxInput {
+}
+
 

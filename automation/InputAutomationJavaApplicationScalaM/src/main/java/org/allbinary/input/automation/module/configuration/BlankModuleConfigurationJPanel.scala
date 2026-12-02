@@ -2,11 +2,14 @@
 /* Generated Code Do Not Modify */
 package org.allbinary.input.automation.module.configuration
 
+import _root_.javax.swing.GroupLayout
+import _root_.javax.swing.JLabel
+import _root_.javax.swing.JPanel
 
-class BlankModuleConfigurationJPanel() extends _root_.javax.swing.JPanel {
+class BlankModuleConfigurationJPanel() extends JPanel {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private var jLabel1 : _root_.javax.swing.JLabel = null
+    private var jLabel1 : JLabel = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -15,14 +18,17 @@ class BlankModuleConfigurationJPanel() extends _root_.javax.swing.JPanel {
 
     // <editor-fold defaultstate="collapsed" desc=" Generated Code ">//GEN-BEGIN:initComponents
     private def initComponents() : Unit = {
-        this.jLabel1 = new _root_.javax.swing.JLabel()
+        this.jLabel1 = new JLabel()
         this.jLabel1.setText("No Configuration Available")
-        var layout : _root_.javax.swing.GroupLayout = new _root_.javax.swing.GroupLayout(this)
+        var layout : GroupLayout = new GroupLayout(this)
         this.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(_root_.javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup().addContainerGap(231, _root_.java.lang.Short.MAX_VALUE).addComponent(jLabel1).addGap(225, 225, 225)))
-        layout.setVerticalGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addComponent(jLabel1).addContainerGap(362, _root_.java.lang.Short.MAX_VALUE)))
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(GroupLayout.Alignment.TRAILING, layout.createSequentialGroup().addContainerGap(231, _root_.java.lang.Short.MAX_VALUE).addComponent(jLabel1).addGap(225, 225, 225)))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addContainerGap().addComponent(jLabel1).addContainerGap(362, _root_.java.lang.Short.MAX_VALUE)))
     }
 
+}
+
+object BlankModuleConfigurationJPanel {
 }
 
 

@@ -12,4 +12,7 @@ class XmlRpcException(param_code : Int, param_message : String) extends Exceptio
 
 }
 
+object XmlRpcException {
+}
+
 

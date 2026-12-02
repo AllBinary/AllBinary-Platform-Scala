@@ -16,13 +16,15 @@ import _root_.org.apache.commons.lang3.StringEscapeUtils
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.views.business.context.modules.storefront.HttpStoreComponentView
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class TitleBodyCustomizerView(param_transformInfoInterface : TransformInfoInterface) extends HttpStoreComponentView(param_transformInfoInterface) with DomNodeInterface {
     import _root_.views.business.context.modules.storefront.customizer.bodies.generic.title.TitleBodyCustomizerView.{*}
 
     val logUtil_TitleBodyCustomizerView : LogUtil = LogUtil.getInstance()
 
-    var titleBody : TitleBodyValidation = null
+    var titleBody : TitleBodyValidation = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -49,7 +51,7 @@ class TitleBodyCustomizerView(param_transformInfoInterface : TransformInfoInterf
             return StringEscapeUtils.unescapeHtml3(result)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil_TitleBodyCustomizerView.put(this.commonStrings.EXCEPTION, this, "view()", e)
                 }
                 throw e

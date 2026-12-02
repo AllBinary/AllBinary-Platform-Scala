@@ -148,7 +148,7 @@ class PathFinderGraphHackVisitor[V, E](param_geographicMapInterface : BasicGeogr
         }
     }
 
-    override def isValid(graphPath : GraphPath) : Boolean = {
+    override def isValid(graphPath : GraphPath[Object, Object]) : Boolean = {
         if (((graphPath.getEdgeList().size() > edgeMinimum) && (graphPath.getWeight() < maxPathWeight)) && (graphPath.getWeight() > minPathWeight)) {
             return true
         } else {
@@ -157,6 +157,9 @@ class PathFinderGraphHackVisitor[V, E](param_geographicMapInterface : BasicGeogr
         throw new IllegalStateException()
     }
 
+}
+
+object PathFinderGraphHackVisitor {
 }
 
 

@@ -9,18 +9,18 @@ import _root_.org.allbinary.logic.StdUtil
 
 class DefaultListModelHelper() {
 
-    private var defaultListModel : DefaultListModel[Object] = null
+    private var defaultListModel : DefaultListModel[Object] = scala.compiletime.uninitialized
 
-    private var vector : BasicArrayList = null
+    private var vector : BasicArrayList = scala.compiletime.uninitialized
 
     //Constructor
     {
         this.vector = new BasicArrayListD()
-        this.defaultListModel = new DefaultListModel[Object]()
+        this.defaultListModel = new DefaultListModel()
     }
 
     def initDefaultModelList() : Unit = {
-        this.defaultListModel = new DefaultListModel[Object]()
+        this.defaultListModel = new DefaultListModel()
         val size : Int = this.vector.size()
 
         {
@@ -45,6 +45,9 @@ class DefaultListModelHelper() {
         this.vector.remove(string)
     }
 
+}
+
+object DefaultListModelHelper {
 }
 
 

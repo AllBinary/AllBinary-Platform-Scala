@@ -14,7 +14,7 @@ import _root_.org.allbinary.util.CircularIndexUtil
 
 class ImageBaseRotationAnimation(param_image : Image, param_angleInfo : AngleInfo, param_totalAngle : Short, param_animationBehavior : AnimationBehavior) extends RotationAnimation(param_angleInfo, CircularIndexUtil.createInstance(param_totalAngle / param_angleInfo.getAngleIncrementInfo().getAngleIncrement()), param_animationBehavior) {
 
-    private var image : Image = null
+    private var image : Image = scala.compiletime.uninitialized
 
     var anchor : Int = Anchor.TOP_LEFT
 
@@ -65,6 +65,9 @@ class ImageBaseRotationAnimation(param_image : Image, param_angleInfo : AngleInf
         DisposalUtil.getInstance().disposeImage(this.image)
     }
 
+}
+
+object ImageBaseRotationAnimation {
 }
 
 

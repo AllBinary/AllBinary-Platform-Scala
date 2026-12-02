@@ -5,6 +5,7 @@ package tags.generic.basket
 import _root_.javax.servlet.jsp.JspTagException
 import _root_.org.allbinary.logic.communication.http.request.AbResponseHandler
 import _root_.tags.StoreValidationTransformTag
+import _root_.org.allbinary.globals.GLOBALS2
 
 class BasketTag() extends StoreValidationTransformTag {
 
@@ -13,7 +14,7 @@ class BasketTag() extends StoreValidationTransformTag {
             this.setName("Basic Basket View")
             this.setObjectFile("views.generic.basket.ValidationView")
             if (this.getCommand() != null) {
-                if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.VIEW) == 0) {
+                if (this.getCommand().compareTo(GLOBALS2.VIEW) == 0) {
                 } else {
                     throw new Exception("No Such View Command: " + this.getCommand())
                 }
@@ -23,12 +24,15 @@ class BasketTag() extends StoreValidationTransformTag {
         } catch {
             case e : Exception => {
                 AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
         }
         throw new IllegalStateException()
     }
 
+}
+
+object BasketTag {
 }
 
 

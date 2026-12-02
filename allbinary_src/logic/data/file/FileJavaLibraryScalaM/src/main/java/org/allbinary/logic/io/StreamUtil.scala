@@ -20,12 +20,12 @@ class StreamUtil private() {
         var len : Int = 0
 
         {
-            scala.util.boundary { (break_N67390 : scala.util.boundary.Label[Unit]) ?=>
+            scala.util.boundary { (break_N69151 : scala.util.boundary.Label[Unit]) ?=>
                 while (true) {
                     len = inputStream.read(buffer, 0, buffer.length)
                     if (len != -1) {
                     } else {
-                        scala.util.boundary.break()(using break_N67390)
+                        scala.util.boundary.break()(using break_N69151)
                     }
                     outputStream.write(buffer, 0, len)
                 }

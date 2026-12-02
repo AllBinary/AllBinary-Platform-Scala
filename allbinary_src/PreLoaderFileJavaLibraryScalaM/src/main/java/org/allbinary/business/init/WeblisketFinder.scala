@@ -50,7 +50,7 @@ class WeblisketFinder private() {
             return filePath.substring(0, end)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PRELOADERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "getInstallationPath", e)
                 }
                 return null

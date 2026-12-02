@@ -13,15 +13,15 @@ import _root_.org.allbinary.util.BasicArrayList
 /**  *  * @author user  */
 class BasePathFinderGraphVisitor[V, E](param_geographicMapInterface : BasicGeographicMap, param_edgeMinimum : Int, param_minPathWeight : Int, param_maxPathWeight : Int) extends PathFinderGraphVisitorBase {
 
-    var geographicMapInterface : BasicGeographicMap = null
+    var geographicMapInterface : BasicGeographicMap = scala.compiletime.uninitialized
 
-    var edgeMinimum : Int = 0
+    var edgeMinimum : Int = scala.compiletime.uninitialized
 
     //10
-    var minPathWeight : Int = 0
+    var minPathWeight : Int = scala.compiletime.uninitialized
 
     //8
-    var maxPathWeight : Int = 0
+    var maxPathWeight : Int = scala.compiletime.uninitialized
 
     //100000
     //Constructor
@@ -52,7 +52,7 @@ class BasePathFinderGraphVisitor[V, E](param_geographicMapInterface : BasicGeogr
         }
     }
 
-    def isValid(graphPath : GraphPath) : Boolean = {
+    def isValid(graphPath : GraphPath[Object, Object]) : Boolean = {
         if (((graphPath.getEdgeList().size() > this.edgeMinimum) && (graphPath.getWeight() < this.maxPathWeight)) && (graphPath.getWeight() > this.minPathWeight)) {
             return true
         } else {
@@ -61,7 +61,7 @@ class BasePathFinderGraphVisitor[V, E](param_geographicMapInterface : BasicGeogr
         throw new IllegalStateException()
     }
 
-    def getInvalidReason(graphPath : GraphPath) : String = {
+    def getInvalidReason(graphPath : GraphPath[Object, Object]) : String = {
         val stringBuffer : StringMaker = new StringMaker()
         if (graphPath.getEdgeList().size() < this.edgeMinimum) {
             stringBuffer.append("Ignoring Small: " + graphPath.getEdgeList().size())
@@ -75,6 +75,9 @@ class BasePathFinderGraphVisitor[V, E](param_geographicMapInterface : BasicGeogr
         return stringBuffer.toString()
     }
 
+}
+
+object BasePathFinderGraphVisitor {
 }
 
 

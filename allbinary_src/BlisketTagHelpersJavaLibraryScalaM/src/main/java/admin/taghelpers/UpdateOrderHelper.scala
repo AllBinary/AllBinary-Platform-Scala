@@ -17,86 +17,88 @@ import _root_.org.allbinary.business.user.commerce.shipping.ShippingMethodData
 import _root_.org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityFactory
 import _root_.org.allbinary.logic.StdUtil
 import _root_.org.allbinary.logic.communication.log.LogUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class UpdateOrderHelper(param_hashMap : HashMap[Object, Object], param_pageContext : PageContext) extends TagHelper {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var request : HttpServletRequest = null
+    private var request : HttpServletRequest = scala.compiletime.uninitialized
 
-    private var entryId : String = null
+    private var entryId : String = scala.compiletime.uninitialized
 
-    private var orderId : String = null
+    private var orderId : String = scala.compiletime.uninitialized
 
-    private var userName : String = null
+    private var userName : String = scala.compiletime.uninitialized
 
-    private var storeName : String = null
+    private var storeName : String = scala.compiletime.uninitialized
 
-    private var shipDate : String = null
+    private var shipDate : String = scala.compiletime.uninitialized
 
-    private var orderDate : String = null
+    private var orderDate : String = scala.compiletime.uninitialized
 
-    private var transDate : String = null
+    private var transDate : String = scala.compiletime.uninitialized
 
-    private var cancelDate : String = null
+    private var cancelDate : String = scala.compiletime.uninitialized
 
-    private var status : String = null
+    private var status : String = scala.compiletime.uninitialized
 
-    private var paymentMethod : String = null
+    private var paymentMethod : String = scala.compiletime.uninitialized
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var `type` : String = null
+    private var `type` : String = scala.compiletime.uninitialized
 
-    private var expiration : String = null
+    private var expiration : String = scala.compiletime.uninitialized
 
-    private var number : String = null
+    private var number : String = scala.compiletime.uninitialized
 
-    private var encryption : String = null
+    private var encryption : String = scala.compiletime.uninitialized
 
-    private var billingName : String = null
+    private var billingName : String = scala.compiletime.uninitialized
 
-    private var billingStreet : String = null
+    private var billingStreet : String = scala.compiletime.uninitialized
 
-    private var billingCity : String = null
+    private var billingCity : String = scala.compiletime.uninitialized
 
-    private var billingState : String = null
+    private var billingState : String = scala.compiletime.uninitialized
 
-    private var billingCode : String = null
+    private var billingCode : String = scala.compiletime.uninitialized
 
-    private var billingCountry : String = null
+    private var billingCountry : String = scala.compiletime.uninitialized
 
-    private var shippingName : String = null
+    private var shippingName : String = scala.compiletime.uninitialized
 
-    private var shippingStreet : String = null
+    private var shippingStreet : String = scala.compiletime.uninitialized
 
-    private var shippingCity : String = null
+    private var shippingCity : String = scala.compiletime.uninitialized
 
-    private var shippingState : String = null
+    private var shippingState : String = scala.compiletime.uninitialized
 
-    private var shippingCode : String = null
+    private var shippingCode : String = scala.compiletime.uninitialized
 
-    private var shippingCountry : String = null
+    private var shippingCountry : String = scala.compiletime.uninitialized
 
-    private var shippingMethodName : String = null
+    private var shippingMethodName : String = scala.compiletime.uninitialized
 
-    private var subTotal : String = null
+    private var subTotal : String = scala.compiletime.uninitialized
 
-    private var shippingCost : String = null
+    private var shippingCost : String = scala.compiletime.uninitialized
 
-    private var tax : String = null
+    private var tax : String = scala.compiletime.uninitialized
 
-    private var total : String = null
+    private var total : String = scala.compiletime.uninitialized
 
-    private var special : String = null
+    private var special : String = scala.compiletime.uninitialized
 
-    private var userComment : String = null
+    private var userComment : String = scala.compiletime.uninitialized
 
-    private var userCancelComment : String = null
+    private var userCancelComment : String = scala.compiletime.uninitialized
 
-    private var storeComment : String = null
+    private var storeComment : String = scala.compiletime.uninitialized
 
-    private var storeCancelComment : String = null
+    private var storeCancelComment : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -189,14 +191,14 @@ class UpdateOrderHelper(param_hashMap : HashMap[Object, Object], param_pageConte
             orderHashMap.put(OrderData.STORECANCELCOMMENT, this.storeCancelComment)
             whereHashMap.put(OrderData.ID, orderId)
             OrderHistoryEntityFactory.getInstance().update(whereHashMap, orderHashMap)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "update()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to update order table"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "update()", e)
                 }
                 return error
@@ -205,6 +207,9 @@ class UpdateOrderHelper(param_hashMap : HashMap[Object, Object], param_pageConte
         throw new IllegalStateException()
     }
 
+}
+
+object UpdateOrderHelper {
 }
 
 

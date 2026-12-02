@@ -5,7 +5,7 @@ package org.allbinary.game.layer
 
 class LayerPlacementType(param_type : Int) {
 
-    private var `type` : Int = 0
+    private var `type` : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -21,6 +21,9 @@ class LayerPlacementType(param_type : Int) {
         this.`type` = `type`
     }
 
+}
+
+object LayerPlacementType {
 }
 
 

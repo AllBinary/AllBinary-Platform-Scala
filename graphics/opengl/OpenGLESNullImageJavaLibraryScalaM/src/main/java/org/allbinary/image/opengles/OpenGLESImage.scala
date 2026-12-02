@@ -18,13 +18,12 @@ class OpenGLESImage(param_image : Image, param_bitmapFactory : PlatformBitmapBas
     import _root_.org.allbinary.image.opengles.OpenGLESImage.{NULL_OPENGL_IMAGE as _, texture2dList as _, TYPE as _, *}
     def NULL_OPENGL_IMAGE : OpenGLESImage = _root_.org.allbinary.image.opengles.OpenGLESImage.NULL_OPENGL_IMAGE
     def texture2dList : BasicArrayList = _root_.org.allbinary.image.opengles.OpenGLESImage.texture2dList
-    def TYPE : Int = _root_.org.allbinary.image.opengles.OpenGLESImage.TYPE
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    var textureFactory : PlatformTextureBaseFactory = null
+    var textureFactory : PlatformTextureBaseFactory = scala.compiletime.uninitialized
 
-    var openGLBitmap : PlatformBitmapBase = null
+    var openGLBitmap : PlatformBitmapBase = scala.compiletime.uninitialized
 
     val openGLESImageProperties : OpenGLESImageProperties = new OpenGLESImageProperties()
 
@@ -56,13 +55,14 @@ class OpenGLESImage(param_image : Image, param_bitmapFactory : PlatformBitmapBas
     def draw(gl : GL10, x : Int, y : Int, z : Int) : Unit = {
     }
 
-    def getType() : Int = {
+    override def getType() : Int = {
         return OpenGLESImage.TYPE
     }
 
 }
 
 object OpenGLESImage {
+    export Image.{TYPE as _, *}
     val NULL_OPENGL_IMAGE : OpenGLESImage = new OpenGLESImage(NullImage.NULL_IMAGE, PlatformBitmapBaseFactory.NULL_PLATFORM_BITMAP_BASE_FACTORY, PlatformTextureBaseFactory.NULL_PLATFORM_TEXTURE_BASE_FACTORY)
 
     val texture2dList : BasicArrayList = new BasicArrayListD()

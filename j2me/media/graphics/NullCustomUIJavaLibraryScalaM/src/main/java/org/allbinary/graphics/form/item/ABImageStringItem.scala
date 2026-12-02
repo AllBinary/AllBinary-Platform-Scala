@@ -6,4 +6,7 @@ class ABImageStringItem {
 
 }
 
+object ABImageStringItem {
+}
+
 

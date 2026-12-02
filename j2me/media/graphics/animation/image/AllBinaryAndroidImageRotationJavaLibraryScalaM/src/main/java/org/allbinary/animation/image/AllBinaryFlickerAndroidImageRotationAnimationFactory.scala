@@ -18,9 +18,9 @@ class AllBinaryFlickerAndroidImageRotationAnimationFactory(param_image : Image, 
     //    }
     private var image : Image = NullImage.NULL_IMAGE
 
-    private var angleIncrement : Short = 0
+    private var angleIncrement : Short = scala.compiletime.uninitialized
 
-    var animationBehaviorFactory : AnimationBehaviorFactory = null
+    var animationBehaviorFactory : AnimationBehaviorFactory = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -54,6 +54,9 @@ class AllBinaryFlickerAndroidImageRotationAnimationFactory(param_image : Image, 
     override def setInitialScale(scaleProperties : ScaleProperties) : Unit = {
     }
 
+}
+
+object AllBinaryFlickerAndroidImageRotationAnimationFactory {
 }
 
 

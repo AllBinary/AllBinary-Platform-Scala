@@ -22,26 +22,26 @@ class SelectionHudPaintable() extends InitUpdatePaintable with UpdateMyFontInter
 
     val y : Int = CommonButtons.getInstance().STANDARD_BUTTON_SIZE + 17
 
-    private var primitiveLongUtil : PrimitiveLongUtil = null
+    private var primitiveLongUtil : PrimitiveLongUtil = scala.compiletime.uninitialized
 
     val updateMyFontProcessor : MyFontProcessor = new UpdateMyFontProcessor(this)
 
     var myFontProcessor : MyFontProcessor = this.updateMyFontProcessor
 
-    private var x : Int = 0
+    private var x : Int = scala.compiletime.uninitialized
 
-    var textX : Int = 0
+    var textX : Int = scala.compiletime.uninitialized
 
-    var imageX : Int = 0
+    var imageX : Int = scala.compiletime.uninitialized
 
     // private String percentComplete = StringUtil.getInstance();
     private var basicColor : BasicColor = BasicColorFactory.getInstance().BLACK
 
-    private var color : Int = 0
+    private var color : Int = scala.compiletime.uninitialized
 
-    private var width : Int = 0
+    private var width : Int = scala.compiletime.uninitialized
 
-    private var height : Int = 0
+    private var height : Int = scala.compiletime.uninitialized
 
     private var name : String = StringUtil.getInstance().EMPTY_STRING
 
@@ -144,6 +144,9 @@ class SelectionHudPaintable() extends InitUpdatePaintable with UpdateMyFontInter
         graphics.drawString(this.getName(), this.textX, this.y, 0)
     }
 
+}
+
+object SelectionHudPaintable {
 }
 
 

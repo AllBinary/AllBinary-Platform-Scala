@@ -22,13 +22,13 @@ class ClientInformation(param_name : String, param_version : String, param_speci
 
     private val tsUtil : TsUtil = TsUtil.getInstance()
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var shortName : String = null
+    private var shortName : String = scala.compiletime.uninitialized
 
-    private var version : String = null
+    private var version : String = scala.compiletime.uninitialized
 
-    private var specialName : String = null
+    private var specialName : String = scala.compiletime.uninitialized
 
     private var hardSale : Boolean = true
 
@@ -172,6 +172,9 @@ class ClientInformation(param_name : String, param_version : String, param_speci
         return this.shortName
     }
 
+}
+
+object ClientInformation {
 }
 
 

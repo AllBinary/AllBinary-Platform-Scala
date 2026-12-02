@@ -9,12 +9,12 @@ class PathFindingNodeCostInfo(param_costFromStart : Long, param_costToGoal : Lon
 
     private val pathFindingNodeCostInfoData : PathFindingNodeCostInfoData = PathFindingNodeCostInfoData.getInstance()
 
-    var costFromStartP : Long = 0L
+    var costFromStartP : Long = scala.compiletime.uninitialized
 
-    var costToEndP : Long = 0L
+    var costToEndP : Long = scala.compiletime.uninitialized
 
     //Add coming from costing
-    var totalCostP : Long = 0L
+    var totalCostP : Long = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -74,6 +74,9 @@ class PathFindingNodeCostInfo(param_costFromStart : Long, param_costToGoal : Lon
         return stringBuffer.toString()
     }
 
+}
+
+object PathFindingNodeCostInfo {
 }
 
 

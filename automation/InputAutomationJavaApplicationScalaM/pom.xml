@@ -223,14 +223,21 @@
         </dependency>
         <dependency>
             <groupId>org.microemu</groupId>
-            <artifactId>microemu-midp</artifactId>
-            <version>2.0.4</version>
+            <artifactId>microemu-midp-for-polyglotScala</artifactId>
+            <version>3.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+        <!-- Scala: GL + OpenGLESGraphics in the signatures of midp-for-polyglotScala Displayable -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>TempMIDPJavaLibraryScala</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
             <optional>true</optional>
         </dependency>
         <dependency>
             <groupId>org.microemu</groupId>
-            <artifactId>microemu-jsr-135</artifactId>
-            <version>2.0.4</version>
+            <artifactId>microemu-jsr-135-no-javaxScala</artifactId>
+            <version>3.0.0-SNAPSHOT</version>
             <optional>true</optional>
         </dependency>
         <dependency>

@@ -14,6 +14,8 @@ import _root_.org.allbinary.logic.io.path.AbFilePath
 import _root_.org.allbinary.logic.io.path.AbPath
 import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.visual.transform.info.template.TransformInfoTemplateData
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class BasicUriResolver(param_extension : String) extends URIResolver {
 
@@ -21,7 +23,7 @@ class BasicUriResolver(param_extension : String) extends URIResolver {
 
     private val uriResolverStrings : URIResolverStrings = URIResolverStrings.getInstance()
 
-    private var extension : String = null
+    private var extension : String = scala.compiletime.uninitialized
 
     //TransformInfoInterface parentTransformInfoInterface,
     //Constructor
@@ -42,7 +44,7 @@ class BasicUriResolver(param_extension : String) extends URIResolver {
             stringBuffer.append(FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH)
             stringBuffer.append(href)
             val abPath : AbPath = (new AbFilePath(stringBuffer.toString())).asInstanceOf[AbPath]
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().XMLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XMLLOGGING)) {
                 stringBuffer.delete(0, stringBuffer.length())
                 stringBuffer.append(this.uriResolverStrings.ATTEMPT)
                 stringBuffer.append(href)
@@ -85,6 +87,9 @@ class BasicUriResolver(param_extension : String) extends URIResolver {
         throw new IllegalStateException()
     }
 
+}
+
+object BasicUriResolver {
 }
 
 

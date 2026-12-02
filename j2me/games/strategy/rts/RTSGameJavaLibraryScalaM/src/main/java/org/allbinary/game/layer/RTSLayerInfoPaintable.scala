@@ -30,4 +30,7 @@ class RTSLayerInfoPaintable() extends InitUpdatePaintable {
 
 }
 
+object RTSLayerInfoPaintable {
+}
+
 

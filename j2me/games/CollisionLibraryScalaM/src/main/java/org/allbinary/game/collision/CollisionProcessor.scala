@@ -11,4 +11,7 @@ class CollisionProcessor {
 
 }
 
+object CollisionProcessor {
+}
+
 

@@ -10,13 +10,13 @@ class RelativeRelationship(param_point : GPoint, param_typesAllowedList : BasicA
     import _root_.org.allbinary.graphics.RelativeRelationship.{NULL_RELATIVE_RELATIONSHIP as _, *}
     def NULL_RELATIVE_RELATIONSHIP : RelativeRelationship = _root_.org.allbinary.graphics.RelativeRelationship.NULL_RELATIVE_RELATIONSHIP
 
-    private var typesAllowedList : BasicArrayList = null
+    private var typesAllowedList : BasicArrayList = scala.compiletime.uninitialized
 
-    private var x : Int = 0
+    private var x : Int = scala.compiletime.uninitialized
 
-    private var y : Int = 0
+    private var y : Int = scala.compiletime.uninitialized
 
-    private var z : Int = 0
+    private var z : Int = scala.compiletime.uninitialized
 
     //private Angle[] angleArray;
     //Constructor

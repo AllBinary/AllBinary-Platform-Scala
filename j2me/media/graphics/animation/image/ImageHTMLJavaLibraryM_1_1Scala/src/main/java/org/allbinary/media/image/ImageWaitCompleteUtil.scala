@@ -13,6 +13,7 @@ import _root_.org.microemu.device.playn.PlaynImage
 
 /**  *  * @author User  */
 class ImageWaitCompleteUtil() extends ImageCompleteUtil {
+    import _root_.org.allbinary.media.image.ImageWaitCompleteUtil.*
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
@@ -66,6 +67,10 @@ class ImageWaitCompleteUtil() extends ImageCompleteUtil {
         }
     }
 
+}
+
+object ImageWaitCompleteUtil {
+    export ImageCompleteUtil.{*}
 }
 
 

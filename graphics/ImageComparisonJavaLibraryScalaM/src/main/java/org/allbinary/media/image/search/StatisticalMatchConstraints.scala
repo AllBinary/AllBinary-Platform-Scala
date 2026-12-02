@@ -7,4 +7,7 @@ class StatisticalMatchConstraints() {
 
 }
 
+object StatisticalMatchConstraints {
+}
+
 

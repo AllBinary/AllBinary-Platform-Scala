@@ -41,4 +41,7 @@ class CapturedImageInputOutput extends ImageIOInterface {
 
 }
 
+object CapturedImageInputOutput {
+}
+
 

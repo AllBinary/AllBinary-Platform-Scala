@@ -18,4 +18,7 @@ class WizardWebStoreAdminUserFactory() extends UserFactoryInterface {
 
 }
 
+object WizardWebStoreAdminUserFactory {
+}
+
 

@@ -47,4 +47,7 @@ class ABTextItem(param_label : String, param_layout : Int, param_altText : Strin
 
 }
 
+object ABTextItem {
+}
+
 

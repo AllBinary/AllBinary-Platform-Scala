@@ -70,4 +70,7 @@ class ABCustomForm(param_title : String, param_items : Array[ABCustomItem], para
 
 }
 
+object ABCustomForm {
+}
+
 

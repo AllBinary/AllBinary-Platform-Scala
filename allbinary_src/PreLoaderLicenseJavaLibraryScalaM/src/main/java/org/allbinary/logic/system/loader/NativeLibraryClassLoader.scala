@@ -14,4 +14,7 @@ class NativeLibraryClassLoader(param_parent : ClassLoader) extends ClassLoader(p
 
 }
 
+object NativeLibraryClassLoader {
+}
+
 

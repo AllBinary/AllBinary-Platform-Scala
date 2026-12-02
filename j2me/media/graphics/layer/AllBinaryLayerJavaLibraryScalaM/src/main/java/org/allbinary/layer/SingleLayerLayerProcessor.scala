@@ -12,4 +12,7 @@ class SingleLayerLayerProcessor() extends LayerProcessor(new SingleLayerLayerMan
 
 }
 
+object SingleLayerLayerProcessor {
+}
+
 

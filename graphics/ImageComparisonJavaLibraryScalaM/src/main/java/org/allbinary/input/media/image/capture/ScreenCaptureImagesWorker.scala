@@ -17,9 +17,9 @@ class ScreenCaptureImagesWorker() extends BasicEventHandler with CaptureWorkerIn
 
     val commonStrings_ScreenCaptureImagesWorker : CommonStrings = CommonStrings.getInstance()
 
-    private var running : Boolean = false
+    private var running : Boolean = scala.compiletime.uninitialized
 
-    private var screenScavangerRobot : ScreenScavangerRobot = null
+    private var screenScavangerRobot : ScreenScavangerRobot = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -68,6 +68,7 @@ class ScreenCaptureImagesWorker() extends BasicEventHandler with CaptureWorkerIn
 }
 
 object ScreenCaptureImagesWorker {
+    export BasicEventHandler.{*}
     private var index : Long = 0L
 
 }

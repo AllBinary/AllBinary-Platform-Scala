@@ -41,6 +41,7 @@ class ImageAnimationFactory(param_image : Image, param_width : Int, param_height
 }
 
 object ImageAnimationFactory {
+    export BaseImageAnimationFactory.{*}
     def createFactory(image : Image) : ImageAnimationFactory = {
         return new ImageAnimationFactory(image, image.getWidth(), image.getHeight(), 0, 0, AnimationBehaviorFactory.getInstance())
     }

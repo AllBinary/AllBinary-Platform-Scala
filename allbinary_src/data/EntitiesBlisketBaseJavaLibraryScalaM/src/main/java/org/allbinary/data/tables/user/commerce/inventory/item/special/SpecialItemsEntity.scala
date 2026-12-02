@@ -12,6 +12,8 @@ import _root_.org.allbinary.business.user.commerce.inventory.item.special.Specia
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.communication.sql.AbSqlBean
 import _root_.org.allbinary.logic.string.StringMaker
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class SpecialItemsEntity() extends AbSqlBean(new InventoryDbInitInfo()) with SpecialItemsEntityInterface {
 
@@ -29,12 +31,12 @@ class SpecialItemsEntity() extends AbSqlBean(new InventoryDbInitInfo()) with Spe
     override def insert(values : BasicArrayList) : Unit = {
         try {
             super.insert(values)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_SpecialItemsEntity.putF(this.commonStrings.SUCCESS, this, INSERT)
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_SpecialItemsEntity.put(this.commonStrings.FAILURE, this, INSERT, e)
                 }
             }
@@ -44,12 +46,12 @@ class SpecialItemsEntity() extends AbSqlBean(new InventoryDbInitInfo()) with Spe
     def delete(value : String) : Unit = {
         try {
             super.deleteWhere(basicItemData.ID, value)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_SpecialItemsEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete)
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_SpecialItemsEntity.put(this.commonStrings.FAILURE, this, this.commonStrings.delete, e)
                 }
             }
@@ -76,6 +78,9 @@ class SpecialItemsEntity() extends AbSqlBean(new InventoryDbInitInfo()) with Spe
         return super.dropTable()
     }
 
+}
+
+object SpecialItemsEntity {
 }
 
 

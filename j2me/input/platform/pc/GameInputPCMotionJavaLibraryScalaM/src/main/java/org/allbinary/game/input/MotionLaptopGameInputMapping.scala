@@ -14,4 +14,7 @@ class MotionLaptopGameInputMapping extends PCGameInputMapping {
 
 }
 
+object MotionLaptopGameInputMapping {
+}
+
 

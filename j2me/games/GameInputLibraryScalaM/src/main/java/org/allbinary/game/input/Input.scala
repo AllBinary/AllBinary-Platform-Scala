@@ -8,7 +8,7 @@ import _root_.org.allbinary.logic.string.StringUtil
 class Input(param_id : Int, param_name : String) {
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    private var id : Int = 0
+    private var id : Int = scala.compiletime.uninitialized
 
     private var name : String = StringUtil.getInstance().EMPTY_STRING
 
@@ -45,6 +45,9 @@ class Input(param_id : Int, param_name : String) {
         return stringBuffer.toString()
     }
 
+}
+
+object Input {
 }
 
 

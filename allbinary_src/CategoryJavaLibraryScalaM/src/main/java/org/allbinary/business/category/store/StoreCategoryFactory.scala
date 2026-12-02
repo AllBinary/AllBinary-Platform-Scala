@@ -14,17 +14,19 @@ import _root_.org.allbinary.logic.io.path.AbPath
 import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class StoreCategoryFactory(param_transformInfoInterface : TransformInfoInterface) extends CategoryAbstractFactory with CategoryFactoryInterface {
 
     val logUtil_StoreCategoryFactory : LogUtil = LogUtil.getInstance()
 
-    private var transformInfoInterface : TransformInfoInterface = null
+    private var transformInfoInterface : TransformInfoInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
         val transformInfoInterface : TransformInfoInterface = param_transformInfoInterface
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().CATEGORY)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
             this.logUtil_StoreCategoryFactory.putF(this.commonStrings.START, this, "StoreCategoryFactory(TransformInfoInterface transformInfoInterface)")
         }
         this.transformInfoInterface = transformInfoInterface
@@ -37,7 +39,7 @@ class StoreCategoryFactory(param_transformInfoInterface : TransformInfoInterface
             return (new Category(categoryPropertiesFactoryInterface)).asInstanceOf[CategoryInterface]
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                     this.logUtil_StoreCategoryFactory.put(this.commonStrings.EXCEPTION, this, "getInstance(String, int)", e)
                 }
                 return null
@@ -54,7 +56,7 @@ class StoreCategoryFactory(param_transformInfoInterface : TransformInfoInterface
             return (new Category(categoryPropertiesFactoryInterface, level)).asInstanceOf[CategoryInterface]
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                     this.logUtil_StoreCategoryFactory.put(commonStrings.EXCEPTION, this, "getInstance(String, int)", e)
                 }
                 return null
@@ -72,7 +74,7 @@ class StoreCategoryFactory(param_transformInfoInterface : TransformInfoInterface
             return (new Category(categoryPropertiesFactoryInterface, level)).asInstanceOf[CategoryInterface]
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                     this.logUtil_StoreCategoryFactory.put(this.commonStrings.EXCEPTION, this, "getInstance(String, int)", e)
                 }
                 return null
@@ -81,6 +83,9 @@ class StoreCategoryFactory(param_transformInfoInterface : TransformInfoInterface
         throw new IllegalStateException()
     }
 
+}
+
+object StoreCategoryFactory {
 }
 
 

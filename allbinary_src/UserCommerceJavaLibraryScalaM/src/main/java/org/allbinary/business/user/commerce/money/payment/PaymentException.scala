@@ -12,4 +12,7 @@ class PaymentException(param_error : String) extends Exception(param_error) {
 
 }
 
+object PaymentException {
+}
+
 

@@ -17,11 +17,11 @@ class GenericProfile private () {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var vector : BasicArrayList = null
+    private var vector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var genericProfileActions : GenericProfileActions = null
+    private var genericProfileActions : GenericProfileActions = scala.compiletime.uninitialized
 
     def this(node : Node) = {
         this()
@@ -95,6 +95,9 @@ class GenericProfile private () {
         this.genericProfileActions = genericProfileActions
     }
 
+}
+
+object GenericProfile {
 }
 
 

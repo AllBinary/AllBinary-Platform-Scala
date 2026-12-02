@@ -21,6 +21,9 @@ import _root_.java.io.OutputStream
 import _root_.org.allbinary.string.CommonSeps
 import _root_.org.allbinary.string.CommonStrings
 import _root_.org.allbinary.logic.string.StringUtil
+import _root_.org.allbinary.globals.URLGLOBALS
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class AbSqlTableUtil {
     import _root_.org.allbinary.logic.communication.sql.AbSqlTableUtil.{*}
@@ -80,7 +83,7 @@ class AbSqlTableUtil {
     private def getOutputStream(backupPath : String, tableName : String) : OutputStream = this.synchronized {
         try {
             var fileName : String = tableName + this.EXTENSION
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil.putF(this.SAVING + tableName, this, this.METHOD_GET_OUTPUT_STREAM)
             }
             var backupFilePath : AbPath = new AbPath(backupPath, fileName)
@@ -94,7 +97,7 @@ class AbSqlTableUtil {
             return outputStream
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                     this.logUtil.put("Create File", this, this.METHOD_GET_OUTPUT_STREAM, e)
                 }
                 return null
@@ -114,7 +117,7 @@ class AbSqlTableUtil {
             stringBuffer.append(AbPathData.getInstance().SEPARATOR)
             stringBuffer.append(time)
             var backupAbPath : AbPath = new AbPath(stringBuffer.toString())
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 stringBuffer.delete(0, stringBuffer.length())
                 stringBuffer.append(this.SAVING_BACKUP_PATH)
                 stringBuffer.append(backupAbPath.toFileSystemString())
@@ -129,7 +132,7 @@ class AbSqlTableUtil {
             return true
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, this.METHOD_BACKUP_FILE, e)
                 }
                 return false
@@ -145,7 +148,7 @@ class AbSqlTableUtil {
         var lastIndex : Int = 0
 
         {
-            scala.util.boundary { (break_N78540 : scala.util.boundary.Label[Unit]) ?=>
+            scala.util.boundary { (break_N78825 : scala.util.boundary.Label[Unit]) ?=>
                 while (index < value.length()) {
                     index = value.indexOf(specialCharArray(0), lastIndex)
                     if (index != -1) {
@@ -154,7 +157,7 @@ class AbSqlTableUtil {
                         stringBuffer.append(this.NEW_LINE)
                         lastIndex = index + 1
                     } else {
-                        scala.util.boundary.break()(using break_N78540)
+                        scala.util.boundary.break()(using break_N78825)
                     }
                 }
             }
@@ -172,9 +175,9 @@ class AbSqlTableUtil {
         try {
             var count : Int = 0
             var sqlStatement : String = this.sqlStrings.SELECT_ALL_FROM + tableName
-            var path : String = String.valueOf(_root_.org.allbinary.globals.URLGLOBALS.getMainPath()) + PATH_GLOBALS.getInstance().BACKUP_PATH
+            var path : String = URLGLOBALS.getMainPath() + PATH_GLOBALS.getInstance().BACKUP_PATH
             if (!Directory.create(new AbPath(path))) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil.putF(ERROR_CREATING + path, this, this.METHOD_BACKUP_TABLE)
                 }
             }
@@ -204,7 +207,7 @@ class AbSqlTableUtil {
                     stringBuffer.append(rset.getString(colNum))
                     stringBuffer.append(this.END)
                     var sqlStatementLine : String = stringBuffer.toString()
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                         this.logUtil.putF(this.APPENDING + sqlStatementLine, this, this.METHOD_BACKUP_TABLE)
                     }
                     outputStream.write(sqlStatementLine.getBytes())
@@ -214,7 +217,7 @@ class AbSqlTableUtil {
             return (this.TABLE_LABEL + tableName) + this.BACKUP_SUCCESS
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                     this.logUtil.put("Backup Table Failed\nSQL Statement", this, this.METHOD_BACKUP_TABLE, e)
                 }
                 return (this.TABLE_LABEL + tableName) + " Backup Failed"
@@ -226,11 +229,11 @@ class AbSqlTableUtil {
     def restoreTable(abSqlTable : AbSqlTable, portion : Portion) : String = this.synchronized {
         val tableName : String = abSqlTable.getTableName()
         try {
-            var path : String = String.valueOf(_root_.org.allbinary.globals.URLGLOBALS.getMainPath()) + PATH_GLOBALS.getInstance().BACKUP_PATH
+            var path : String = URLGLOBALS.getMainPath() + PATH_GLOBALS.getInstance().BACKUP_PATH
             var current : Int = portion.getCurrent().intValue()
             if (current == 0) {
                 if (Directory.create(new AbPath(path))) {
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                         this.logUtil.putF(this.ERROR_CREATING + path, this, this.METHOD_RESTORE_TABLE)
                     }
                 }
@@ -252,7 +255,7 @@ class AbSqlTableUtil {
             stringBuffer.append(start)
             stringBuffer.append(this.DASH)
             stringBuffer.append(end)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil.putF(stringBuffer.toString(), this, this.METHOD_RESTORE_TABLE)
             }
             //If the readahead is less than 2 lines then this will only work some of the time
@@ -275,7 +278,7 @@ class AbSqlTableUtil {
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                     this.logUtil.put("Restore Table Failed\nSQL Statement", this, this.METHOD_RESTORE_TABLE, e)
                 }
                 var stringBuffer : StringMaker = new StringMaker()

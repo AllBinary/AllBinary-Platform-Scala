@@ -11,9 +11,9 @@ import _root_.org.allbinary.graphics.form.ScrollCurrentSelectionForm
 
 class PreGameLockablePaintable(param_paintableForm : ScrollCurrentSelectionForm, param_lockedIndex : Int) extends LockablePaintable(param_lockedIndex) {
 
-    private var halfWidth : Int = 0
+    private var halfWidth : Int = scala.compiletime.uninitialized
 
-    private var paintableForm : ScrollCurrentSelectionForm = null
+    private var paintableForm : ScrollCurrentSelectionForm = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -35,6 +35,9 @@ class PreGameLockablePaintable(param_paintableForm : ScrollCurrentSelectionForm,
         return this.paintableForm
     }
 
+}
+
+object PreGameLockablePaintable {
 }
 
 

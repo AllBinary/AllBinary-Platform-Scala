@@ -51,6 +51,7 @@ class MineLayer(param_viewPosition : ViewPositionBase) extends SimpleWeaponLayer
 }
 
 object MineLayer {
+    export SimpleWeaponLayer.{*}
     private val NAME : String = "MineLayer"
 
 }

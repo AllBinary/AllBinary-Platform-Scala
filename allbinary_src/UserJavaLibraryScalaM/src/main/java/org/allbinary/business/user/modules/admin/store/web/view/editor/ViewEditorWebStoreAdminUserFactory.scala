@@ -18,4 +18,7 @@ class ViewEditorWebStoreAdminUserFactory() extends UserFactoryInterface {
 
 }
 
+object ViewEditorWebStoreAdminUserFactory {
+}
+
 

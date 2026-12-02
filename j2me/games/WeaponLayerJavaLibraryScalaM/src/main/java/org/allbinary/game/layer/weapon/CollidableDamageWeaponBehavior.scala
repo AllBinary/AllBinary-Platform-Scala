@@ -15,9 +15,9 @@ import _root_.org.allbinary.layer.AllBinaryLayer
 class CollidableDamageWeaponBehavior(param_collidable : Boolean) extends CollidableDestroyableDamageableBehavior(param_collidable) {
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    private var collided : Boolean = false
+    private var collided : Boolean = scala.compiletime.uninitialized
 
-    var collisionHelper : CollisionHelper = null
+    var collisionHelper : CollisionHelper = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -83,6 +83,9 @@ class CollidableDamageWeaponBehavior(param_collidable : Boolean) extends Collida
         this.collided = collided
     }
 
+}
+
+object CollidableDamageWeaponBehavior {
 }
 
 

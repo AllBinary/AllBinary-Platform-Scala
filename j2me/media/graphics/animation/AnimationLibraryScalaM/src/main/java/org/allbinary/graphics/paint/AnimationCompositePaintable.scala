@@ -8,7 +8,7 @@ import _root_.org.allbinary.animation.Animation
 /**  *  * @author user  */
 class AnimationCompositePaintable(param_animationInterface : Animation) extends InitUpdatePaintable {
 
-    private var animationInterface : Animation = null
+    private var animationInterface : Animation = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -24,6 +24,9 @@ class AnimationCompositePaintable(param_animationInterface : Animation) extends 
         this.animationInterface.paintThreedXYZ(graphics, 0, 0, 0)
     }
 
+}
+
+object AnimationCompositePaintable {
 }
 
 

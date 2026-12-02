@@ -10,4 +10,7 @@ class ArtificialIntelligenceLayerManager() extends LayerManager(LayerManagerNoDe
 
 }
 
+object ArtificialIntelligenceLayerManager {
+}
+
 

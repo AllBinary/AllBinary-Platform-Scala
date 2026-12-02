@@ -68,6 +68,7 @@ class CollidableCompositeLayer(param_name : String, param_layerInfo : Rectangle,
 }
 
 object CollidableCompositeLayer {
+    export AllBinaryGameLayer.{*}
     private var NULL_COLLIDABLE_COMPOSITE_LAYER : Object = NullUtil.getInstance().NULL_OBJECT
 
     def getNullInstance() : CollidableCompositeLayer = {

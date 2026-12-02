@@ -29,4 +29,7 @@ class TouchButtonsListBuilder extends BaseTouchInput {
 
 }
 
+object TouchButtonsListBuilder {
+}
+
 

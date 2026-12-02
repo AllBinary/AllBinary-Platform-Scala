@@ -4,6 +4,7 @@ package org.allbinary.view
 
 
 class StaticViewPosition(param_x : Int, param_y : Int, param_z : Int) extends ViewPosition(param_x, param_y, param_z) {
+    import _root_.org.allbinary.view.StaticViewPosition.*
 
     //Constructor
     {
@@ -24,6 +25,10 @@ class StaticViewPosition(param_x : Int, param_y : Int, param_z : Int) extends Vi
         return this.getRawZ()
     }
 
+}
+
+object StaticViewPosition {
+    export ViewPosition.{*}
 }
 
 

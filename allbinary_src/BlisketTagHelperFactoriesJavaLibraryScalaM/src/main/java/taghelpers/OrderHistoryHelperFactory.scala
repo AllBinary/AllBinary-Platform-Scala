@@ -7,6 +7,8 @@ import _root_.javax.servlet.jsp.PageContext
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.system.security.licensing.LicensingException
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class OrderHistoryHelperFactory() {
 
@@ -17,7 +19,7 @@ class OrderHistoryHelperFactory() {
             return new OrderHistoryHelper(hashMap, pageContext)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
                     val commonStrings : CommonStrings = CommonStrings.getInstance()
                     this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
                 }
@@ -27,6 +29,9 @@ class OrderHistoryHelperFactory() {
         throw new IllegalStateException()
     }
 
+}
+
+object OrderHistoryHelperFactory {
 }
 
 

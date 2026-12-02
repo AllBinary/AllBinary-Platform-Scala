@@ -30,6 +30,7 @@ class ScaleProcessor extends ScaleBaseProcessor {
 }
 
 object ScaleProcessor {
+    export ScaleBaseProcessor.{getInstance as _, *}
     private val instanceC : ScaleProcessor = new ScaleProcessor()
 
     /**      * @return the instance      */

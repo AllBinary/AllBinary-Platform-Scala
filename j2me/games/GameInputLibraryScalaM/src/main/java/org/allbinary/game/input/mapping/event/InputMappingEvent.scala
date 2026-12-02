@@ -6,6 +6,7 @@ import _root_.org.allbinary.game.input.mapping.InputToGameKeyMapping
 import _root_.org.allbinary.logic.util.event.AllBinaryEventObject
 
 class InputMappingEvent(param_anyType : Object) extends AllBinaryEventObject(param_anyType) {
+    import _root_.org.allbinary.game.input.mapping.event.InputMappingEvent.*
 
     private var inputToGameKeyMapping : InputToGameKeyMapping = InputToGameKeyMapping.getNullInstance()
 
@@ -22,6 +23,10 @@ class InputMappingEvent(param_anyType : Object) extends AllBinaryEventObject(par
         return this.inputToGameKeyMapping
     }
 
+}
+
+object InputMappingEvent {
+    export AllBinaryEventObject.{*}
 }
 
 

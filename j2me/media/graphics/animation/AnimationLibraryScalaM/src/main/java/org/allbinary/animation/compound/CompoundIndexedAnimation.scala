@@ -13,9 +13,9 @@ import _root_.org.allbinary.util.CircularIndexUtil
 /**  *  * @author Berthelot, Travis  * @version 1.0  */
 class CompoundIndexedAnimation(param_animationInterfaceArray : Array[Animation], param_animationBehavior : AnimationBehavior) extends IndexedAnimation(param_animationBehavior) with CompoundAnimationInterface {
 
-    private var circularIndexUtil : CircularIndexUtil = null
+    private var circularIndexUtil : CircularIndexUtil = scala.compiletime.uninitialized
 
-    private var animationInterfaceArray : Array[Animation] = null
+    private var animationInterfaceArray : Array[Animation] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -106,6 +106,9 @@ class CompoundIndexedAnimation(param_animationInterfaceArray : Array[Animation],
         }
     }
 
+}
+
+object CompoundIndexedAnimation {
 }
 
 

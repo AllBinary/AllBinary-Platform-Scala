@@ -13,7 +13,7 @@ import _root_.org.w3c.dom.Node
 
 class ThemesValidation() extends Validation with DomNodeInterface {
 
-    private var themeVector : BasicArrayList = null
+    private var themeVector : BasicArrayList = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -59,6 +59,9 @@ class ThemesValidation() extends Validation with DomNodeInterface {
         return node
     }
 
+}
+
+object ThemesValidation {
 }
 
 

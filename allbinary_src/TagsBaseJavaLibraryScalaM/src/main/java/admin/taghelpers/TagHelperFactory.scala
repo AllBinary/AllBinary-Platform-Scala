@@ -18,4 +18,7 @@ class TagHelperFactory extends TagHelperFactoryInterface {
 
 }
 
+object TagHelperFactory {
+}
+
 

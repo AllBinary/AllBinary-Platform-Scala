@@ -11,12 +11,14 @@ import _root_.org.allbinary.logic.visual.transform.info.TransformInfoHttpInterfa
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class EditValidationView(param_transformInfoInterface : TransformInfoInterface) extends WorkFlowView(param_transformInfoInterface) with ValidationComponentInterface {
 
     val logUtil_EditValidationView : LogUtil = LogUtil.getInstance()
 
-    private var workFlowName : String = null
+    private var workFlowName : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -31,7 +33,7 @@ class EditValidationView(param_transformInfoInterface : TransformInfoInterface) 
                 return _root_.java.lang.Boolean.FALSE
             }
             if (WorkFlowEntityFactory.getInstance().create2().get(this.workFlowName, this.getTransformInfoInterface().getStoreName()) == null) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_EditValidationView.putF("WorkFlow does not exist.", this, this.commonStrings.IS_VALID)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -39,7 +41,7 @@ class EditValidationView(param_transformInfoInterface : TransformInfoInterface) 
             return _root_.java.lang.Boolean.TRUE
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_EditValidationView.put("Failed to validate form", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -55,7 +57,7 @@ class EditValidationView(param_transformInfoInterface : TransformInfoInterface) 
                 stringBuffer.append("WorkFlow name is invalid<br />")
             }
             if (WorkFlowEntityFactory.getInstance().create2().get(this.workFlowName, this.getTransformInfoInterface().getStoreName()) == null) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_EditValidationView.putF("WorkFlow does not exist.", this, "validationInfo()")
                 }
                 stringBuffer.append("WorkFlow does not exist<br />")
@@ -63,7 +65,7 @@ class EditValidationView(param_transformInfoInterface : TransformInfoInterface) 
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_EditValidationView.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Validating Form"
@@ -85,6 +87,9 @@ class EditValidationView(param_transformInfoInterface : TransformInfoInterface) 
         return super.getTransformInfoInterface()
     }
 
+}
+
+object EditValidationView {
 }
 
 

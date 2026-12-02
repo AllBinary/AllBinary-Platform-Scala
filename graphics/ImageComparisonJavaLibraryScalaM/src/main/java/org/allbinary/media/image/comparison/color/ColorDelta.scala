@@ -10,11 +10,11 @@ import _root_.org.allbinary.string.CommonSeps
 class ColorDelta(param_rgb1 : Int, param_rgb2 : Int) extends CacheableInterface {
     import _root_.org.allbinary.media.image.comparison.color.ColorDelta.{*}
 
-    private var rgb1 : Int = 0
+    private var rgb1 : Int = scala.compiletime.uninitialized
 
-    private var rgb2 : Int = 0
+    private var rgb2 : Int = scala.compiletime.uninitialized
 
-    private var key : Object = null
+    private var key : Object = scala.compiletime.uninitialized
 
     //Constructor
     {

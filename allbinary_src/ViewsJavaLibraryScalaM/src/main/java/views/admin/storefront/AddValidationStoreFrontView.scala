@@ -18,12 +18,15 @@ import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.views.business.context.HttpContextView
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
+import _root_.views.ValidationOnlyTempUtil
 
 class AddValidationStoreFrontView(param_transformInfoInterface : TransformInfoInterface) extends HttpContextView(param_transformInfoInterface) with ValidationComponentInterface {
 
     val logUtil_AddValidationStoreFrontView : LogUtil = LogUtil.getInstance()
 
-    var newStoreFrontInterface : StoreFrontInterface = null
+    var newStoreFrontInterface : StoreFrontInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -50,7 +53,7 @@ class AddValidationStoreFrontView(param_transformInfoInterface : TransformInfoIn
             return valid
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_AddValidationStoreFrontView.put("Failed to validate form", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -82,7 +85,7 @@ class AddValidationStoreFrontView(param_transformInfoInterface : TransformInfoIn
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_AddValidationStoreFrontView.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Validating Form"
@@ -100,7 +103,7 @@ class AddValidationStoreFrontView(param_transformInfoInterface : TransformInfoIn
     }
 
     override def view() : String = {
-        return views.ValidationOnlyTempUtil.getInstance().view(this)
+        return ValidationOnlyTempUtil.getInstance().view(this)
     }
 
     //Needed for polyglot do not remove
@@ -108,6 +111,9 @@ class AddValidationStoreFrontView(param_transformInfoInterface : TransformInfoIn
         return super.getTransformInfoInterface()
     }
 
+}
+
+object AddValidationStoreFrontView {
 }
 
 

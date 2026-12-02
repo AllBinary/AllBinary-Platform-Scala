@@ -5,8 +5,9 @@ package org.allbinary.graphics.paint
 import _root_.javax.microedition.lcdui.Graphics
 
 class StringLocationPaintable(param_value : String) extends LocationPaintable {
+    import _root_.org.allbinary.graphics.paint.StringLocationPaintable.*
 
-    private var value : String = null
+    private var value : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -18,6 +19,10 @@ class StringLocationPaintable(param_value : String) extends LocationPaintable {
         graphics.drawString(this.value, x, y, 0)
     }
 
+}
+
+object StringLocationPaintable {
+    export LocationPaintable.{*}
 }
 
 

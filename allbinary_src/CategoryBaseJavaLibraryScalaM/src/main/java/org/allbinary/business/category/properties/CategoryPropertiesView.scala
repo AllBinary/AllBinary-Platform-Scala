@@ -10,7 +10,7 @@ import _root_.org.w3c.dom.Node
 
 class CategoryPropertiesView(param_categoryPropertiesInterface : CategoryPropertiesInterface) extends DomNodeInterface {
 
-    var categoryPropertiesInterface : CategoryPropertiesInterface = null
+    var categoryPropertiesInterface : CategoryPropertiesInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -25,6 +25,9 @@ class CategoryPropertiesView(param_categoryPropertiesInterface : CategoryPropert
         return categoryNode
     }
 
+}
+
+object CategoryPropertiesView {
 }
 
 

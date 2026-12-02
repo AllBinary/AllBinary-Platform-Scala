@@ -43,17 +43,17 @@ class InitSql(param_databaseConnectionInfoInterface : DbConnectionInfo) {
 
     val UPDATE : String = "update"
 
-    private var databaseConnectionInfoInterface : DbConnectionInfo = null
+    private var databaseConnectionInfoInterface : DbConnectionInfo = scala.compiletime.uninitialized
 
-    private var userid : String = null
+    private var userid : String = scala.compiletime.uninitialized
 
-    private var password : String = null
+    private var password : String = scala.compiletime.uninitialized
 
-    private var tableName : String = null
+    private var tableName : String = scala.compiletime.uninitialized
 
-    private var conn : Connection = null
+    private var conn : Connection = scala.compiletime.uninitialized
 
-    private var useridAndPassword : Boolean = false
+    private var useridAndPassword : Boolean = scala.compiletime.uninitialized
 
     val SUCCESS_SQL_STATEMENT : String = "Success\nSQL Statement: "
 
@@ -152,7 +152,7 @@ class InitSql(param_databaseConnectionInfoInterface : DbConnectionInfo) {
                 }
             }
             var sqlStatement : String = stringBuffer.toString()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 PreLogUtil.put(this.sqlStrings.SQL_STATEMENT_LABEL + sqlStatement, this.INIT_SQL, this.METHOD_GET_ROW)
             }
             var rset : ResultSet = this.executeSQLStatement(sqlStatement)
@@ -173,19 +173,19 @@ class InitSql(param_databaseConnectionInfoInterface : DbConnectionInfo) {
                             index += 1
                         }
                     }
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                         PreLogUtil.put(this.ROW_VALUE_LABEL + result.toString(), this.INIT_SQL, this.METHOD_GET_ROW)
                     }
                     return result
                 }
             }
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                 PreLogUtil.put(this.NO_RESULTS_IN_RESULT_SET, this.INIT_SQL, this.METHOD_GET_ROW)
             }
             return null
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                     PreLogUtil.putOE(this.FAILED_SQL_STATEMENT + stringBuffer, this.INIT_SQL, this.METHOD_GET_ROW, e)
                 }
                 return null
@@ -230,12 +230,12 @@ class InitSql(param_databaseConnectionInfoInterface : DbConnectionInfo) {
             stringBuffer.append(this.sqlStrings.CLOSE_QUOTE)
             var sqlStatement : String = stringBuffer.toString()
             this.executeSQLStatement(sqlStatement)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 PreLogUtil.put(this.SUCCESS_SQL_STATEMENT + sqlStatement, this.INIT_SQL, METHOD_UPDATE_WHERE)
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                     PreLogUtil.putOE(this.FAILED_SQL_STATEMENT + stringBuffer, this.INIT_SQL, METHOD_UPDATE_WHERE, e)
                 }
             }
@@ -266,12 +266,12 @@ class InitSql(param_databaseConnectionInfoInterface : DbConnectionInfo) {
             stringBuffer.append(this.INSERT_END)
             val sqlStatement : String = stringBuffer.toString()
             this.executeSQLStatement(sqlStatement)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 PreLogUtil.put(this.SUCCESS_SQL_STATEMENT + sqlStatement, this.INIT_SQL, INSERT)
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                     PreLogUtil.putOE(this.FAILED_SQL_STATEMENT + stringBuffer.toString(), this.INIT_SQL, INSERT, e)
                 }
             }
@@ -362,6 +362,9 @@ class InitSql(param_databaseConnectionInfoInterface : DbConnectionInfo) {
         return this.databaseConnectionInfoInterface
     }
 
+}
+
+object InitSql {
 }
 
 

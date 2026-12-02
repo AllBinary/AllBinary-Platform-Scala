@@ -14,6 +14,8 @@ import _root_.org.allbinary.logic.string.StringValidationUtil
 import _root_.org.allbinary.string.CommonStrings
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class TitleView() extends DomNodeInterface {
     import _root_.org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleView.{*}
@@ -22,7 +24,7 @@ class TitleView() extends DomNodeInterface {
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var title : String = null
+    private var title : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -37,17 +39,40 @@ class TitleView() extends DomNodeInterface {
         if (StringValidationUtil.getInstance().isEmpty(this.title)) {
             this.title = TitleView.NAME
         }
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("Title: " + this.getTitle(), this, "Consructor()")
         }
     }
 
     def this(hashMap : HashMap[Object, Object]) = {
         this()
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("HashMap: " + hashMap.toString(), this, this.commonStrings.CONSTRUCTOR)
         }
         this.getFormData(hashMap)
+    }
+
+    def this(jsel_ : Unit, jsel : String, jargs : Array[Any]) = {
+        this()
+        if (jsel == "Node|") {
+            val node : Node = jargs(0).asInstanceOf[Node]
+            var titleTextNode : Node = DomSearchHelper.getNode(TitleData.getInstance().TEXT, node.getChildNodes())
+            var valueNode : Node = DomSearchHelper.getNode(DomData.VALUE, titleTextNode.getChildNodes())
+            this.title = DomNodeHelper.getTextNodeValue(valueNode)
+            if (StringValidationUtil.getInstance().isEmpty(this.title)) {
+                this.title = TitleView.NAME
+            }
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                this.logUtil.putF("Title: " + this.getTitle(), this, "Consructor()")
+            }
+        }
+        if (jsel == "HashMap|") {
+            val hashMap : HashMap[Object, Object] = jargs(0).asInstanceOf[HashMap[Object, Object]]
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                this.logUtil.putF("HashMap: " + hashMap.toString(), this, this.commonStrings.CONSTRUCTOR)
+            }
+            this.getFormData(hashMap)
+        }
     }
 
     def getTitle() : String = {
@@ -69,7 +94,7 @@ class TitleView() extends DomNodeInterface {
 
     def toXmlNode(document : Document) : Node = {
         var hashMap : HashMap[Object, Object] = this.toHashMap().asInstanceOf[HashMap[Object, Object]]
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("TitleView HashMap: " + hashMap.toString(), this, "toXmlNode()")
         }
         return ModDomHelper.createNameValueNodes(document, TitleData.getInstance().NAME, hashMap)

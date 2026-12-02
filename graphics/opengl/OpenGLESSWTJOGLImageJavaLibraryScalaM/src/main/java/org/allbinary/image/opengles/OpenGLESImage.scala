@@ -23,15 +23,14 @@ class OpenGLESImage(param_image : Image, param_bitmapFactory : PlatformBitmapBas
     import _root_.org.allbinary.image.opengles.OpenGLESImage.{NULL_OPENGL_IMAGE as _, texture2dList as _, TYPE as _, *}
     def NULL_OPENGL_IMAGE : OpenGLESImage = _root_.org.allbinary.image.opengles.OpenGLESImage.NULL_OPENGL_IMAGE
     def texture2dList : BasicArrayList = _root_.org.allbinary.image.opengles.OpenGLESImage.texture2dList
-    def TYPE : Int = _root_.org.allbinary.image.opengles.OpenGLESImage.TYPE
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    var textureFactory : PlatformTextureBaseFactory = null
+    var textureFactory : PlatformTextureBaseFactory = scala.compiletime.uninitialized
 
-    var openGLBitmap : PlatformBitmapBase = null
+    var openGLBitmap : PlatformBitmapBase = scala.compiletime.uninitialized
 
     var imageProcessor : OpenGLESImageProcessor = OpenGLESImageProcessor.getInstance()
 
@@ -53,11 +52,11 @@ class OpenGLESImage(param_image : Image, param_bitmapFactory : PlatformBitmapBas
     }
 
     /*     public OpenGLESImage(GL10 gl, Image image, boolean matchColor)     {         super(image);                  //this.matchColor = matchColor;     }     */
-    def getHeight() : Int = {
+    override def getHeight() : Int = {
         return (this.openGLBitmap.getHeight() * this.openGLESImageProperties.scaleY2).toInt
     }
 
-    def getWidth() : Int = {
+    override def getWidth() : Int = {
         return (this.openGLBitmap.getWidth() * this.openGLESImageProperties.scaleX2).toInt
     }
 
@@ -98,7 +97,7 @@ class OpenGLESImage(param_image : Image, param_bitmapFactory : PlatformBitmapBas
     def draw(gl : GL10, x : Int, y : Int, z : Int) : Unit = {
     }
 
-    def getType() : Int = {
+    override def getType() : Int = {
         return OpenGLESImage.TYPE
     }
 
@@ -110,6 +109,7 @@ class OpenGLESImage(param_image : Image, param_bitmapFactory : PlatformBitmapBas
 }
 
 object OpenGLESImage {
+    export Image.{TYPE as _, *}
     val NULL_OPENGL_IMAGE : OpenGLESImage = new OpenGLESImage(NullImage.NULL_IMAGE, PlatformBitmapBaseFactory.NULL_PLATFORM_BITMAP_BASE_FACTORY, PlatformTextureBaseFactory.NULL_PLATFORM_TEXTURE_BASE_FACTORY)
 
     val texture2dList : BasicArrayList = new BasicArrayListD()

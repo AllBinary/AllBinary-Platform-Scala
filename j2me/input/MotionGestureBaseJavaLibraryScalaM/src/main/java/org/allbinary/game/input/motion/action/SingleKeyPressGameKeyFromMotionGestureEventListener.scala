@@ -37,4 +37,7 @@ class SingleKeyPressGameKeyFromMotionGestureEventListener extends CompleteMotion
 
 }
 
+object SingleKeyPressGameKeyFromMotionGestureEventListener {
+}
+
 

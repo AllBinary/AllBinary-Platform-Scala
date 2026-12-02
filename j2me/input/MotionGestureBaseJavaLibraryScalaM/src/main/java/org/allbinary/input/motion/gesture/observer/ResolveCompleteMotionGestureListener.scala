@@ -32,14 +32,14 @@ class ResolveCompleteMotionGestureListener() extends CompleteMotionGestureListen
 
         {
             var index : Int = size - 1
-            scala.util.boundary { (break_N68964 : scala.util.boundary.Label[Unit]) ?=>
+            scala.util.boundary { (break_N69493 : scala.util.boundary.Label[Unit]) ?=>
                 while (index >= 0) {
                     var association : MotionGestureToMotionGestureActionAssociation = commandActionsList.objectArray(index).asInstanceOf[MotionGestureToMotionGestureActionAssociation]
                     if (association.isMotionGestureArrayEquals(list) == true) {
                         var completeMotionGestureInputEvent : GameKeyCompleteMotionGestureInputEvent = association.getCommandAction().asInstanceOf[GameKeyCompleteMotionGestureInputEvent]
                         //this.logUtil.putF("Gesture Completed: " +  completeMotionGestureInputEvent.getMotionGestureInput().getName(), //      this, "mouseGestureCompleted");
                         CompleteMotionGestureInputEventHandler.getInstance().fireEvent(completeMotionGestureInputEvent)
-                        scala.util.boundary.break()(using break_N68964)
+                        scala.util.boundary.break()(using break_N69493)
                     }
                     index -= 1
                 }
@@ -47,6 +47,9 @@ class ResolveCompleteMotionGestureListener() extends CompleteMotionGestureListen
         }
     }
 
+}
+
+object ResolveCompleteMotionGestureListener {
 }
 
 

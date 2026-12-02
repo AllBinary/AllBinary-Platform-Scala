@@ -15,4 +15,7 @@ class PermissionItemsTag() extends TableTag {
 
 }
 
+object PermissionItemsTag {
+}
+
 

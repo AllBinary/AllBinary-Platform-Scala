@@ -57,6 +57,7 @@ class DestroyedEventHandler private() extends BasicEventHandler {
 }
 
 object DestroyedEventHandler {
+    export BasicEventHandler.{*}
     private val instance : DestroyedEventHandler = new DestroyedEventHandler()
 
     def getInstance() : DestroyedEventHandler = this.synchronized {

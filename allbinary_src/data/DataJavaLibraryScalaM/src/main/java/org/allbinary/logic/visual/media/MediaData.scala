@@ -8,11 +8,11 @@ import _root_.org.allbinary.logic.StdUtil
 class MediaData(param_a_Name : String) {
     import _root_.org.allbinary.logic.visual.media.MediaData.{*}
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var `type` : String = null
+    private var `type` : String = scala.compiletime.uninitialized
 
-    private var extension : String = null
+    private var extension : String = scala.compiletime.uninitialized
 
     //Constructor
     {

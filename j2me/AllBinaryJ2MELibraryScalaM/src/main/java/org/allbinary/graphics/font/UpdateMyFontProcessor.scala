@@ -6,8 +6,9 @@ import _root_.javax.microedition.lcdui.Graphics
 
 /**  *  * @author User  */
 class UpdateMyFontProcessor(param_keyValueDrawCharArray : UpdateMyFontInterface) extends MyFontProcessor {
+    import _root_.org.allbinary.graphics.font.UpdateMyFontProcessor.*
 
-    private var updateMeasurementProcessor : UpdateMyFontInterface = null
+    private var updateMeasurementProcessor : UpdateMyFontInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -19,6 +20,10 @@ class UpdateMyFontProcessor(param_keyValueDrawCharArray : UpdateMyFontInterface)
         this.updateMeasurementProcessor.updateMeasurement(graphics)
     }
 
+}
+
+object UpdateMyFontProcessor {
+    export MyFontProcessor.{*}
 }
 
 

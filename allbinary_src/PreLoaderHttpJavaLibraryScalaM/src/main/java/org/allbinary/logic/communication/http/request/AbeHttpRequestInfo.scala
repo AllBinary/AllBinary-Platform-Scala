@@ -20,17 +20,17 @@ class AbeHttpRequestInfo private () {
 
     private val commonSeps : CommonSeps = CommonSeps.getInstance()
 
-    private var httpUserAgent : String = null
+    private var httpUserAgent : String = scala.compiletime.uninitialized
 
-    private var remoteAddress : String = null
+    private var remoteAddress : String = scala.compiletime.uninitialized
 
-    private var remoteHost : String = null
+    private var remoteHost : String = scala.compiletime.uninitialized
 
-    private var remoteHostByAddr : String = null
+    private var remoteHostByAddr : String = scala.compiletime.uninitialized
 
-    private var remotePort : String = null
+    private var remotePort : String = scala.compiletime.uninitialized
 
-    private var requestedFilePath : String = null
+    private var requestedFilePath : String = scala.compiletime.uninitialized
 
     def this(hashMap : HashMap[Object, Object]) = {
         this()
@@ -93,6 +93,9 @@ class AbeHttpRequestInfo private () {
         return new StringMaker().append(this.NAME).append(this.commonSeps.COLON_SEP).append(abeHttpRequestInfoData.HTTP_USER_AGENT).append(this.commonSeps.COLON_SEP).append(this.httpUserAgent).append(this.commonSeps.SPACE).append(abeHttpRequestInfoData.REMOTE_ADDRESS).append(this.commonSeps.COLON_SEP).append(this.remoteAddress).append(this.commonSeps.SPACE).append(abeHttpRequestInfoData.REMOTE_HOST).append(this.commonSeps.COLON_SEP).append(this.remoteHost).append(this.commonSeps.SPACE).append(abeHttpRequestInfoData.REMOTE_HOST_BY_ADDRESS).append(this.commonSeps.COLON_SEP).append(this.remoteHostByAddr).append(this.commonSeps.SPACE).append(abeHttpRequestInfoData.REMOTE_PORT).append(this.commonSeps.COLON_SEP).append(this.remotePort).append(this.commonSeps.SPACE).append(abeHttpRequestInfoData.REQUEST_FILE_PATH).append(this.commonSeps.COLON_SEP).append(this.requestedFilePath).toString()
     }
 
+}
+
+object AbeHttpRequestInfo {
 }
 
 

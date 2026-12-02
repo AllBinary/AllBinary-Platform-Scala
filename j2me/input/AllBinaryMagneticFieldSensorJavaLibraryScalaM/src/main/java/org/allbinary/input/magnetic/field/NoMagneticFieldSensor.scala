@@ -16,4 +16,7 @@ class NoMagneticFieldSensor extends AllBinaryMagneticFieldSensor with AllBinaryS
 
 }
 
+object NoMagneticFieldSensor {
+}
+
 

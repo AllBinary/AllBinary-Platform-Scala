@@ -54,4 +54,7 @@ class LicenseInitInfo() {
 
 }
 
+object LicenseInitInfo {
+}
+
 

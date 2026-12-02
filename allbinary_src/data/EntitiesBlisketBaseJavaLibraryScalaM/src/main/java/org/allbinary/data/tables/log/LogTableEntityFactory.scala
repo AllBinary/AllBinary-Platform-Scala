@@ -4,6 +4,8 @@ package org.allbinary.data.tables.log
 
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class LogTableEntityFactory private() {
     import _root_.org.allbinary.data.tables.log.LogTableEntityFactory.{*}
@@ -13,10 +15,10 @@ class LogTableEntityFactory private() {
     def getLogTableEntityInstance() : LogTableEntity = {
         try {
             //return (LogTableEntityInterface) InterfaceCastProxy.newInstance(object);
-            return new _root_.org.allbinary.data.tables.log.LogTableEntity()
+            return new LogTableEntity()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                     val commonStrings : CommonStrings = CommonStrings.getInstance()
                     this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
                 }

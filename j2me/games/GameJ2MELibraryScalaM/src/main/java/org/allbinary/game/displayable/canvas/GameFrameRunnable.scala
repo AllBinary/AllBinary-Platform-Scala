@@ -14,7 +14,7 @@ class GameFrameRunnable(param_allBinaryGameCanvas : AllBinaryGameCanvas) extends
 
     private val gameTickDisplayInfoSingleton : GameTickDisplayInfoSingleton = GameTickDisplayInfoSingleton.getInstance()
 
-    private var allBinaryGameCanvas : AllBinaryGameCanvas = null
+    private var allBinaryGameCanvas : AllBinaryGameCanvas = scala.compiletime.uninitialized
 
     private val gameTickTimeDelayHelper : GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()
 
@@ -41,6 +41,9 @@ class GameFrameRunnable(param_allBinaryGameCanvas : AllBinaryGameCanvas) extends
         }
     }
 
+}
+
+object GameFrameRunnable {
 }
 
 

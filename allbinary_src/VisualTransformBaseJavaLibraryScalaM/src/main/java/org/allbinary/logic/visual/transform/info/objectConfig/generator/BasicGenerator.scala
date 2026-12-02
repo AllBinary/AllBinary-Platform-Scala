@@ -3,18 +3,23 @@
 package org.allbinary.logic.visual.transform.info.objectConfig.generator
 
 import _root_.org.allbinary.logic.communication.log.LogUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class BasicGenerator() extends TransformInfoObjectConfigGenerator {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
     override def process(input : String) : String = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("Processing", this, this.commonStrings.PROCESS)
         }
         return input
     }
 
+}
+
+object BasicGenerator {
 }
 
 

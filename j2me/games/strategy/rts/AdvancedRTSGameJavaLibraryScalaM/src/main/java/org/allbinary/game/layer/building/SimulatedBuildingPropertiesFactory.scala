@@ -39,6 +39,7 @@ class SimulatedBuildingPropertiesFactory extends BuildingPropertiesFactory {
 }
 
 object SimulatedBuildingPropertiesFactory {
+    export BuildingPropertiesFactory.{getInstance as _, *}
     private val instanceC : SimulatedBuildingPropertiesFactory = new SimulatedBuildingPropertiesFactory()
 
     /**      * @return the instance      */

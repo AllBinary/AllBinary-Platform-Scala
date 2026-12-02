@@ -14,4 +14,7 @@ class UpdateOrderTag() extends TableTag {
 
 }
 
+object UpdateOrderTag {
+}
+
 

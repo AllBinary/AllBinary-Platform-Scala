@@ -5,12 +5,17 @@ package org.allbinary.input.event
 import _root_.org.allbinary.logic.util.event.AllBinaryEventObject
 
 class VirtualKeyboardEvent(param_anyType : Object) extends AllBinaryEventObject(param_anyType) {
+    import _root_.org.allbinary.input.event.VirtualKeyboardEvent.*
 
     //Constructor
     {
         val anyType : Object = param_anyType
     }
 
+}
+
+object VirtualKeyboardEvent {
+    export AllBinaryEventObject.{*}
 }
 
 

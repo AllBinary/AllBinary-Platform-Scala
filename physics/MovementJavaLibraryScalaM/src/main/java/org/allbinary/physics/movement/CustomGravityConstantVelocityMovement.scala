@@ -10,7 +10,7 @@ import _root_.org.allbinary.logic.math.BasicDecimal
 /**  *  * @author user  */
 class CustomGravityConstantVelocityMovement(param_speedBasicDecimal : BasicDecimal, param_customGravity : Int) extends BasicConstantVelocityMovement(param_speedBasicDecimal, new VelocityProperties(param_speedBasicDecimal.getUnscaled().toInt, param_speedBasicDecimal.getUnscaled().toInt)) {
 
-    private var customGravity : Int = 0
+    private var customGravity : Int = scala.compiletime.uninitialized
 
     private val gravityUtil : GravityUtil = GravityUtil.getInstance()
 
@@ -28,6 +28,9 @@ class CustomGravityConstantVelocityMovement(param_speedBasicDecimal : BasicDecim
         velocityProperties.limitMaxYForwardVelocity()
     }
 
+}
+
+object CustomGravityConstantVelocityMovement {
 }
 
 

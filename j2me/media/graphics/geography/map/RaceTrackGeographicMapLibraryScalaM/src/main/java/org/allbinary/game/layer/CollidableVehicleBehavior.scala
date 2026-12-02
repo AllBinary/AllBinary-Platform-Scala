@@ -15,9 +15,9 @@ class CollidableVehicleBehavior(param_collidable : Boolean) extends CollidableDe
     //protected final LogUtil logUtil = LogUtil.getInstance();
     var totalImpactVelocity : Long = 0
 
-    private var halfImpactVelocityX : Long = 0L
+    private var halfImpactVelocityX : Long = scala.compiletime.uninitialized
 
-    private var halfImpactVelocityY : Long = 0L
+    private var halfImpactVelocityY : Long = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -76,6 +76,9 @@ class CollidableVehicleBehavior(param_collidable : Boolean) extends CollidableDe
         vehiclePropertiesCompositeInterface.getVehicleProperties().getVehicleFrictionProperties().friction(vehiclePropertiesCompositeInterface.getVehicleProperties().getVelocityProperties(), vehicleFrictionProperties.getCrashFrictionNominator())
     }
 
+}
+
+object CollidableVehicleBehavior {
 }
 
 

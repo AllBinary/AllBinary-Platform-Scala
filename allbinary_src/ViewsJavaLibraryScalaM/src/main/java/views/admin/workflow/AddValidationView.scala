@@ -12,6 +12,8 @@ import _root_.org.allbinary.logic.system.security.licensing.ServiceClientInforma
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class AddValidationView(param_transformInfoInterface : TransformInfoInterface) extends WorkFlowView(param_transformInfoInterface) with ValidationComponentInterface {
 
@@ -31,7 +33,7 @@ class AddValidationView(param_transformInfoInterface : TransformInfoInterface) e
             return _root_.java.lang.Boolean.TRUE
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_AddValidationView.put("Failed to validate", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -44,7 +46,7 @@ class AddValidationView(param_transformInfoInterface : TransformInfoInterface) e
         try {
             var stringBuffer : StringMaker = new StringMaker()
             if (WorkFlowEntityFactory.getInstance().create2().get(this.workFlowInterface.getName(), this.getTransformInfoInterface().getStoreName()) != null) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_AddValidationView.putF("Workflow already exist", this, "validationInfo()")
                 }
                 stringBuffer.append("The WorkFlow name you selected is already in use.<br/>  Please select another Name.<br />")
@@ -53,7 +55,7 @@ class AddValidationView(param_transformInfoInterface : TransformInfoInterface) e
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_AddValidationView.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Getting Validation Info"
@@ -75,6 +77,9 @@ class AddValidationView(param_transformInfoInterface : TransformInfoInterface) e
         return super.getTransformInfoInterface()
     }
 
+}
+
+object AddValidationView {
 }
 
 

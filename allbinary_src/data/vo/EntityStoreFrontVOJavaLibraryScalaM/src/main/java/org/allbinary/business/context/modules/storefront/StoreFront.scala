@@ -37,6 +37,8 @@ import _root_.org.allbinary.util.BasicArrayList
 import _root_.org.allbinary.util.BasicArrayListD
 import _root_.org.apache.commons.lang3.StringEscapeUtils
 import _root_.org.w3c.dom.Document
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class StoreFront() extends StoreFrontInterface {
     import _root_.org.allbinary.business.context.modules.storefront.StoreFront.{*}
@@ -79,7 +81,7 @@ class StoreFront() extends StoreFrontInterface {
 
     private var inventoryControl : String = this.stringUtil.EMPTY_STRING
 
-    private var contextConfigurationInterface : ContextConfigurationInterface = null
+    private var contextConfigurationInterface : ContextConfigurationInterface = scala.compiletime.uninitialized
 
     private var subStores : String = this.stringUtil.EMPTY_STRING
 
@@ -125,7 +127,7 @@ class StoreFront() extends StoreFrontInterface {
     def this(request : HttpServletRequest) = {
         this()
         this.getFormData(new RequestParams(request).toHashMap())
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             this.logUtil.putF("TWB- needs update for adding and updating context configuration - currently defaults to admin context config", this, "StoreFront")
         }
         //(ContextConfigurationInterface) new ContextConfiguration(storeHashMap));
@@ -424,7 +426,7 @@ class StoreFront() extends StoreFrontInterface {
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Validating Form"
@@ -436,13 +438,13 @@ class StoreFront() extends StoreFrontInterface {
     //these files should be copied to the real server + staticpages path probably with ftp
     def getTestHtmlPath() : String = {
         //in testing mode return the test location else return the working location
-        return String.valueOf(_root_.org.allbinary.globals.URLGLOBALS.getTestHtmlPath()) + this.getCurrentHostNamePath()
+        return URLGLOBALS.getTestHtmlPath() + this.getCurrentHostNamePath()
     }
 
     def getCurrentHostName() : String = {
         var location : String = this.EMPTY_STRING
         //in testing mode return the test location else return the working location
-        if (_root_.org.allbinary.globals.URLGLOBALS.isTestingMode()) {
+        if (URLGLOBALS.isTestingMode()) {
             location = this.getTestHostName()
         } else {
             location = this.getHostName()
@@ -454,7 +456,7 @@ class StoreFront() extends StoreFrontInterface {
     def getCurrentHostNamePath() : String = {
         var location : String = this.EMPTY_STRING
         //in testing mode return the test location else return the working location
-        if (_root_.org.allbinary.globals.URLGLOBALS.isTestingMode()) {
+        if (URLGLOBALS.isTestingMode()) {
             location = this.getTestHostNamePath()
         } else {
             location = this.getHostNamePath()
@@ -466,7 +468,7 @@ class StoreFront() extends StoreFrontInterface {
     def getCurrentHomeHostName() : String = {
         var location : String = this.EMPTY_STRING
         //in testing mode return the test location else return the working location
-        if (_root_.org.allbinary.globals.URLGLOBALS.isTestingMode()) {
+        if (URLGLOBALS.isTestingMode()) {
             location = this.getTestHomeHostName()
         } else {
             location = this.getHomeHostName()
@@ -477,7 +479,7 @@ class StoreFront() extends StoreFrontInterface {
     def getCurrentHomeHostNamePath() : String = {
         var location : String = this.EMPTY_STRING
         //in testing mode return the test location else return the working location
-        if (_root_.org.allbinary.globals.URLGLOBALS.isTestingMode()) {
+        if (URLGLOBALS.isTestingMode()) {
             location = this.getTestHomeHostNamePath()
         } else {
             location = this.getHomeHostNamePath()
@@ -780,7 +782,7 @@ class StoreFront() extends StoreFrontInterface {
         } catch {
             case e : Exception => {
                 //String error = "Failed to install storefront";
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "install()", e)
                 }
                 throw e

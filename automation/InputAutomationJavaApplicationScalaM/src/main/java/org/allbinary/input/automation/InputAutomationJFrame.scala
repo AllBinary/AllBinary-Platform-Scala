@@ -36,8 +36,30 @@ import _root_.org.allbinary.logic.system.loader.WebappClassLoaderInfo
 import _root_.org.allbinary.logic.system.security.licensing.InputAutomationClientInformationFactory
 import _root_.org.allbinary.string.CommonStrings
 import _root_.org.allbinary.thread.RunnableInterface
+import _root_.java.awt.Dimension
+import _root_.java.awt.EventQueue
+import _root_.java.awt.event.ActionEvent
+import _root_.java.awt.event.ActionListener
+import _root_.java.awt.event.FocusAdapter
+import _root_.java.awt.event.FocusEvent
+import _root_.java.awt.event.WindowEvent
+import _root_.java.awt.event.WindowFocusListener
+import _root_.javax.swing.GroupLayout
+import _root_.javax.swing.JCheckBoxMenuItem
+import _root_.javax.swing.JFrame
+import _root_.javax.swing.JLabel
+import _root_.javax.swing.JList
+import _root_.javax.swing.JMenu
+import _root_.javax.swing.JMenuBar
+import _root_.javax.swing.JMenuItem
+import _root_.javax.swing.JPanel
+import _root_.javax.swing.JScrollPane
+import _root_.javax.swing.JTabbedPane
+import _root_.javax.swing.WindowConstants
+import _root_.javax.swing.event.ListSelectionEvent
+import _root_.javax.swing.event.ListSelectionListener
 
-class InputAutomationJFrame() extends _root_.javax.swing.JFrame with InputAutomationConfigurationModuleChangeListener with InputAutomationRobotChangeListener with HelpSetListener {
+class InputAutomationJFrame() extends JFrame with InputAutomationConfigurationModuleChangeListener with InputAutomationRobotChangeListener with HelpSetListener {
     import _root_.org.allbinary.input.automation.InputAutomationJFrame.{*}
 
     val logUtil : LogUtil = LogUtil.getInstance()
@@ -46,56 +68,56 @@ class InputAutomationJFrame() extends _root_.javax.swing.JFrame with InputAutoma
 
     private var inputAutomationModuleConfigurations : InputAutomationModuleConfigurations = new InputAutomationModuleConfigurations()
 
-    private var inputAutomationModuleFactory : InputAutomationModuleFactoryFactory = null
+    private var inputAutomationModuleFactory : InputAutomationModuleFactoryFactory = scala.compiletime.uninitialized
 
-    private var inputAutomationModuleInterface : InputAutomationModuleFactoryInterface = null
+    private var inputAutomationModuleInterface : InputAutomationModuleFactoryInterface = scala.compiletime.uninitialized
 
-    private var runnableInterface : RunnableInterface = null
+    private var runnableInterface : RunnableInterface = scala.compiletime.uninitialized
 
-    private var thread : Thread = null
+    private var thread : Thread = scala.compiletime.uninitialized
 
-    private var helpSet : HelpSet = null
+    private var helpSet : HelpSet = scala.compiletime.uninitialized
 
     private val uri : URI = new URI("http://geocities.com/allbinary/")
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private var aboutJMenuItem : _root_.javax.swing.JMenuItem = null
+    private var aboutJMenuItem : JMenuItem = scala.compiletime.uninitialized
 
-    private var automationModuleConfigurationJPanel : _root_.javax.swing.JPanel = null
+    private var automationModuleConfigurationJPanel : JPanel = scala.compiletime.uninitialized
 
-    private var gameRobotJTabbedPane : _root_.javax.swing.JTabbedPane = null
+    private var gameRobotJTabbedPane : JTabbedPane = scala.compiletime.uninitialized
 
-    private var helpJMenuItem : _root_.javax.swing.JMenuItem = null
+    private var helpJMenuItem : JMenuItem = scala.compiletime.uninitialized
 
-    private var inputAutomationModuleJList : _root_.javax.swing.JList[Object] = null
+    private var inputAutomationModuleJList : JList[Object] = scala.compiletime.uninitialized
 
-    private var inputAutomationModuleJPanel : _root_.javax.swing.JPanel = null
+    private var inputAutomationModuleJPanel : JPanel = scala.compiletime.uninitialized
 
-    private var jScrollPane1 : _root_.javax.swing.JScrollPane = null
+    private var jScrollPane1 : JScrollPane = scala.compiletime.uninitialized
 
-    private var mainJMenuBar : _root_.javax.swing.JMenuBar = null
+    private var mainJMenuBar : JMenuBar = scala.compiletime.uninitialized
 
-    private var modulesJMenuItem : _root_.javax.swing.JMenuItem = null
+    private var modulesJMenuItem : JMenuItem = scala.compiletime.uninitialized
 
-    private var noModuleSelectedJDialog : _root_.javax.swing.JDialog = null
+    private var noModuleSelectedJDialog : JDialog = scala.compiletime.uninitialized
 
-    private var noModuleSelectedJLabel : _root_.javax.swing.JLabel = null
+    private var noModuleSelectedJLabel : JLabel = scala.compiletime.uninitialized
 
-    private var optionsJMenu : _root_.javax.swing.JMenu = null
+    private var optionsJMenu : JMenu = scala.compiletime.uninitialized
 
-    private var processingJMenu : _root_.javax.swing.JMenu = null
+    private var processingJMenu : JMenu = scala.compiletime.uninitialized
 
-    private var startJMenuItem : _root_.javax.swing.JMenuItem = null
+    private var startJMenuItem : JMenuItem = scala.compiletime.uninitialized
 
-    private var stopJMenuItem : _root_.javax.swing.JMenuItem = null
+    private var stopJMenuItem : JMenuItem = scala.compiletime.uninitialized
 
-    private var stopOnFocusJCheckBoxMenuItem : _root_.javax.swing.JCheckBoxMenuItem = null
+    private var stopOnFocusJCheckBoxMenuItem : JCheckBoxMenuItem = scala.compiletime.uninitialized
 
-    private var subscriptionJMenuItem : _root_.javax.swing.JMenuItem = null
+    private var subscriptionJMenuItem : JMenuItem = scala.compiletime.uninitialized
 
-    private var toolsJMenu : _root_.javax.swing.JMenu = null
+    private var toolsJMenu : JMenu = scala.compiletime.uninitialized
 
-    private var updatesJMenuItem : _root_.javax.swing.JMenuItem = null
+    private var updatesJMenuItem : JMenuItem = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -134,86 +156,86 @@ class InputAutomationJFrame() extends _root_.javax.swing.JFrame with InputAutoma
 
     // <editor-fold defaultstate="collapsed" desc=" Generated Code ">//GEN-BEGIN:initComponents
     private def initComponents() : Unit = {
-        this.noModuleSelectedJDialog = new _root_.javax.swing.JDialog()
-        this.noModuleSelectedJLabel = new _root_.javax.swing.JLabel()
-        this.gameRobotJTabbedPane = new _root_.javax.swing.JTabbedPane()
-        this.inputAutomationModuleJPanel = new _root_.javax.swing.JPanel()
-        this.jScrollPane1 = new _root_.javax.swing.JScrollPane()
-        this.inputAutomationModuleJList = new _root_.javax.swing.JList[Object]()
-        this.automationModuleConfigurationJPanel = new _root_.javax.swing.JPanel()
-        this.mainJMenuBar = new _root_.javax.swing.JMenuBar()
-        this.processingJMenu = new _root_.javax.swing.JMenu()
-        this.startJMenuItem = new _root_.javax.swing.JMenuItem()
-        this.stopJMenuItem = new _root_.javax.swing.JMenuItem()
-        this.optionsJMenu = new _root_.javax.swing.JMenu()
-        this.stopOnFocusJCheckBoxMenuItem = new _root_.javax.swing.JCheckBoxMenuItem()
-        this.toolsJMenu = new _root_.javax.swing.JMenu()
-        this.helpJMenuItem = new _root_.javax.swing.JMenuItem()
-        this.updatesJMenuItem = new _root_.javax.swing.JMenuItem()
-        this.subscriptionJMenuItem = new _root_.javax.swing.JMenuItem()
-        this.modulesJMenuItem = new _root_.javax.swing.JMenuItem()
-        this.aboutJMenuItem = new _root_.javax.swing.JMenuItem()
-        this.noModuleSelectedJDialog.setMinimumSize(new _root_.java.awt.Dimension(200, 100))
+        this.noModuleSelectedJDialog = new JDialog()
+        this.noModuleSelectedJLabel = new JLabel()
+        this.gameRobotJTabbedPane = new JTabbedPane()
+        this.inputAutomationModuleJPanel = new JPanel()
+        this.jScrollPane1 = new JScrollPane()
+        this.inputAutomationModuleJList = new JList()
+        this.automationModuleConfigurationJPanel = new JPanel()
+        this.mainJMenuBar = new JMenuBar()
+        this.processingJMenu = new JMenu()
+        this.startJMenuItem = new JMenuItem()
+        this.stopJMenuItem = new JMenuItem()
+        this.optionsJMenu = new JMenu()
+        this.stopOnFocusJCheckBoxMenuItem = new JCheckBoxMenuItem()
+        this.toolsJMenu = new JMenu()
+        this.helpJMenuItem = new JMenuItem()
+        this.updatesJMenuItem = new JMenuItem()
+        this.subscriptionJMenuItem = new JMenuItem()
+        this.modulesJMenuItem = new JMenuItem()
+        this.aboutJMenuItem = new JMenuItem()
+        this.noModuleSelectedJDialog.setMinimumSize(new Dimension(200, 100))
         this.noModuleSelectedJLabel.setText("Please Select A Module")
-        var noModuleSelectedJDialogLayout : _root_.javax.swing.GroupLayout = new _root_.javax.swing.GroupLayout(this.noModuleSelectedJDialog.getContentPane())
+        var noModuleSelectedJDialogLayout : GroupLayout = new GroupLayout(this.noModuleSelectedJDialog.getContentPane())
         this.noModuleSelectedJDialog.getContentPane().setLayout(noModuleSelectedJDialogLayout)
-        noModuleSelectedJDialogLayout.setHorizontalGroup(noModuleSelectedJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(noModuleSelectedJDialogLayout.createSequentialGroup().addContainerGap().addComponent(noModuleSelectedJLabel).addContainerGap(_root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.java.lang.Short.MAX_VALUE)))
-        noModuleSelectedJDialogLayout.setVerticalGroup(noModuleSelectedJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addComponent(noModuleSelectedJLabel, _root_.javax.swing.GroupLayout.Alignment.TRAILING, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 48, _root_.java.lang.Short.MAX_VALUE))
-        setDefaultCloseOperation(_root_.javax.swing.WindowConstants.EXIT_ON_CLOSE)
-        this.setMinimumSize(new _root_.java.awt.Dimension(325, 215))
+        noModuleSelectedJDialogLayout.setHorizontalGroup(noModuleSelectedJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(noModuleSelectedJDialogLayout.createSequentialGroup().addContainerGap().addComponent(noModuleSelectedJLabel).addContainerGap(GroupLayout.DEFAULT_SIZE, _root_.java.lang.Short.MAX_VALUE)))
+        noModuleSelectedJDialogLayout.setVerticalGroup(noModuleSelectedJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(noModuleSelectedJLabel, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 48, _root_.java.lang.Short.MAX_VALUE))
+        setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE)
+        this.setMinimumSize(new Dimension(325, 215))
         setResizable(false)
-        addWindowFocusListener(new _root_.java.awt.event.WindowFocusListener {
-                override def windowGainedFocus(evt : _root_.java.awt.event.WindowEvent) : Unit = {
+        addWindowFocusListener(new WindowFocusListener {
+                override def windowGainedFocus(evt : WindowEvent) : Unit = {
                     formWindowGainedFocus(evt)
                 }
 
-                override def windowLostFocus(evt : _root_.java.awt.event.WindowEvent) : Unit = {
+                override def windowLostFocus(evt : WindowEvent) : Unit = {
                     formWindowLostFocus(evt)
                 }
 
             })
-        addFocusListener(new _root_.java.awt.event.FocusAdapter {
-                override def focusGained(evt : _root_.java.awt.event.FocusEvent) : Unit = {
+        addFocusListener(new FocusAdapter {
+                override def focusGained(evt : FocusEvent) : Unit = {
                     formFocusGained(evt)
                 }
 
-                override def focusLost(evt : _root_.java.awt.event.FocusEvent) : Unit = {
+                override def focusLost(evt : FocusEvent) : Unit = {
                     formFocusLost(evt)
                 }
 
             })
-        this.gameRobotJTabbedPane.setMinimumSize(new _root_.java.awt.Dimension(320, 200))
-        this.inputAutomationModuleJList.setMinimumSize(new _root_.java.awt.Dimension(200, 0))
-        this.inputAutomationModuleJList.addListSelectionListener(new _root_.javax.swing.event.ListSelectionListener {
-                override def valueChanged(evt : _root_.javax.swing.event.ListSelectionEvent) : Unit = {
+        this.gameRobotJTabbedPane.setMinimumSize(new Dimension(320, 200))
+        this.inputAutomationModuleJList.setMinimumSize(new Dimension(200, 0))
+        this.inputAutomationModuleJList.addListSelectionListener(new ListSelectionListener {
+                override def valueChanged(evt : ListSelectionEvent) : Unit = {
                     inputAutomationModuleJListValueChanged(evt)
                 }
 
             })
         this.jScrollPane1.setViewportView(this.inputAutomationModuleJList)
-        var inputAutomationModuleJPanelLayout : _root_.javax.swing.GroupLayout = new _root_.javax.swing.GroupLayout(this.inputAutomationModuleJPanel)
+        var inputAutomationModuleJPanelLayout : GroupLayout = new GroupLayout(this.inputAutomationModuleJPanel)
         this.inputAutomationModuleJPanel.setLayout(inputAutomationModuleJPanelLayout)
-        inputAutomationModuleJPanelLayout.setHorizontalGroup(inputAutomationModuleJPanelLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(inputAutomationModuleJPanelLayout.createSequentialGroup().addComponent(jScrollPane1, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, 199, _root_.javax.swing.GroupLayout.PREFERRED_SIZE).addContainerGap(367, _root_.java.lang.Short.MAX_VALUE)))
-        inputAutomationModuleJPanelLayout.setVerticalGroup(inputAutomationModuleJPanelLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(inputAutomationModuleJPanelLayout.createSequentialGroup().addComponent(jScrollPane1, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, 330, _root_.javax.swing.GroupLayout.PREFERRED_SIZE).addContainerGap(_root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.java.lang.Short.MAX_VALUE)))
+        inputAutomationModuleJPanelLayout.setHorizontalGroup(inputAutomationModuleJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(inputAutomationModuleJPanelLayout.createSequentialGroup().addComponent(jScrollPane1, GroupLayout.PREFERRED_SIZE, 199, GroupLayout.PREFERRED_SIZE).addContainerGap(367, _root_.java.lang.Short.MAX_VALUE)))
+        inputAutomationModuleJPanelLayout.setVerticalGroup(inputAutomationModuleJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(inputAutomationModuleJPanelLayout.createSequentialGroup().addComponent(jScrollPane1, GroupLayout.PREFERRED_SIZE, 330, GroupLayout.PREFERRED_SIZE).addContainerGap(GroupLayout.DEFAULT_SIZE, _root_.java.lang.Short.MAX_VALUE)))
         this.gameRobotJTabbedPane.addTab("Modules", inputAutomationModuleJPanel)
-        var automationModuleConfigurationJPanelLayout : _root_.javax.swing.GroupLayout = new _root_.javax.swing.GroupLayout(this.automationModuleConfigurationJPanel)
+        var automationModuleConfigurationJPanelLayout : GroupLayout = new GroupLayout(this.automationModuleConfigurationJPanel)
         this.automationModuleConfigurationJPanel.setLayout(automationModuleConfigurationJPanelLayout)
-        automationModuleConfigurationJPanelLayout.setHorizontalGroup(automationModuleConfigurationJPanelLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 566, _root_.java.lang.Short.MAX_VALUE))
-        automationModuleConfigurationJPanelLayout.setVerticalGroup(automationModuleConfigurationJPanelLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 334, _root_.java.lang.Short.MAX_VALUE))
+        automationModuleConfigurationJPanelLayout.setHorizontalGroup(automationModuleConfigurationJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 566, _root_.java.lang.Short.MAX_VALUE))
+        automationModuleConfigurationJPanelLayout.setVerticalGroup(automationModuleConfigurationJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 334, _root_.java.lang.Short.MAX_VALUE))
         this.gameRobotJTabbedPane.addTab("Configuration", automationModuleConfigurationJPanel)
         this.processingJMenu.setText("Processing")
         this.processingJMenu.setToolTipText("Set module processing state")
         this.startJMenuItem.setText(this.commonStrings.START)
-        this.startJMenuItem.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.startJMenuItem.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     startJMenuItemActionPerformed(evt)
                 }
 
             })
         this.processingJMenu.add(this.startJMenuItem)
         this.stopJMenuItem.setText("Stop")
-        this.stopJMenuItem.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.stopJMenuItem.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     stopJMenuItemActionPerformed(evt)
                 }
 
@@ -221,8 +243,8 @@ class InputAutomationJFrame() extends _root_.javax.swing.JFrame with InputAutoma
         this.processingJMenu.add(this.stopJMenuItem)
         this.mainJMenuBar.add(this.processingJMenu)
         this.optionsJMenu.setText("Options")
-        this.optionsJMenu.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.optionsJMenu.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     optionsJMenuActionPerformed(evt)
                 }
 
@@ -230,8 +252,8 @@ class InputAutomationJFrame() extends _root_.javax.swing.JFrame with InputAutoma
         this.stopOnFocusJCheckBoxMenuItem.setSelected(true)
         this.stopOnFocusJCheckBoxMenuItem.setEnabled(false)
         this.stopOnFocusJCheckBoxMenuItem.setLabel("Stop Module On Focus")
-        this.stopOnFocusJCheckBoxMenuItem.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.stopOnFocusJCheckBoxMenuItem.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     stopOnFocusJCheckBoxMenuItemActionPerformed(evt)
                 }
 
@@ -240,40 +262,40 @@ class InputAutomationJFrame() extends _root_.javax.swing.JFrame with InputAutoma
         this.mainJMenuBar.add(this.optionsJMenu)
         this.toolsJMenu.setText("Help")
         this.helpJMenuItem.setText("Help")
-        this.helpJMenuItem.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.helpJMenuItem.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     helpJMenuItemActionPerformed(evt)
                 }
 
             })
         this.toolsJMenu.add(this.helpJMenuItem)
         this.updatesJMenuItem.setText("Updates")
-        this.updatesJMenuItem.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.updatesJMenuItem.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     updatesJMenuItemActionPerformed(evt)
                 }
 
             })
         this.toolsJMenu.add(this.updatesJMenuItem)
         this.subscriptionJMenuItem.setText("Subscription")
-        this.subscriptionJMenuItem.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.subscriptionJMenuItem.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     subscriptionJMenuItemActionPerformed(evt)
                 }
 
             })
         this.toolsJMenu.add(this.subscriptionJMenuItem)
         this.modulesJMenuItem.setText("Module Manager")
-        this.modulesJMenuItem.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.modulesJMenuItem.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     modulesJMenuItemActionPerformed(evt)
                 }
 
             })
         this.toolsJMenu.add(this.modulesJMenuItem)
         this.aboutJMenuItem.setText("About")
-        this.aboutJMenuItem.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.aboutJMenuItem.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     aboutJMenuItemActionPerformed(evt)
                 }
 
@@ -281,15 +303,15 @@ class InputAutomationJFrame() extends _root_.javax.swing.JFrame with InputAutoma
         this.toolsJMenu.add(this.aboutJMenuItem)
         this.mainJMenuBar.add(this.toolsJMenu)
         setJMenuBar(this.mainJMenuBar)
-        var layout : _root_.javax.swing.GroupLayout = new _root_.javax.swing.GroupLayout(getContentPane())
+        var layout : GroupLayout = new GroupLayout(getContentPane())
         getContentPane().setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addComponent(gameRobotJTabbedPane, _root_.javax.swing.GroupLayout.Alignment.TRAILING, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 571, _root_.java.lang.Short.MAX_VALUE))
-        layout.setVerticalGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addComponent(gameRobotJTabbedPane, _root_.javax.swing.GroupLayout.Alignment.TRAILING, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 359, _root_.java.lang.Short.MAX_VALUE))
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(gameRobotJTabbedPane, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 571, _root_.java.lang.Short.MAX_VALUE))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(gameRobotJTabbedPane, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 359, _root_.java.lang.Short.MAX_VALUE))
         pack()
     }
 
     // </editor-fold>//GEN-END:initComponents
-    private def subscriptionJMenuItemActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def subscriptionJMenuItemActionPerformed(evt : ActionEvent) : Unit = {
         //GEN-HEADEREND:event_subscriptionJMenuItemActionPerformed
         try {
             Desktop.getDesktop().browse(this.uri)
@@ -301,7 +323,7 @@ class InputAutomationJFrame() extends _root_.javax.swing.JFrame with InputAutoma
     }
 
     //GEN-LAST:event_subscriptionJMenuItemActionPerformed
-    private def updatesJMenuItemActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def updatesJMenuItemActionPerformed(evt : ActionEvent) : Unit = {
         //GEN-HEADEREND:event_updatesJMenuItemActionPerformed
         try {
             Desktop.getDesktop().browse(this.uri)
@@ -313,7 +335,7 @@ class InputAutomationJFrame() extends _root_.javax.swing.JFrame with InputAutoma
     }
 
     //GEN-LAST:event_updatesJMenuItemActionPerformed
-    private def aboutJMenuItemActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def aboutJMenuItemActionPerformed(evt : ActionEvent) : Unit = {
         //GEN-HEADEREND:event_aboutJMenuItemActionPerformed
         var textJDialog : JDialog = new BasicTextJDialog("Copyright (c) 2002-2007 AllBinary")
         textJDialog.setVisible(true)
@@ -321,7 +343,7 @@ class InputAutomationJFrame() extends _root_.javax.swing.JFrame with InputAutoma
     }
 
     //GEN-LAST:event_aboutJMenuItemActionPerformed
-    private def modulesJMenuItemActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def modulesJMenuItemActionPerformed(evt : ActionEvent) : Unit = {
         //GEN-HEADEREND:event_modulesJMenuItemActionPerformed
         try {
             new DesktopBundle().start()
@@ -333,27 +355,27 @@ class InputAutomationJFrame() extends _root_.javax.swing.JFrame with InputAutoma
     }
 
     /*    private void addModuleJMenuItemActionPerformed(java.awt.event.ActionEvent evt)    {    this.fileJDialog.setVisible(true);    }     */
-    private def helpJMenuItemActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def helpJMenuItemActionPerformed(evt : ActionEvent) : Unit = {
         //GEN-HEADEREND:event_helpJMenuItemActionPerformed
         JavaHelpUtil.getInstance().show(this.helpSet)
     }
 
     //GEN-LAST:event_helpJMenuItemActionPerformed
-    private def stopOnFocusJCheckBoxMenuItemActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def stopOnFocusJCheckBoxMenuItemActionPerformed(evt : ActionEvent) : Unit = {
     }
 
     //GEN-LAST:event_stopOnFocusJCheckBoxMenuItemActionPerformed
-    private def optionsJMenuActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def optionsJMenuActionPerformed(evt : ActionEvent) : Unit = {
     }
 
     //GEN-LAST:event_optionsJMenuActionPerformed
-    private def formWindowLostFocus(evt : _root_.java.awt.event.WindowEvent) : Unit = {
+    private def formWindowLostFocus(evt : WindowEvent) : Unit = {
         // TODO add your handling code here:
         this.logUtil.putF("Nothing", this, "focusLost")
     }
 
     //GEN-LAST:event_formWindowLostFocus
-    private def formWindowGainedFocus(evt : _root_.java.awt.event.WindowEvent) : Unit = {
+    private def formWindowGainedFocus(evt : WindowEvent) : Unit = {
         // TODO add your handling code here:
         if (this.stopOnFocusJCheckBoxMenuItem.isSelected()) {
             this.logUtil.putF("Stopping", this, "focusGained")
@@ -364,24 +386,24 @@ class InputAutomationJFrame() extends _root_.javax.swing.JFrame with InputAutoma
     }
 
     //GEN-LAST:event_formWindowGainedFocus
-    private def formFocusLost(evt : _root_.java.awt.event.FocusEvent) : Unit = {
+    private def formFocusLost(evt : FocusEvent) : Unit = {
     }
 
     //GEN-LAST:event_formFocusLost
-    private def formFocusGained(evt : _root_.java.awt.event.FocusEvent) : Unit = {
+    private def formFocusGained(evt : FocusEvent) : Unit = {
     }
 
     //GEN-LAST:event_formFocusGained
-    private def inputAutomationModuleJListValueChanged(evt : _root_.javax.swing.event.ListSelectionEvent) : Unit = {
+    private def inputAutomationModuleJListValueChanged(evt : ListSelectionEvent) : Unit = {
         //GEN-HEADEREND:event_inputAutomationModuleJListValueChanged
         try {
             var gameAutomationRobotModuleNameString : String = this.inputAutomationModuleJList.getSelectedValue().asInstanceOf[String]
             if (gameAutomationRobotModuleNameString != null) {
                 this.inputAutomationModuleInterface = this.inputAutomationModuleFactory.getInstance(gameAutomationRobotModuleNameString)
                 this.getAutomationModuleConfigurationJPanel().removeAll()
-                var layout : _root_.javax.swing.GroupLayout = this.getAutomationModuleConfigurationJPanel().getLayout().asInstanceOf[_root_.javax.swing.GroupLayout]
-                layout.setHorizontalGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 395, _root_.java.lang.Short.MAX_VALUE).addComponent(this.inputAutomationModuleInterface.getConfigurationJPanel(), _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE))
-                layout.setVerticalGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 256, _root_.java.lang.Short.MAX_VALUE).addComponent(this.inputAutomationModuleInterface.getConfigurationJPanel(), _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE))
+                var layout : GroupLayout = this.getAutomationModuleConfigurationJPanel().getLayout().asInstanceOf[GroupLayout]
+                layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 395, _root_.java.lang.Short.MAX_VALUE).addComponent(this.inputAutomationModuleInterface.getConfigurationJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
+                layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 256, _root_.java.lang.Short.MAX_VALUE).addComponent(this.inputAutomationModuleInterface.getConfigurationJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
                 this.gameRobotJTabbedPane.setEnabledAt(1, true)
                 this.logUtil.putF(("Setting Module: " + gameAutomationRobotModuleNameString) + " and Configuration JPanel", this, "gameAutomationRobotModuleJListValueChanged")
             } else {
@@ -396,7 +418,7 @@ class InputAutomationJFrame() extends _root_.javax.swing.JFrame with InputAutoma
     }
 
     //GEN-LAST:event_inputAutomationModuleJListValueChanged
-    private def stopJMenuItemActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def stopJMenuItemActionPerformed(evt : ActionEvent) : Unit = {
         //GEN-HEADEREND:event_stopJMenuItemActionPerformed
         if (this.runnableInterface != null) {
             this.runnableInterface.setRunning(false)
@@ -407,7 +429,7 @@ class InputAutomationJFrame() extends _root_.javax.swing.JFrame with InputAutoma
     }
 
     //GEN-LAST:event_stopJMenuItemActionPerformed
-    private def startJMenuItemActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def startJMenuItemActionPerformed(evt : ActionEvent) : Unit = {
         //GEN-HEADEREND:event_startJMenuItemActionPerformed
         try {
             this.logUtil.putF("Starting", this, "startJMenuItemActionPerformed")
@@ -434,11 +456,11 @@ class InputAutomationJFrame() extends _root_.javax.swing.JFrame with InputAutoma
         }
     }
 
-    def getAutomationModuleConfigurationJPanel() : _root_.javax.swing.JPanel = {
+    def getAutomationModuleConfigurationJPanel() : JPanel = {
         return this.automationModuleConfigurationJPanel
     }
 
-    def setAutomationModuleConfigurationJPanel(automationModuleConfigurationJPanel : _root_.javax.swing.JPanel) : Unit = {
+    def setAutomationModuleConfigurationJPanel(automationModuleConfigurationJPanel : JPanel) : Unit = {
         this.automationModuleConfigurationJPanel = automationModuleConfigurationJPanel
     }
 
@@ -481,7 +503,7 @@ class InputAutomationJFrame() extends _root_.javax.swing.JFrame with InputAutoma
         try {
             this.logUtil.putF(this.commonStrings.START, this, "onRemove")
             val inputAutomationConfiguration : InputAutomationConfiguration = InputAutomationConfigurationFactory.getInstance().inputAutomationConfiguration
-            val inputAutomationModuleConfigurationList : _root_.java.util.List[InputAutomationModuleConfiguration] = inputAutomationConfiguration.getInputAutomationModuleConfigurationList()
+            val inputAutomationModuleConfigurationList : List[InputAutomationModuleConfiguration] = inputAutomationConfiguration.getInputAutomationModuleConfigurationList()
             if (inputAutomationModuleConfigurationList == null) {
                 val logUtil : LogUtil = LogUtil.getInstance()
                 val commonStrings : CommonStrings = CommonStrings.getInstance()
@@ -519,7 +541,7 @@ object InputAutomationJFrame {
         appUrlGlobals.setWebappPath("G:/mnt/bc/mydev/work_automation/automation/run/")
         URLGLOBALS.init(appUrlGlobals)
         WebappClassLoaderInfo.setLoader(appUrlGlobals.getClass().getClassLoader())
-        _root_.java.awt.EventQueue.invokeLater(new ARunnable {
+        EventQueue.invokeLater(new ARunnable {
                 override def run() : Unit = {
                     val logUtil : LogUtil = LogUtil.getInstance()
                     val commonStrings : CommonStrings = CommonStrings.getInstance()

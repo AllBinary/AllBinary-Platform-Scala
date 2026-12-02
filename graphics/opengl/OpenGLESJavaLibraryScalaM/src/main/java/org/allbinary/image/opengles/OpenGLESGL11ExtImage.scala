@@ -16,13 +16,14 @@ import _root_.org.allbinary.platform.opengles.PlatformTextureBaseFactory
 
 //Many devices don't support this even though it is supposed to
 class OpenGLESGL11ExtImage(param_image : Image, param_bitmapFactory : PlatformBitmapBaseFactory, param_textureFactory : PlatformTextureBaseFactory) extends OpenGLESImage(param_image, param_bitmapFactory, param_textureFactory) {
+    import _root_.org.allbinary.image.opengles.OpenGLESGL11ExtImage.*
 
     val logUtil_OpenGLESGL11ExtImage : LogUtil = LogUtil.getInstance()
 
     // private IntBuffer rectParams;
-    private var a : Int = 0
+    private var a : Int = scala.compiletime.uninitialized
 
-    private var rectangle : Array[Int] = null
+    private var rectangle : Array[Int] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -66,6 +67,10 @@ class OpenGLESGL11ExtImage(param_image : Image, param_bitmapFactory : PlatformBi
         gl.glDisable(GL10.GL_TEXTURE_2D)
     }
 
+}
+
+object OpenGLESGL11ExtImage {
+    export OpenGLESImage.{*}
 }
 
 

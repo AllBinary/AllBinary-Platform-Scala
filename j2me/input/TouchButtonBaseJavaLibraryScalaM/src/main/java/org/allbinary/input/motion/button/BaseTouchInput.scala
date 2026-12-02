@@ -24,4 +24,7 @@ class BaseTouchInput() {
 
 }
 
+object BaseTouchInput {
+}
+
 

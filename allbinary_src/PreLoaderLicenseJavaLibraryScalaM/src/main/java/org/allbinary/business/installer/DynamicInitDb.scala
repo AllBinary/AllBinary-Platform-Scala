@@ -22,4 +22,7 @@ class DynamicInitDb private () extends InitDb {
 
 }
 
+object DynamicInitDb {
+}
+
 

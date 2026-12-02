@@ -34,9 +34,9 @@ class OwnershipPaintable private() extends Paintable with UpdateMyFontInterface 
 
     private var anchor : Int = Anchor.TOP_LEFT
 
-    private var COPYRIGHT_Y : Int = 0
+    private var COPYRIGHT_Y : Int = scala.compiletime.uninitialized
 
-    private var beginWidth : Int = 0
+    private var beginWidth : Int = scala.compiletime.uninitialized
 
     override def updateMeasurement(graphics : Graphics) : Unit = {
         val font : Font = graphics.getFont()

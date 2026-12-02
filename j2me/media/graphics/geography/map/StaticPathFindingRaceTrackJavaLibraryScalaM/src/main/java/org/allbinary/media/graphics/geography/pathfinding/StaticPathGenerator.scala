@@ -91,4 +91,7 @@ class StaticPathGenerator() extends PathGeneratorInterface {
 
 }
 
+object StaticPathGenerator {
+}
+
 

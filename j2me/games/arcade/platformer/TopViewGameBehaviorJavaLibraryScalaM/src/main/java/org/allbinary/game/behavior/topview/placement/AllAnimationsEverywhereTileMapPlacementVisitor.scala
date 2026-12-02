@@ -35,4 +35,7 @@ class AllAnimationsEverywhereTileMapPlacementVisitor extends TileMapPlacementVis
 
 }
 
+object AllAnimationsEverywhereTileMapPlacementVisitor {
+}
+
 

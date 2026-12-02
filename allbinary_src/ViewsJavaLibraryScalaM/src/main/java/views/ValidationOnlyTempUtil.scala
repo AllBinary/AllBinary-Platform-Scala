@@ -6,6 +6,8 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.control.validate.ValidationComponentInterface
 import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 //Replace when validation node is added
 class ValidationOnlyTempUtil private() {
@@ -17,7 +19,7 @@ class ValidationOnlyTempUtil private() {
     def view(validationComponentInterface : ValidationComponentInterface) : String = {
         val commonStrings : CommonStrings = CommonStrings.getInstance()
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("View Name: " + validationComponentInterface.getTransformInfoInterface().getName(), this, "view()")
             }
             /*          if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPEXTRAOUTPUT))          {             return validationComponentInterface.validationInfo();          } */
@@ -25,7 +27,7 @@ class ValidationOnlyTempUtil private() {
         } catch {
             case e : Exception => {
                 //String error = "Failed to view: " + validationComponentInterface.getTransformInfoInterface().getName();
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil.put(commonStrings.EXCEPTION, this, "view()", e)
                 }
                 throw e

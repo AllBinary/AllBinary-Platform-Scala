@@ -7,7 +7,7 @@ class CommandTag() extends CustomTagSupport {
 
     val tagStrings_CommandTag : TagStrings = TagStrings.getInstance()
 
-    private var command : String = null
+    private var command : String = scala.compiletime.uninitialized
 
     def setCommand(command : String) : Unit = {
         this.command = command
@@ -17,6 +17,9 @@ class CommandTag() extends CustomTagSupport {
         return this.command
     }
 
+}
+
+object CommandTag {
 }
 
 

@@ -8,17 +8,17 @@ import _root_.org.allbinary.animation.Animation
 /**  *   * @author user  */
 class CaptionAnimation(param_animationInterface : Animation, param_overlayAnimationInterface : Animation, param_captionDx : Int, param_captionDy : Int, param_dx : Int, param_dy : Int) extends Animation {
 
-    private var animationInterface : Animation = null
+    private var animationInterface : Animation = scala.compiletime.uninitialized
 
-    private var overlayAnimationInterface : Animation = null
+    private var overlayAnimationInterface : Animation = scala.compiletime.uninitialized
 
-    private var captionDx : Int = 0
+    private var captionDx : Int = scala.compiletime.uninitialized
 
-    private var captionDy : Int = 0
+    private var captionDy : Int = scala.compiletime.uninitialized
 
-    private var dx : Int = 0
+    private var dx : Int = scala.compiletime.uninitialized
 
-    private var dy : Int = 0
+    private var dy : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -49,6 +49,9 @@ class CaptionAnimation(param_animationInterface : Animation, param_overlayAnimat
         this.overlayAnimationInterface.paintThreedXYZ(graphics, (x + this.captionDx) + this.dx, (y + this.captionDy) + this.dy, z)
     }
 
+}
+
+object CaptionAnimation {
 }
 
 

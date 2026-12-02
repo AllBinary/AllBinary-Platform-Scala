@@ -19,9 +19,9 @@ class InputAutomationRobotBundleActivator() extends BundleActivator {
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var inputRobotInterface : Array[InputRobotInterface] = null
+    private var inputRobotInterface : Array[InputRobotInterface] = scala.compiletime.uninitialized
 
-    private var serviceFactory : ServiceFactory = null
+    private var serviceFactory : ServiceFactory = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -123,6 +123,9 @@ class InputAutomationRobotBundleActivator() extends BundleActivator {
         this.inputRobotInterface = inputRobotInterface
     }
 
+}
+
+object InputAutomationRobotBundleActivator {
 }
 
 

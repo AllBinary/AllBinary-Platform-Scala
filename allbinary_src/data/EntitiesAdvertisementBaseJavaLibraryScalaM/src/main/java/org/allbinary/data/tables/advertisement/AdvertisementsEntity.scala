@@ -15,6 +15,8 @@ import _root_.org.allbinary.logic.StdUtil
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.communication.sql.AbSqlBean
 import _root_.org.allbinary.logic.string.StringMaker
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class AdvertisementsEntity() extends AbSqlBean(new UserDbInitInfo()) with AdvertisementsEntityInterface {
 
@@ -33,12 +35,12 @@ class AdvertisementsEntity() extends AbSqlBean(new UserDbInitInfo()) with Advert
     def delete(value : String) : Unit = {
         try {
             super.deleteWhere(EntryData.getInstance().ID, value)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_AdvertisementsEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete)
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_AdvertisementsEntity.put(this.commonStrings.FAILURE, this, this.commonStrings.delete, e)
                 }
             }
@@ -101,6 +103,9 @@ class AdvertisementsEntity() extends AbSqlBean(new UserDbInitInfo()) with Advert
         super.insert(values)
     }
 
+}
+
+object AdvertisementsEntity {
 }
 
 

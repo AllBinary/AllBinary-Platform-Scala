@@ -10,11 +10,12 @@ import _root_.org.allbinary.game.state.GameStateFactory
 import _root_.org.allbinary.graphics.paint.NullPaintable
 
 class EndGameProcessor(param_gameCanvas : AllBinaryGameCanvas) extends Processor {
+    import _root_.org.allbinary.game.displayable.canvas.EndGameProcessor.*
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
     val gameStateFactory : GameStateFactory = GameStateFactory.getInstance()
 
-    private var gameCanvas : AllBinaryGameCanvas = null
+    private var gameCanvas : AllBinaryGameCanvas = scala.compiletime.uninitialized
 
     private val WAIT : Long = 5000
 
@@ -46,6 +47,10 @@ class EndGameProcessor(param_gameCanvas : AllBinaryGameCanvas) extends Processor
         }
     }
 
+}
+
+object EndGameProcessor {
+    export Processor.{*}
 }
 
 

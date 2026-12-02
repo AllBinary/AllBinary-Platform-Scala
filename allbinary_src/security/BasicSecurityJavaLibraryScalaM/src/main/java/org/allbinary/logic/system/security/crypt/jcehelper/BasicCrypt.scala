@@ -14,7 +14,7 @@ class BasicCrypt(param_keyAsString : String) extends CryptInterface {
     //protected final LogUtil logUtil = LogUtil.getInstance();
     private val byteUtil : ByteUtil = ByteUtil.getInstance()
 
-    private var key : Array[Byte] = null
+    private var key : Array[Byte] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -77,6 +77,9 @@ class BasicCrypt(param_keyAsString : String) extends CryptInterface {
         return array
     }
 
+}
+
+object BasicCrypt {
 }
 
 

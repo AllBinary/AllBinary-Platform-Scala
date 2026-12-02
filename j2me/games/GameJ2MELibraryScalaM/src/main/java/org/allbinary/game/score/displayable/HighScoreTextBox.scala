@@ -28,7 +28,7 @@ class HighScoreTextBox(param_highScoresFactoryInterface : HighScoresFactoryInter
     // BasicTextBox
     private val virtualKeyboardEventHandler : VirtualKeyboardEventHandler = VirtualKeyboardEventHandler.getInstance()
 
-    private var highScoreUtil : HighScoreUtil = null
+    private var highScoreUtil : HighScoreUtil = scala.compiletime.uninitialized
 
     private val pleaseWait : Paintable = new SimpleTextPaintable(this.commonStrings.PLEASE_WAIT, BasicColorFactory.getInstance().WHITE)
 
@@ -107,6 +107,9 @@ class HighScoreTextBox(param_highScoresFactoryInterface : HighScoresFactoryInter
         this.highScoreUtil.submit(this)
     }
 
+}
+
+object HighScoreTextBox {
 }
 
 

@@ -6,9 +6,9 @@ import _root_.org.allbinary.game.physics.friction.FrictionData
 
 class RaceTrackFrictionProperties(param_roadFriction : Int, param_groundFriction : Int) {
 
-    private var ROAD_FRICTION_NOMINATOR : Int = 0
+    private var ROAD_FRICTION_NOMINATOR : Int = scala.compiletime.uninitialized
 
-    private var GROUND_FRICTION_NOMINATOR : Int = 0
+    private var GROUND_FRICTION_NOMINATOR : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -26,6 +26,9 @@ class RaceTrackFrictionProperties(param_roadFriction : Int, param_groundFriction
         return this.GROUND_FRICTION_NOMINATOR
     }
 
+}
+
+object RaceTrackFrictionProperties {
 }
 
 

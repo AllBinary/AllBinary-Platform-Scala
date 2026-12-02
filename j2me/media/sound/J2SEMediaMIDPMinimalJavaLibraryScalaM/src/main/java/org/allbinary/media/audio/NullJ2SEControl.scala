@@ -5,13 +5,16 @@ package org.allbinary.media.audio
 import _root_.javax.sound.sampled.Control
 
 /**  *  * @author User  */
-class NullJ2SEControl(param_type : Type) extends Control(param_type) {
+class NullJ2SEControl(param_type : Control.Type) extends Control(param_type) {
 
     //Constructor
     {
-        val `type` : Type = param_type
+        val `type` : Control.Type = param_type
     }
 
+}
+
+object NullJ2SEControl {
 }
 
 

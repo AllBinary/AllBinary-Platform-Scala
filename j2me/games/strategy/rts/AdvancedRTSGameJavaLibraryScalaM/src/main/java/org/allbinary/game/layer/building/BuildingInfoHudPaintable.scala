@@ -24,13 +24,13 @@ class BuildingInfoHudPaintable private() extends SelectionHudPaintable {
 
     private val HEALTH : String = "Health:"
 
-    private var productivityHud : NumberStringHud = null
+    private var productivityHud : NumberStringHud = scala.compiletime.uninitialized
 
-    private var efficiencyHud : NumberStringHud = null
+    private var efficiencyHud : NumberStringHud = scala.compiletime.uninitialized
 
-    private var healthHud : NumberStringHud = null
+    private var healthHud : NumberStringHud = scala.compiletime.uninitialized
 
-    private var maxHealthHud : NumberStringHud = null
+    private var maxHealthHud : NumberStringHud = scala.compiletime.uninitialized
 
     private var rtsLayer : PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
 
@@ -44,71 +44,14 @@ class BuildingInfoHudPaintable private() extends SelectionHudPaintable {
         var healthHud : NumberStringHud = numberStringHudFactory.NULL_NUMBER_STRING_HUD
         var maxHealthHud : NumberStringHud = numberStringHudFactory.NULL_NUMBER_STRING_HUD
         try {
-            var index : Int = 0
             val basicHudFactory : BasicHudFactory = BasicHudFactory.getInstance()
             val basicColor : BasicColor = this.getBasicColorP()
             val textX : Int = this.textX
             val y : Int = this.y
-            val firstIndex : Int = index
-            class ProductivityNumberStringHud() extends NumberStringHud("Productivity:", 999, basicHudFactory.ABSOLUTE, basicHudFactory.HORIZONTAL, 0, basicColor) {
-
-                override def updateMeasurement(graphics : Graphics) : Unit = {
-                    val font : Font = graphics.getFont()
-                    this.updateMaxWidth = textX
-                    this.updateMaxHeight = y + ((firstIndex + 1) * font.getHeight())
-                    super.updateMeasurement(graphics)
-                }
-
-            }
-
-
-            productivityHud = new ProductivityNumberStringHud()
-            index += 1
-            val secondIndex : Int = index
-            class EfficiencyNumberStringHud() extends NumberStringHud("Efficiency:", 999, basicHudFactory.ABSOLUTE, basicHudFactory.HORIZONTAL, 0, basicColor) {
-
-                override def updateMeasurement(graphics : Graphics) : Unit = {
-                    super.updateMeasurement(graphics)
-                    val font : Font = graphics.getFont()
-                    this.updateMaxWidth = textX
-                    this.updateMaxHeight = y + ((secondIndex + 1) * font.getHeight())
-                }
-
-            }
-
-
-            efficiencyHud = new EfficiencyNumberStringHud()
-            index += 1
-            val HEALTH : String = this.HEALTH
-            val thirdIndex : Int = index
-            class HealthNumberStringHud() extends NumberStringHud(HEALTH, 99999, basicHudFactory.ABSOLUTE, basicHudFactory.HORIZONTAL, 0, basicColor) {
-
-                override def updateMeasurement(graphics : Graphics) : Unit = {
-                    val font : Font = graphics.getFont()
-                    this.updateMaxWidth = textX
-                    this.updateMaxHeight = y + ((thirdIndex + 1) * font.getHeight())
-                    super.updateMeasurement(graphics)
-                }
-
-            }
-
-
-            val totalLength : Int = HEALTH.length() + 1
-            healthHud = new HealthNumberStringHud()
-            val fourthIndex : Int = index
-            class MaxHealthNumberStringHud() extends NumberStringHud("/ ", 99999, basicHudFactory.ABSOLUTE, basicHudFactory.HORIZONTAL, 0, basicColor) {
-
-                override def updateMeasurement(graphics : Graphics) : Unit = {
-                    super.updateMeasurement(graphics)
-                    val font : Font = graphics.getFont()
-                    this.updateMaxWidth = textX + (totalLength * font.getHeight())
-                    this.updateMaxHeight = y + ((fourthIndex + 1) * font.getHeight())
-                }
-
-            }
-
-
-            maxHealthHud = new MaxHealthNumberStringHud()
+            productivityHud = new BuildingNumberHud("Productivity:", 999, basicHudFactory, basicColor, textX, y, 1, 0, true)
+            efficiencyHud = new BuildingNumberHud("Efficiency:", 999, basicHudFactory, basicColor, textX, y, 2, 0, false)
+            healthHud = new BuildingNumberHud(this.HEALTH, 99999, basicHudFactory, basicColor, textX, y, 3, 0, true)
+            maxHealthHud = new BuildingNumberHud("/ ", 99999, basicHudFactory, basicColor, textX, y, 3, this.HEALTH.length() + 1, false)
         } catch {
             case e : Exception => {
                 val commonStrings : CommonStrings = CommonStrings.getInstance()
@@ -169,6 +112,50 @@ object BuildingInfoHudPaintable {
 
     def getInstance() : BuildingInfoHudPaintable = {
         return BuildingInfoHudPaintable.instance
+    }
+
+    final class BuildingNumberHud(param_label : String, param_maximum : Int, param_basicHudFactory : BasicHudFactory, param_basicColor : BasicColor, param_baseTextX : Int, param_baseY : Int, param_row : Int, param_prefixLength : Int, param_positionBeforeMeasurement : Boolean) extends NumberStringHud(param_label, param_maximum, param_basicHudFactory.ABSOLUTE, param_basicHudFactory.HORIZONTAL, 0, param_basicColor) {
+
+        private[BuildingInfoHudPaintable] var baseTextX : Int = scala.compiletime.uninitialized
+
+        private[BuildingInfoHudPaintable] var baseY : Int = scala.compiletime.uninitialized
+
+        private[BuildingInfoHudPaintable] var row : Int = scala.compiletime.uninitialized
+
+        private[BuildingInfoHudPaintable] var prefixLength : Int = scala.compiletime.uninitialized
+
+        private[BuildingInfoHudPaintable] var positionBeforeMeasurement : Boolean = scala.compiletime.uninitialized
+
+        //Constructor
+        {
+            val label : String = param_label
+            val maximum : Int = param_maximum
+            val basicHudFactory : BasicHudFactory = param_basicHudFactory
+            val basicColor : BasicColor = param_basicColor
+            val baseTextX : Int = param_baseTextX
+            val baseY : Int = param_baseY
+            val row : Int = param_row
+            val prefixLength : Int = param_prefixLength
+            val positionBeforeMeasurement : Boolean = param_positionBeforeMeasurement
+            this.baseTextX = baseTextX
+            this.baseY = baseY
+            this.row = row
+            this.prefixLength = prefixLength
+            this.positionBeforeMeasurement = positionBeforeMeasurement
+        }
+
+        override def updateMeasurement(graphics : Graphics) : Unit = {
+            if (!this.positionBeforeMeasurement) {
+                super.updateMeasurement(graphics)
+            }
+            val font : Font = graphics.getFont()
+            this.updateMaxWidth = this.baseTextX + (this.prefixLength * font.getHeight())
+            this.updateMaxHeight = this.baseY + (this.row * font.getHeight())
+            if (this.positionBeforeMeasurement) {
+                super.updateMeasurement(graphics)
+            }
+        }
+
     }
 
 }

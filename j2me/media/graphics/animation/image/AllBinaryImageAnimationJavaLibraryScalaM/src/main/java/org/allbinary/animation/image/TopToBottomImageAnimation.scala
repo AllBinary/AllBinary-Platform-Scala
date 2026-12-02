@@ -11,7 +11,7 @@ import _root_.org.allbinary.graphics.Anchor
 /**  *  * @author user  */
 class TopToBottomImageAnimation(param_image : Image, param_sequenceArray : Array[Int], param_animationBehavior : AnimationBehavior) extends ImageSegmentAnimation(param_image, param_sequenceArray, param_animationBehavior) {
 
-    private var currentHeight : Int = 0
+    private var currentHeight : Int = scala.compiletime.uninitialized
 
     private var anchor : Int = Anchor.TOP_LEFT
 
@@ -58,6 +58,9 @@ class TopToBottomImageAnimation(param_image : Image, param_sequenceArray : Array
         graphics.drawRegion(this.getImage(), this.getStartX(), this.getStartY(), this.getDrawWidth(), this.currentHeight, Sprite.TRANS_NONE, x, y, this.anchor)
     }
 
+}
+
+object TopToBottomImageAnimation {
 }
 
 

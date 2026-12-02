@@ -23,6 +23,8 @@ import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.NamedNodeMap
 import _root_.org.w3c.dom.Node
 import _root_.org.w3c.dom.NodeList
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class TransformInfoObjectConfig private () extends TransformInfoObjectConfigInterface {
 
@@ -30,12 +32,12 @@ class TransformInfoObjectConfig private () extends TransformInfoObjectConfigInte
 
     private val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var ownerTransformInfoInterface : TransformInfoInterface = null
+    private var ownerTransformInfoInterface : TransformInfoInterface = scala.compiletime.uninitialized
 
     /**     * <OBJECTCONFIG_NAME OBJECTCONFIG_NAME="GenericStoreCompoundTransformInfoConfig" >     * <OBJECTCONFIG_TEMPLATE_NAME TRANSFORM_INFO_NAME="a Contact" >     * </OBJECTCONFIG_TEMPLATE_NAME>     * <TRANSFORM_COMPONENTS_NAME>     * <COMPONENT_NAME TRANSFORM_INFO_NAME="a Contact Body" >     * </COMPONENT_NAME>     * </TRANSFORM_COMPONENTS_NAME>     * </OBJECTCONFIG_NAME>     */
-    private var document : Document = null
+    private var document : Document = scala.compiletime.uninitialized
 
-    private var outputTypeName : String = null
+    private var outputTypeName : String = scala.compiletime.uninitialized
 
     def this(transformInfoInterface : TransformInfoInterface, name : String, `type` : String) = {
         this()
@@ -45,7 +47,7 @@ class TransformInfoObjectConfig private () extends TransformInfoObjectConfigInte
         configNameAttr.setValue(name)
         var objectConfigNode : Node = this.document.getElementsByTagName(TransformInfoObjectConfigData.getInstance().NAME).item(0)
         objectConfigNode.appendChild(configNameAttr)
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             var stringBuffer : StringMaker = new StringMaker()
             stringBuffer.append("TransformInfo: ")
             if (this.ownerTransformInfoInterface != null) {
@@ -67,7 +69,7 @@ class TransformInfoObjectConfig private () extends TransformInfoObjectConfigInte
         if (node != null) {
             this.setOutputTypeName(DomNodeHelper.getTextNodeValue(node))
         }
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             var stringBuffer : StringMaker = new StringMaker()
             stringBuffer.append("TransformInfo: ")
             if (this.ownerTransformInfoInterface != null) {
@@ -86,7 +88,7 @@ class TransformInfoObjectConfig private () extends TransformInfoObjectConfigInte
         this()
         this.ownerTransformInfoInterface = transformInfoInterface
         this.createDocument()
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             var stringBuffer : StringMaker = new StringMaker()
             stringBuffer.append("TransformInfo: ")
             if (this.ownerTransformInfoInterface != null) {
@@ -97,6 +99,72 @@ class TransformInfoObjectConfig private () extends TransformInfoObjectConfigInte
             stringBuffer.append("\nConstructed with document: ")
             stringBuffer.append(this.toString())
             this.logUtil.putF(stringBuffer.toString(), this, "Constructor(TransformInfoInterface)")
+        }
+    }
+
+    def this(jsel_ : Unit, jsel : String, jargs : Array[Any]) = {
+        this()
+        if (jsel == "TransformInfoInterface|") {
+            val transformInfoInterface : TransformInfoInterface = jargs(0).asInstanceOf[TransformInfoInterface]
+            this.ownerTransformInfoInterface = transformInfoInterface
+            this.createDocument()
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                var stringBuffer : StringMaker = new StringMaker()
+                stringBuffer.append("TransformInfo: ")
+                if (this.ownerTransformInfoInterface != null) {
+                    stringBuffer.append(this.ownerTransformInfoInterface.getName())
+                } else {
+                    stringBuffer.append("No Owner!?#@")
+                }
+                stringBuffer.append("\nConstructed with document: ")
+                stringBuffer.append(this.toString())
+                this.logUtil.putF(stringBuffer.toString(), this, "Constructor(TransformInfoInterface)")
+            }
+        }
+        if (jsel == "TransformInfoInterface|Document|") {
+            val transformInfoInterface : TransformInfoInterface = jargs(0).asInstanceOf[TransformInfoInterface]
+            val document : Document = jargs(1).asInstanceOf[Document]
+            this.ownerTransformInfoInterface = transformInfoInterface
+            this.document = document
+            var node : Node = DomSearchHelper.getNodeNoThrow(OutputTypeData.getInstance().NAME, this.getRootNode().getChildNodes())
+            if (node != null) {
+                this.setOutputTypeName(DomNodeHelper.getTextNodeValue(node))
+            }
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                var stringBuffer : StringMaker = new StringMaker()
+                stringBuffer.append("TransformInfo: ")
+                if (this.ownerTransformInfoInterface != null) {
+                    stringBuffer.append(this.ownerTransformInfoInterface.getName())
+                } else {
+                    stringBuffer.append("No Owner!?#@")
+                }
+                stringBuffer.append("\nConstructed with document: ")
+                stringBuffer.append(this.toString())
+                this.logUtil.putF(stringBuffer.toString(), this, "Constructor(TransformInfoInterface, Document)")
+            }
+        }
+        if (jsel == "TransformInfoInterface|String|String|") {
+            val transformInfoInterface : TransformInfoInterface = jargs(0).asInstanceOf[TransformInfoInterface]
+            val name : String = jargs(1).asInstanceOf[String]
+            val `type` : String = jargs(2).asInstanceOf[String]
+            this.ownerTransformInfoInterface = transformInfoInterface
+            this.createDocument()
+            var configNameAttr : Attr = this.document.createAttribute(TransformInfoObjectConfigData.getInstance().NAME)
+            configNameAttr.setValue(name)
+            var objectConfigNode : Node = this.document.getElementsByTagName(TransformInfoObjectConfigData.getInstance().NAME).item(0)
+            objectConfigNode.appendChild(configNameAttr)
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                var stringBuffer : StringMaker = new StringMaker()
+                stringBuffer.append("TransformInfo: ")
+                if (this.ownerTransformInfoInterface != null) {
+                    stringBuffer.append(this.ownerTransformInfoInterface.getName())
+                } else {
+                    stringBuffer.append("No Owner!?#@")
+                }
+                stringBuffer.append("\nConstructed with document: ")
+                stringBuffer.append(this.toString())
+                this.logUtil.putF(stringBuffer.toString(), this, "Constructor(TransformInfoInterface, name, type)")
+            }
         }
     }
 
@@ -159,7 +227,7 @@ class TransformInfoObjectConfig private () extends TransformInfoObjectConfigInte
         if ((componentsNodeList != null) && (componentsNodeList.getLength() > 0)) {
             var viewNodeVector : BasicArrayList = DomSearchHelper.getAllNodes(TransformInfoData.getInstance().NAME, componentsNodeList.item(0).getChildNodes())
             var numberOfViews : Int = viewNodeVector.size()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 var stringBuffer : StringMaker = new StringMaker()
                 stringBuffer.append("Number Of ")
                 stringBuffer.append(nodeName)
@@ -206,7 +274,7 @@ class TransformInfoObjectConfig private () extends TransformInfoObjectConfigInte
     }
 
     def getTransformsGroup(group : String) : BasicArrayList = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("Started: " + group, this, "getTransformsGroup()")
         }
         var viewVector : BasicArrayList = new BasicArrayListD()
@@ -218,7 +286,7 @@ class TransformInfoObjectConfig private () extends TransformInfoObjectConfigInte
 
             {
                 var index : Int = 0
-                scala.util.boundary { (break_N76878 : scala.util.boundary.Label[Unit]) ?=>
+                scala.util.boundary { (break_N76069 : scala.util.boundary.Label[Unit]) ?=>
                     while (index < length) {
                         var node : Node = componentsNodeList.item(index)
                         var attributes : NamedNodeMap = node.getAttributes()
@@ -226,7 +294,7 @@ class TransformInfoObjectConfig private () extends TransformInfoObjectConfigInte
                         var value : String = attrNode.getValue()
                         if (value.compareTo(group) == 0) {
                             componentsNode = node
-                            scala.util.boundary.break()(using break_N76878)
+                            scala.util.boundary.break()(using break_N76069)
                         }
                         index += 1
                     }
@@ -234,7 +302,7 @@ class TransformInfoObjectConfig private () extends TransformInfoObjectConfigInte
             }
             var viewNodeVector : BasicArrayList = DomSearchHelper.getAllNodes(TransformInfoData.getInstance().NAME, componentsNode.getChildNodes())
             var numberOfViews : Int = viewNodeVector.size()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("Number Of Nodes: " + numberOfViews, this, "getTransformsGroup()")
             }
             val size : Int = viewNodeVector.size()
@@ -248,7 +316,7 @@ class TransformInfoObjectConfig private () extends TransformInfoObjectConfigInte
                 }
             }
         } else {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 if (componentsNodeList == null) {
                     this.logUtil.putF("Number Of Nodes: NULL", this, "getTransformsGroup()")
                 } else {
@@ -312,7 +380,7 @@ class TransformInfoObjectConfig private () extends TransformInfoObjectConfigInte
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil.putF("DOM Document error", this, this.commonStrings.TOSTRING)
                 }
                 return null
@@ -321,6 +389,9 @@ class TransformInfoObjectConfig private () extends TransformInfoObjectConfigInte
         throw new IllegalStateException()
     }
 
+}
+
+object TransformInfoObjectConfig {
 }
 
 

@@ -18,12 +18,12 @@ class BasePatrolAI(param_hashtable : ABHashtable[Object, Object], param_ownerLay
     def DIRECTION_ARRAY : Integer = _root_.org.allbinary.game.ag.ai.scroller.BasePatrolAI.DIRECTION_ARRAY
     def FIRING_DISTANCE : Integer = _root_.org.allbinary.game.ag.ai.scroller.BasePatrolAI.FIRING_DISTANCE
 
-    var maxDistance : Integer = null
+    var maxDistance : Integer = scala.compiletime.uninitialized
 
-    var currentDistance : Int = 0
+    var currentDistance : Int = scala.compiletime.uninitialized
 
     //private Integer[] directionArray;
-    var xTotalDistance : Int = 0
+    var xTotalDistance : Int = scala.compiletime.uninitialized
 
     //private int yTotalDistance;
     var lastKeyDirection : Int = Canvas.RIGHT
@@ -78,6 +78,7 @@ class BasePatrolAI(param_hashtable : ABHashtable[Object, Object], param_ownerLay
 }
 
 object BasePatrolAI {
+    export BasicAI.{*}
     val MAX_DISTANCE : Integer = SmallIntegerSingletonFactory.getInstance().getAt(2)
 
     val DIRECTION_ARRAY : Integer = SmallIntegerSingletonFactory.getInstance().getAt(3)

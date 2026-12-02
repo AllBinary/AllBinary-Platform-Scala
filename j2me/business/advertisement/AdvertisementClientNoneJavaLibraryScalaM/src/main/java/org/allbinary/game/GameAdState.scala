@@ -27,4 +27,7 @@ class GameAdState(param_adConfiguration : AdConfiguration) extends GameAdStateBa
 
 }
 
+object GameAdState {
+}
+
 

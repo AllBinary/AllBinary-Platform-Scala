@@ -14,4 +14,7 @@ class DesktopGameInputMapping extends PCGameInputMapping {
 
 }
 
+object DesktopGameInputMapping {
+}
+
 

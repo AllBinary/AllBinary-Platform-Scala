@@ -17,9 +17,9 @@ class SaveMotionRectanglesResultsWorker() extends MotionRectanglesResultsListene
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var running : Boolean = false
+    private var running : Boolean = scala.compiletime.uninitialized
 
-    private var motionRectanglesVector : BasicArrayList = null
+    private var motionRectanglesVector : BasicArrayList = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -66,6 +66,9 @@ class SaveMotionRectanglesResultsWorker() extends MotionRectanglesResultsListene
         }
     }
 
+}
+
+object SaveMotionRectanglesResultsWorker {
 }
 
 

@@ -15,4 +15,7 @@ class InputAutomationRobotServiceConsumer(param_bundleContext : BundleContext) e
 
 }
 
+object InputAutomationRobotServiceConsumer {
+}
+
 

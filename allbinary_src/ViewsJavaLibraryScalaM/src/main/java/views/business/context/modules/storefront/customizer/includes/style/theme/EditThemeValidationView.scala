@@ -18,6 +18,8 @@ import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class EditThemeValidationView(param_transformInfoInterface : TransformInfoInterface) extends ThemeCustomizerView(param_transformInfoInterface) with ValidationComponentInterface {
 
@@ -42,14 +44,14 @@ class EditThemeValidationView(param_transformInfoInterface : TransformInfoInterf
             var document : Document = DomDocumentHelper.create()
             document.appendChild(domNodeInterface.toXmlNode(document))
             var documentString : String = XmlDocumentHelper.toString(document)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                 this.logUtil_EditThemeValidationView.putF("Setting Data: " + documentString, this, this.commonStrings.CONSTRUCTOR)
             }
             this.getTransformInfoInterface().setData(documentString)
             return isValid
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_EditThemeValidationView.put("Failed to validate", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -65,7 +67,7 @@ class EditThemeValidationView(param_transformInfoInterface : TransformInfoInterf
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_EditThemeValidationView.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Getting Validation Info"
@@ -87,6 +89,9 @@ class EditThemeValidationView(param_transformInfoInterface : TransformInfoInterf
         return super.getTransformInfoInterface()
     }
 
+}
+
+object EditThemeValidationView {
 }
 
 

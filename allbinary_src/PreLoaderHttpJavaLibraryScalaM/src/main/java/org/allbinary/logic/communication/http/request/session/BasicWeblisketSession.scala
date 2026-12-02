@@ -11,13 +11,14 @@ import _root_.org.allbinary.business.user.commerce.money.payment.gateway.Payment
 import _root_.org.allbinary.business.user.role.BasicUserRole
 import _root_.org.allbinary.business.user.role.BasicUserRoleData
 import _root_.org.allbinary.logic.java.bool.BooleanFactory
+import _root_.org.allbinary.globals.GLOBALS2
 
 class BasicWeblisketSession(param_pageContext : PageContext) {
 
-    private var session : HttpSession = null
+    private var session : HttpSession = scala.compiletime.uninitialized
 
     //private HashMap propertiesHashMap;
-    private var pageContext : PageContext = null
+    private var pageContext : PageContext = scala.compiletime.uninitialized
 
     /*    public WeblisketSession(PageContext pageContext)    {       this.pageContext = pageContext;                    HttpServletRequest request = (HttpServletRequest) pageContext.getRequest();       this.session = request.getSession(true);    }    */
     //Constructor
@@ -66,7 +67,7 @@ class BasicWeblisketSession(param_pageContext : PageContext) {
     }
 
     def getWebAppPath() : String = {
-        return this.session.getAttribute(_root_.org.allbinary.globals.GLOBALS2.WEBAPPPATH).asInstanceOf[String]
+        return this.session.getAttribute(GLOBALS2.WEBAPPPATH).asInstanceOf[String]
     }
 
     def getUserName() : String = {
@@ -119,6 +120,9 @@ class BasicWeblisketSession(param_pageContext : PageContext) {
         return lastAccessedTime
     }
 
+}
+
+object BasicWeblisketSession {
 }
 
 

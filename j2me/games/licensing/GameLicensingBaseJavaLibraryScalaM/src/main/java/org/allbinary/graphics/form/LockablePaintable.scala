@@ -12,7 +12,7 @@ class LockablePaintable(param_lockedIndex : Int) extends ItemPaintable {
 
     private val animation : Animation = FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().get(LockedResources.getInstance().LOCKED_DEMO_GAME_FEATURE_RESOURCE).getInstance(0)
 
-    private var lockedIndex : Int = 0
+    private var lockedIndex : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -35,6 +35,9 @@ class LockablePaintable(param_lockedIndex : Int) extends ItemPaintable {
         return this.animation
     }
 
+}
+
+object LockablePaintable {
 }
 
 

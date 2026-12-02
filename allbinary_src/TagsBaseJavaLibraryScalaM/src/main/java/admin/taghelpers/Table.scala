@@ -39,4 +39,7 @@ class Table extends TableInterface {
 
 }
 
+object Table {
+}
+
 

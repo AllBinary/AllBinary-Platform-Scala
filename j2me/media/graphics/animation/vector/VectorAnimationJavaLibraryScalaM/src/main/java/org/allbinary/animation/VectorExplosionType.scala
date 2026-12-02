@@ -7,4 +7,7 @@ class VectorExplosionType {
 
 }
 
+object VectorExplosionType {
+}
+
 

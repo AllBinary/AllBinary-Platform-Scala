@@ -11,7 +11,7 @@ import _root_.org.w3c.dom.Node
 class GraphicItemFactory private() {
     import _root_.org.allbinary.graphics.j2me.workarea.tools.GraphicItemFactory.{*}
 
-    private var graphicItems : HashMap[Object, Object] = null
+    private var graphicItems : HashMap[Object, Object] = scala.compiletime.uninitialized
 
     private val DEFAULT : GraphicsItemInterfaceFactoryInterface = new SelectionToolFactory()
 

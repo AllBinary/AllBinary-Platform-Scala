@@ -8,7 +8,7 @@ import _root_.org.allbinary.logic.system.security.licensing.LicensingException
 
 class SecuredNativeLibraryHelperWrapper(param_securedNativeLibraryInterface : SecuredNativeLibraryInterface) extends NativeLibraryHelperWrapper(param_securedNativeLibraryInterface.getLibraryName()) {
 
-    private var securedNativeLibraryInterface : SecuredNativeLibraryInterface = null
+    private var securedNativeLibraryInterface : SecuredNativeLibraryInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -20,6 +20,9 @@ class SecuredNativeLibraryHelperWrapper(param_securedNativeLibraryInterface : Se
         return this.securedNativeLibraryInterface.unlock(AbKeys.getInstance().getKey(abeClientInformation, this.securedNativeLibraryInterface.getName()))
     }
 
+}
+
+object SecuredNativeLibraryHelperWrapper {
 }
 
 

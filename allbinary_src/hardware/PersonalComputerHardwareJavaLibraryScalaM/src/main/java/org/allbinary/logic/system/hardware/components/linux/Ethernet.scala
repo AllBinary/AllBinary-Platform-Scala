@@ -7,7 +7,7 @@ import _root_.org.allbinary.logic.system.hardware.components.interfaces.Hardware
 
 class Ethernet(param_data : String) extends HardwareComponentInterface with EthernetInterface {
 
-    private var data : String = null
+    private var data : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -23,6 +23,9 @@ class Ethernet(param_data : String) extends HardwareComponentInterface with Ethe
         return this.data
     }
 
+}
+
+object Ethernet {
 }
 
 

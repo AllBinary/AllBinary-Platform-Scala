@@ -7,11 +7,11 @@ import _root_.org.allbinary.graphics.color.BasicColor
 /**  *  * @author User  */
 class FillAnimation(param_pixelBuffer : Array[Int], param_width : Int, param_height : Int, param_animationBehavior : AnimationBehavior) extends IndexedAnimation(param_animationBehavior) {
 
-    private var pixelBuffer : Array[Int] = null
+    private var pixelBuffer : Array[Int] = scala.compiletime.uninitialized
 
-    private var width : Int = 0
+    private var width : Int = scala.compiletime.uninitialized
 
-    private var height : Int = 0
+    private var height : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -74,6 +74,9 @@ class FillAnimation(param_pixelBuffer : Array[Int], param_width : Int, param_hei
         g.drawRGB(pixelBuffer, 0, width, 0, 0, width, height, true)
     }
 
+}
+
+object FillAnimation {
 }
 
 

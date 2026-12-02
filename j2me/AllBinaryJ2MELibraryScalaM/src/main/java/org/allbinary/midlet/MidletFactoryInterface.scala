@@ -12,4 +12,7 @@ class MidletFactoryInterface {
 
 }
 
+object MidletFactoryInterface {
+}
+
 

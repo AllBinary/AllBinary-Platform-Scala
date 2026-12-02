@@ -18,9 +18,9 @@ class PathFindingInfoFactory private() extends BasePathFindingInfoFactory {
     import _root_.org.allbinary.game.media.graphics.geography.map.racetrack.PathFindingInfoFactory.{*}
 
     //private final int MAX_DIRECTIONS = 4;
-    private var pathFindingInfo : PathFindingInfo = null
+    private var pathFindingInfo : PathFindingInfo = scala.compiletime.uninitialized
 
-    private var pathFinder : PathFinder = null
+    private var pathFinder : PathFinder = scala.compiletime.uninitialized
 
     //Constructor
     {

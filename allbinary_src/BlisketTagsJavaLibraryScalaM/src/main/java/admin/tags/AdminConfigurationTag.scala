@@ -15,4 +15,7 @@ class AdminConfigurationTag() extends TableTag {
 
 }
 
+object AdminConfigurationTag {
+}
+
 

@@ -14,9 +14,9 @@ class WorkAreaDom(param_document : Document) {
     def NAME : String = _root_.org.allbinary.graphics.j2me.workarea.WorkAreaDom.NAME
     def FRAMES : String = _root_.org.allbinary.graphics.j2me.workarea.WorkAreaDom.FRAMES
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var canvasNodeList : BasicArrayList = null
+    private var canvasNodeList : BasicArrayList = scala.compiletime.uninitialized
 
     //Constructor
     {

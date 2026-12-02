@@ -18,9 +18,9 @@ import _root_.org.w3c.dom.Node
 
 class RealTimeStoreFrontStatisticsView(param_storeFrontStatisticsInterface : StoreFrontStatisticsInterface, param_userRole : UserRole) extends DomNodeInterface {
 
-    private var storeFrontStatisticsInterface : StoreFrontStatisticsInterface = null
+    private var storeFrontStatisticsInterface : StoreFrontStatisticsInterface = scala.compiletime.uninitialized
 
-    private var userRole : UserRole = null
+    private var userRole : UserRole = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -50,6 +50,9 @@ class RealTimeStoreFrontStatisticsView(param_storeFrontStatisticsInterface : Sto
         return node
     }
 
+}
+
+object RealTimeStoreFrontStatisticsView {
 }
 
 

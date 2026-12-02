@@ -31,4 +31,7 @@ class PopupCommandFormInputProcessor(param_gameKeyEventList : BasicArrayList, pa
 
 }
 
+object PopupCommandFormInputProcessor {
+}
+
 

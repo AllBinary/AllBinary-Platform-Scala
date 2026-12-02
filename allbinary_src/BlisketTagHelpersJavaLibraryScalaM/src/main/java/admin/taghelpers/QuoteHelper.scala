@@ -30,6 +30,8 @@ import _root_.org.allbinary.logic.communication.sql.AbSqlTableUtil
 import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 import _root_.org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class QuoteHelper(param_hashMap : HashMap[Object, Object], param_pageContext : PageContext) extends BasicTable {
 
@@ -37,11 +39,11 @@ class QuoteHelper(param_hashMap : HashMap[Object, Object], param_pageContext : P
 
     private val abeClientInformation : AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
 
-    private var weblisketSession : WeblisketSession = null
+    private var weblisketSession : WeblisketSession = scala.compiletime.uninitialized
 
-    private var storeFrontInterface : StoreFrontInterface = null
+    private var storeFrontInterface : StoreFrontInterface = scala.compiletime.uninitialized
 
-    private var portion : Portion = null
+    private var portion : Portion = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -126,7 +128,7 @@ class QuoteHelper(param_hashMap : HashMap[Object, Object], param_pageContext : P
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
                     this.logUtil.put(this.commonStrings.FAILURE, this, "email", e)
                 }
                 return "Thank You For Your Business.<p>"
@@ -138,14 +140,14 @@ class QuoteHelper(param_hashMap : HashMap[Object, Object], param_pageContext : P
     override def drop() : String = {
         try {
             var success : String = QuoteRequestEntityFactory.getInstance().getQuoteRequestEntityInstance().dropTable()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, this.commonStrings.DROP)
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to drop QuoteRequest table"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.DROP, e)
                 }
                 return error
@@ -157,14 +159,14 @@ class QuoteHelper(param_hashMap : HashMap[Object, Object], param_pageContext : P
     override def create() : String = {
         try {
             var success : String = QuoteRequestEntityFactory.getInstance().getQuoteRequestEntityInstance().createTable()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "create()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to create new QuoteRequest table"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "create()", e)
                 }
                 return error
@@ -177,14 +179,14 @@ class QuoteHelper(param_hashMap : HashMap[Object, Object], param_pageContext : P
         try {
             val success : String = "Restore Successful"
             val result : String = AbSqlTableUtil.getInstance().restoreTable(QuoteRequestEntityFactory.getInstance().getQuoteRequestEntityInstance(), portion)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "restore()")
             }
             return result
         } catch {
             case e : Exception => {
                 var error : String = "Failed to restore backup"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "restore()", e)
                 }
                 return error
@@ -197,14 +199,14 @@ class QuoteHelper(param_hashMap : HashMap[Object, Object], param_pageContext : P
         try {
             val success : String = "Restore Successful"
             val result : String = AbSqlTableUtil.getInstance().backupTable(QuoteRequestEntityFactory.getInstance().getQuoteRequestEntityInstance())
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "backup()")
             }
             return result
         } catch {
             case e : Exception => {
                 var error : String = "Failed to make backup"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "backup()", e)
                 }
                 return error
@@ -213,6 +215,9 @@ class QuoteHelper(param_hashMap : HashMap[Object, Object], param_pageContext : P
         throw new IllegalStateException()
     }
 
+}
+
+object QuoteHelper {
 }
 
 

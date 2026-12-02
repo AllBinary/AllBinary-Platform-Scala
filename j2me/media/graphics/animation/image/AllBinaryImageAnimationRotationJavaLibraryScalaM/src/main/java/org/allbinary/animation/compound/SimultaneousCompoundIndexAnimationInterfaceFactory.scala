@@ -11,9 +11,9 @@ import _root_.org.allbinary.media.ScaleProperties
 
 class SimultaneousCompoundIndexAnimationInterfaceFactory(param_basicAnimationInterfaceFactoryInterfaceArray : Array[AnimationInterfaceFactoryInterface], param_animationBehaviorFactory : AnimationBehaviorFactory) extends AnimationInterfaceFactoryInterface {
 
-    private var basicAnimationInterfaceFactoryInterfaceArray : Array[AnimationInterfaceFactoryInterface] = null
+    private var basicAnimationInterfaceFactoryInterfaceArray : Array[AnimationInterfaceFactoryInterface] = scala.compiletime.uninitialized
 
-    private var animationBehaviorFactory : AnimationBehaviorFactory = null
+    private var animationBehaviorFactory : AnimationBehaviorFactory = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -48,6 +48,9 @@ class SimultaneousCompoundIndexAnimationInterfaceFactory(param_basicAnimationInt
     override def setInitialScale(scaleProperties : ScaleProperties) : Unit = {
     }
 
+}
+
+object SimultaneousCompoundIndexAnimationInterfaceFactory {
 }
 
 

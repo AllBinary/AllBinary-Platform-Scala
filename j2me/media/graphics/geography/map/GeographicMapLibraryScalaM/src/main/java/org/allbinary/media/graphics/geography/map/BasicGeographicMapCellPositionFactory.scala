@@ -11,17 +11,17 @@ class BasicGeographicMapCellPositionFactory(param_geographicMapInterface : Basic
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    var geographicMapCellPositionArray : Array[Array[GeographicMapCellPosition]] = null
+    var geographicMapCellPositionArray : Array[Array[GeographicMapCellPosition]] = scala.compiletime.uninitialized
 
-    var geographicMapInterface : BasicGeographicMap = null
+    var geographicMapInterface : BasicGeographicMap = scala.compiletime.uninitialized
 
-    var geographicMapCellPositionFactoryInterface : GeographicMapCellPositionFactoryInterface = null
+    var geographicMapCellPositionFactoryInterface : GeographicMapCellPositionFactoryInterface = scala.compiletime.uninitialized
 
-    private var columns : Int = 0
+    private var columns : Int = scala.compiletime.uninitialized
 
-    private var rows : Int = 0
+    private var rows : Int = scala.compiletime.uninitialized
 
-    private var tiledLayer : AllBinaryTiledLayer = null
+    private var tiledLayer : AllBinaryTiledLayer = scala.compiletime.uninitialized
 
     //protected
     //Constructor
@@ -122,6 +122,9 @@ class BasicGeographicMapCellPositionFactory(param_geographicMapInterface : Basic
         return this.rows
     }
 
+}
+
+object BasicGeographicMapCellPositionFactory {
 }
 
 

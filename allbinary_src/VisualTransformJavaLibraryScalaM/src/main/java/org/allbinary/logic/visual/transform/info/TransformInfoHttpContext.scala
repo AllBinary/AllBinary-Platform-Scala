@@ -11,6 +11,8 @@ import _root_.org.allbinary.logic.io.path.AbPath
 import _root_.org.allbinary.logic.io.path.AbPathData
 import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.string.StringUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class TransformInfoHttpContext private (super_1 : HashMap[Object, Object], super_2 : HashMap[Object, Object], super_3 : PageContext, constructor_ : Unit) extends TransformInfoHttp(super_1, super_2, super_3) {
 
@@ -19,7 +21,7 @@ class TransformInfoHttpContext private (super_1 : HashMap[Object, Object], super
     //in a special type of viewinfo
     def this(databaseHashMap : HashMap[Object, Object], propertiesHashMap : HashMap[Object, Object], pageContext : PageContext) = {
         this(databaseHashMap, propertiesHashMap, pageContext, ())
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             var stringBuffer : StringMaker = new StringMaker()
             stringBuffer.append("Database HashMap: ")
             stringBuffer.append(databaseHashMap.toString())
@@ -31,8 +33,8 @@ class TransformInfoHttpContext private (super_1 : HashMap[Object, Object], super
     }
 
     def this(propertiesHashMap : HashMap[Object, Object], pageContext : PageContext) = {
-        this(propertiesHashMap, pageContext, null, ())
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        this(propertiesHashMap, null, pageContext, ())
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil_TransformInfoHttpContext.putF("Properties HashMap: " + propertiesHashMap.toString(), this, this.commonStrings.CONSTRUCTOR)
         }
         this.setStoreName(StringUtil.getInstance().EMPTY_STRING)
@@ -60,6 +62,9 @@ class TransformInfoHttpContext private (super_1 : HashMap[Object, Object], super
         return new AbPath(this.getPath(), this.getDataFile())
     }
 
+}
+
+object TransformInfoHttpContext {
 }
 
 

@@ -25,4 +25,7 @@ class TickableLayerProcessor() extends LayerProcessor(new TickableLayerManager()
 
 }
 
+object TickableLayerProcessor {
+}
+
 

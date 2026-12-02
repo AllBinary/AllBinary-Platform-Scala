@@ -17,40 +17,69 @@ import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.w3c.dom.Node
 import _root_.org.w3c.dom.NodeList
 
-class StoreThemeCategory private (super_1 : CategoryInterface, super_2 : CategoryInterface, super_3 : CategoryPropertiesFactoryInterface, constructor_ : Unit) extends Category(super_1, super_2, super_3) with StoreThemeCategoryInterface {
+class StoreThemeCategory protected (jsel_ : Unit, jsel : String, jargs : Array[Any]) extends Category((), if (jsel == "TransformInfoInterface|CategoryPropertiesFactoryInterface|int|") "CategoryPropertiesFactoryInterface|int|" else if (jsel == "TransformInfoInterface|CategoryInterface|CategoryInterface|CategoryPropertiesFactoryInterface|") "CategoryInterface|CategoryInterface|CategoryPropertiesFactoryInterface|" else if (jsel == "TransformInfoInterface|Node|CategoryPropertiesFactoryInterface|int|") "CategoryPropertiesFactoryInterface|int|" else if (jsel == "TransformInfoInterface|Node|CategoryInterface|CategoryInterface|CategoryPropertiesFactoryInterface|") "CategoryInterface|CategoryInterface|CategoryPropertiesFactoryInterface|" else "", if (jsel == "TransformInfoInterface|CategoryPropertiesFactoryInterface|int|") { val transformInfoInterface : TransformInfoInterface = jargs(0).asInstanceOf[TransformInfoInterface]; val categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface = jargs(1).asInstanceOf[CategoryPropertiesFactoryInterface]; val level : Int = jargs(2).asInstanceOf[_root_.java.lang.Number].intValue(); Array[Any](categoryPropertiesFactoryInterface, level) } else if (jsel == "TransformInfoInterface|CategoryInterface|CategoryInterface|CategoryPropertiesFactoryInterface|") { val transformInfoInterface : TransformInfoInterface = jargs(0).asInstanceOf[TransformInfoInterface]; val rootCategoryInterface : CategoryInterface = jargs(1).asInstanceOf[CategoryInterface]; val parentCategoryInterface : CategoryInterface = jargs(2).asInstanceOf[CategoryInterface]; val categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface = jargs(3).asInstanceOf[CategoryPropertiesFactoryInterface]; Array[Any](rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface) } else if (jsel == "TransformInfoInterface|Node|CategoryPropertiesFactoryInterface|int|") { val transformInfoInterface : TransformInfoInterface = jargs(0).asInstanceOf[TransformInfoInterface]; val node : Node = jargs(1).asInstanceOf[Node]; val categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface = jargs(2).asInstanceOf[CategoryPropertiesFactoryInterface]; val level : Int = jargs(3).asInstanceOf[_root_.java.lang.Number].intValue(); Array[Any](categoryPropertiesFactoryInterface, level) } else if (jsel == "TransformInfoInterface|Node|CategoryInterface|CategoryInterface|CategoryPropertiesFactoryInterface|") { val transformInfoInterface : TransformInfoInterface = jargs(0).asInstanceOf[TransformInfoInterface]; val node : Node = jargs(1).asInstanceOf[Node]; val rootCategoryInterface : CategoryInterface = jargs(2).asInstanceOf[CategoryInterface]; val parentCategoryInterface : CategoryInterface = jargs(3).asInstanceOf[CategoryInterface]; val categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface = jargs(4).asInstanceOf[CategoryPropertiesFactoryInterface]; Array[Any](rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface) } else null) with StoreThemeCategoryInterface {
+    import _root_.org.allbinary.business.category.store.theme.StoreThemeCategory.*
 
-    private var transformInfoInterface : TransformInfoInterface = null
+    private var transformInfoInterface : TransformInfoInterface = scala.compiletime.uninitialized
 
     //BasicArrayList of themes
-    private var themeVector : BasicArrayList = null
+    private var themeVector : BasicArrayList = scala.compiletime.uninitialized
 
-    //New Category With Parent Child Relationships
-    def this(transformInfoInterface : TransformInfoInterface, node : Node, rootCategoryInterface : CategoryInterface, parentCategoryInterface : CategoryInterface, categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface) = {
-        this(rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface, ())
-        this.transformInfoInterface = transformInfoInterface
-        this.themeVector = new BasicArrayListD()
-        this.addThemes(node)
-    }
-
-    //New Category With Parent Child Relationships
-    def this(transformInfoInterface : TransformInfoInterface, rootCategoryInterface : CategoryInterface, parentCategoryInterface : CategoryInterface, categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface) = {
-        this(rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface, ())
-        this.transformInfoInterface = transformInfoInterface
-        this.themeVector = new BasicArrayListD()
-    }
-
-    def this(transformInfoInterface : TransformInfoInterface, node : Node, categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface, level : Int) = {
-        this(categoryPropertiesFactoryInterface, level, null, ())
-        this.transformInfoInterface = transformInfoInterface
-        this.themeVector = new BasicArrayListD()
-        this.addThemes(node)
+    //Constructor
+    {
+        if (jsel == "TransformInfoInterface|CategoryPropertiesFactoryInterface|int|") {
+            val transformInfoInterface : TransformInfoInterface = jargs(0).asInstanceOf[TransformInfoInterface]
+            val categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface = jargs(1).asInstanceOf[CategoryPropertiesFactoryInterface]
+            val level : Int = jargs(2).asInstanceOf[_root_.java.lang.Number].intValue()
+            this.transformInfoInterface = transformInfoInterface
+            this.themeVector = new BasicArrayListD()
+        }
+        if (jsel == "TransformInfoInterface|CategoryInterface|CategoryInterface|CategoryPropertiesFactoryInterface|") {
+            val transformInfoInterface : TransformInfoInterface = jargs(0).asInstanceOf[TransformInfoInterface]
+            val rootCategoryInterface : CategoryInterface = jargs(1).asInstanceOf[CategoryInterface]
+            val parentCategoryInterface : CategoryInterface = jargs(2).asInstanceOf[CategoryInterface]
+            val categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface = jargs(3).asInstanceOf[CategoryPropertiesFactoryInterface]
+            this.transformInfoInterface = transformInfoInterface
+            this.themeVector = new BasicArrayListD()
+        }
+        if (jsel == "TransformInfoInterface|Node|CategoryPropertiesFactoryInterface|int|") {
+            val transformInfoInterface : TransformInfoInterface = jargs(0).asInstanceOf[TransformInfoInterface]
+            val node : Node = jargs(1).asInstanceOf[Node]
+            val categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface = jargs(2).asInstanceOf[CategoryPropertiesFactoryInterface]
+            val level : Int = jargs(3).asInstanceOf[_root_.java.lang.Number].intValue()
+            this.transformInfoInterface = transformInfoInterface
+            this.themeVector = new BasicArrayListD()
+            this.addThemes(node)
+        }
+        if (jsel == "TransformInfoInterface|Node|CategoryInterface|CategoryInterface|CategoryPropertiesFactoryInterface|") {
+            val transformInfoInterface : TransformInfoInterface = jargs(0).asInstanceOf[TransformInfoInterface]
+            val node : Node = jargs(1).asInstanceOf[Node]
+            val rootCategoryInterface : CategoryInterface = jargs(2).asInstanceOf[CategoryInterface]
+            val parentCategoryInterface : CategoryInterface = jargs(3).asInstanceOf[CategoryInterface]
+            val categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface = jargs(4).asInstanceOf[CategoryPropertiesFactoryInterface]
+            this.transformInfoInterface = transformInfoInterface
+            this.themeVector = new BasicArrayListD()
+            this.addThemes(node)
+        }
     }
 
     //New Loner Category
     def this(transformInfoInterface : TransformInfoInterface, categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface, level : Int) = {
-        this(categoryPropertiesFactoryInterface, level, null, ())
-        this.transformInfoInterface = transformInfoInterface
-        this.themeVector = new BasicArrayListD()
+        this((), "TransformInfoInterface|CategoryPropertiesFactoryInterface|int|", Array[Any](transformInfoInterface, categoryPropertiesFactoryInterface, level))
+    }
+
+    //New Category With Parent Child Relationships
+    def this(transformInfoInterface : TransformInfoInterface, rootCategoryInterface : CategoryInterface, parentCategoryInterface : CategoryInterface, categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface) = {
+        this((), "TransformInfoInterface|CategoryInterface|CategoryInterface|CategoryPropertiesFactoryInterface|", Array[Any](transformInfoInterface, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface))
+    }
+
+    def this(transformInfoInterface : TransformInfoInterface, node : Node, categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface, level : Int) = {
+        this((), "TransformInfoInterface|Node|CategoryPropertiesFactoryInterface|int|", Array[Any](transformInfoInterface, node, categoryPropertiesFactoryInterface, level))
+    }
+
+    //New Category With Parent Child Relationships
+    def this(transformInfoInterface : TransformInfoInterface, node : Node, rootCategoryInterface : CategoryInterface, parentCategoryInterface : CategoryInterface, categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface) = {
+        this((), "TransformInfoInterface|Node|CategoryInterface|CategoryInterface|CategoryPropertiesFactoryInterface|", Array[Any](transformInfoInterface, node, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface))
     }
 
     def getTransformInfoInterface() : TransformInfoInterface = {
@@ -103,6 +132,10 @@ class StoreThemeCategory private (super_1 : CategoryInterface, super_2 : Categor
         return categoryVector
     }
 
+}
+
+object StoreThemeCategory {
+    export Category.{*}
 }
 
 

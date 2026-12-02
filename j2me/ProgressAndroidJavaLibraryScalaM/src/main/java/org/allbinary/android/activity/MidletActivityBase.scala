@@ -50,4 +50,7 @@ class MidletActivityBase extends Activity with GameFeatureListenerInterface with
 
 }
 
+object MidletActivityBase {
+}
+
 

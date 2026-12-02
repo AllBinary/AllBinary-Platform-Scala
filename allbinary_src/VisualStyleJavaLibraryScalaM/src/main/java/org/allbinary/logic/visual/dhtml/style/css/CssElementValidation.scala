@@ -7,34 +7,40 @@ import _root_.org.allbinary.logic.control.validate.ValidationInterface
 import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
-class CssElementValidation private (super_1 : Node, constructor_ : Unit) extends CssElementView(super_1) with ValidationInterface {
+class CssElementValidation protected (jsel_ : Unit, jsel : String, jargs : Array[Any]) extends CssElementView((), if (jsel == "") "" else if (jsel == "Node|") "Node|" else "", if (jsel == "") { Array[Any]() } else if (jsel == "Node|") { val node : Node = jargs(0).asInstanceOf[Node]; Array[Any](node) } else null) with ValidationInterface {
 
     val logUtil_CssElementValidation : LogUtil = LogUtil.getInstance()
 
-    def this(node : Node) = {
-        this(node, ())
+    //Constructor
+    {
     }
 
     def this() = {
-        this(null, ())
+        this((), "", Array[Any]())
+    }
+
+    def this(node : Node) = {
+        this((), "Node|", Array[Any](node))
     }
 
     /*    public CssElementValidation(HashMap hashMap)    {       super(hashMap);    }      */
     def isValid() : _root_.java.lang.Boolean = {
         try {
             var valid : _root_.java.lang.Boolean = _root_.java.lang.Boolean.TRUE
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil_CssElementValidation.putF("CssElementValidation", this, this.commonStrings.IS_VALID)
             }
             /*          if(!StringValidationUtil.isValidRequired(,1,StyleData.NAMEMAXLEN))          {             valid = Boolean.FALSE;          }           iter = this.getStyleAttributes();          while(iter.next())          {             ValidationInterface styleAttributeValidationInterface =                 (ValidationInterface) iter.next();              if(styleAttributeValidationInterface.isValid().booleanValue())             {                valid = Boolean.FALSE;             }          }          */
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil_CssElementValidation.putF("CssElementValidation: " + valid, this, this.commonStrings.IS_VALID)
             }
             return valid
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_CssElementValidation.put("Failed to validate data", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -51,7 +57,7 @@ class CssElementValidation private (super_1 : Node, constructor_ : Unit) extends
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_CssElementValidation.put("Failed to generate validation info error", this, "validationInfo()", e)
                 }
                 return "Error Validating Data"
@@ -68,6 +74,9 @@ class CssElementValidation private (super_1 : Node, constructor_ : Unit) extends
         return null
     }
 
+}
+
+object CssElementValidation {
 }
 
 

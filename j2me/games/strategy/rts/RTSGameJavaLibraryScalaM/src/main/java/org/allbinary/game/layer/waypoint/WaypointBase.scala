@@ -22,7 +22,7 @@ class WaypointBase(param_sound : Sound) extends EventListenerInterface {
 
     private val connectedWaypointList : BasicArrayList = new BasicArrayListD()
 
-    private var sound : Sound = null
+    private var sound : Sound = scala.compiletime.uninitialized
 
     var allBinaryGameLayerManagerP : AllBinaryGameLayerManager = AllBinaryGameLayerManager.getNullInstance()
 

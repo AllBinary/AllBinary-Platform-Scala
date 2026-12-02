@@ -5,16 +5,19 @@ package org.allbinary.business.user.commerce.inventory.item
 
 class ItemInfo() {
 
-    var `type` : Array[String] = null
+    var `type` : Array[String] = scala.compiletime.uninitialized
 
-    var view : Array[String] = null
+    var view : Array[String] = scala.compiletime.uninitialized
 
-    var data : Array[String] = null
+    var data : Array[String] = scala.compiletime.uninitialized
 
-    var creationDate : Array[String] = null
+    var creationDate : Array[String] = scala.compiletime.uninitialized
 
-    var lastModified : Array[String] = null
+    var lastModified : Array[String] = scala.compiletime.uninitialized
 
+}
+
+object ItemInfo {
 }
 
 

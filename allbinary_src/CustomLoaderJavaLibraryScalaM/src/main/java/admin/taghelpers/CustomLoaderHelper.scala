@@ -8,6 +8,8 @@ import _root_.org.allbinary.globals.AppUrlGlobals
 import _root_.org.allbinary.globals.URLGLOBALS
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class CustomLoaderHelper() {
 
@@ -21,7 +23,7 @@ class CustomLoaderHelper() {
 
     def getWebappPath() : String = {
         try {
-            return _root_.org.allbinary.globals.URLGLOBALS.getWebappPath()
+            return URLGLOBALS.getWebappPath()
         } catch {
             case e : Exception => {
                 /*          if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPERERROR))          {             LogUtil.put(this.commonStrings.EXCEPTION,this,"getWebappPath()",e);          }*/
@@ -38,13 +40,16 @@ class CustomLoaderHelper() {
             URLGLOBALS.init(urlGlobals)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "setWebappPath()", e)
                 }
             }
         }
     }
 
+}
+
+object CustomLoaderHelper {
 }
 
 

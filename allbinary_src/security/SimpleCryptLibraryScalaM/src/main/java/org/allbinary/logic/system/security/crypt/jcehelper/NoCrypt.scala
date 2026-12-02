@@ -17,4 +17,7 @@ class NoCrypt extends CryptInterface {
 
 }
 
+object NoCrypt {
+}
+
 

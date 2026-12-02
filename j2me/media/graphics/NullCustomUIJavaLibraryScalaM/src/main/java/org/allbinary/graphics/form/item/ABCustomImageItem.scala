@@ -6,6 +6,7 @@ import _root_.javax.microedition.lcdui.NullImage
 import _root_.org.allbinary.graphics.color.BasicColor
 
 class ABCustomImageItem(param_label : String, param_image : Image, param_layout : Int, param_altText : String, param_basicColor : BasicColor, param_yOffset : Int) extends ABCustomItem(param_label, param_basicColor, param_basicColor) {
+    import _root_.org.allbinary.graphics.form.item.ABCustomImageItem.*
 
     var yOffset : Int = 0
 
@@ -23,6 +24,10 @@ class ABCustomImageItem(param_label : String, param_image : Image, param_layout 
         return NullImage.NULL_IMAGE
     }
 
+}
+
+object ABCustomImageItem {
+    export ABCustomItem.{*}
 }
 
 

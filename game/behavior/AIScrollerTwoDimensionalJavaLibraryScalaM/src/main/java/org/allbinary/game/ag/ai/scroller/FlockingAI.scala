@@ -15,8 +15,9 @@ import _root_.org.allbinary.util.ABHashtable
 import _root_.org.allbinary.util.BasicArrayList
 
 class FlockingAI(param_hashtable : ABHashtable[Object, Object], param_ownerLayerInterface : AllBinaryLayer, param_gameInput : GameInput) extends BasicAI(param_ownerLayerInterface, param_gameInput) {
+    import _root_.org.allbinary.game.ag.ai.scroller.FlockingAI.*
 
-    private var allowedDistance : Int = 0
+    private var allowedDistance : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -38,7 +39,7 @@ class FlockingAI(param_hashtable : ABHashtable[Object, Object], param_ownerLayer
 
         {
             var index : Int = 0
-            scala.util.boundary { (break_N72820 : scala.util.boundary.Label[Unit]) ?=>
+            scala.util.boundary { (break_N75796 : scala.util.boundary.Label[Unit]) ?=>
                 while (index < size) {
                     allBinaryLayer = list.get(index).asInstanceOf[AllBinaryLayer]
                     if (allBinaryLayer.getType() != WeaponLayer.getStaticType()) {
@@ -47,7 +48,7 @@ class FlockingAI(param_hashtable : ABHashtable[Object, Object], param_ownerLayer
                             maxDistance = distance
                             farAllbinaryLayer = allBinaryLayer
                             if (distance > this.allowedDistance) {
-                                scala.util.boundary.break()(using break_N72820)
+                                scala.util.boundary.break()(using break_N75796)
                             }
                         }
                     }
@@ -81,6 +82,10 @@ class FlockingAI(param_hashtable : ABHashtable[Object, Object], param_ownerLayer
         return totalDistance
     }
 
+}
+
+object FlockingAI {
+    export BasicAI.{*}
 }
 
 

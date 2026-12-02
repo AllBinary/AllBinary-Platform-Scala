@@ -16,4 +16,7 @@ class ScreenCapture {
 
 }
 
+object ScreenCapture {
+}
+
 

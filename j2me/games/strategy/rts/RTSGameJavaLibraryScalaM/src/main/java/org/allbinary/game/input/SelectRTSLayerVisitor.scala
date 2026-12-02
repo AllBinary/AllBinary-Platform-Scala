@@ -5,7 +5,12 @@ package org.allbinary.game.input
 import _root_.org.allbinary.logic.util.visitor.Visitor
 
 class SelectRTSLayerVisitor() extends Visitor {
+    import _root_.org.allbinary.game.input.SelectRTSLayerVisitor.*
 
+}
+
+object SelectRTSLayerVisitor {
+    export Visitor.{*}
 }
 
 

@@ -16,11 +16,11 @@ class ImageComparatorConstraints(param_doImageComparisonEveryNthFrame : Int) ext
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var avoidVector : BasicArrayList = null
+    private var avoidVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var maxNonMatchingPixelDeltas : Int = 0
+    private var maxNonMatchingPixelDeltas : Int = scala.compiletime.uninitialized
 
-    private var doImageComparisonEveryNthFrame : Int = 0
+    private var doImageComparisonEveryNthFrame : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -63,13 +63,13 @@ class ImageComparatorConstraints(param_doImageComparisonEveryNthFrame : Int) ext
 
         {
             var index : Int = 0
-            scala.util.boundary { (break_N69273 : scala.util.boundary.Label[Unit]) ?=>
+            scala.util.boundary { (break_N69646 : scala.util.boundary.Label[Unit]) ?=>
                 while (index < size) {
                     var avoidRectangle : Rectangle = avoidVector.get(index).asInstanceOf[Rectangle]
                     if (RectangleCollisionUtil.isCollision(avoidRectangle, point)) {
                         // rectangle + " collided with " + avoidRectangle, this, "isCollisionWithAvoidRectangles");
                         isCollsionWithAvoidRectangles = true
-                        scala.util.boundary.break()(using break_N69273)
+                        scala.util.boundary.break()(using break_N69646)
                     }
                     index += 1
                 }
@@ -119,6 +119,9 @@ class ImageComparatorConstraints(param_doImageComparisonEveryNthFrame : Int) ext
         }
     }
 
+}
+
+object ImageComparatorConstraints {
 }
 
 

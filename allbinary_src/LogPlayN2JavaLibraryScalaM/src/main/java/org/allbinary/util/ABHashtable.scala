@@ -61,4 +61,7 @@ class ABHashtable[K, V]() extends Hashtable[K, V]() {
 
 }
 
+object ABHashtable {
+}
+
 

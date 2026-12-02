@@ -14,17 +14,19 @@ import _root_.org.allbinary.business.user.quoterequest.QuoteRequest
 import _root_.org.allbinary.data.tables.user.quoterequest.QuoteRequestEntityFactory
 import _root_.org.allbinary.logic.communication.http.request.session.WeblisketSession
 import _root_.org.allbinary.logic.communication.log.LogUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 //TWB - Am I missing the correct Quote Request? Probably not
 class QuoteRequestHelper(param_hashMap : HashMap[Object, Object], param_pageContext : PageContext) extends ModifyTable {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var weblisketSession : WeblisketSession = null
+    private var weblisketSession : WeblisketSession = scala.compiletime.uninitialized
 
-    private var storeFrontInterface : StoreFrontInterface = null
+    private var storeFrontInterface : StoreFrontInterface = scala.compiletime.uninitialized
 
-    private var quoteRequest : QuoteRequest = null
+    private var quoteRequest : QuoteRequest = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -53,14 +55,14 @@ class QuoteRequestHelper(param_hashMap : HashMap[Object, Object], param_pageCont
             var values : BasicArrayList = this.quoteRequest.toVector()
             QuoteRequestEntityFactory.getInstance().getQuoteRequestEntityInstance().insert(values)
             var success : String = "New QuoteRequest Successfully added to the QuoteRequest Table"
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "add()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to add QuoteRequest"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "add()", e)
                 }
                 return error
@@ -74,14 +76,14 @@ class QuoteRequestHelper(param_hashMap : HashMap[Object, Object], param_pageCont
             var values : HashMap[Object, Object] = this.quoteRequest.toHashMap().asInstanceOf[HashMap[Object, Object]]
             QuoteRequestEntityFactory.getInstance().getQuoteRequestEntityInstance().update(this.quoteRequest.getUserName(), values)
             var success : String = "New QuoteRequest Successfully updated"
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "update()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to update QuoteRequest"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "update()", e)
                 }
                 return error
@@ -94,6 +96,9 @@ class QuoteRequestHelper(param_hashMap : HashMap[Object, Object], param_pageCont
         return commonStrings.NOT_IMPLEMENTED
     }
 
+}
+
+object QuoteRequestHelper {
 }
 
 

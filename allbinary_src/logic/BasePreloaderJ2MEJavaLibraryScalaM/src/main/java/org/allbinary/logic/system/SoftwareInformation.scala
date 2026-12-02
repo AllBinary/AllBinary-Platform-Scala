@@ -8,11 +8,11 @@ import _root_.org.allbinary.string.CommonSeps
 
 class SoftwareInformation(param_name : String, param_version : String, param_shortName : String) {
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var shortName : String = null
+    private var shortName : String = scala.compiletime.uninitialized
 
-    private var version : String = null
+    private var version : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -49,6 +49,9 @@ class SoftwareInformation(param_name : String, param_version : String, param_sho
         return stringBuffer.toString()
     }
 
+}
+
+object SoftwareInformation {
 }
 
 

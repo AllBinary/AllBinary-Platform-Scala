@@ -51,6 +51,7 @@ class GeographicMapEventHandler private() extends BasicEventHandler {
 }
 
 object GeographicMapEventHandler {
+    export BasicEventHandler.{*}
     private var instance : GeographicMapEventHandler = new GeographicMapEventHandler()
 
     def getInstance() : GeographicMapEventHandler = {

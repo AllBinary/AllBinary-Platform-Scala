@@ -16,6 +16,8 @@ import _root_.org.allbinary.logic.StdUtil
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.string.CommonSeps
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class BasicGroupItemsRequestHelper(param_hashMap : HashMap[Object, Object], param_pageContext : PageContext) extends ModifyTable {
 
@@ -23,33 +25,33 @@ class BasicGroupItemsRequestHelper(param_hashMap : HashMap[Object, Object], para
 
     val basicItemData : BasicItemData = BasicItemData.getInstance()
 
-    private var request : HttpServletRequest = null
+    private var request : HttpServletRequest = scala.compiletime.uninitialized
 
-    private var id : String = null
+    private var id : String = scala.compiletime.uninitialized
 
-    private var itemOne : String = null
+    private var itemOne : String = scala.compiletime.uninitialized
 
-    private var itemTwo : String = null
+    private var itemTwo : String = scala.compiletime.uninitialized
 
-    private var itemThree : String = null
+    private var itemThree : String = scala.compiletime.uninitialized
 
-    private var itemFour : String = null
+    private var itemFour : String = scala.compiletime.uninitialized
 
-    private var itemFive : String = null
+    private var itemFive : String = scala.compiletime.uninitialized
 
-    private var itemSix : String = null
+    private var itemSix : String = scala.compiletime.uninitialized
 
-    private var itemSeven : String = null
+    private var itemSeven : String = scala.compiletime.uninitialized
 
-    private var itemEight : String = null
+    private var itemEight : String = scala.compiletime.uninitialized
 
-    private var itemNine : String = null
+    private var itemNine : String = scala.compiletime.uninitialized
 
-    private var itemTen : String = null
+    private var itemTen : String = scala.compiletime.uninitialized
 
-    private var timeEntered : String = null
+    private var timeEntered : String = scala.compiletime.uninitialized
 
-    private var lastModified : String = null
+    private var lastModified : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -114,14 +116,14 @@ class BasicGroupItemsRequestHelper(param_hashMap : HashMap[Object, Object], para
             values.add(time)
             BasicGroupItemsEntityFactory.getInstance().getBasicGroupItemsEntityInstance().insert(values)
             var success : String = ("Successfully inserted " + this.id) + " into items table"
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "insert()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = ("Failed to insert " + this.id) + " into items table"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "inserts()", e)
                 }
                 return error
@@ -134,14 +136,14 @@ class BasicGroupItemsRequestHelper(param_hashMap : HashMap[Object, Object], para
         try {
             BasicGroupItemsEntityFactory.getInstance().getBasicGroupItemsEntityInstance().delete(this.id)
             var success : String = "Successfully deleted"
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "delete()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to delete"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "delete()", e)
                 }
                 return error
@@ -155,14 +157,14 @@ class BasicGroupItemsRequestHelper(param_hashMap : HashMap[Object, Object], para
             var success : String = "Update Pricing Successful"
             var values : HashMap[Object, Object] = this.getHashMap().asInstanceOf[HashMap[Object, Object]]
             BasicGroupItemsEntityFactory.getInstance().getBasicGroupItemsEntityInstance().update(values)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(new StringMaker().append(this.id).append(CommonSeps.getInstance().SPACE).append(success).toString(), this, "update()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to update: " + this.id
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "update()", e)
                 }
                 return error
@@ -171,6 +173,9 @@ class BasicGroupItemsRequestHelper(param_hashMap : HashMap[Object, Object], para
         throw new IllegalStateException()
     }
 
+}
+
+object BasicGroupItemsRequestHelper {
 }
 
 

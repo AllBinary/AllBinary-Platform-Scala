@@ -16,6 +16,8 @@ import _root_.org.allbinary.string.CommonStrings
 import _root_.org.apache.commons.fileupload.FileItem
 import _root_.org.apache.commons.fileupload.FileItemHeaders
 import _root_.org.apache.commons.fileupload.FileItemUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 /**  *  * @author user  */
 class AbFileItem(param_name : String, param_fieldName : String, param_byteArray : Array[Byte]) extends FileItem {
@@ -24,11 +26,11 @@ class AbFileItem(param_name : String, param_fieldName : String, param_byteArray 
 
     private val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var fieldName : String = null
+    private var fieldName : String = scala.compiletime.uninitialized
 
-    private var byteArray : Array[Byte] = null
+    private var byteArray : Array[Byte] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -73,7 +75,7 @@ class AbFileItem(param_name : String, param_fieldName : String, param_byteArray 
             return FileItemUtil.getInstance().getString(this.byteArray)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "getString", e)
                 }
                 return StringUtil.getInstance().EMPTY_STRING
@@ -126,6 +128,9 @@ class AbFileItem(param_name : String, param_fieldName : String, param_byteArray 
         throw new RuntimeException(this.commonStrings.NOT_IMPLEMENTED)
     }
 
+}
+
+object AbFileItem {
 }
 
 

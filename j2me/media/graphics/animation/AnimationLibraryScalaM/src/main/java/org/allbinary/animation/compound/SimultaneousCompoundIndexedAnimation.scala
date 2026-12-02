@@ -12,7 +12,7 @@ import _root_.org.allbinary.logic.math.PrimitiveIntUtil
 class SimultaneousCompoundIndexedAnimation(param_animationInterfaceArray : Array[Animation], param_animationBehavior : AnimationBehavior) extends IndexedAnimation(param_animationBehavior) {
 
     //implements IndexedAnimationInterface
-    private var animationInterfaceArray : Array[Animation] = null
+    private var animationInterfaceArray : Array[Animation] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -106,6 +106,9 @@ class SimultaneousCompoundIndexedAnimation(param_animationInterfaceArray : Array
         this.animationInterfaceArray = animationInterfaceArray
     }
 
+}
+
+object SimultaneousCompoundIndexedAnimation {
 }
 
 

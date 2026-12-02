@@ -36,7 +36,7 @@ class HorizontalScreenPatrolAI(param_hashtable : ABHashtable[Object, Object], pa
 
     private val secondaryPlayerQueue : PlayerQueue = SecondaryPlayerQueueFactory.getInstance()
 
-    private var sound : Sound = null
+    private var sound : Sound = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -90,6 +90,7 @@ class HorizontalScreenPatrolAI(param_hashtable : ABHashtable[Object, Object], pa
 }
 
 object HorizontalScreenPatrolAI {
+    export BasicAI.{*}
     val SOUND : Integer = SmallIntegerSingletonFactory.getInstance().getAt(433)
 
 }

@@ -22,4 +22,7 @@ class NoMotionRectangleConstraints() extends MotionRectangleConstraints {
 
 }
 
+object NoMotionRectangleConstraints {
+}
+
 

@@ -6,6 +6,8 @@ import _root_.java.util.HashMap
 import _root_.javax.servlet.jsp.PageContext
 import _root_.org.allbinary.business.init.InitInfoEntity
 import _root_.org.allbinary.logic.communication.log.LogUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class InitHelper(param_hashMap : HashMap[Object, Object], param_pageContext : PageContext) extends BasicTable {
 
@@ -28,7 +30,7 @@ class InitHelper(param_hashMap : HashMap[Object, Object], param_pageContext : Pa
         } catch {
             case e : Exception => {
                 var error : String = "Failed to drop log table"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.DROP, e)
                 }
                 return error
@@ -43,7 +45,7 @@ class InitHelper(param_hashMap : HashMap[Object, Object], param_pageContext : Pa
         } catch {
             case e : Exception => {
                 var error : String = "Failed to create new log table"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "create()", e)
                 }
                 return error
@@ -56,14 +58,14 @@ class InitHelper(param_hashMap : HashMap[Object, Object], param_pageContext : Pa
         try {
             //new InitInfoEntity().getTable();
             var success : String = "Fix Me"
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "view()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to view Log table"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e)
                 }
                 return error
@@ -77,14 +79,14 @@ class InitHelper(param_hashMap : HashMap[Object, Object], param_pageContext : Pa
             var success : String = "Restore Successful"
             //new InitInfoEntity().restoreTable();
             var result : String = "Fix Me"
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "restore()")
             }
             return result
         } catch {
             case e : Exception => {
                 var error : String = "Failed to restore backup"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "restore()", e)
                 }
                 return error
@@ -98,14 +100,14 @@ class InitHelper(param_hashMap : HashMap[Object, Object], param_pageContext : Pa
             var success : String = "Restore Successful"
             var result : String = "Fix Me"
             //new InitInfoEntity().backupTable();         
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "backup()")
             }
             return result
         } catch {
             case e : Exception => {
                 var error : String = "Failed to make backup"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "backup()", e)
                 }
                 return error
@@ -114,6 +116,9 @@ class InitHelper(param_hashMap : HashMap[Object, Object], param_pageContext : Pa
         throw new IllegalStateException()
     }
 
+}
+
+object InitHelper {
 }
 
 

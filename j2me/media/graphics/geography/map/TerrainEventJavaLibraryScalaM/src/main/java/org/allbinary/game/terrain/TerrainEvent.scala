@@ -7,6 +7,7 @@ import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.util.event.AllBinaryEventObject
 
 class TerrainEvent(param_basicTerrainInfo : Object) extends AllBinaryEventObject(param_basicTerrainInfo) {
+    import _root_.org.allbinary.game.terrain.TerrainEvent.*
 
     private var basicTerrainInfo : BasicTerrainInfo = BasicTerrainInfo.NULL_BASIC_TERRAIN_INFO
 
@@ -36,6 +37,10 @@ class TerrainEvent(param_basicTerrainInfo : Object) extends AllBinaryEventObject
         this.basicTerrainInfo = basicTerrainInfo
     }
 
+}
+
+object TerrainEvent {
+    export AllBinaryEventObject.{*}
 }
 
 

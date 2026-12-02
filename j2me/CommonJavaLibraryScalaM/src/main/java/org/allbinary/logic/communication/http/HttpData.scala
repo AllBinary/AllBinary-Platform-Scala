@@ -7,11 +7,11 @@ import _root_.org.allbinary.string.CommonSeps
 class HttpData private() {
     import _root_.org.allbinary.logic.communication.http.HttpData.{*}
 
-    var EQUALS : String = null
+    var EQUALS : String = scala.compiletime.uninitialized
 
-    var PARAM_SEP : String = null
+    var PARAM_SEP : String = scala.compiletime.uninitialized
 
-    var URL_PARAM_SEP : String = null
+    var URL_PARAM_SEP : String = scala.compiletime.uninitialized
 
     val URL_LABEL : String = "Url: "
 

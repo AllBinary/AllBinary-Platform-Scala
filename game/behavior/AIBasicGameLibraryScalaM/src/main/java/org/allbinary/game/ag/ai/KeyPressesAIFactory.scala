@@ -23,4 +23,7 @@ class KeyPressesAIFactory extends ArtificialIntelligenceInterfaceFactoryInterfac
 
 }
 
+object KeyPressesAIFactory {
+}
+
 

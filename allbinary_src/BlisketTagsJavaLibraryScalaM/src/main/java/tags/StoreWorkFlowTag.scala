@@ -9,19 +9,21 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.system.security.licensing.LicensingException
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoData
 import _root_.taghelpers.StoreTagWorkFlowHelperFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 //and hidden field removal
 class StoreWorkFlowTag() extends HelperTag(new StoreTagWorkFlowHelperFactory()) {
 
     val logUtil_StoreWorkFlowTag : LogUtil = LogUtil.getInstance()
 
-    private var viewName : String = null
+    private var viewName : String = scala.compiletime.uninitialized
 
-    private var viewFile : String = null
+    private var viewFile : String = scala.compiletime.uninitialized
 
     //Constructor
     {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
             this.logUtil_StoreWorkFlowTag.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
         }
     }
@@ -34,7 +36,7 @@ class StoreWorkFlowTag() extends HelperTag(new StoreTagWorkFlowHelperFactory()) 
     /*    public void setObjectFile(String value)    {       this.viewFile = value;       this.getPropertiesHashMap().put(TransformInfoData.OBJECTFILENAME, this.viewFile);    }    */
     private def process() : Int = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                 this.logUtil_StoreWorkFlowTag.putF(this.commonStrings.START, this, this.commonStrings.PROCESS)
             }
             var helperClass : Class[?] = this.getHelper().getClass().asInstanceOf[Class[?]]
@@ -43,7 +45,7 @@ class StoreWorkFlowTag() extends HelperTag(new StoreTagWorkFlowHelperFactory()) 
             return result.intValue()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil_StoreWorkFlowTag.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e)
                 }
                 throw e
@@ -52,9 +54,9 @@ class StoreWorkFlowTag() extends HelperTag(new StoreTagWorkFlowHelperFactory()) 
         throw new IllegalStateException()
     }
 
-    override def doStartTag() : Int = {
+    def doStartTag() : Int = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                 this.logUtil_StoreWorkFlowTag.putF(this.commonStrings.START, this, tagStrings.DO_START_TAG)
             }
             this.setHelper()
@@ -62,16 +64,19 @@ class StoreWorkFlowTag() extends HelperTag(new StoreTagWorkFlowHelperFactory()) 
         } catch {
             case e : LicensingException => {
                 AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
             case e : Exception => {
                 AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
         }
         throw new IllegalStateException()
     }
 
+}
+
+object StoreWorkFlowTag {
 }
 
 

@@ -15,9 +15,9 @@ import _root_.org.w3c.dom.Node
 
 class DirectoryDataModel(param_file : AbFile) extends DomNodeInterface with TransformInterface {
 
-    private var fileBasicArrayList : BasicArrayList = null
+    private var fileBasicArrayList : BasicArrayList = scala.compiletime.uninitialized
 
-    private var transformDocumentInterface : TransformDocumentInterface = null
+    private var transformDocumentInterface : TransformDocumentInterface = scala.compiletime.uninitialized
 
     var NO_TYPE : Int = 0
 
@@ -74,6 +74,9 @@ class DirectoryDataModel(param_file : AbFile) extends DomNodeInterface with Tran
         return XmlDocumentHelper.toString(this.getTransformDocumentInterface().getDoc())
     }
 
+}
+
+object DirectoryDataModel {
 }
 
 

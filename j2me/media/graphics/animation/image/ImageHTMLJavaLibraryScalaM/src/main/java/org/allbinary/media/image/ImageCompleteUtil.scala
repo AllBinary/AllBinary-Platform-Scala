@@ -50,7 +50,7 @@ class ImageCompleteUtil {
 
     def waitForAll() : Unit = {
         this.allTimeDelayHelper.setStartTime()
-        var hashtable : Hashtable = GameFeatureImageCacheFactory.getInstance().getHashtable()
+        var hashtable : Hashtable[Object, Object] = GameFeatureImageCacheFactory.getInstance().getHashtable().asInstanceOf[Hashtable[Object, Object]]
         var objectArray : Array[Object] = HashtableUtil.getInstance().getKeysAsArray(hashtable)
         var size : Int = objectArray.length
         PreLogUtil.put("Total: " + size, this, "waitForAll")

@@ -29,4 +29,7 @@ class Validation extends ValidationInterface {
 
 }
 
+object Validation {
+}
+
 

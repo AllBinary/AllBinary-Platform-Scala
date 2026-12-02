@@ -5,6 +5,8 @@ package org.allbinary.data.tables.user.address.billing
 import _root_.org.allbinary.data.tables.user.address.StreetAddressesEntity
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class BillingAddressesEntityFactory private() {
     import _root_.org.allbinary.data.tables.user.address.billing.BillingAddressesEntityFactory.{*}
@@ -17,7 +19,7 @@ class BillingAddressesEntityFactory private() {
             return new BillingAddressesEntity(userName)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                     val commonStrings : CommonStrings = CommonStrings.getInstance()
                     this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
                 }

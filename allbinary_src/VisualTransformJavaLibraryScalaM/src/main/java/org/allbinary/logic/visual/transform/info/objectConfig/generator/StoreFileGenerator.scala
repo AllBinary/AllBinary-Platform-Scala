@@ -24,6 +24,8 @@ import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfosData
 import _root_.org.allbinary.string.CommonSeps
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class StoreFileGenerator(param_transformInfoInterface : TransformInfoInterface) extends TransformInfoObjectConfigGenerator {
 
@@ -31,11 +33,11 @@ class StoreFileGenerator(param_transformInfoInterface : TransformInfoInterface) 
 
     val commonStrings_StoreFileGenerator : CommonStrings = CommonStrings.getInstance()
 
-    private var output : String = null
+    private var output : String = scala.compiletime.uninitialized
 
-    private var fileAbPath : AbPath = null
+    private var fileAbPath : AbPath = scala.compiletime.uninitialized
 
-    private var file : AbFile = null
+    private var file : AbFile = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -83,13 +85,13 @@ class StoreFileGenerator(param_transformInfoInterface : TransformInfoInterface) 
         abPath = new AbPath(abPath.toString(), stringBuffer.toString())
         this.fileAbPath = abPath
         this.file = AbFile.createAbFileFromAbPath(this.fileAbPath)
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("File: " + this.fileAbPath.toString(), this, this.commonStrings_StoreFileGenerator.CONSTRUCTOR)
         }
     }
 
     override def process(input : String) : String = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("Processing", this, this.commonStrings_StoreFileGenerator.PROCESS)
         }
         if (!this.file.exists()) {
@@ -101,12 +103,15 @@ class StoreFileGenerator(param_transformInfoInterface : TransformInfoInterface) 
         } else {
             throw new Exception("Could Not Create: " + this.fileAbPath.toString())
         }
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("Processed", this, this.commonStrings_StoreFileGenerator.PROCESS)
         }
         return StringUtil.getInstance().EMPTY_STRING
     }
 
+}
+
+object StoreFileGenerator {
 }
 
 

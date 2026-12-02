@@ -14,11 +14,11 @@ class BasicGeographicMap(param_id : Integer, param_name : String, param_cellType
 
     private val mathUtil : MathUtil = MathUtil.getInstance()
 
-    private var geographicMapCellPositionFactory : BasicGeographicMapCellPositionFactory = null
+    private var geographicMapCellPositionFactory : BasicGeographicMapCellPositionFactory = scala.compiletime.uninitialized
 
-    private var geographicMapCellPositionFactoryInterface : GeographicMapCellPositionFactoryInterface = null
+    private var geographicMapCellPositionFactoryInterface : GeographicMapCellPositionFactoryInterface = scala.compiletime.uninitialized
 
-    private var geographicMapCellTypeFactory : GeographicMapCellTypeFactory = null
+    private var geographicMapCellTypeFactory : GeographicMapCellTypeFactory = scala.compiletime.uninitialized
 
     //Constructor
     {

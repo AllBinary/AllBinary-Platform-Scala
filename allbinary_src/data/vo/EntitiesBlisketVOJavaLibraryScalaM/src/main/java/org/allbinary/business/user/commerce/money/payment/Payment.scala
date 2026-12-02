@@ -12,40 +12,41 @@ import _root_.org.allbinary.logic.control.crypt.SuperCrypt
 import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.business.user.commerce.money.payment.types.CreditCardType
 
 class Payment() extends PaymentInterface with DomNodeInterface {
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var expiration : String = null
+    private var expiration : String = scala.compiletime.uninitialized
 
-    private var encryption : String = null
+    private var encryption : String = scala.compiletime.uninitialized
 
-    private var number : String = null
+    private var number : String = scala.compiletime.uninitialized
 
-    private var id : String = null
+    private var id : String = scala.compiletime.uninitialized
 
-    private var `type` : String = null
+    private var `type` : String = scala.compiletime.uninitialized
 
-    private var tenderType : String = null
+    private var tenderType : String = scala.compiletime.uninitialized
 
-    private var transactionType : String = null
+    private var transactionType : String = scala.compiletime.uninitialized
 
-    private var aba : String = null
+    private var aba : String = scala.compiletime.uninitialized
 
-    private var account : String = null
+    private var account : String = scala.compiletime.uninitialized
 
-    private var accountType : String = null
+    private var accountType : String = scala.compiletime.uninitialized
 
-    private var authorizationCode : String = null
+    private var authorizationCode : String = scala.compiletime.uninitialized
 
-    private var checkNumber : String = null
+    private var checkNumber : String = scala.compiletime.uninitialized
 
-    private var checkType : String = null
+    private var checkType : String = scala.compiletime.uninitialized
 
-    private var driversLicense : String = null
+    private var driversLicense : String = scala.compiletime.uninitialized
 
-    private var magneticInkCheckReader : String = null
+    private var magneticInkCheckReader : String = scala.compiletime.uninitialized
 
     private var isDefault_Payment : Boolean = false
 
@@ -108,7 +109,7 @@ class Payment() extends PaymentInterface with DomNodeInterface {
         if ((this.number == null) || (this.number.compareTo(stringUtil.EMPTY_STRING) == 0)) {
             return aFalse
         }
-        if (this.number.length() > _root_.org.allbinary.business.user.commerce.money.payment.types.CreditCardType.MAXLEN) {
+        if (this.number.length() > CreditCardType.MAXLEN) {
             return aFalse
         }
         return _root_.java.lang.Boolean.TRUE
@@ -294,6 +295,9 @@ class Payment() extends PaymentInterface with DomNodeInterface {
         return null
     }
 
+}
+
+object Payment {
 }
 
 

@@ -30,4 +30,7 @@ class EndLevelNoBuildingSelectedTouchButtonsBuilder extends TouchButtonsListBuil
 
 }
 
+object EndLevelNoBuildingSelectedTouchButtonsBuilder {
+}
+
 

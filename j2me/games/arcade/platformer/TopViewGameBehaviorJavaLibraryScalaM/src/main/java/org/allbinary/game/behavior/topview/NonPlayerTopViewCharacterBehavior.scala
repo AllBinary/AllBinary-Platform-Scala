@@ -51,4 +51,7 @@ class NonPlayerTopViewCharacterBehavior extends TopViewCharacterBehavior {
 
 }
 
+object NonPlayerTopViewCharacterBehavior {
+}
+
 

@@ -13,6 +13,8 @@ import _root_.org.allbinary.logic.system.security.licensing.AbeClientInformation
 import _root_.org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory
 import _root_.org.allbinary.logic.visual.transform.TransformFactory
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class BasicWorkFlow(param_propertiesHashMap : HashMap[Object, Object], param_pageContext : PageContext) extends WorkFlowInterface {
 
@@ -22,17 +24,17 @@ class BasicWorkFlow(param_propertiesHashMap : HashMap[Object, Object], param_pag
 
     private val abeClientInformation : AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
 
-    private var validationDomNodeInterface : ValidationComponentInterface = null
+    private var validationDomNodeInterface : ValidationComponentInterface = scala.compiletime.uninitialized
 
-    private var propertiesHashMap : HashMap[Object, Object] = null
+    private var propertiesHashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
-    private var pageContext : PageContext = null
+    private var pageContext : PageContext = scala.compiletime.uninitialized
 
     //Constructor
     {
         val propertiesHashMap : HashMap[Object, Object] = param_propertiesHashMap
         val pageContext : PageContext = param_pageContext
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().WORKFLOW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().WORKFLOW)) {
             this.logUtil.putF("Properties: " + propertiesHashMap.toString(), this, "BasicWorkFlow()")
         }
         this.propertiesHashMap = propertiesHashMap
@@ -53,7 +55,7 @@ class BasicWorkFlow(param_propertiesHashMap : HashMap[Object, Object], param_pag
     }
 
     def process() : Integer = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().WORKFLOW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().WORKFLOW)) {
             this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.PROCESS)
         }
         if (this.validationDomNodeInterface.isValid().booleanValue()) {
@@ -67,6 +69,9 @@ class BasicWorkFlow(param_propertiesHashMap : HashMap[Object, Object], param_pag
         throw new IllegalStateException()
     }
 
+}
+
+object BasicWorkFlow {
 }
 
 

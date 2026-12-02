@@ -20,16 +20,17 @@ import _root_.org.allbinary.math.AngleIncrementInfo
 import _root_.org.allbinary.util.CircularIndexUtil
 
 class HorizontaRotationManeuverAI(param_ownerLayerInterface : AllBinaryLayer, param_gameInput : GameInput) extends BasicAI(param_ownerLayerInterface, param_gameInput) with ArtificialIntelligenceTransitionInterface {
+    import _root_.org.allbinary.game.ag.ai.HorizontaRotationManeuverAI.*
 
     private val circularIndexUtil : CircularIndexUtil = CircularIndexUtil.createInstanceAt(10, Integer.MAX_VALUE)
 
     private var currentSpeedDivisor : Int = 5
 
-    private var rotationAnimationInterface : IndexedAnimation = null
+    private var rotationAnimationInterface : IndexedAnimation = scala.compiletime.uninitialized
 
-    private var baseVelocityInterface : BasicVelocityProperties = null
+    private var baseVelocityInterface : BasicVelocityProperties = scala.compiletime.uninitialized
 
-    private var velocityInterface : VelocityInterface = null
+    private var velocityInterface : VelocityInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -122,6 +123,10 @@ class HorizontaRotationManeuverAI(param_ownerLayerInterface : AllBinaryLayer, pa
         return ArtificialIntelligence.AI_ID
     }
 
+}
+
+object HorizontaRotationManeuverAI {
+    export BasicAI.{*}
 }
 
 

@@ -26,9 +26,9 @@ class MultiSelectPaintable() extends SelectionHudPaintable {
     private val backgroundColor : Int = BasicColorFactory.getInstance().GREY.intValue()
 
     //BasicColor.TRANSPARENT_GREY.intValue();
-    private var totalWidth : Int = 0
+    private var totalWidth : Int = scala.compiletime.uninitialized
 
-    private var textLine2Y : Int = 0
+    private var textLine2Y : Int = scala.compiletime.uninitialized
 
     override def updateMeasurement(graphics : Graphics) : Unit = {
         super.updateMeasurement(graphics)
@@ -83,6 +83,9 @@ class MultiSelectPaintable() extends SelectionHudPaintable {
         graphics.drawString(this.rootNamesString, this.textX, this.textLine2Y, 0)
     }
 
+}
+
+object MultiSelectPaintable {
 }
 
 

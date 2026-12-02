@@ -57,6 +57,7 @@ class ViewPositionEventHandler private() extends BasicEventHandler {
 }
 
 object ViewPositionEventHandler {
+    export BasicEventHandler.{*}
     private var SINGLETON : ViewPositionEventHandler = new ViewPositionEventHandler()
 
     def getInstance() : ViewPositionEventHandler = {

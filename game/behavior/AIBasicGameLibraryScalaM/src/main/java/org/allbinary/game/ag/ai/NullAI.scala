@@ -6,10 +6,15 @@ import _root_.org.allbinary.ai.ArtificialIntelligence
 import _root_.org.allbinary.layer.AllBinaryLayerManager
 
 class NullAI() extends ArtificialIntelligence {
+    import _root_.org.allbinary.game.ag.ai.NullAI.*
 
     override def processAI(allBinaryLayerManager : AllBinaryLayerManager) : Unit = {
     }
 
+}
+
+object NullAI {
+    export ArtificialIntelligence.{*}
 }
 
 

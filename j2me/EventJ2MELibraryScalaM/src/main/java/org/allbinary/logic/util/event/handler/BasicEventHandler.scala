@@ -27,7 +27,7 @@ class BasicEventHandler() extends BasicEventHandlerInterface {
     private val eventStrings : EventStrings = EventStrings.getInstance()
 
     @JsProperty
-    var eventListenerInterfaceList : BasicArrayList = null
+    var eventListenerInterfaceList : BasicArrayList = scala.compiletime.uninitialized
 
     // private Condition condition = reentrantLock.newCondition();
     //Constructor
@@ -156,6 +156,9 @@ class BasicEventHandler() extends BasicEventHandlerInterface {
         return stringBuffer.toString()
     }
 
+}
+
+object BasicEventHandler {
 }
 
 

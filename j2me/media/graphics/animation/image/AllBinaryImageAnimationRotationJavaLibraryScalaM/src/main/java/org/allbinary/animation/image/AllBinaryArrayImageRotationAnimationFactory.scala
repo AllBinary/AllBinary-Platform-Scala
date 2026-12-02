@@ -17,7 +17,7 @@ class AllBinaryArrayImageRotationAnimationFactory(param_image : Image, param_wid
 
     private var imageArray : Array[Image] = NullImage.NULL_IMAGE_ARRAY
 
-    private var angleIncrement : Int = 0
+    private var angleIncrement : Int = scala.compiletime.uninitialized
 
     //    }
     //Constructor
@@ -75,6 +75,7 @@ class AllBinaryArrayImageRotationAnimationFactory(param_image : Image, param_wid
 }
 
 object AllBinaryArrayImageRotationAnimationFactory {
+    export BaseImageAnimationFactory.{*}
     def createFactory(image : Image, dx : Int, dy : Int) : AllBinaryArrayImageRotationAnimationFactory = {
         val arrayImageRotationAnimationFactory : AllBinaryArrayImageRotationAnimationFactory = new AllBinaryArrayImageRotationAnimationFactory(image, image.getWidth(), image.getHeight(), AngleFactory.getInstance().TOTAL_ANGLE / GameConfigurationCentral.getInstance().getGameControlFidelity(), AnimationBehaviorFactory.getInstance())
         arrayImageRotationAnimationFactory.initDXY(dx, dy)

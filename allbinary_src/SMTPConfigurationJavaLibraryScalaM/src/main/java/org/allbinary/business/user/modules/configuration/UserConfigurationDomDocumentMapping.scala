@@ -10,7 +10,7 @@ import _root_.org.w3c.dom.Node
 
 class UserConfigurationDomDocumentMapping(param_userConfigurationInterface : UserConfigurationInterface) extends DomDocumentMappingInterface {
 
-    private var userConfigurationInterface : UserConfigurationInterface = null
+    private var userConfigurationInterface : UserConfigurationInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -29,6 +29,9 @@ class UserConfigurationDomDocumentMapping(param_userConfigurationInterface : Use
         return XmlDocumentHelper.toString(this.toXmlDoc())
     }
 
+}
+
+object UserConfigurationDomDocumentMapping {
 }
 
 

@@ -10,7 +10,7 @@ class RunnableCanvasSingleThreadStartRunnable(param_demoCanvas : RunnableCanvas)
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var runnableCanvas : RunnableCanvas = null
+    private var runnableCanvas : RunnableCanvas = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -33,6 +33,9 @@ class RunnableCanvasSingleThreadStartRunnable(param_demoCanvas : RunnableCanvas)
         this.runnableCanvas.processLoopSleep()
     }
 
+}
+
+object RunnableCanvasSingleThreadStartRunnable {
 }
 
 

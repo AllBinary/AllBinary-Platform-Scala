@@ -7,12 +7,17 @@ import _root_.org.allbinary.logic.io.file.AbFile
 import _root_.org.allbinary.logic.io.file.AbFileNativeUtil
 
 class AbFileLocalInputStream(param_file : AbFile) extends AbFileInputStream(AbFileNativeUtil.get(param_file).getPath()) {
+    import _root_.org.allbinary.logic.io.AbFileLocalInputStream.*
 
     //Constructor
     {
         val file : AbFile = param_file
     }
 
+}
+
+object AbFileLocalInputStream {
+    export AbFileInputStream.{*}
 }
 
 

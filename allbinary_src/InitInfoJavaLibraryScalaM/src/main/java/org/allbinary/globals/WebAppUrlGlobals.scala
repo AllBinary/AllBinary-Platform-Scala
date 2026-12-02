@@ -7,7 +7,7 @@ import _root_.org.allbinary.logic.string.StringValidationUtil
 
 class WebAppUrlGlobals extends UrlGlobalsInterface {
 
-    private var path : String = null
+    private var path : String = scala.compiletime.uninitialized
 
     private var isWebappPathSet : Boolean = false
 
@@ -41,6 +41,9 @@ class WebAppUrlGlobals extends UrlGlobalsInterface {
         throw new IllegalStateException()
     }
 
+}
+
+object WebAppUrlGlobals {
 }
 
 

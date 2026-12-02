@@ -49,4 +49,7 @@ class PlatformImage {
 
 }
 
+object PlatformImage {
+}
+
 

@@ -7,22 +7,24 @@ import _root_.org.allbinary.logic.communication.smtp.configuration.server.EmailS
 import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.string.CommonSeps
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class BasicEmailInfo(param_subject : String, param_textBody : String) {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var subject : String = null
+    private var subject : String = scala.compiletime.uninitialized
 
-    private var textBody : String = null
+    private var textBody : String = scala.compiletime.uninitialized
 
-    var emailServerConfigurationInterface : EmailServerConfigurationInterface = null
+    var emailServerConfigurationInterface : EmailServerConfigurationInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
         val subject : String = param_subject
         val textBody : String = param_textBody
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             val commonStrings : CommonStrings = CommonStrings.getInstance()
             this.logUtil.putF(commonStrings.START, this, commonStrings.CONSTRUCTOR)
         }
@@ -61,6 +63,9 @@ class BasicEmailInfo(param_subject : String, param_textBody : String) {
         throw new RuntimeException()
     }
 
+}
+
+object BasicEmailInfo {
 }
 
 

@@ -36,4 +36,7 @@ class ImageMiniMapLayer(param_geographicMapInterface : BasicGeographicMap, param
 
 }
 
+object ImageMiniMapLayer {
+}
+
 

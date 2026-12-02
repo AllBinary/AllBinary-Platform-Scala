@@ -32,23 +32,23 @@ class CollidableDestroyableDamageableLayer(param_groupInterface : Array[Group], 
     import _root_.org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer.{*}
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    private var groupInterface : Array[Group] = null
+    private var groupInterface : Array[Group] = scala.compiletime.uninitialized
 
-    private var readyForExplosion : Boolean = false
+    private var readyForExplosion : Boolean = scala.compiletime.uninitialized
 
-    private var initWidth : Int = 0
+    private var initWidth : Int = scala.compiletime.uninitialized
 
-    private var initHeight : Int = 0
+    private var initHeight : Int = scala.compiletime.uninitialized
 
-    private var initX : Int = 0
+    private var initX : Int = scala.compiletime.uninitialized
 
-    private var initY : Int = 0
+    private var initY : Int = scala.compiletime.uninitialized
 
-    private var initZ : Int = 0
+    private var initZ : Int = scala.compiletime.uninitialized
 
     var partInterfaceArrayP : Array[PartInterface] = PartInterfaceUtil.getZeroArray()
 
-    private var pickupBehavior : PickupBehavior = null
+    private var pickupBehavior : PickupBehavior = scala.compiletime.uninitialized
 
     var allBinaryGameLayerManagerP : AllBinaryGameLayerManager = AllBinaryGameLayerManager.getNullInstance()
 
@@ -261,6 +261,7 @@ class CollidableDestroyableDamageableLayer(param_groupInterface : Array[Group], 
 }
 
 object CollidableDestroyableDamageableLayer {
+    export CollidableCompositeLayer.{getNullInstance as _, *}
     private var NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER : Object = NullUtil.getInstance().NULL_OBJECT
 
     def getNullInstance() : CollidableDestroyableDamageableLayer = {

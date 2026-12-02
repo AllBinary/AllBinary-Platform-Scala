@@ -21,11 +21,11 @@ object DomNodeHelper {
 
             {
                 var index : Int = 0
-                scala.util.boundary { (break_N67554 : scala.util.boundary.Label[Unit]) ?=>
+                scala.util.boundary { (break_N67241 : scala.util.boundary.Label[Unit]) ?=>
                     while (index < nodeList.getLength()) {
                         node = nodeList.item(index)
                         if (node.getNodeType() == 1) {
-                            scala.util.boundary.break()(using break_N67554)
+                            scala.util.boundary.break()(using break_N67241)
                         }
                         index += 1
                     }

@@ -9,7 +9,7 @@ import _root_.org.allbinary.util.ABHashtable
 class Feature(param_name : String) {
     import _root_.org.allbinary.game.configuration.feature.Feature.{*}
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
     //Constructor
     {

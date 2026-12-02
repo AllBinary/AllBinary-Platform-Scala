@@ -21,4 +21,7 @@ class RandomPatrolFlockingFiringAIFactory extends ArtificialIntelligenceInterfac
 
 }
 
+object RandomPatrolFlockingFiringAIFactory {
+}
+
 

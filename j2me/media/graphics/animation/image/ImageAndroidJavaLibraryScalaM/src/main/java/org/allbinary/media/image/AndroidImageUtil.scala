@@ -16,7 +16,7 @@ class AndroidImageUtil {
 
     def paintBitmap(bitmap : Bitmap, originalBitmap : Bitmap, paint : Paint) : Unit = {
         bitmap.eraseColor(Color.TRANSPARENT)
-        val canvas : Canvas = new _root_.android.graphics.Canvas()
+        val canvas : Canvas = new Canvas()
         canvas.setBitmap(bitmap)
         canvas.drawBitmap(originalBitmap, 0.0f, 0.0f, paint)
     }

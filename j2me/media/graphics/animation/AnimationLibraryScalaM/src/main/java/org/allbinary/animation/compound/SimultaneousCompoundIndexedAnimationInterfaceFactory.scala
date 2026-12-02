@@ -25,4 +25,7 @@ class SimultaneousCompoundIndexedAnimationInterfaceFactory(param_basicAnimationI
 
 }
 
+object SimultaneousCompoundIndexedAnimationInterfaceFactory {
+}
+
 

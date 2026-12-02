@@ -16,4 +16,7 @@ class ShippingAddressesEntity(param_userName : String) extends StreetAddressesEn
 
 }
 
+object ShippingAddressesEntity {
+}
+
 

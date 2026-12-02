@@ -10,4 +10,7 @@ class ResizableEmptyListener extends ResizableListenerInterface {
 
 }
 
+object ResizableEmptyListener {
+}
+
 

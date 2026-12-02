@@ -11,7 +11,7 @@ import _root_.org.w3c.dom.Node
 
 class BasicEmail(param_emailInfo : EmailInfo, param_to : String) extends EmailInterface {
 
-    private var email : AbEmail = null
+    private var email : AbEmail = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -38,7 +38,7 @@ class BasicEmail(param_emailInfo : EmailInfo, param_to : String) extends EmailIn
     }
 
     def toHashMap() : HashMap[Object, Object] = {
-        return this.email.toHashMap()
+        return this.email.toHashMap().asInstanceOf[HashMap[Object, Object]]
     }
 
     def toXmlNode(document : Document) : Node = {
@@ -49,6 +49,9 @@ class BasicEmail(param_emailInfo : EmailInfo, param_to : String) extends EmailIn
         return this.email.toXmlDoc()
     }
 
+}
+
+object BasicEmail {
 }
 
 

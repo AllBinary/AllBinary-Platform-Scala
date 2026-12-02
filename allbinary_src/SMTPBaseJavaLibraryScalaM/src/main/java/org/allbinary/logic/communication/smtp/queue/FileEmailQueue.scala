@@ -6,8 +6,11 @@ import _root_.org.allbinary.data.tree.dom.document.DomDocumentQueueInterface
 
 class FileEmailQueue() {
 
-    private var domDocumentQueueInterface : DomDocumentQueueInterface = null
+    private var domDocumentQueueInterface : DomDocumentQueueInterface = scala.compiletime.uninitialized
 
+}
+
+object FileEmailQueue {
 }
 
 

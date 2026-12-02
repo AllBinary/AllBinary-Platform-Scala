@@ -47,4 +47,7 @@ class BasicMenuInputProcessor(param_gameKeyEventList : BasicArrayList, param_pla
 
 }
 
+object BasicMenuInputProcessor {
+}
+
 

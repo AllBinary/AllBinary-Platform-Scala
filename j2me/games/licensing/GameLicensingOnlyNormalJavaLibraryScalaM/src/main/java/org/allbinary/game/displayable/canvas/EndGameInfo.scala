@@ -44,4 +44,7 @@ class EndGameInfo() {
 
 }
 
+object EndGameInfo {
+}
+
 

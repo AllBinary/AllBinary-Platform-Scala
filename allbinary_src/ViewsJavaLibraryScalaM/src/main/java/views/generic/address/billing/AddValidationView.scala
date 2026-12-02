@@ -42,4 +42,7 @@ class AddValidationView(param_transformInfoInterface : TransformInfoInterface) e
 
 }
 
+object AddValidationView {
+}
+
 

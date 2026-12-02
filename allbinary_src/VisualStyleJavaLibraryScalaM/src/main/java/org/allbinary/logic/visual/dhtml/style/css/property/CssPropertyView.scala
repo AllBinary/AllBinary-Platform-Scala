@@ -11,7 +11,7 @@ class CssPropertyView private () extends DomNodeInterface {
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var cssProperty : CssProperty = null
+    private var cssProperty : CssProperty = scala.compiletime.uninitialized
 
     def this(name : String) = {
         this()
@@ -38,6 +38,9 @@ class CssPropertyView private () extends DomNodeInterface {
         return this.cssProperty.toXmlNode(document)
     }
 
+}
+
+object CssPropertyView {
 }
 
 

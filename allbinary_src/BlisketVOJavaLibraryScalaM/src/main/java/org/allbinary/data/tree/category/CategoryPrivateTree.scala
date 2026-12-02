@@ -11,17 +11,19 @@ import _root_.org.allbinary.logic.control.crypt.file.CryptFileWriter
 import _root_.org.allbinary.logic.io.file.AbFile
 import _root_.org.allbinary.string.CommonStrings
 import _root_.org.w3c.dom.Document
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class CategoryPrivateTree(param_categoryFactoryInterface : CategoryFactoryInterface) {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    var categoryFactoryInterface : CategoryFactoryInterface = null
+    var categoryFactoryInterface : CategoryFactoryInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
         val categoryFactoryInterface : CategoryFactoryInterface = param_categoryFactoryInterface
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().CATEGORY)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
             val commonStrings : CommonStrings = CommonStrings.getInstance()
             this.logUtil.putF(commonStrings.START, this, "CategoryPrivateTree(CategoryFactoryInterface categoryFactoryInterface)")
         }
@@ -29,14 +31,14 @@ class CategoryPrivateTree(param_categoryFactoryInterface : CategoryFactoryInterf
     }
 
     def save(categoryInterface : CategoryInterface) : Unit = this.synchronized {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
             this.logUtil.putF("Saving Category File: " + categoryInterface.getFilePath(), this, "save()")
         }
         var document : Document = new CategoryComponent(categoryInterface).toXmlDoc()
         //overwrite old file with new
         var cryptFileWriter : CryptFileWriter = new CryptFileWriter(CategoryData.getInstance().UNCRYPTED_EXTENSION, CategoryData.getInstance().ENCRYPTED_EXTENSION)
         cryptFileWriter.write(categoryInterface.getFilePath(), document)
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
             this.logUtil.putF("end", this, "save()")
         }
     }
@@ -45,17 +47,20 @@ class CategoryPrivateTree(param_categoryFactoryInterface : CategoryFactoryInterf
         if (categoryInterface.isLeaf()) {
             var categoryFile : AbFile = AbFile.createAbFileFromAbPath(categoryInterface.getFilePath())
             if (categoryFile.delete()) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil.putF("Removed: " + categoryInterface.getFilePath(), this, "delete(CategoryInterface)")
                 }
             }
         } else {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil.putF("Not a leaf unable to remove", this, "delete(CategoryInterface)")
             }
         }
     }
 
+}
+
+object CategoryPrivateTree {
 }
 
 

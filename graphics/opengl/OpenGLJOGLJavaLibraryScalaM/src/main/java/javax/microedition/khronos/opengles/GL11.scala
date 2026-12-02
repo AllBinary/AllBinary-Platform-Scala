@@ -1,20 +1,23 @@
 /* Generated Code Do Not Modify */
 package javax.microedition.khronos.opengles
 
+import _root_.java.nio.Buffer
+import _root_.java.nio.FloatBuffer
+import _root_.java.nio.IntBuffer
 
-trait GL11 extends _root_.javax.microedition.khronos.opengles.GL10 {
+trait GL11 extends GL10 {
     import _root_.javax.microedition.khronos.opengles.GL11.{*}
 
     //void glGetPointerv(int pname, java.nio.Buffer[] params);
     def glBindBuffer(target : Int, buffer : Int) : Unit
 
-    def glBufferData(target : Int, size : Int, data : _root_.java.nio.Buffer, usage : Int) : Unit
+    def glBufferData(target : Int, size : Int, data : Buffer, usage : Int) : Unit
 
-    def glBufferSubData(target : Int, offset : Int, size : Int, data : _root_.java.nio.Buffer) : Unit
+    def glBufferSubData(target : Int, offset : Int, size : Int, data : Buffer) : Unit
 
     def glClipPlanef(plane : Int, equation : Array[Float], offset : Int) : Unit
 
-    def glClipPlanef(plane : Int, equation : _root_.java.nio.FloatBuffer) : Unit
+    def glClipPlanef(plane : Int, equation : FloatBuffer) : Unit
 
     //void glClipPlanex(int plane, java.nio.IntBuffer equation);
     def glColor4ub(red : Byte, green : Byte, blue : Byte, alpha : Byte) : Unit
@@ -23,50 +26,50 @@ trait GL11 extends _root_.javax.microedition.khronos.opengles.GL10 {
 
     def glDeleteBuffers(n : Int, buffers : Array[Int], offset : Int) : Unit
 
-    def glDeleteBuffers(n : Int, buffers : _root_.java.nio.IntBuffer) : Unit
+    def glDeleteBuffers(n : Int, buffers : IntBuffer) : Unit
 
     def glDrawElements(mode : Int, count : Int, `type` : Int, offset : Int) : Unit
 
     def glGenBuffers(n : Int, buffers : Array[Int], offset : Int) : Unit
 
-    def glGenBuffers(n : Int, buffers : _root_.java.nio.IntBuffer) : Unit
+    def glGenBuffers(n : Int, buffers : IntBuffer) : Unit
 
     //void glGetBooleanv(int pname, java.nio.IntBuffer params);
     def glGetBufferParameteriv(target : Int, pname : Int, params : Array[Int], offset : Int) : Unit
 
-    def glGetBufferParameteriv(target : Int, pname : Int, params : _root_.java.nio.IntBuffer) : Unit
+    def glGetBufferParameteriv(target : Int, pname : Int, params : IntBuffer) : Unit
 
     def glGetClipPlanef(pname : Int, eqn : Array[Float], offset : Int) : Unit
 
-    def glGetClipPlanef(pname : Int, eqn : _root_.java.nio.FloatBuffer) : Unit
+    def glGetClipPlanef(pname : Int, eqn : FloatBuffer) : Unit
 
     //void glGetFixedv(int pname, java.nio.IntBuffer params);
     def glGetFloatv(pname : Int, params : Array[Float], offset : Int) : Unit
 
-    def glGetFloatv(pname : Int, params : _root_.java.nio.FloatBuffer) : Unit
+    def glGetFloatv(pname : Int, params : FloatBuffer) : Unit
 
     def glGetLightfv(light : Int, pname : Int, params : Array[Float], offset : Int) : Unit
 
-    def glGetLightfv(light : Int, pname : Int, params : _root_.java.nio.FloatBuffer) : Unit
+    def glGetLightfv(light : Int, pname : Int, params : FloatBuffer) : Unit
 
     //void glGetLightxv(int light, int pname, java.nio.IntBuffer params);
     def glGetMaterialfv(face : Int, pname : Int, params : Array[Float], offset : Int) : Unit
 
-    def glGetMaterialfv(face : Int, pname : Int, params : _root_.java.nio.FloatBuffer) : Unit
+    def glGetMaterialfv(face : Int, pname : Int, params : FloatBuffer) : Unit
 
     //void glGetMaterialxv(int face, int pname, java.nio.IntBuffer params);
     def glGetTexEnviv(env : Int, pname : Int, params : Array[Int], offset : Int) : Unit
 
-    def glGetTexEnviv(env : Int, pname : Int, params : _root_.java.nio.IntBuffer) : Unit
+    def glGetTexEnviv(env : Int, pname : Int, params : IntBuffer) : Unit
 
     //void glGetTexEnvxv(int env, int pname, java.nio.IntBuffer params);
     def glGetTexParameterfv(target : Int, pname : Int, params : Array[Float], offset : Int) : Unit
 
-    def glGetTexParameterfv(target : Int, pname : Int, params : _root_.java.nio.FloatBuffer) : Unit
+    def glGetTexParameterfv(target : Int, pname : Int, params : FloatBuffer) : Unit
 
     def glGetTexParameteriv(target : Int, pname : Int, params : Array[Int], offset : Int) : Unit
 
-    def glGetTexParameteriv(target : Int, pname : Int, params : _root_.java.nio.IntBuffer) : Unit
+    def glGetTexParameteriv(target : Int, pname : Int, params : IntBuffer) : Unit
 
     //void glGetTexParameterxv(int target, int pname, java.nio.IntBuffer params);
     def glIsBuffer(buffer : Int) : Boolean
@@ -81,7 +84,7 @@ trait GL11 extends _root_.javax.microedition.khronos.opengles.GL10 {
 
     def glPointParameterfv(pname : Int, params : Array[Float], offset : Int) : Unit
 
-    def glPointParameterfv(pname : Int, params : _root_.java.nio.FloatBuffer) : Unit
+    def glPointParameterfv(pname : Int, params : FloatBuffer) : Unit
 
     //void glPointSizePointerOES(int type, int stride, java.nio.Buffer pointer);
     def glTexCoordPointer(size : Int, `type` : Int, stride : Int, offset : Int) : Unit
@@ -90,17 +93,17 @@ trait GL11 extends _root_.javax.microedition.khronos.opengles.GL10 {
 
     def glTexEnviv(target : Int, pname : Int, params : Array[Int], offset : Int) : Unit
 
-    def glTexEnviv(target : Int, pname : Int, params : _root_.java.nio.IntBuffer) : Unit
+    def glTexEnviv(target : Int, pname : Int, params : IntBuffer) : Unit
 
     def glTexParameterfv(target : Int, pname : Int, params : Array[Float], offset : Int) : Unit
 
-    def glTexParameterfv(target : Int, pname : Int, params : _root_.java.nio.FloatBuffer) : Unit
+    def glTexParameterfv(target : Int, pname : Int, params : FloatBuffer) : Unit
 
     def glTexParameteri(target : Int, pname : Int, param : Int) : Unit
 
     def glTexParameteriv(target : Int, pname : Int, params : Array[Int], offset : Int) : Unit
 
-    def glTexParameteriv(target : Int, pname : Int, params : _root_.java.nio.IntBuffer) : Unit
+    def glTexParameteriv(target : Int, pname : Int, params : IntBuffer) : Unit
 
     //void glTexParameterxv(int target, int pname, java.nio.IntBuffer params);
     def glVertexPointer(size : Int, `type` : Int, stride : Int, offset : Int) : Unit

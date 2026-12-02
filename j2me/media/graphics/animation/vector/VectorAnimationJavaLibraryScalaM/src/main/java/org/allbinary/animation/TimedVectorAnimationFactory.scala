@@ -13,4 +13,7 @@ class TimedVectorAnimationFactory extends VectorAnimationFactoryInterface {
 
 }
 
+object TimedVectorAnimationFactory {
+}
+
 

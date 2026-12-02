@@ -12,7 +12,7 @@ import _root_.org.allbinary.graphics.color.BasicColor
 class PositionWidget(param_position : Int, param_location : Int, param_direction : Int, param_basicColor : BasicColor) extends BasicHud(param_location, param_direction, 2, param_basicColor) {
     import _root_.org.allbinary.game.layer.hud.basic.PositionWidget.{*}
 
-    private var position : Int = 0
+    private var position : Int = scala.compiletime.uninitialized
 
     private var positionString : String = StringUtil.getInstance().EMPTY_STRING
 

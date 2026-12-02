@@ -12,24 +12,24 @@ class PaymentGatewayPageData(param_location : String, param_paymentMethod : Stri
     def PAYMENTOPTIONS : String = _root_.org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayPageData.PAYMENTOPTIONS
     def STARTCHECKOUT : String = _root_.org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayPageData.STARTCHECKOUT
 
-    var MAKEPAYMENT : String = null
+    var MAKEPAYMENT : String = scala.compiletime.uninitialized
 
-    var CHECKOUT : String = null
+    var CHECKOUT : String = scala.compiletime.uninitialized
 
-    var SHIPPING : String = null
+    var SHIPPING : String = scala.compiletime.uninitialized
 
     //String FORWARDSHIPPINGADDRESSPAGE = paymentMethod + SHIPPINGADDRESSPAGENAME;
-    var SHIPPINGADDRESS : String = null
+    var SHIPPINGADDRESS : String = scala.compiletime.uninitialized
 
-    var SHIPPINGADDRESSACTION : String = null
+    var SHIPPINGADDRESSACTION : String = scala.compiletime.uninitialized
 
-    var BILLINGADDRESS : String = null
+    var BILLINGADDRESS : String = scala.compiletime.uninitialized
 
-    var PAYMENT : String = null
+    var PAYMENT : String = scala.compiletime.uninitialized
 
-    var AUTHORIZE : String = null
+    var AUTHORIZE : String = scala.compiletime.uninitialized
 
-    var FINISH : String = null
+    var FINISH : String = scala.compiletime.uninitialized
 
     //Constructor
     {

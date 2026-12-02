@@ -79,4 +79,7 @@ class DemoGameMidlet(param_clientInformationFactory : ClientInformationFactory) 
 
 }
 
+object DemoGameMidlet {
+}
+
 

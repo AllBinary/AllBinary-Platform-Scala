@@ -7,7 +7,7 @@ import _root_.org.allbinary.logic.system.hardware.components.interfaces.Hardware
 
 class Bridge(param_data : String) extends HardwareComponentInterface with BridgeInterface {
 
-    private var data : String = null
+    private var data : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -23,6 +23,9 @@ class Bridge(param_data : String) extends HardwareComponentInterface with Bridge
         return this.data
     }
 
+}
+
+object Bridge {
 }
 
 

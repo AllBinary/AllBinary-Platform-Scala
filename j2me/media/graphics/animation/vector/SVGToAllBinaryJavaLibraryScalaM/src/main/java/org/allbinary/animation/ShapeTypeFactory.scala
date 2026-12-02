@@ -4,7 +4,7 @@ package org.allbinary.animation
 
 
 /**  *  * @author User  */
-class ShapeTypeFactory {
+class ShapeTypeFactory() {
     import _root_.org.allbinary.animation.ShapeTypeFactory.{*}
 
     val KEY_LINE : String = "line"
@@ -15,11 +15,18 @@ class ShapeTypeFactory {
 
     val KEY_RECT : String = "rect"
 
-    val LINE : ShapeType = new ShapeType(KEY_LINE)
+    var LINE : ShapeType = scala.compiletime.uninitialized
 
-    val CIRCLE : ShapeType = new ShapeType(KEY_CIRCLE)
+    var CIRCLE : ShapeType = scala.compiletime.uninitialized
 
-    val RECTANGLE : ShapeType = new ShapeType(KEY_RECTANGLE)
+    var RECTANGLE : ShapeType = scala.compiletime.uninitialized
+
+    //Constructor
+    {
+        this.LINE = new ShapeType(this.KEY_LINE)
+        this.CIRCLE = new ShapeType(this.KEY_CIRCLE)
+        this.RECTANGLE = new ShapeType(this.KEY_RECTANGLE)
+    }
 
 }
 

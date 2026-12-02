@@ -16,12 +16,14 @@ import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.string.CommonSeps
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class CssPropertyValues() extends DomNodeInterface {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var propertyValueVector : BasicArrayList = null
+    private var propertyValueVector : BasicArrayList = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -34,7 +36,7 @@ class CssPropertyValues() extends DomNodeInterface {
         this.propertyValueVector = new BasicArrayListD()
         //Child Nodes Are CssPropertyData.VALUE
         var cssPropertyNodeVector : BasicArrayList = DomSearchHelper.getAllNodes(CssPropertyValueData.getInstance().NAME, node.getChildNodes())
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().STYLE)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().STYLE)) {
             this.logUtil.putF("Number Of Properties: " + cssPropertyNodeVector.size(), this, "CssProperties()")
         }
         val size : Int = cssPropertyNodeVector.size()
@@ -45,7 +47,7 @@ class CssPropertyValues() extends DomNodeInterface {
                 var cssPropertyValueNode : Node = cssPropertyNodeVector.get(index).asInstanceOf[Node]
                 var valueNode : Node = DomSearchHelper.getNode(DomData.VALUE, cssPropertyValueNode.getChildNodes())
                 var propertyValue : String = DomNodeHelper.getTextNodeValue(valueNode)
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().STYLE)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().STYLE)) {
                     this.logUtil.putF("Property Value: " + propertyValue, this, "CssProperties()")
                 }
                 var indexNode : Node = DomSearchHelper.getNode(DomData.INDEX, cssPropertyValueNode.getChildNodes())
@@ -93,13 +95,16 @@ class CssPropertyValues() extends DomNodeInterface {
     }
 
     def toXmlNode(document : Document) : Node = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             var hashMap : HashMap[Object, Object] = this.toHashMap().asInstanceOf[HashMap[Object, Object]]
             this.logUtil.putF("CssPropertyValues HashMap: " + hashMap.toString(), this, "toXmlNode()")
         }
         return ModDomHelper.createNameValueIndexNodes(document, CssPropertyData.getInstance().VALUES, CssPropertyValueData.getInstance().NAME, this.propertyValueVector)
     }
 
+}
+
+object CssPropertyValues {
 }
 
 

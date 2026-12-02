@@ -11,6 +11,8 @@ import _root_.org.allbinary.logic.system.loader.AbeFactory
 import _root_.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 import _root_.org.allbinary.logic.system.security.licensing.LicensingException
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class TagWorkFlowFactory private() {
     import _root_.org.allbinary.logic.control.workflow.TagWorkFlowFactory.{*}
@@ -31,7 +33,7 @@ class TagWorkFlowFactory private() {
             return AbeFactory.getInstance().getInstance(abeClientInformation, workFlowClassName, classes, params).asInstanceOf[WorkFlowInterface]
         } catch {
             case e : LicensingException => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
                     val workFlowClassName : String = propertiesHashMap.get(DynamicObjectData.NAME).asInstanceOf[String]
                     val stringBuffer : StringMaker = new StringMaker()
                     stringBuffer.append("Failed To Get Instance: ")
@@ -44,7 +46,7 @@ class TagWorkFlowFactory private() {
                 throw e
             }
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
                     val workFlowClassName : String = propertiesHashMap.get(DynamicObjectData.NAME).asInstanceOf[String]
                     val stringBuffer : StringMaker = new StringMaker()
                     stringBuffer.append("Failed To Get Instance: ")

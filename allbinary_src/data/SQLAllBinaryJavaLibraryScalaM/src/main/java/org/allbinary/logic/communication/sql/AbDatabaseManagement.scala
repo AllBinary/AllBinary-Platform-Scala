@@ -126,4 +126,7 @@ class AbDatabaseManagement private (super_1 : DbConnectionInfo, constructor_ : U
 
 }
 
+object AbDatabaseManagement {
+}
+
 

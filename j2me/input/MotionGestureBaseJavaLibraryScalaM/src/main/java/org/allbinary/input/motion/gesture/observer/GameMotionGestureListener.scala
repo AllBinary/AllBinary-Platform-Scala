@@ -24,7 +24,7 @@ class GameMotionGestureListener(param_signed : CompleteMotionGestureListenerInte
     private var touchGestureCollection : BasicArrayList = new BasicArrayListD()
 
     //private BasicArrayList scrolledGestureCollection = new BasicArrayListD();
-    private var signed : CompleteMotionGestureListenerInterface = null
+    private var signed : CompleteMotionGestureListenerInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -115,6 +115,9 @@ class GameMotionGestureListener(param_signed : CompleteMotionGestureListenerInte
         }
     }
 
+}
+
+object GameMotionGestureListener {
 }
 
 

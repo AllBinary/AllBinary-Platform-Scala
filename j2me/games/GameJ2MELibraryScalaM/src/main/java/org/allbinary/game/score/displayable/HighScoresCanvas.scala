@@ -40,17 +40,17 @@ class HighScoresCanvas(param_commandListener : CommandListener, param_allBinaryG
 
     private val waitPaintable : SimpleTextPaintable = new SimpleTextPaintable(this.commonStrings.PLEASE_WAIT_FOR_SERVER, BasicColorFactory.getInstance().WHITE)
 
-    private var highScoresPaintable : HighScoresPaintable = null
+    private var highScoresPaintable : HighScoresPaintable = scala.compiletime.uninitialized
 
-    private var highScoresFactoryInterface : HighScoresFactoryInterface = null
+    private var highScoresFactoryInterface : HighScoresFactoryInterface = scala.compiletime.uninitialized
 
-    var colorFillPaintable : ColorFillBasePaintable = null
+    var colorFillPaintable : ColorFillBasePaintable = scala.compiletime.uninitialized
 
     private val highScoresHelper : HighScoresHelperBase = new HighScoresHelperBase()
 
-    private var gameInfo : GameInfo = null
+    private var gameInfo : GameInfo = scala.compiletime.uninitialized
 
-    private var highScoresCanvasInputProcessor : HighScoresCanvasInputProcessor = null
+    private var highScoresCanvasInputProcessor : HighScoresCanvasInputProcessor = scala.compiletime.uninitialized
 
     private var currentCommand : Command = this.highScoreCommandsFactory.HIGH_SCORE_COMMANDS(0)
 
@@ -183,6 +183,7 @@ class HighScoresCanvas(param_commandListener : CommandListener, param_allBinaryG
 }
 
 object HighScoresCanvas {
+    export GameCommandCanvas.{*}
     val NAME : String = "HighScoresCanvas"
 
 }

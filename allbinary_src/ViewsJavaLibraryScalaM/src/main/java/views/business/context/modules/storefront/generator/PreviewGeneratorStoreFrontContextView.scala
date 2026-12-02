@@ -8,6 +8,8 @@ import _root_.org.allbinary.logic.visual.transform.info.TransformInfoHttpInterfa
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfosData
 import _root_.org.allbinary.string.CommonSeps
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class PreviewGeneratorStoreFrontContextView(param_transformInfoInterface : TransformInfoInterface) extends GeneratorStoreFrontContextView(param_transformInfoInterface) {
 
@@ -26,7 +28,7 @@ class PreviewGeneratorStoreFrontContextView(param_transformInfoInterface : Trans
         } catch {
             case e : Exception => {
                 //String error = "Failed To View Store Template Compound Component";
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil_PreviewGeneratorStoreFrontContextView.put(this.commonStrings.EXCEPTION, this, "view()", e)
                 }
                 throw e
@@ -35,6 +37,9 @@ class PreviewGeneratorStoreFrontContextView(param_transformInfoInterface : Trans
         throw new IllegalStateException()
     }
 
+}
+
+object PreviewGeneratorStoreFrontContextView {
 }
 
 

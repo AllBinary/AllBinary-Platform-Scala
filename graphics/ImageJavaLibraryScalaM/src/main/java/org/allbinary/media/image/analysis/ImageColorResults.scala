@@ -5,9 +5,9 @@ package org.allbinary.media.image.analysis
 
 class ImageColorResults() {
 
-    private var colorRange : ColorRange = null
+    private var colorRange : ColorRange = scala.compiletime.uninitialized
 
-    private var colorAverage : ColorAverage = null
+    private var colorAverage : ColorAverage = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -37,6 +37,9 @@ class ImageColorResults() {
         this.colorAverage = colorAverage
     }
 
+}
+
+object ImageColorResults {
 }
 
 

@@ -14,7 +14,7 @@ class ScoreComparator(param_isHighestBest : Boolean) extends RecordComparator {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var isHighestBest : Boolean = false
+    private var isHighestBest : Boolean = scala.compiletime.uninitialized
 
     //private String searchName;
     //Constructor
@@ -92,6 +92,9 @@ class ScoreComparator(param_isHighestBest : Boolean) extends RecordComparator {
         throw new IllegalStateException()
     }
 
+}
+
+object ScoreComparator {
 }
 
 

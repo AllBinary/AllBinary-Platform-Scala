@@ -47,21 +47,21 @@ class HtmlTable(param_before : String, param_cellpadding : String, param_cellspa
 
     private var numberOfColumns : Int = 0
 
-    private var before : String = null
+    private var before : String = scala.compiletime.uninitialized
 
-    private var border : String = null
+    private var border : String = scala.compiletime.uninitialized
 
-    private var cellpadding : String = null
+    private var cellpadding : String = scala.compiletime.uninitialized
 
-    private var cellspacing : String = null
+    private var cellspacing : String = scala.compiletime.uninitialized
 
-    private var style : String = null
+    private var style : String = scala.compiletime.uninitialized
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var after : String = null
+    private var after : String = scala.compiletime.uninitialized
 
-    private var htmlRowsVector : BasicArrayList = null
+    private var htmlRowsVector : BasicArrayList = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -127,6 +127,9 @@ class HtmlTable(param_before : String, param_cellpadding : String, param_cellspa
         return result
     }
 
+}
+
+object HtmlTable {
 }
 
 

@@ -29,7 +29,7 @@ class RaceTrackDropCellPositionGenerator() extends BaseDropCellPositionGenerator
     val list : BasicArrayList = new BasicArrayListD()
 
     // private BasicArrayList typeList = new BasicArrayListD();
-    private var timeDelayHelper : TimeDelayHelper = null
+    private var timeDelayHelper : TimeDelayHelper = scala.compiletime.uninitialized
 
     private val STRAIGHTAWAY : Int = 4
 
@@ -83,17 +83,17 @@ class RaceTrackDropCellPositionGenerator() extends BaseDropCellPositionGenerator
                 // (GeographicMapCellPosition) trackedList.get(behind)) &&
 
                 {
-                    scala.util.boundary { (break_N72256 : scala.util.boundary.Label[Unit]) ?=>
+                    scala.util.boundary { (break_N72689 : scala.util.boundary.Label[Unit]) ?=>
                         while (this.isDropAllowedAt(trackedList.get(ahead).asInstanceOf[GeographicMapCellPosition])) {
                             total += 1
                             // Both a straight away and not close to turn
                             if (total > this.STRAIGHTAWAY) {
                                 this.list.add(geographicMapCellPosition)
-                                scala.util.boundary.break()(using break_N72256)
+                                scala.util.boundary.break()(using break_N72689)
                             }
                             ahead += 1
                             if (ahead > lastIndex) {
-                                scala.util.boundary.break()(using break_N72256)
+                                scala.util.boundary.break()(using break_N72689)
                             }
                         }
                     }
@@ -125,6 +125,9 @@ class RaceTrackDropCellPositionGenerator() extends BaseDropCellPositionGenerator
         throw new Exception(CommonStrings.getInstance().NOT_IMPLEMENTED)
     }
 
+}
+
+object RaceTrackDropCellPositionGenerator {
 }
 
 

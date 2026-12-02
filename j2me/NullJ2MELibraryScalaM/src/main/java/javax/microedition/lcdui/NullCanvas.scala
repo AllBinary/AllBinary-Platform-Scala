@@ -75,6 +75,7 @@ class NullCanvas() extends Canvas {
 }
 
 object NullCanvas {
+    export Canvas.{*}
     val NULL_CANVAS : NullCanvas = new NullCanvas()
 
 }

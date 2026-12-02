@@ -13,11 +13,11 @@ import _root_.org.allbinary.string.CommonSeps
 class GPoint(param_x : Int, param_y : Int, param_z : Int) {
     import _root_.org.allbinary.graphics.GPoint.{*}
 
-    private var x : Int = 0
+    private var x : Int = scala.compiletime.uninitialized
 
-    private var y : Int = 0
+    private var y : Int = scala.compiletime.uninitialized
 
-    private var z : Int = 0
+    private var z : Int = scala.compiletime.uninitialized
 
     //protected
     //Constructor

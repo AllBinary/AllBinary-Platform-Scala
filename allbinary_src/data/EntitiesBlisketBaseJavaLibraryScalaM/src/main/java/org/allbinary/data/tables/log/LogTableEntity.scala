@@ -47,4 +47,7 @@ class LogTableEntity() extends AbSqlBean(new LogDbInitInfo()) with LogTableEntit
 
 }
 
+object LogTableEntity {
+}
+
 

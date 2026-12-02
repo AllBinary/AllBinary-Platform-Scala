@@ -13,4 +13,7 @@ class RaceTrackPickupLayerFactory extends AllBinaryLayerFactoryInterface {
 
 }
 
+object RaceTrackPickupLayerFactory {
+}
+
 

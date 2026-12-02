@@ -17,9 +17,9 @@ class AlwaysActionScriptCondition private (super_1 : String, super_2 : Node, con
 
     val logUtil_AlwaysActionScriptCondition : LogUtil = LogUtil.getInstance()
 
-    private var alwaysActionScriptConditionJPanel : AlwaysActionScriptConditionJPanel = null
+    private var alwaysActionScriptConditionJPanel : AlwaysActionScriptConditionJPanel = scala.compiletime.uninitialized
 
-    private var isOn : Boolean = false
+    private var isOn : Boolean = scala.compiletime.uninitialized
 
     def this(node : Node) = {
         this(AlwaysActionScriptCondition.NAME, node, ())
@@ -47,7 +47,7 @@ class AlwaysActionScriptCondition private (super_1 : String, super_2 : Node, con
     }
 
     def this() = {
-        this(AlwaysActionScriptCondition.NAME, null, ())
+        this(AlwaysActionScriptCondition.NAME, null.asInstanceOf[Node], ())
         this.init()
     }
 

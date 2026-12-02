@@ -25,4 +25,7 @@ class FedExShippingModule() extends ShippingInterface {
 
 }
 
+object FedExShippingModule {
+}
+
 

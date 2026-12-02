@@ -11,4 +11,7 @@ class TransformInfoFactory private() {
 
 }
 
+object TransformInfoFactory {
+}
+
 

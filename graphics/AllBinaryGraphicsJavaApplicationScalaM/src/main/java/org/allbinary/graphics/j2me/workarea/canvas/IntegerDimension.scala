@@ -6,9 +6,9 @@ package org.allbinary.graphics.j2me.workarea.canvas
 /**  *  * @author user  */
 class IntegerDimension(param_width : Int, param_height : Int) {
 
-    private var width : Int = 0
+    private var width : Int = scala.compiletime.uninitialized
 
-    private var height : Int = 0
+    private var height : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -34,6 +34,9 @@ class IntegerDimension(param_width : Int, param_height : Int) {
         this.height = height
     }
 
+}
+
+object IntegerDimension {
 }
 
 

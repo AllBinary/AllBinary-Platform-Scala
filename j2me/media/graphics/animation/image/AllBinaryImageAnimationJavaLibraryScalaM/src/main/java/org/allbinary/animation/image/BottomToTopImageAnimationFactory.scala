@@ -9,6 +9,7 @@ import _root_.org.allbinary.logic.math.PrimitiveIntUtil
 
 /**  *  * @author user  */
 class BottomToTopImageAnimationFactory(param_image : Image, param_animationBehaviorFactory : AnimationBehaviorFactory) extends BaseImageAnimationFactory(param_image, PrimitiveIntUtil.getArrayInstance(), param_image.getWidth(), param_image.getHeight(), 0, 0, param_animationBehaviorFactory) {
+    import _root_.org.allbinary.animation.image.BottomToTopImageAnimationFactory.*
 
     //Constructor
     {
@@ -22,6 +23,10 @@ class BottomToTopImageAnimationFactory(param_image : Image, param_animationBehav
         return new BottomToTopImageAnimation(scaledImage, this.animationBehaviorFactory.getOrCreateInstance())
     }
 
+}
+
+object BottomToTopImageAnimationFactory {
+    export BaseImageAnimationFactory.{*}
 }
 
 

@@ -16,4 +16,7 @@ class LurchRotationAIFactory extends ArtificialIntelligenceInterfaceFactoryInter
 
 }
 
+object LurchRotationAIFactory {
+}
+
 

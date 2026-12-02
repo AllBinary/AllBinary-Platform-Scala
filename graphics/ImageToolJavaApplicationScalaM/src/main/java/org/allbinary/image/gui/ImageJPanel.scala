@@ -7,8 +7,10 @@ import _root_.java.awt.image.BufferedImage
 import _root_.org.allbinary.graphics.displayable.CanvasStrings
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.javax.swing.GroupLayout
+import _root_.javax.swing.JPanel
 
-class ImageJPanel(param_bufferedImage : BufferedImage) extends _root_.javax.swing.JPanel {
+class ImageJPanel(param_bufferedImage : BufferedImage) extends JPanel {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
@@ -18,7 +20,7 @@ class ImageJPanel(param_bufferedImage : BufferedImage) extends _root_.javax.swin
 
     private var isDrawn : Boolean = false
 
-    private var bufferedImage : BufferedImage = null
+    private var bufferedImage : BufferedImage = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -38,12 +40,15 @@ class ImageJPanel(param_bufferedImage : BufferedImage) extends _root_.javax.swin
 
     // <editor-fold defaultstate="collapsed" desc=" Generated Code ">//GEN-BEGIN:initComponents
     private def initComponents() : Unit = {
-        var layout : _root_.javax.swing.GroupLayout = new _root_.javax.swing.GroupLayout(this)
+        var layout : GroupLayout = new GroupLayout(this)
         this.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 400, _root_.java.lang.Short.MAX_VALUE))
-        layout.setVerticalGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 300, _root_.java.lang.Short.MAX_VALUE))
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 400, _root_.java.lang.Short.MAX_VALUE))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 300, _root_.java.lang.Short.MAX_VALUE))
     }
 
+}
+
+object ImageJPanel {
 }
 
 

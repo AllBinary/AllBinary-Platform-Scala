@@ -8,6 +8,7 @@ import _root_.org.allbinary.animation.AnimationBehaviorFactory
 
 /**  *  * @author user  */
 class LeftToRightImageAnimationFactory(param_image : Image, param_sequenceArray : Array[Int], param_dx : Int, param_dy : Int, param_animationBehaviorFactory : AnimationBehaviorFactory) extends BaseImageAnimationFactory(param_image, param_sequenceArray, param_image.getWidth(), param_image.getHeight(), param_dx, param_dy, param_animationBehaviorFactory) {
+    import _root_.org.allbinary.animation.image.LeftToRightImageAnimationFactory.*
 
     //    }
     //Constructor
@@ -31,6 +32,10 @@ class LeftToRightImageAnimationFactory(param_image : Image, param_sequenceArray 
         throw new IllegalStateException()
     }
 
+}
+
+object LeftToRightImageAnimationFactory {
+    export BaseImageAnimationFactory.{*}
 }
 
 

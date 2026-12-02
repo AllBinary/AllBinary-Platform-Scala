@@ -42,23 +42,23 @@ class RTSPlayerGameInput(param_gameCanvas : AllBinaryGameCanvas, param_inputList
 
     val removeInputProcessorArray : Array[GameInputProcessor] = new Array[GameInputProcessor](InputFactory.getInstance().MAX)
 
-    private var inputList : BasicArrayList = null
+    private var inputList : BasicArrayList = scala.compiletime.uninitialized
 
     private val isSingleKeyProcessing : Boolean = Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_REPEAT_PRESS) || Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_PRESS)
 
-    private var gameCanvas : AllBinaryGameCanvas = null
+    private var gameCanvas : AllBinaryGameCanvas = scala.compiletime.uninitialized
 
     private val motionGestureInputList : BasicArrayList = new BasicArrayListD()
 
-    private var scrollPlayerGameInput : ScrollMapPlayerGameInput = null
+    private var scrollPlayerGameInput : ScrollMapPlayerGameInput = scala.compiletime.uninitialized
 
-    private var selectedRTSLayerPlayerGameInput : SelectedRTSLayersPlayerGameInput = null
+    private var selectedRTSLayerPlayerGameInput : SelectedRTSLayersPlayerGameInput = scala.compiletime.uninitialized
 
-    private var towerInfoPaintable : RTSLayerInfoPaintable = null
+    private var towerInfoPaintable : RTSLayerInfoPaintable = scala.compiletime.uninitialized
 
-    private var rtsPlayerLayerInterface : RTSPlayerLayerInterface = null
+    private var rtsPlayerLayerInterface : RTSPlayerLayerInterface = scala.compiletime.uninitialized
 
-    private var layerPositionFinderInterface : LayerPositionFinderInterface = null
+    private var layerPositionFinderInterface : LayerPositionFinderInterface = scala.compiletime.uninitialized
 
     private var selectedRtsFormInput : RTSFormInput = NullRTSFormInputFactory.getInstance()
 
@@ -271,6 +271,9 @@ class RTSPlayerGameInput(param_gameCanvas : AllBinaryGameCanvas, param_inputList
         return this.scrollPlayerGameInput
     }
 
+}
+
+object RTSPlayerGameInput {
 }
 
 

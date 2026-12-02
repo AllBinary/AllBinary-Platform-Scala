@@ -48,4 +48,7 @@ class HighScoresHelperBase extends HighScoresHelperBaseInterface {
 
 }
 
+object HighScoresHelperBase {
+}
+
 

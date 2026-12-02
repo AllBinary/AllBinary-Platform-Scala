@@ -14,7 +14,7 @@ class AngleInfo private(param_angleIncrementInfo : AngleIncrementInfo) {
     import _root_.org.allbinary.math.AngleInfo.{*}
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    private var angleIncrementInfo : AngleIncrementInfo = null
+    private var angleIncrementInfo : AngleIncrementInfo = scala.compiletime.uninitialized
 
     private var angle : Short = 0
 

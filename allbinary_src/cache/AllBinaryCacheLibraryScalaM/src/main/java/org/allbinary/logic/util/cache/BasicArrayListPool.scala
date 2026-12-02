@@ -53,4 +53,7 @@ class BasicArrayListPool(param_cacheableInterfaceFactoryInterface : CacheableInt
 
 }
 
+object BasicArrayListPool {
+}
+
 

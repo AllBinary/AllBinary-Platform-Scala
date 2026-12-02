@@ -8,7 +8,7 @@ import _root_.org.allbinary.logic.StdUtil
 
 class HtmlTags() {
 
-    private var htmlTagVector : BasicArrayList = null
+    private var htmlTagVector : BasicArrayList = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -27,6 +27,9 @@ class HtmlTags() {
         return this.htmlTagVector.size()
     }
 
+}
+
+object HtmlTags {
 }
 
 

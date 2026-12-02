@@ -19,7 +19,7 @@ class WaypointPathRunnableBase extends RunnableInterface with PriorityRunnable {
 
     var priorityP : Int = Integer.MAX_VALUE
 
-    var runningP : Boolean = false
+    var runningP : Boolean = scala.compiletime.uninitialized
 
     override def isRunning() : Boolean = {
         return this.runningP
@@ -71,6 +71,9 @@ class WaypointPathRunnableBase extends RunnableInterface with PriorityRunnable {
     override def reset() : Unit = {
     }
 
+}
+
+object WaypointPathRunnableBase {
 }
 
 

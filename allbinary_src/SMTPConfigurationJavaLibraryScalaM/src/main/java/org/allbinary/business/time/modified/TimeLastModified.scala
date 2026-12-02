@@ -16,4 +16,7 @@ class TimeLastModified private (super_1 : Long, constructor_ : Unit) extends Tim
 
 }
 
+object TimeLastModified {
+}
+
 

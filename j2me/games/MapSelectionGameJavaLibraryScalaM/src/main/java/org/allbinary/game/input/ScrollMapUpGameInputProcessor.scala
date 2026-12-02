@@ -18,4 +18,7 @@ class ScrollMapUpGameInputProcessor(param_scrollMapPlayerGameInput : ScrollMapPl
 
 }
 
+object ScrollMapUpGameInputProcessor {
+}
+
 

@@ -26,4 +26,7 @@ class HealLayerCircularStaticPool(param_allbinaryLayerFactoryInterface : AllBina
 
 }
 
+object HealLayerCircularStaticPool {
+}
+
 

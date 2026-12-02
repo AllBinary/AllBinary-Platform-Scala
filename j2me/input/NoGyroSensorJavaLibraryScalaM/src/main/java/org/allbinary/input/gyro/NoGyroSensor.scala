@@ -7,6 +7,7 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.math.Orientation
 
 class NoGyroSensor() extends AllBinaryOrientationSensor with AllBinarySensorListener {
+    import _root_.org.allbinary.input.gyro.NoGyroSensor.*
 
     //Constructor
     {
@@ -20,6 +21,10 @@ class NoGyroSensor() extends AllBinaryOrientationSensor with AllBinarySensorList
     override def onSensorChange() : Unit = {
     }
 
+}
+
+object NoGyroSensor {
+    export AllBinaryOrientationSensor.{*}
 }
 
 

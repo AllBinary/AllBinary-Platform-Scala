@@ -11,9 +11,9 @@ class Health(param_maxHealth : Int) extends HealthInterface {
     def NULL_HEALTH : Health = _root_.org.allbinary.game.health.Health.NULL_HEALTH
     def NAME : String = _root_.org.allbinary.game.health.Health.NAME
 
-    private var health : Int = 0
+    private var health : Int = scala.compiletime.uninitialized
 
-    private var maxHealth : Int = 0
+    private var maxHealth : Int = scala.compiletime.uninitialized
 
     private var healthListenerInterface : HealthListenerInterface = NullHealthListener.NULL_HEALTH_LISTENER
 

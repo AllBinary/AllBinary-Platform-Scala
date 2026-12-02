@@ -11,4 +11,7 @@ class NullIndexedAnimationInner() extends NullIndexedAnimation(new IndexedAnimat
 
 }
 
+object NullIndexedAnimationInner {
+}
+
 

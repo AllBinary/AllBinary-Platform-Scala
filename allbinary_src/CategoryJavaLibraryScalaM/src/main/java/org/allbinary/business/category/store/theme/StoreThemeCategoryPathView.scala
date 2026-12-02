@@ -37,4 +37,7 @@ class StoreThemeCategoryPathView(param_categoryInterface : StoreThemeCategoryInt
 
 }
 
+object StoreThemeCategoryPathView {
+}
+
 

@@ -8,9 +8,9 @@ import _root_.org.allbinary.animation.AnimationBehavior
 /**  *  * @author User  */
 class AdjustCustomTextAnimation(param_text : String, param_fontSize : Int, param_dx : Int, param_dy : Int, param_animationBehavior : AnimationBehavior) extends CustomTextAnimation(param_text, param_fontSize, param_animationBehavior) {
 
-    private var dx : Int = 0
+    private var dx : Int = scala.compiletime.uninitialized
 
-    private var dy : Int = 0
+    private var dy : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -43,6 +43,9 @@ class AdjustCustomTextAnimation(param_text : String, param_fontSize : Int, param
         super.paintXY(graphics, x + this.dx, y + this.dy)
     }
 
+}
+
+object AdjustCustomTextAnimation {
 }
 
 

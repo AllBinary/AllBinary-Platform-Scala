@@ -24,6 +24,8 @@ import _root_.org.allbinary.logic.string.StringValidationUtil
 import _root_.org.allbinary.string.CommonStrings
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class Email private () extends EmailInterface {
     import _root_.org.allbinary.logic.communication.smtp.Email.{*}
@@ -32,13 +34,13 @@ class Email private () extends EmailInterface {
 
     private val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var msg : MimeMessage = null
+    private var msg : MimeMessage = scala.compiletime.uninitialized
 
-    private var properties : Properties = null
+    private var properties : Properties = scala.compiletime.uninitialized
 
-    private var bs : ByteArrayOutputStream = null
+    private var bs : ByteArrayOutputStream = scala.compiletime.uninitialized
 
-    private var isDebug : Boolean = false
+    private var isDebug : Boolean = scala.compiletime.uninitialized
 
     def this(from : String, to : String, subject : String, server : String, textBody : String, htmlAttachment : String, contentBase : String, isDebug : Boolean) = {
         this()
@@ -69,7 +71,7 @@ class Email private () extends EmailInterface {
             this.init(server, (null).asInstanceOf[Authenticator], Array[InternetAddress](new InternetAddress(from)), Array[InternetAddress](new InternetAddress(to)), (null).asInstanceOf[Array[InternetAddress]], (null).asInstanceOf[Array[InternetAddress]], subject, mimeBodyParts)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
                     val commonStrings : CommonStrings = CommonStrings.getInstance()
                     this.logUtil.put(commonStrings.EXCEPTION, this, "emailConstructor", e)
                 }
@@ -85,14 +87,14 @@ class Email private () extends EmailInterface {
             var hostName : String = StringUtil.getInstance().EMPTY_STRING
             //InetAddress.getLocalHost().getHostName();
             if (StringValidationUtil.getInstance().isEmpty(hostName)) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
                     this.logUtil.putF("Unable to get HostName so using fake", this, "init()")
                 }
                 this.properties.put(Email.SMTP_LOCAL_HOST, "FakeHostName")
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
                     this.logUtil.put("Continuing on Exception: Unable to get HostName", this, "init()", e)
                 }
                 this.properties.put(Email.SMTP_LOCAL_HOST, "FakeHostName")
@@ -109,10 +111,10 @@ class Email private () extends EmailInterface {
             session.setDebugOut(printStream)
         }
         this.msg = new MimeMessage(session)
-        this.msg.addFrom(addresses_from.asInstanceOf[Array[Address]])
-        this.msg.setRecipients(Message.RecipientType.TO, addresses_to.asInstanceOf[Array[Address]])
-        this.msg.setRecipients(Message.RecipientType.CC, addresses_cc.asInstanceOf[Array[Address]])
-        this.msg.setRecipients(Message.RecipientType.BCC, addresses_bcc.asInstanceOf[Array[Address]])
+        this.msg.addFrom(addresses_from)
+        this.msg.setRecipients(Message.RecipientType.TO, addresses_to)
+        this.msg.setRecipients(Message.RecipientType.CC, addresses_cc)
+        this.msg.setRecipients(Message.RecipientType.BCC, addresses_bcc)
         this.msg.setSubject(subject)
         var mimeMultipart : MimeMultipart = new MimeMultipart()
 
@@ -208,7 +210,7 @@ class Email private () extends EmailInterface {
             return hashMap
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "toHashMap()", e)
                 }
                 throw e

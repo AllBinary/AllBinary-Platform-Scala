@@ -23,7 +23,7 @@ class AllBinaryVisualDebugVibration extends AllBinaryVibrationME with UpdateMyFo
 
     private var anchor : Int = Anchor.TOP_LEFT
 
-    private var width : Int = 0
+    private var width : Int = scala.compiletime.uninitialized
 
     override def updateMeasurement(graphics : Graphics) : Unit = {
         val font : Font = graphics.getFont()
@@ -43,6 +43,9 @@ class AllBinaryVisualDebugVibration extends AllBinaryVibrationME with UpdateMyFo
         }
     }
 
+}
+
+object AllBinaryVisualDebugVibration {
 }
 
 

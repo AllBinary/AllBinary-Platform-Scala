@@ -13,7 +13,7 @@ class AllBinaryEventObject(param_anyType : Object) {
     import _root_.org.allbinary.logic.util.event.AllBinaryEventObject.{NULL_EVENT as _, *}
     def NULL_EVENT : AllBinaryEventObject = _root_.org.allbinary.logic.util.event.AllBinaryEventObject.NULL_EVENT
 
-    private var source : Object = null
+    private var source : Object = scala.compiletime.uninitialized
 
     //Constructor
     {

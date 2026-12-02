@@ -131,11 +131,11 @@ object BaseMusicService {
     //A member class instead of a local class using the method's player and intent since most of the converted languages do not have local classes.
     class MusicRunnable(param_baseMusicService : BaseMusicService, param_player : MediaPlayer, param_intent : Intent) extends ARunnable {
 
-        private[MusicRunnable] var baseMusicService : BaseMusicService = null
+        private[BaseMusicService] var baseMusicService : BaseMusicService = scala.compiletime.uninitialized
 
-        private[MusicRunnable] var player : MediaPlayer = null
+        private[BaseMusicService] var player : MediaPlayer = scala.compiletime.uninitialized
 
-        private[MusicRunnable] var intent : Intent = null
+        private[BaseMusicService] var intent : Intent = scala.compiletime.uninitialized
 
         //Constructor
         {

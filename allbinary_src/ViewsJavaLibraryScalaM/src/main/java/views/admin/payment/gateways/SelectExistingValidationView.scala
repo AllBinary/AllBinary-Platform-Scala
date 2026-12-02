@@ -50,4 +50,7 @@ class SelectExistingValidationView(param_transformInfoInterface : TransformInfoI
 
 }
 
+object SelectExistingValidationView {
+}
+
 

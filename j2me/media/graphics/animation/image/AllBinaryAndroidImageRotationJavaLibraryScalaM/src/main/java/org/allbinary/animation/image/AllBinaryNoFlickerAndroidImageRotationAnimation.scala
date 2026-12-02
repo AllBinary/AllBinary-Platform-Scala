@@ -22,19 +22,19 @@ class AllBinaryNoFlickerAndroidImageRotationAnimation(param_originalImage : Imag
     private val matrix : Matrix = new Matrix()
 
     //private final int height;
-    private var halfWidth : Int = 0
+    private var halfWidth : Int = scala.compiletime.uninitialized
 
-    private var halfHeight : Int = 0
+    private var halfHeight : Int = scala.compiletime.uninitialized
 
-    private var increment : Short = 0
+    private var increment : Short = scala.compiletime.uninitialized
 
-    private var originalImage : Image = null
+    private var originalImage : Image = scala.compiletime.uninitialized
 
     private val twoImages : Array[Image] = new Array[Image](2)
 
-    private var imageToShow : Image = null
+    private var imageToShow : Image = scala.compiletime.uninitialized
 
-    private var bufferedImageIndex : Int = 0
+    private var bufferedImageIndex : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -132,6 +132,9 @@ class AllBinaryNoFlickerAndroidImageRotationAnimation(param_originalImage : Imag
         graphics.drawImage(this.imageToShow, x, y, this.anchor)
     }
 
+}
+
+object AllBinaryNoFlickerAndroidImageRotationAnimation {
 }
 
 

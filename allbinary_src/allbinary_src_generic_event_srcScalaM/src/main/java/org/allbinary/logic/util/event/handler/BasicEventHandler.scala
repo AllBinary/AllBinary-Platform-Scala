@@ -18,7 +18,7 @@ class BasicEventHandler() extends BasicEventHandlerInterface {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var eventListenerInterfaceList : BasicArrayList = null
+    private var eventListenerInterfaceList : BasicArrayList = scala.compiletime.uninitialized
 
     // private Condition condition = reentrantLock.newCondition();
     //Constructor

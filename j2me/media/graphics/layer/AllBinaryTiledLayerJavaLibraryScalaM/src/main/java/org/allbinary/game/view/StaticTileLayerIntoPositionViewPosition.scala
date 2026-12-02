@@ -27,6 +27,7 @@ class StaticTileLayerIntoPositionViewPosition() extends ViewPosition(0, 0, 0) {
 }
 
 object StaticTileLayerIntoPositionViewPosition {
+    export ViewPosition.{*}
     //protected final LogUtil logUtil = LogUtil.getInstance();
     private var tiledLayer : Layer = NullLayer.getInstance()
 

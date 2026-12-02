@@ -15,7 +15,7 @@ class AbFile(param_file : File) extends AbFileInterface {
     import _root_.org.allbinary.logic.io.file.AbFile.{NULL_FILE as _, *}
     def NULL_FILE : AbFile = _root_.org.allbinary.logic.io.file.AbFile.NULL_FILE
 
-    private var file : File = null
+    private var file : File = scala.compiletime.uninitialized
 
     //Constructor
     {

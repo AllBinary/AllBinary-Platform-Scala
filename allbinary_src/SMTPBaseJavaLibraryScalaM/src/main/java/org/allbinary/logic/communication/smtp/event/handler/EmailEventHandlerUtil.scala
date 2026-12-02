@@ -15,6 +15,8 @@ import _root_.org.allbinary.logic.communication.smtp.event.UserEmailEventNameDat
 import _root_.org.allbinary.logic.communication.smtp.event.modules.log.LogUserEmailEventListenerModule
 import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class EmailEventHandlerUtil private() {
     import _root_.org.allbinary.logic.communication.smtp.event.handler.EmailEventHandlerUtil.{*}
@@ -23,7 +25,7 @@ class EmailEventHandlerUtil private() {
 
     /*    public static void send(       EmailInfo storeAdminEmailInfo,        StoreFrontInterface storeFrontInterface)    {       UserEmailInfoEventHandler userEmailInfoEventHandler =           UserEmailInfoEventHandlerSingleton.getInstance();       userEmailInfoEventHandler.receiveEmailInfo(storeAdminUserEmailInfo);    }        //send request to admins if subscribed to handler    public static void send(EmailInfo adminEmailInfo)    {       UserEmailInfoEventHandler userEmailInfoEventHandler =           UserEmailInfoEventHandlerSingleton.getInstance(             UserEmailInfoEventHandlerNameData.QUOTEREQUEST);       userEmailInfoEventHandler.receiveEmailInfo(adminUserEmailInfo);    }     **/
     def getEventHandler(abeClientInformation : AbeClientInformationInterface, userEmailEventNameData : UserEmailEventNameData, userVector : BasicArrayList) : UserEmailEventHandler = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             val stringBuffer : StringMaker = new StringMaker()
             stringBuffer.append("Returning UserEmailEventHandler for ")
             stringBuffer.appendint(userVector.size())

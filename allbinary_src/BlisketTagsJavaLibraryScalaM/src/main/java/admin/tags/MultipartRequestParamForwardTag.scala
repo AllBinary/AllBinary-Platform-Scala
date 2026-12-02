@@ -16,11 +16,11 @@ import _root_.tags.HelperTag
 
 class MultipartRequestParamForwardTag extends CustomTagSupport {
 
-    private var page : String = null
+    private var page : String = scala.compiletime.uninitialized
 
-    private var command : String = null
+    private var command : String = scala.compiletime.uninitialized
 
-    private var paramVector : BasicArrayList = null
+    private var paramVector : BasicArrayList = scala.compiletime.uninitialized
 
     /**      * @param page the page to set      */
     def setPage(page : String) : Unit = {
@@ -37,7 +37,7 @@ class MultipartRequestParamForwardTag extends CustomTagSupport {
         this.paramVector = paramVector
     }
 
-    override def doStartTag() : Int = {
+    def doStartTag() : Int = {
         try {
             var parentTag : HelperTag = this.getParent().asInstanceOf[HelperTag]
             ParentInventoryTagHelper.getInstance().isValid(this, parentTag)
@@ -59,6 +59,9 @@ class MultipartRequestParamForwardTag extends CustomTagSupport {
         throw new IllegalStateException()
     }
 
+}
+
+object MultipartRequestParamForwardTag {
 }
 
 

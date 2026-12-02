@@ -8,13 +8,13 @@ import _root_.org.allbinary.media.image.comparison.motion.MotionRectangleConstra
 
 class MotionRectangleConstraints() extends MotionRectangleConstraintsInterface {
 
-    private var minDimension : Dimension = null
+    private var minDimension : Dimension = scala.compiletime.uninitialized
 
-    private var maxDimension : Dimension = null
+    private var maxDimension : Dimension = scala.compiletime.uninitialized
 
-    private var maxMotionRectangles : Int = 0
+    private var maxMotionRectangles : Int = scala.compiletime.uninitialized
 
-    private var minArea : Int = 0
+    private var minArea : Int = scala.compiletime.uninitialized
 
     def getMinDimension() : Dimension = {
         return this.minDimension
@@ -81,6 +81,9 @@ class MotionRectangleConstraints() extends MotionRectangleConstraintsInterface {
         this.minArea = minArea
     }
 
+}
+
+object MotionRectangleConstraints {
 }
 
 

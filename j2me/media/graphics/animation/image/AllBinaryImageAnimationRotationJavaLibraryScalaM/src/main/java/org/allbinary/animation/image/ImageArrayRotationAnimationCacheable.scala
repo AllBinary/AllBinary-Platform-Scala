@@ -8,6 +8,7 @@ import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.logic.util.cache.CacheableInterface
 
 class ImageArrayRotationAnimationCacheable(param_anyType : Object, param_animationBehavior : AnimationBehavior) extends AdjustedImageArrayRotationAnimation((param_anyType.asInstanceOf[ImageArrayRotationAnimationInfo]).getImageArray(), (param_anyType.asInstanceOf[ImageArrayRotationAnimationInfo]).getAngleInfoP(), (param_anyType.asInstanceOf[ImageArrayRotationAnimationInfo]).getTotalAngle(), (param_anyType.asInstanceOf[ImageArrayRotationAnimationInfo]).getDx(), (param_anyType.asInstanceOf[ImageArrayRotationAnimationInfo]).getDy(), param_animationBehavior) with CacheableInterface {
+    import _root_.org.allbinary.animation.image.ImageArrayRotationAnimationCacheable.*
 
     //private Object key;
     //Constructor
@@ -25,6 +26,10 @@ class ImageArrayRotationAnimationCacheable(param_anyType : Object, param_animati
         return StringUtil.getInstance().EMPTY_STRING
     }
 
+}
+
+object ImageArrayRotationAnimationCacheable {
+    export AdjustedImageArrayRotationAnimation.{*}
 }
 
 

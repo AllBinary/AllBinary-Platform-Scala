@@ -17,6 +17,7 @@ class GameMidletEventHandler private() extends BasicEventHandler {
 }
 
 object GameMidletEventHandler {
+    export BasicEventHandler.{*}
     private val gameKeyEventHandler : GameMidletEventHandler = new GameMidletEventHandler()
 
     def getInstance() : GameMidletEventHandler = {

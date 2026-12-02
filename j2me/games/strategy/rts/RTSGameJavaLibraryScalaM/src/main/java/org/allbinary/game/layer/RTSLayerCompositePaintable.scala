@@ -17,7 +17,7 @@ class RTSLayerCompositePaintable(param_upgradableRTSLayerHudPaintable : Upgradab
 
     private val DOWNGRADE : String = "Down: $-"
 
-    var upgradableRTSLayerHudPaintable : UpgradableRTSLayerHudPaintable = null
+    var upgradableRTSLayerHudPaintable : UpgradableRTSLayerHudPaintable = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -59,6 +59,9 @@ class RTSLayerCompositePaintable(param_upgradableRTSLayerHudPaintable : Upgradab
         return this.downGradeCost
     }
 
+}
+
+object RTSLayerCompositePaintable {
 }
 
 

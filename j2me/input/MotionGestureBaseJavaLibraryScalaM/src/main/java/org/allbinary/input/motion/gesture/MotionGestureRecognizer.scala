@@ -32,14 +32,14 @@ class MotionGestureRecognizer(param_id : Int) {
     private val line : Line = new Line(this.origin, this.origin)
 
     //TWB - should be treated like the KeyEventHandlers per player for deviceId
-    private var motionGesturesHandler : BasicMotionGesturesHandler = null
+    private var motionGesturesHandler : BasicMotionGesturesHandler = scala.compiletime.uninitialized
 
-    private var movedMotionGesturesHandler : BasicEventHandler = null
+    private var movedMotionGesturesHandler : BasicEventHandler = scala.compiletime.uninitialized
 
-    private var scrolledMotionGesturesHandler : BasicEventHandler = null
+    private var scrolledMotionGesturesHandler : BasicEventHandler = scala.compiletime.uninitialized
 
     //private final int id;
-    private var motionEventCircularPool : MotionEventCircularPool = null
+    private var motionEventCircularPool : MotionEventCircularPool = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -190,6 +190,9 @@ class MotionGestureRecognizer(param_id : Int) {
         return this.motionGesturesHandler
     }
 
+}
+
+object MotionGestureRecognizer {
 }
 
 

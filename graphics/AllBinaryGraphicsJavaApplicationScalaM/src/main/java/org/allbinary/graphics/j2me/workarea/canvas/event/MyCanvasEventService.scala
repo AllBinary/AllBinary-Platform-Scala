@@ -2,6 +2,8 @@
 /* Generated Code Do Not Modify */
 package org.allbinary.graphics.j2me.workarea.canvas.event
 
+import _root_.java.util.EventListener
+import _root_.javax.swing.event.EventListenerList
 
 class MyCanvasEventService private() {
     import _root_.org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventService.{*}
@@ -9,7 +11,7 @@ class MyCanvasEventService private() {
 }
 
 object MyCanvasEventService {
-    private var listenerList : _root_.javax.swing.event.EventListenerList = new _root_.javax.swing.event.EventListenerList()
+    private var listenerList : EventListenerList = new EventListenerList()
 
     var DELETE : String = "delete"
 
@@ -26,11 +28,11 @@ object MyCanvasEventService {
     var CENTER : String = "center"
 
     def addListener(listener : MyCanvasEventListener) : Unit = this.synchronized {
-        MyCanvasEventService.listenerList.add((listener.getClass().asInstanceOf[Class[?]]).asInstanceOf[Class[_root_.java.util.EventListener]], listener.asInstanceOf[_root_.java.util.EventListener])
+        MyCanvasEventService.listenerList.add((listener.getClass().asInstanceOf[Class[?]]).asInstanceOf[Class[EventListener]], listener.asInstanceOf[EventListener])
     }
 
     def removeListener(listener : MyCanvasEventListener) : Unit = this.synchronized {
-        MyCanvasEventService.listenerList.remove((listener.getClass().asInstanceOf[Class[?]]).asInstanceOf[Class[_root_.java.util.EventListener]], listener.asInstanceOf[_root_.java.util.EventListener])
+        MyCanvasEventService.listenerList.remove((listener.getClass().asInstanceOf[Class[?]]).asInstanceOf[Class[EventListener]], listener.asInstanceOf[EventListener])
     }
 
     def fire(evt : MyCanvasEvent) : Unit = this.synchronized {

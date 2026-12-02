@@ -6,6 +6,8 @@ import _root_.org.allbinary.data.tables.context.module.storefronts.StoreFrontsEn
 import _root_.org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntityFactory
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class StoreFrontFactory private() {
     import _root_.org.allbinary.business.context.modules.storefront.StoreFrontFactory.{*}
@@ -21,7 +23,7 @@ object StoreFrontFactory {
         } catch {
             case e : Exception => {
                 val commonStrings : CommonStrings = CommonStrings.getInstance()
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().FACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR)) {
                     logUtil.put(commonStrings.EXCEPTION, "StoreFrontFactory", commonStrings.GET_INSTANCE, e)
                 }
                 return null

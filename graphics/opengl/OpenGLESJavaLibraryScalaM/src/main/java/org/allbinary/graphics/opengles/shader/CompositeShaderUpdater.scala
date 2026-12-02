@@ -16,17 +16,17 @@ class CompositeShaderUpdater(param_uniformBlockArray : Array[String], param_unif
 
     val shaderStrings : ShaderStrings = ShaderStrings.getInstance()
 
-    var uniformBlockHandleArray : Array[Int] = null
+    var uniformBlockHandleArray : Array[Int] = scala.compiletime.uninitialized
 
-    var uniformBlockArray : Array[String] = null
+    var uniformBlockArray : Array[String] = scala.compiletime.uninitialized
 
-    var uniformHandleArray : Array[Int] = null
+    var uniformHandleArray : Array[Int] = scala.compiletime.uninitialized
 
-    var uniformArray : Array[String] = null
+    var uniformArray : Array[String] = scala.compiletime.uninitialized
 
-    var attributeHandleArray : Array[Int] = null
+    var attributeHandleArray : Array[Int] = scala.compiletime.uninitialized
 
-    var attributeArray : Array[String] = null
+    var attributeArray : Array[String] = scala.compiletime.uninitialized
 
     //    }
     //Constructor
@@ -52,6 +52,7 @@ class CompositeShaderUpdater(param_uniformBlockArray : Array[String], param_unif
 }
 
 object CompositeShaderUpdater {
+    export ShaderUpdater.{getInstance as _, *}
     private val instanceC : CompositeShaderUpdater = new CompositeShaderUpdater(StringUtil.getInstance().getArrayInstance(), StringUtil.getInstance().getArrayInstance(), StringUtil.getInstance().getArrayInstance(), NullUtil.getInstance().NULL_INT_ARRAY)
 
     /**      * @return the instance      */

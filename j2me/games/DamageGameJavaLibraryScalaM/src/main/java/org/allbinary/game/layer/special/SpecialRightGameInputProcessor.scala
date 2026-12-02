@@ -18,4 +18,7 @@ class SpecialRightGameInputProcessor(param_collidableDestroyableDamageableLayer 
 
 }
 
+object SpecialRightGameInputProcessor {
+}
+
 

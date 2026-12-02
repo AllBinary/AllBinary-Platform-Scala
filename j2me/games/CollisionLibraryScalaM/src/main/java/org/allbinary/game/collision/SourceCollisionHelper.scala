@@ -23,4 +23,7 @@ class SourceCollisionHelper(param_layerInterface : AllBinaryLayer) extends Colli
 
 }
 
+object SourceCollisionHelper {
+}
+
 

@@ -14,4 +14,7 @@ class LicenseCheckRunnableFactory {
 
 }
 
+object LicenseCheckRunnableFactory {
+}
+
 

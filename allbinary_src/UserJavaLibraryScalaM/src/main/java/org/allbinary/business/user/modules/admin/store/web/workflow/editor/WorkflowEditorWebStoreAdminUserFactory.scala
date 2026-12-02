@@ -18,4 +18,7 @@ class WorkflowEditorWebStoreAdminUserFactory() extends UserFactoryInterface {
 
 }
 
+object WorkflowEditorWebStoreAdminUserFactory {
+}
+
 

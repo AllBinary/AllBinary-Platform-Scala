@@ -8,4 +8,7 @@ class JNDIUtil {
 
 }
 
+object JNDIUtil {
+}
+
 

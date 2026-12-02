@@ -27,6 +27,8 @@ import _root_.org.allbinary.logic.visual.transform.info.TransformInfoBasic
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class CategoryRequestHelper(param_hashMap : HashMap[Object, Object], param_pageContext : PageContext) extends ModifyTable {
     import _root_.admin.taghelpers.CategoryRequestHelper.{*}
@@ -34,20 +36,20 @@ class CategoryRequestHelper(param_hashMap : HashMap[Object, Object], param_pageC
     val logUtil : LogUtil = LogUtil.getInstance()
 
     /*     <this.request>        <command></command>        <PARENT>           <CATEGORY_NAME></CATEGORY_NAME>        </PARENT>        <CATEGORY_NAME></CATEGORY_NAME>        //any number of categories for insert or deletion     <this.request>     */
-    private var pageContext : PageContext = null
+    private var pageContext : PageContext = scala.compiletime.uninitialized
 
-    private var hashMap : HashMap[Object, Object] = null
+    private var hashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
-    private var request : HttpServletRequest = null
+    private var request : HttpServletRequest = scala.compiletime.uninitialized
 
     //private StoreFrontInterface storeFrontInterface;
-    private var categoryLoaderInterface : CategoryLoaderInterface = null
+    private var categoryLoaderInterface : CategoryLoaderInterface = scala.compiletime.uninitialized
 
-    private var categoryInterface : CategoryInterface = null
+    private var categoryInterface : CategoryInterface = scala.compiletime.uninitialized
 
-    private var childCategoryInterface : CategoryInterface = null
+    private var childCategoryInterface : CategoryInterface = scala.compiletime.uninitialized
 
-    private var transformInfoInterface : TransformInfoInterface = null
+    private var transformInfoInterface : TransformInfoInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -60,7 +62,7 @@ class CategoryRequestHelper(param_hashMap : HashMap[Object, Object], param_pageC
             this.getXmlData()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "CategoryRequestHelper()", e)
                 }
             }
@@ -79,21 +81,21 @@ class CategoryRequestHelper(param_hashMap : HashMap[Object, Object], param_pageC
                 var index : Int = 1
 
                 {
-                    scala.util.boundary { (break_N75634 : scala.util.boundary.Label[Unit]) ?=>
+                    scala.util.boundary { (break_N75103 : scala.util.boundary.Label[Unit]) ?=>
                         while ((index < size) && !xmlRequest.startsWith(CategoryRequestHelper.categoryRequest)) {
                             xmlRequest = keyArray(index).asInstanceOf[String]
                             if (xmlRequest.startsWith(CategoryRequestHelper.categoryRequest)) {
-                                scala.util.boundary.break()(using break_N75634)
+                                scala.util.boundary.break()(using break_N75103)
                             }
                         }
                     }
                 }
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                     this.logUtil.putF(xmlRequest, this, "getXmlData()")
                 }
                 var document : Document = DomDocumentHelper.create(xmlRequest)
                 var requestNode : Node = DomSearchHelper.getNode(categoryData.REQUEST, document.getChildNodes())
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                     this.logUtil.putF(XmlDocumentHelper.toString(document), this, "getXmlData()")
                 }
                 this.setCategoryLoader(requestNode)
@@ -103,18 +105,18 @@ class CategoryRequestHelper(param_hashMap : HashMap[Object, Object], param_pageC
                 this.categoryInterface = new StoreCategoryFactory(this.transformInfoInterface).getRootInstanceFromNode(categoryNode).asInstanceOf[CategoryInterface]
                 //category factory embeded in the categoryLoader
                 this.categoryInterface = this.categoryLoaderInterface.get(this.categoryInterface)
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                     this.categoryInterface.log()
                     this.logUtil.putF("Loaded Parent Category", this, "getXmlData()")
                 }
                 var childCategoryNode : Node = DomSearchHelper.getNodeNoThrow(categoryData.NAME, requestNode.getChildNodes())
                 if (childCategoryNode != null) {
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                         this.logUtil.putF("Loading Child Category", this, "getXmlData()")
                     }
                     this.childCategoryInterface = new StoreCategoryFactory(this.transformInfoInterface).getInstance(childCategoryNode).asInstanceOf[CategoryInterface]
                     //this.categoryLoaderInterface.get(childCategoryNode);
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                         this.childCategoryInterface.log()
                         this.logUtil.putF("Loaded Child Category", this, "getXmlData()")
                     }
@@ -125,7 +127,7 @@ class CategoryRequestHelper(param_hashMap : HashMap[Object, Object], param_pageC
         } catch {
             case breakException: scala.util.boundary.Break[?] => throw breakException
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil.put(commonStrings.EXCEPTION, this, "getXmlData()", e)
                 }
             }
@@ -155,18 +157,18 @@ class CategoryRequestHelper(param_hashMap : HashMap[Object, Object], param_pageC
         try {
             //BasicArrayList values = new BasicArrayListD();
             var success : String = "Successfully Added the following to the Category table"
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF("inserting", this, "insert()")
             }
             this.categoryLoaderInterface.insert(this.categoryInterface, this.childCategoryInterface)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "insert()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to add item to Category"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "insert()", e)
                 }
                 return error
@@ -178,11 +180,11 @@ class CategoryRequestHelper(param_hashMap : HashMap[Object, Object], param_pageC
     override def delete() : String = {
         try {
             var success : String = (("Successfully Removed " + CategoryData.getInstance().NAME) + "=") + this.childCategoryInterface.getPath()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF("Deleting", this, "delete()")
             }
             this.categoryLoaderInterface.delete(this.categoryInterface, this.childCategoryInterface)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "delete()")
             }
             return success
@@ -190,14 +192,14 @@ class CategoryRequestHelper(param_hashMap : HashMap[Object, Object], param_pageC
             case e : Exception => {
                 try {
                     var error : String = "Failed to remove category: " + this.childCategoryInterface.getPath()
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                         this.logUtil.put(this.commonStrings.EXCEPTION, this, "delete()", e)
                     }
                     return error
                 } catch {
                     case e2 : Exception => {
                         var error : String = "Failed to remove category and show the path of the failed category"
-                        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                             this.logUtil.put(this.commonStrings.EXCEPTION, this, "delete()", e2)
                         }
                         return error
@@ -212,14 +214,14 @@ class CategoryRequestHelper(param_hashMap : HashMap[Object, Object], param_pageC
         try {
             var document : Document = new CategoryComponent(this.childCategoryInterface).toXmlDoc()
             var xmlString : String = XmlDocumentHelper.toString(document)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(xmlString, this, "viewCategory()")
             }
             return xmlString
         } catch {
             case e : Exception => {
                 var error : String = "Failed to get Category"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "viewCategory()", e)
                 }
                 return error
@@ -232,14 +234,14 @@ class CategoryRequestHelper(param_hashMap : HashMap[Object, Object], param_pageC
         try {
             var success : String = StringUtil.getInstance().EMPTY_STRING
             //Categories categories;
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "viewCategories()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to view Categories table"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "viewCategories()", e)
                 }
                 return error
@@ -252,14 +254,14 @@ class CategoryRequestHelper(param_hashMap : HashMap[Object, Object], param_pageC
         try {
             //CategoryEntityFactory.getInstance().update(values);
             var success : String = "New Item Successfully added"
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "update()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to add Item"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "update()", e)
                 }
                 return error

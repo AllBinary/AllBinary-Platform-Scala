@@ -19,13 +19,13 @@ class ImageArrayBaseRotationAnimation(param_originalImageArray : Array[Image], p
     //protected final LogUtil logUtil = LogUtil.getInstance();
     private val imageModifierUtil : ImageModifierUtil = ImageModifierUtil.getInstanceOrCreate()
 
-    private var originalImageArray : Array[Image] = null
+    private var originalImageArray : Array[Image] = scala.compiletime.uninitialized
 
     private var imageArray : Array[Image] = NullImage.NULL_IMAGE_ARRAY
 
-    private var currentImage : Image = null
+    private var currentImage : Image = scala.compiletime.uninitialized
 
-    private var totalFrames : Int = 0
+    private var totalFrames : Int = scala.compiletime.uninitialized
 
     private var anchor : Int = Anchor.TOP_LEFT
 
@@ -138,6 +138,9 @@ class ImageArrayBaseRotationAnimation(param_originalImageArray : Array[Image], p
         disposalUtil.disposeImage(this.currentImage)
     }
 
+}
+
+object ImageArrayBaseRotationAnimation {
 }
 
 

@@ -5,7 +5,7 @@ package org.allbinary.graphics.j2me
 import _root_.org.allbinary.logic.communication.log.GuiLog
 import _root_.org.allbinary.logic.communication.log.LogUtil
 
-class GraphicsException private (super_1 : String, constructor_ : Unit) extends _root_.java.lang.Exception(super_1) {
+class GraphicsException private (super_1 : String, constructor_ : Unit) extends Exception(super_1) {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
@@ -33,6 +33,9 @@ class GraphicsException private (super_1 : String, constructor_ : Unit) extends 
         }
     }
 
+}
+
+object GraphicsException {
 }
 
 

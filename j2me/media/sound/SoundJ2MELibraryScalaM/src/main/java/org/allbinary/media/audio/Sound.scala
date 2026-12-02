@@ -9,7 +9,7 @@ import _root_.org.allbinary.string.CommonStrings
 class Sound(param_resource : String) extends SoundInterface with Runnable {
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    private var resource : String = null
+    private var resource : String = scala.compiletime.uninitialized
 
     var player : Player = NoPlayer.NO_PLAYER
 
@@ -49,6 +49,9 @@ class Sound(param_resource : String) extends SoundInterface with Runnable {
         }
     }
 
+}
+
+object Sound {
 }
 
 

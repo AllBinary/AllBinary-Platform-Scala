@@ -83,4 +83,7 @@ class HighScoresCanvasLevelChangeInputProcessor(param_highScoresCanvas : HighSco
 
 }
 
+object HighScoresCanvasLevelChangeInputProcessor {
+}
+
 

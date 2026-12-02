@@ -7,7 +7,7 @@ import _root_.org.allbinary.game.configuration.feature.Features
 class OpenGLFeatureUtil() {
     import _root_.org.allbinary.graphics.opengles.OpenGLFeatureUtil.{*}
 
-    private var anyThreed : Boolean = false
+    private var anyThreed : Boolean = scala.compiletime.uninitialized
 
     //Constructor
     {

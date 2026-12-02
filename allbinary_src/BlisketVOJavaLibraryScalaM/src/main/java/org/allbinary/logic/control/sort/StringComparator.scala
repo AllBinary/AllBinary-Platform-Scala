@@ -14,4 +14,7 @@ class StringComparator() extends Comparator[Object] {
 
 }
 
+object StringComparator {
+}
+
 

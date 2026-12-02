@@ -21,4 +21,7 @@ class PlatformShaderComposite(param_requiresOpenGLVersion : String, param_shader
 
 }
 
+object PlatformShaderComposite {
+}
+
 

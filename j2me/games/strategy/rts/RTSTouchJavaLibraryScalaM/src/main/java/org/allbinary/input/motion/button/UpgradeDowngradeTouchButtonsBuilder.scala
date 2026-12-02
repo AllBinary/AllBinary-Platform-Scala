@@ -42,4 +42,7 @@ class UpgradeDowngradeTouchButtonsBuilder extends BaseTouchInput {
 
 }
 
+object UpgradeDowngradeTouchButtonsBuilder {
+}
+
 

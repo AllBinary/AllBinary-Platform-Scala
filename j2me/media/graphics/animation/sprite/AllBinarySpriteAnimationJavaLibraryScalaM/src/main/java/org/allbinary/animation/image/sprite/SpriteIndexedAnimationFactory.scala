@@ -60,6 +60,7 @@ class SpriteIndexedAnimationFactory private(param_image : Image, param_basicColo
 }
 
 object SpriteIndexedAnimationFactory {
+    export BaseImageAnimationFactory.{*}
     def createCWHDXY(image : Image, basicColorArray : Array[BasicColor], width : Int, height : Int, dx : Int, dy : Int, animationBehaviorFactory : AnimationBehaviorFactory) : SpriteIndexedAnimationFactory = {
         return new SpriteIndexedAnimationFactory(image, basicColorArray, PrimitiveIntUtil.getArrayInstance(), width, height, dx, dy, animationBehaviorFactory)
     }

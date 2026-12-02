@@ -18,4 +18,7 @@ class AffiliateUserFactory() extends UserFactoryInterface {
 
 }
 
+object AffiliateUserFactory {
+}
+
 

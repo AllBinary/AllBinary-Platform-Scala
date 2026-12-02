@@ -30,6 +30,7 @@ class OpenGLBitmapFactory extends PlatformBitmapBaseFactory {
 }
 
 object OpenGLBitmapFactory {
+    export PlatformBitmapBaseFactory.{*}
     private val instance : OpenGLBitmapFactory = new OpenGLBitmapFactory()
 
     /**      * @return the instance      */

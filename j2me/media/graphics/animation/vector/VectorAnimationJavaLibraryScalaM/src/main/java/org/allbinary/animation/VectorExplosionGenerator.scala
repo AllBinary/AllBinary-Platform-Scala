@@ -83,18 +83,18 @@ class VectorExplosionGenerator private() {
         // && index < tempBasicArrayList.size()
 
         {
-            scala.util.boundary { (break_N68665 : scala.util.boundary.Label[Unit]) ?=>
+            scala.util.boundary { (break_N68965 : scala.util.boundary.Label[Unit]) ?=>
                 while (index < points.length) {
                     sectionBasicArrayList = new BasicArrayListD()
                     // && index < tempBasicArrayList.size()
 
                     {
-                        scala.util.boundary { (break_N68702 : scala.util.boundary.Label[Unit]) ?=>
+                        scala.util.boundary { (break_N69002 : scala.util.boundary.Label[Unit]) ?=>
                             while (points(index)(0) != 1000) {
                                 sectionBasicArrayList.add(tempBasicArrayList.objectArray(index))
                                 index += 1
                                 if (index >= points.length) {
-                                    scala.util.boundary.break()(using break_N68702)
+                                    scala.util.boundary.break()(using break_N69002)
                                 }
                             }
                         }
@@ -114,7 +114,7 @@ class VectorExplosionGenerator private() {
                         }
                     }
                     if (index >= points.length) {
-                        scala.util.boundary.break()(using break_N68665)
+                        scala.util.boundary.break()(using break_N68965)
                     } else if (points(index)(0) == 1000) {
                         pointBasicArrayList.add(tempBasicArrayList.objectArray(index))
                         index += 1

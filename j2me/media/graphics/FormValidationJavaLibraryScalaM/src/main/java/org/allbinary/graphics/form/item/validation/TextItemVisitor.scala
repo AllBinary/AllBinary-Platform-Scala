@@ -6,6 +6,7 @@ import _root_.org.allbinary.logic.java.bool.BooleanFactory
 import _root_.org.allbinary.logic.util.visitor.Visitor
 
 class TextItemVisitor() extends Visitor {
+    import _root_.org.allbinary.graphics.form.item.validation.TextItemVisitor.*
 
     override def visit(anyType : Object) : Object = {
         val value : String = anyType.asInstanceOf[String]
@@ -17,6 +18,10 @@ class TextItemVisitor() extends Visitor {
         throw new IllegalStateException()
     }
 
+}
+
+object TextItemVisitor {
+    export Visitor.{*}
 }
 
 

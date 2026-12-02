@@ -17,9 +17,9 @@ class RotationAnimation(param_angleInfo : AngleInfo, param_circularIndexUtil : C
 
     val directionUtil : DirectionUtil = DirectionUtil.getInstance()
 
-    var angleInfo : AngleInfo = null
+    var angleInfo : AngleInfo = scala.compiletime.uninitialized
 
-    var circularIndexUtil : CircularIndexUtil = null
+    var circularIndexUtil : CircularIndexUtil = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -94,6 +94,9 @@ class RotationAnimation(param_angleInfo : AngleInfo, param_circularIndexUtil : C
         return new StringMaker().append(super.toString()).append("circularIndexUtil: ").append(this.circularIndexUtil.toString()).append("angleInfo: ").append(this.angleInfo.toString()).toString()
     }
 
+}
+
+object RotationAnimation {
 }
 
 

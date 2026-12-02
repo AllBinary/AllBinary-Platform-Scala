@@ -7,6 +7,8 @@ import _root_.org.allbinary.logic.control.validate.ValidationInterface
 import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class CategoryPropertiesValidationView(param_categoryPropertiesInterface : CategoryPropertiesInterface) extends CategoryPropertiesView(param_categoryPropertiesInterface) with ValidationInterface {
 
@@ -28,7 +30,7 @@ class CategoryPropertiesValidationView(param_categoryPropertiesInterface : Categ
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil.put("Failed to generate validation info error", this, "validationInfo()", e)
                 }
                 return "Error Validating Data"
@@ -45,6 +47,9 @@ class CategoryPropertiesValidationView(param_categoryPropertiesInterface : Categ
         return null
     }
 
+}
+
+object CategoryPropertiesValidationView {
 }
 
 

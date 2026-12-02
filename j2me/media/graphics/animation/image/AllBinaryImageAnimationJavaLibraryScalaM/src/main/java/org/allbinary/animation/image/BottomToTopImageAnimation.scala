@@ -12,9 +12,9 @@ import _root_.org.allbinary.logic.math.PrimitiveIntUtil
 /**  *  * @author user  */
 class BottomToTopImageAnimation(param_image : Image, param_animationBehavior : AnimationBehavior) extends ImageSegmentAnimation(param_image, PrimitiveIntUtil.getArrayInstance(), param_animationBehavior) {
 
-    private var startHeight : Int = 0
+    private var startHeight : Int = scala.compiletime.uninitialized
 
-    private var currentHeight : Int = 0
+    private var currentHeight : Int = scala.compiletime.uninitialized
 
     private var anchor : Int = Anchor.TOP_LEFT
 
@@ -50,6 +50,9 @@ class BottomToTopImageAnimation(param_image : Image, param_animationBehavior : A
         graphics.drawRegion(this.getImage(), this.getStartX(), this.startHeight, this.getDrawWidth(), this.currentHeight, Sprite.TRANS_NONE, x, y + this.startHeight, this.anchor)
     }
 
+}
+
+object BottomToTopImageAnimation {
 }
 
 

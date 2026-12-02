@@ -12,9 +12,9 @@ import _root_.org.allbinary.graphics.font.UpdateMyFontProcessor
 
 class RTSLayerTextAnimation(param_text : String, param_image : Image) extends Animation with UpdateMyFontInterface {
 
-    private var image : Image = null
+    private var image : Image = scala.compiletime.uninitialized
 
-    private var text : String = null
+    private var text : String = scala.compiletime.uninitialized
 
     private var myFontProcessor : MyFontProcessor = new UpdateMyFontProcessor(this)
 
@@ -43,6 +43,9 @@ class RTSLayerTextAnimation(param_text : String, param_image : Image) extends An
         graphics.drawString(this.text, x, y + adjustedCostY, 0)
     }
 
+}
+
+object RTSLayerTextAnimation {
 }
 
 

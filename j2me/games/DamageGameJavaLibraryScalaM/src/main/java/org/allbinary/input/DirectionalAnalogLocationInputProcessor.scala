@@ -18,7 +18,7 @@ class DirectionalAnalogLocationInputProcessor(param_inputProcessorArray : Array[
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var inputProcessorArray : Array[GameInputProcessor] = null
+    private var inputProcessorArray : Array[GameInputProcessor] = scala.compiletime.uninitialized
 
     private val gameKeyFactory : GameKeyFactory = GameKeyFactory.getInstance()
 
@@ -91,6 +91,9 @@ class DirectionalAnalogLocationInputProcessor(param_inputProcessorArray : Array[
         return 0
     }
 
+}
+
+object DirectionalAnalogLocationInputProcessor {
 }
 
 

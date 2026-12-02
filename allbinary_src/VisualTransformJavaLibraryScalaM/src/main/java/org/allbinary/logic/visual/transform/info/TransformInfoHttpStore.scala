@@ -12,39 +12,59 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.io.path.AbPath
 import _root_.org.allbinary.logic.io.path.AbPathData
 import _root_.org.allbinary.logic.string.StringMaker
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
-class TransformInfoHttpStore private (super_1 : HashMap[Object, Object], super_2 : PageContext, super_3 : Boolean, constructor_ : Unit) extends TransformInfoHttp(super_1, super_2, super_3) with TransformInfoHttpStoreInterface {
+class TransformInfoHttpStore protected (jsel_ : Unit, jsel : String, jargs : Array[Any]) extends TransformInfoHttp((), if (jsel == "HashMap|PageContext|") "HashMap|PageContext|boolean|" else if (jsel == "HashMap|HashMap|PageContext|") "HashMap|HashMap|PageContext|" else if (jsel == "StoreFrontInterface|HashMap|PageContext|") "HashMap|PageContext|" else "", if (jsel == "HashMap|PageContext|") { val propertiesHashMap : HashMap[Object, Object] = jargs(0).asInstanceOf[HashMap[Object, Object]]; val pageContext : PageContext = jargs(1).asInstanceOf[PageContext]; Array[Any](propertiesHashMap, pageContext, true) } else if (jsel == "HashMap|HashMap|PageContext|") { val databaseHashMap : HashMap[Object, Object] = jargs(0).asInstanceOf[HashMap[Object, Object]]; val propertiesHashMap : HashMap[Object, Object] = jargs(1).asInstanceOf[HashMap[Object, Object]]; val pageContext : PageContext = jargs(2).asInstanceOf[PageContext]; Array[Any](databaseHashMap, propertiesHashMap, pageContext) } else if (jsel == "StoreFrontInterface|HashMap|PageContext|") { val storeFrontInterface : StoreFrontInterface = jargs(0).asInstanceOf[StoreFrontInterface]; val propertiesHashMap : HashMap[Object, Object] = jargs(1).asInstanceOf[HashMap[Object, Object]]; val pageContext : PageContext = jargs(2).asInstanceOf[PageContext]; Array[Any](propertiesHashMap, pageContext) } else null) with TransformInfoHttpStoreInterface {
 
     val logUtil_TransformInfoHttpStore : LogUtil = LogUtil.getInstance()
 
-    //in a special type of viewinfo
-    def this(databaseHashMap : HashMap[Object, Object], propertiesHashMap : HashMap[Object, Object], pageContext : PageContext) = {
-        this(databaseHashMap, propertiesHashMap, pageContext, ())
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
-            var stringBuffer : StringMaker = new StringMaker()
-            stringBuffer.append("Database HashMap: ")
-            stringBuffer.append(databaseHashMap.toString())
-            stringBuffer.append("\nProperties HashMap: ")
-            stringBuffer.append(propertiesHashMap.toString())
-            this.logUtil_TransformInfoHttpStore.putF(stringBuffer.toString(), this, "Constructor(HashMap, HashMap , PageContext)")
+    //Constructor
+    {
+        if (jsel == "HashMap|PageContext|") {
+            val propertiesHashMap : HashMap[Object, Object] = jargs(0).asInstanceOf[HashMap[Object, Object]]
+            val pageContext : PageContext = jargs(1).asInstanceOf[PageContext]
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                this.logUtil_TransformInfoHttpStore.putF("Properties HashMap: " + propertiesHashMap.toString(), this, this.commonStrings.CONSTRUCTOR)
+            }
         }
-        this.setStoreName(databaseHashMap.get(StoreFrontData.getInstance().NAME).asInstanceOf[String])
-    }
-
-    def this(storeFrontInterface : StoreFrontInterface, propertiesHashMap : HashMap[Object, Object], pageContext : PageContext) = {
-        this(propertiesHashMap, pageContext, false, ())
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
-            this.logUtil_TransformInfoHttpStore.putF("Properties HashMap: " + propertiesHashMap.toString(), this, this.commonStrings.CONSTRUCTOR)
+        if (jsel == "HashMap|HashMap|PageContext|") {
+            val databaseHashMap : HashMap[Object, Object] = jargs(0).asInstanceOf[HashMap[Object, Object]]
+            val propertiesHashMap : HashMap[Object, Object] = jargs(1).asInstanceOf[HashMap[Object, Object]]
+            val pageContext : PageContext = jargs(2).asInstanceOf[PageContext]
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                var stringBuffer : StringMaker = new StringMaker()
+                stringBuffer.append("Database HashMap: ")
+                stringBuffer.append(databaseHashMap.toString())
+                stringBuffer.append("\nProperties HashMap: ")
+                stringBuffer.append(propertiesHashMap.toString())
+                this.logUtil_TransformInfoHttpStore.putF(stringBuffer.toString(), this, "Constructor(HashMap, HashMap , PageContext)")
+            }
+            this.setStoreName(databaseHashMap.get(StoreFrontData.getInstance().NAME).asInstanceOf[String])
         }
-        this.setStoreName(storeFrontInterface.getName())
+        if (jsel == "StoreFrontInterface|HashMap|PageContext|") {
+            val storeFrontInterface : StoreFrontInterface = jargs(0).asInstanceOf[StoreFrontInterface]
+            val propertiesHashMap : HashMap[Object, Object] = jargs(1).asInstanceOf[HashMap[Object, Object]]
+            val pageContext : PageContext = jargs(2).asInstanceOf[PageContext]
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                this.logUtil_TransformInfoHttpStore.putF("Properties HashMap: " + propertiesHashMap.toString(), this, this.commonStrings.CONSTRUCTOR)
+            }
+            this.setStoreName(storeFrontInterface.getName())
+        }
     }
 
     //TWB - for Inserting transforms into database
     def this(propertiesHashMap : HashMap[Object, Object], pageContext : PageContext) = {
-        this(propertiesHashMap, pageContext, true, ())
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
-            this.logUtil_TransformInfoHttpStore.putF("Properties HashMap: " + propertiesHashMap.toString(), this, this.commonStrings.CONSTRUCTOR)
-        }
+        this((), "HashMap|PageContext|", Array[Any](propertiesHashMap, pageContext))
+    }
+
+    //in a special type of viewinfo
+    def this(databaseHashMap : HashMap[Object, Object], propertiesHashMap : HashMap[Object, Object], pageContext : PageContext) = {
+        this((), "HashMap|HashMap|PageContext|", Array[Any](databaseHashMap, propertiesHashMap, pageContext))
+    }
+
+    def this(storeFrontInterface : StoreFrontInterface, propertiesHashMap : HashMap[Object, Object], pageContext : PageContext) = {
+        this((), "StoreFrontInterface|HashMap|PageContext|", Array[Any](storeFrontInterface, propertiesHashMap, pageContext))
     }
 
     private def getPath() : String = {
@@ -78,6 +98,9 @@ class TransformInfoHttpStore private (super_1 : HashMap[Object, Object], super_2
         return super.getStoreName()
     }
 
+}
+
+object TransformInfoHttpStore {
 }
 
 

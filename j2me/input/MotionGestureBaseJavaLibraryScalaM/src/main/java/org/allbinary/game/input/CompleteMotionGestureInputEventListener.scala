@@ -13,4 +13,7 @@ class CompleteMotionGestureInputEventListener extends CompleteMotionGestureInput
 
 }
 
+object CompleteMotionGestureInputEventListener {
+}
+
 

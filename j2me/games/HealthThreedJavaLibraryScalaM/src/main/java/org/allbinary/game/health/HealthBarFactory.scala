@@ -21,4 +21,7 @@ class HealthBarFactory {
 
 }
 
+object HealthBarFactory {
+}
+
 

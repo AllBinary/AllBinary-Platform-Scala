@@ -9,10 +9,11 @@ import _root_.org.allbinary.media.graphics.geography.map.GeographicMapCellType
 import _root_.org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface
 
 class FakeLayerManager(param_gameInfo : GameInfo) extends AllBinaryGameLayerManager(BasicColorFactory.getInstance().BLACK, BasicColorFactory.getInstance().WHITE, param_gameInfo) with GeographicMapCompositeInterface {
+    import _root_.org.allbinary.game.layer.FakeLayerManager.*
 
     private var geographicMapInterfaceArray : Array[BasicGeographicMap] = BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY
 
-    private var geographicMapCellTypeArray_FakeLayerManager : Array[GeographicMapCellType] = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY
+    private var cachedGeographicMapCellTypes : Array[GeographicMapCellType] = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY
 
     //Constructor
     {
@@ -25,13 +26,17 @@ class FakeLayerManager(param_gameInfo : GameInfo) extends AllBinaryGameLayerMana
 
     override def setGeographicMapInterface(geographicMapInterfaceArray : Array[BasicGeographicMap]) : Unit = {
         this.geographicMapInterfaceArray = geographicMapInterfaceArray
-        this.geographicMapCellTypeArray_FakeLayerManager = new Array[GeographicMapCellType](this.geographicMapInterfaceArray.length)
+        this.cachedGeographicMapCellTypes = new Array[GeographicMapCellType](this.geographicMapInterfaceArray.length)
     }
 
     override def geographicMapCellTypeArray() : Array[GeographicMapCellType] = {
-        return this.geographicMapCellTypeArray_FakeLayerManager
+        return this.cachedGeographicMapCellTypes
     }
 
+}
+
+object FakeLayerManager {
+    export AllBinaryGameLayerManager.{*}
 }
 
 

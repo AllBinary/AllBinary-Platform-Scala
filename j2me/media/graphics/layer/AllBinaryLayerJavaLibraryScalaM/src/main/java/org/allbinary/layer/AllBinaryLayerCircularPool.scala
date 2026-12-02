@@ -22,4 +22,7 @@ class AllBinaryLayerCircularPool() extends BaseCircularPool {
 
 }
 
+object AllBinaryLayerCircularPool {
+}
+
 

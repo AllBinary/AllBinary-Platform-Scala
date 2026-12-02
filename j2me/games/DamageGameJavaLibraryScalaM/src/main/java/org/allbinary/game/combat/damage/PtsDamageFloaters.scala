@@ -20,7 +20,7 @@ class PtsDamageFloaters(param_layerInterface : AllBinaryLayer) extends DamageFlo
 
     val basicSetColorUtil : BasicColorSetUtil = BasicColorSetUtil.getInstance()
 
-    private var layerInterface : AllBinaryLayer = null
+    private var layerInterface : AllBinaryLayer = scala.compiletime.uninitialized
 
     private var lastDamage : Array[Int] = new Array[Int](5)
 
@@ -31,7 +31,7 @@ class PtsDamageFloaters(param_layerInterface : AllBinaryLayer) extends DamageFlo
 
     private var circularIndexUtil : CircularIndexUtil = CircularIndexUtil.createInstance(5)
 
-    private var primitiveLongUtil : PrimitiveLongUtil = null
+    private var primitiveLongUtil : PrimitiveLongUtil = scala.compiletime.uninitialized
 
     private val myRandomFactory : MyRandomFactory = MyRandomFactory.getInstance()
 
@@ -84,6 +84,7 @@ class PtsDamageFloaters(param_layerInterface : AllBinaryLayer) extends DamageFlo
 }
 
 object PtsDamageFloaters {
+    export DamageFloaters.{*}
     private val basicColorArrayIndexer : BasicColorArrayIndexer = new BasicColorArrayIndexer(Array[BasicColor](BasicColorFactory.getInstance().WHITE, BasicColorFactory.getInstance().RED, BasicColorFactory.getInstance().YELLOW, BasicColorFactory.getInstance().BLUE))
 
 }

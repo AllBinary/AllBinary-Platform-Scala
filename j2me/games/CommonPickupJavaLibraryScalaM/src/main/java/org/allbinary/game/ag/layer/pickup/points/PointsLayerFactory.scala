@@ -8,7 +8,7 @@ import _root_.org.allbinary.layer.AllBinaryLayerFactoryInterface
 /**  *  * @author user  */
 class PointsLayerFactory(param_points : Int) extends AllBinaryLayerFactoryInterface {
 
-    private var points : Int = 0
+    private var points : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -20,6 +20,9 @@ class PointsLayerFactory(param_points : Int) extends AllBinaryLayerFactoryInterf
         return new PointsLayer(this.points)
     }
 
+}
+
+object PointsLayerFactory {
 }
 
 

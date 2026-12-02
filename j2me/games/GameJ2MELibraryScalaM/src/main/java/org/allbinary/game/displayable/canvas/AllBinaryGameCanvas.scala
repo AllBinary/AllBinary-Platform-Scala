@@ -133,7 +133,6 @@ import _root_.org.allbinary.util.BasicArrayListUtil
 
 class AllBinaryGameCanvas(param_commandListener : CommandListener, param_gameLayerManager : AllBinaryGameLayerManager, param_highScoresFactoryInterface : HighScoresFactoryInterface, param_gameInitializationInterfaceFactoryInterface : BasicBuildGameInitializerFactory, param_buffered : Boolean) extends RunnableCanvas(param_commandListener, CanvasStrings.getInstance().EMPTY_CHILD_NAME_LIST, true) with AllBinaryGameCanvasInterface with GameCanvasRunnableInterface with MenuListener with IntermissionCompositeInterface with IntermissionEnableListenerInterface with PopupMenuInterface with DisplayChangeEventListener with UpdateMyFontInterface {
     import _root_.org.allbinary.game.displayable.canvas.AllBinaryGameCanvas.{TYPE as _, *}
-    def TYPE : Int = _root_.org.allbinary.game.displayable.canvas.AllBinaryGameCanvas.TYPE
 
     val basicColorFactory : BasicColorFactory = BasicColorFactory.getInstance()
 
@@ -183,17 +182,17 @@ class AllBinaryGameCanvas(param_commandListener : CommandListener, param_gameLay
 
     private var gameState : GameState = this.gameStateFactory.NO_GAME_STATE
 
-    private var gameOver : Boolean = false
+    private var gameOver : Boolean = scala.compiletime.uninitialized
 
-    private var initialized : Boolean = false
+    private var initialized : Boolean = scala.compiletime.uninitialized
 
     // Time Delayed repsonse times
     private val gameStateTimeHelper : TimeDelayHelper = new TimeDelayHelper(0)
 
     // high score vars
-    var highScoresHelper : HighScoresHelperBaseInterface = null
+    var highScoresHelper : HighScoresHelperBaseInterface = scala.compiletime.uninitialized
 
-    private var highScoreSubmitted : Boolean = false
+    private var highScoreSubmitted : Boolean = scala.compiletime.uninitialized
 
     private val realHighScoresPaintable : HighScoresPaintable = new HighScoresPaintable()
 
@@ -203,11 +202,11 @@ class AllBinaryGameCanvas(param_commandListener : CommandListener, param_gameLay
     private var localPlayerGameInputList : BasicArrayList = new BasicArrayListD()
 
     //NoPlayerGameInput.getInstance();
-    private var isCheating : Boolean = false
+    private var isCheating : Boolean = scala.compiletime.uninitialized
 
     private var hashtable : ABHashtable[Object, Object] = this.stdUtil.NULL_TABLE
 
-    private var isSingleKeyRepeatableProcessing : Boolean = false
+    private var isSingleKeyRepeatableProcessing : Boolean = scala.compiletime.uninitialized
 
     private var gameInitializationInterfaceFactoryInterface : BasicBuildGameInitializerFactory = BasicBuildGameInitializerFactory.NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY
 
@@ -242,9 +241,9 @@ class AllBinaryGameCanvas(param_commandListener : CommandListener, param_gameLay
 
     private var processGameProcessor : Processor = Processor.getInstance()
 
-    private var highScoresFactoryInterface : HighScoresFactoryInterface = null
+    private var highScoresFactoryInterface : HighScoresFactoryInterface = scala.compiletime.uninitialized
 
-    private var startLevel : Int = 0
+    private var startLevel : Int = scala.compiletime.uninitialized
 
     // Menu
     private var mainMenuInputProcessor : BasicMenuInputProcessor = NoMenuInputProcessor.getInstance()
@@ -281,13 +280,13 @@ class AllBinaryGameCanvas(param_commandListener : CommandListener, param_gameLay
 
     private val gameKeyEventHandler : GameKeyEventHandler = GameKeyEventHandler.getInstance()
 
-    private var gameBehavior : DemoGameBehavior = null
+    private var gameBehavior : DemoGameBehavior = scala.compiletime.uninitialized
 
-    private var menuBehavior : BaseMenuBehavior = null
+    private var menuBehavior : BaseMenuBehavior = scala.compiletime.uninitialized
 
     private var progressPaintable : PaintableInterface = ProgressCanvasFactory.getLazyInstance()
 
-    var fontHeightP : Int = 0
+    var fontHeightP : Int = scala.compiletime.uninitialized
 
     private var gameCanvasStartListener : DemoPaintableInterface = NullDemoPaintable.NULL_DEMO_PAINTABLE
 

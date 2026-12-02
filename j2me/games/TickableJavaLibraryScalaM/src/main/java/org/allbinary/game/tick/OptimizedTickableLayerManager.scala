@@ -10,4 +10,7 @@ class OptimizedTickableLayerManager() extends LayerManager(LayerManagerNoDebug.g
 
 }
 
+object OptimizedTickableLayerManager {
+}
+
 

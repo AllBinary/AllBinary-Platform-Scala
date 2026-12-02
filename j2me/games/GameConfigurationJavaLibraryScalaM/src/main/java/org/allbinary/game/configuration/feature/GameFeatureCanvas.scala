@@ -6,10 +6,15 @@ import _root_.javax.microedition.lcdui.Canvas
 import _root_.javax.microedition.lcdui.Graphics
 
 class GameFeatureCanvas() extends Canvas {
+    import _root_.org.allbinary.game.configuration.feature.GameFeatureCanvas.*
 
     override def paint(graphics : Graphics) : Unit = {
     }
 
+}
+
+object GameFeatureCanvas {
+    export Canvas.{*}
 }
 
 

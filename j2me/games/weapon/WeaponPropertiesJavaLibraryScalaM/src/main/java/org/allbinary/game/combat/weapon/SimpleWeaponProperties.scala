@@ -5,11 +5,11 @@ package org.allbinary.game.combat.weapon
 
 class SimpleWeaponProperties {
 
-    private var damage : Int = 0
+    private var damage : Int = scala.compiletime.uninitialized
 
-    private var dissipation : Short = 0
+    private var dissipation : Short = scala.compiletime.uninitialized
 
-    private var range : Int = 0
+    private var range : Int = scala.compiletime.uninitialized
 
     def set(simpleWeaponProperties : SimpleWeaponProperties) : Unit = {
         this.setDamage(simpleWeaponProperties.getDamage())
@@ -42,6 +42,9 @@ class SimpleWeaponProperties {
         this.range = range
     }
 
+}
+
+object SimpleWeaponProperties {
 }
 
 

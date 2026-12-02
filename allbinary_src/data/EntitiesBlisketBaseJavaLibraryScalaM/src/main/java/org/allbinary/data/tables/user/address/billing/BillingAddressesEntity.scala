@@ -16,4 +16,7 @@ class BillingAddressesEntity(param_userName : String) extends StreetAddressesEnt
 
 }
 
+object BillingAddressesEntity {
+}
+
 

@@ -7,6 +7,7 @@ import _root_.org.allbinary.globals.URLGLOBALS
 import _root_.org.allbinary.logic.string.StringMaker
 
 class QuoteRequestIdGenerator() extends UniqueIdGenerator {
+    import _root_.org.allbinary.data.generator.QuoteRequestIdGenerator.*
 
     private val IDFILE : String = "quoterequestId"
 
@@ -20,6 +21,10 @@ class QuoteRequestIdGenerator() extends UniqueIdGenerator {
         super.setFile(stringBuffer.toString(), this.IDFILE)
     }
 
+}
+
+object QuoteRequestIdGenerator {
+    export UniqueIdGenerator.{*}
 }
 
 

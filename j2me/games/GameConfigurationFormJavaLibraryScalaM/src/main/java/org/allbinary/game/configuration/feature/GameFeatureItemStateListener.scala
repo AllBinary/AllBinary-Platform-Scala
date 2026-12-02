@@ -20,7 +20,7 @@ class GameFeatureItemStateListener(param_gameOptionsForm : GameOptionsForm) exte
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var gameOptionsForm : GameOptionsForm = null
+    private var gameOptionsForm : GameOptionsForm = scala.compiletime.uninitialized
 
     //Constructor
     {

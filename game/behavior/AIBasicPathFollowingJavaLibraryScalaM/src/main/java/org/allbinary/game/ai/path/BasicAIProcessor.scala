@@ -14,15 +14,15 @@ import _root_.org.allbinary.media.graphics.geography.pathfinding.GeographicMapCe
 
 class BasicAIProcessor(param_name : String, param_geographicMapCellHistory : GeographicMapCellHistory, param_geographicMapCellPathHistoryInfo : GeographicMapCellPathHistoryInfo, param_chosenPathList : BasicArrayList, param_angleInfo : AngleInfo, param_seed : Int) {
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var geographicMapCellHistory : GeographicMapCellHistory = null
+    private var geographicMapCellHistory : GeographicMapCellHistory = scala.compiletime.uninitialized
 
-    private var geographicMapCellPositionBasicArrayList : BasicArrayList = null
+    private var geographicMapCellPositionBasicArrayList : BasicArrayList = scala.compiletime.uninitialized
 
-    private var geographicMapCellPathHistoryInfo : GeographicMapCellPathHistoryInfo = null
+    private var geographicMapCellPathHistoryInfo : GeographicMapCellPathHistoryInfo = scala.compiletime.uninitialized
 
-    private var basicAI : BasicDirectionAIHelper = null
+    private var basicAI : BasicDirectionAIHelper = scala.compiletime.uninitialized
 
     private val geographicMapDirectionUtil : GeographicMapDirectionUtil = GeographicMapDirectionUtil.getInstance()
 
@@ -118,6 +118,9 @@ class BasicAIProcessor(param_name : String, param_geographicMapCellHistory : Geo
         this.geographicMapCellHistory = geographicMapCellHistory
     }
 
+}
+
+object BasicAIProcessor {
 }
 
 

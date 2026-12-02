@@ -14,9 +14,9 @@ import _root_.org.allbinary.logic.StdUtil
 
 class StoreFrontInventoryStatistics(param_storeFrontInterface : StoreFrontInterface) extends StoreFrontInventoryStatisticsInterface {
 
-    private var totalNumberOfItems : Long = 0L
+    private var totalNumberOfItems : Long = scala.compiletime.uninitialized
 
-    private var totalInventorySaleValueMoney : Money = null
+    private var totalInventorySaleValueMoney : Money = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -63,6 +63,9 @@ class StoreFrontInventoryStatistics(param_storeFrontInterface : StoreFrontInterf
         return null
     }
 
+}
+
+object StoreFrontInventoryStatistics {
 }
 
 

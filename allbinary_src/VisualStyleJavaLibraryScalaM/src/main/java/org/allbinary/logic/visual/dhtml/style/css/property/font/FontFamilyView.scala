@@ -17,6 +17,13 @@ class FontFamilyView private (super_1 : CssProperty, constructor_ : Unit) extend
         this(new CssProperty(FontFamilyData.getInstance().VALUE), ())
     }
 
+    def this(jsel_ : Unit, jsel : String, jargs : Array[Any]) = {
+        this(if (jsel == "") { new CssProperty(FontFamilyData.getInstance().VALUE) } else if (jsel == "Node|") { val node : Node = jargs(0).asInstanceOf[Node]; new CssProperty(node) } else null.asInstanceOf[CssProperty], ())
+    }
+
+}
+
+object FontFamilyView {
 }
 
 

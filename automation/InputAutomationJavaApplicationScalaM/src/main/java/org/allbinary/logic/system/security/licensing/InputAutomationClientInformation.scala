@@ -7,4 +7,7 @@ class InputAutomationClientInformation() extends AbeClientInformation("InputAuto
 
 }
 
+object InputAutomationClientInformation {
+}
+
 

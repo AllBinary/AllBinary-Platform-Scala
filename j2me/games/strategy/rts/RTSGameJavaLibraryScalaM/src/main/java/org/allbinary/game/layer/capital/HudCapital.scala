@@ -6,7 +6,7 @@ import _root_.org.allbinary.game.ag.layer.hud.basic.NumberStringHud
 
 class HudCapital(param_moneyGraphic : NumberStringHud) extends Capital {
 
-    private var capitalGraphic : NumberStringHud = null
+    private var capitalGraphic : NumberStringHud = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -28,6 +28,9 @@ class HudCapital(param_moneyGraphic : NumberStringHud) extends Capital {
         this.capitalGraphic.add(points)
     }
 
+}
+
+object HudCapital {
 }
 
 

@@ -7,7 +7,7 @@ import _root_.org.allbinary.media.graphics.geography.map.GeographicMapCellPositi
 
 class GeographicMapCellPositionEventUtil(param_anyType : Object) {
 
-    private var geographicMapCellPositionEvent : GeographicMapCellPositionEvent = null
+    private var geographicMapCellPositionEvent : GeographicMapCellPositionEvent = scala.compiletime.uninitialized
 
     private val geographicMapCellPositionEventHandler : GeographicMapCellPositionEventHandler = GeographicMapCellPositionEventHandler.getInstance()
 
@@ -27,6 +27,9 @@ class GeographicMapCellPositionEventUtil(param_anyType : Object) {
         this.geographicMapCellPositionEventHandler.fireRemoveEvent(this.geographicMapCellPositionEvent)
     }
 
+}
+
+object GeographicMapCellPositionEventUtil {
 }
 
 

@@ -9,6 +9,9 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.system.security.licensing.LicensingException
 import _root_.taghelpers.InventoryHelperFactory
 import _root_.tags.StoreValidationTransformTag
+import _root_.org.allbinary.globals.GLOBALS2
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class InventoryTag() extends StoreValidationTransformTag() {
 
@@ -16,7 +19,7 @@ class InventoryTag() extends StoreValidationTransformTag() {
 
     private def search() : Unit = {
         try {
-            var anyType : Object = new InventoryHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext)
+            var anyType : Object = InventoryHelperFactory.getInstance(this.getPropertiesHashMap(), this.pageContext)
             var addressHelperClass : Class[?] = anyType.getClass().asInstanceOf[Class[?]]
             var method : Method = addressHelperClass.getMethod("search", null)
             var result : String = method.invoke(anyType, null).asInstanceOf[String]
@@ -27,7 +30,7 @@ class InventoryTag() extends StoreValidationTransformTag() {
             }
             case e : Exception => {
                 var error : String = "Failed to search Inventory by keyword"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil_InventoryTag.put(this.commonStrings.EXCEPTION, this, "search()", e)
                 }
                 try {
@@ -35,7 +38,7 @@ class InventoryTag() extends StoreValidationTransformTag() {
                     pageContext.getOut().print(("Exception: " + e) + "<br>")
                 } catch {
                     case e2 : Exception => {
-                        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().LICENSINGERROR)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LICENSINGERROR)) {
                             this.logUtil_InventoryTag.put("Exception in Exception Handling", this, "search()", e)
                         }
                     }
@@ -46,7 +49,7 @@ class InventoryTag() extends StoreValidationTransformTag() {
 
     private def viewSummary() : Unit = {
         try {
-            var anyType : Object = new InventoryHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext)
+            var anyType : Object = InventoryHelperFactory.getInstance(this.getPropertiesHashMap(), this.pageContext)
             var helperClass : Class[?] = anyType.getClass().asInstanceOf[Class[?]]
             var method : Method = helperClass.getMethod("viewSummary", null)
             var result : String = method.invoke(anyType, null).asInstanceOf[String]
@@ -57,7 +60,7 @@ class InventoryTag() extends StoreValidationTransformTag() {
             }
             case e : Exception => {
                 var error : String = "Failed to View Summary"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil_InventoryTag.put(this.commonStrings.EXCEPTION, this, "viewSummary()", e)
                 }
                 try {
@@ -65,7 +68,7 @@ class InventoryTag() extends StoreValidationTransformTag() {
                     pageContext.getOut().print(("Exception: " + e) + "<br>")
                 } catch {
                     case e2 : Exception => {
-                        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().LICENSINGERROR)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LICENSINGERROR)) {
                             this.logUtil_InventoryTag.put("Exception in Exception Handling", this, "viewSummary())", e)
                         }
                     }
@@ -78,17 +81,17 @@ class InventoryTag() extends StoreValidationTransformTag() {
         try {
             if (this.getCommand() != null) {
                 //this.propertiesHashMap.put(BasicItemData.ID, this.id);
-                if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.SEARCH) == 0) {
+                if (this.getCommand().compareTo(GLOBALS2.SEARCH) == 0) {
                     this.setName("Basic Search Inventory View")
                     this.setObjectFile("views.generic.inventory.AutoSearchValidationInventoryView")
                     this.search()
-                    return _root_.javax.servlet.jsp.tagext.Tag.EVAL_BODY_INCLUDE
-                } else if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.VIEWSUMMARY) == 0) {
+                    return EVAL_BODY_INCLUDE
+                } else if (this.getCommand().compareTo(GLOBALS2.VIEWSUMMARY) == 0) {
                     this.setName("Basic Inventory View")
                     this.setObjectFile("views.generic.inventory.AutoValidationInventoryView")
                     this.viewSummary()
-                    return _root_.javax.servlet.jsp.tagext.Tag.EVAL_BODY_INCLUDE
-                } else if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.VIEW) == 0) {
+                    return EVAL_BODY_INCLUDE
+                } else if (this.getCommand().compareTo(GLOBALS2.VIEW) == 0) {
                     this.setName("Basic Inventory View")
                     this.setObjectFile("views.generic.inventory.AutoValidationInventoryView")
                     return super.doStartTag()
@@ -100,16 +103,19 @@ class InventoryTag() extends StoreValidationTransformTag() {
         } catch {
             case e : LicensingException => {
                 AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
             case e : Exception => {
                 AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
         }
         throw new IllegalStateException()
     }
 
+}
+
+object InventoryTag {
 }
 
 

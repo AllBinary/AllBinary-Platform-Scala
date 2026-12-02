@@ -103,6 +103,7 @@ class TestingInputSingleton private() extends AllBinaryGameLayer(StringUtil.getI
 }
 
 object TestingInputSingleton {
+    export AllBinaryGameLayer.{*}
     private val instance : TestingInputSingleton = new TestingInputSingleton()
 
     def getInstance() : TestingInputSingleton = {

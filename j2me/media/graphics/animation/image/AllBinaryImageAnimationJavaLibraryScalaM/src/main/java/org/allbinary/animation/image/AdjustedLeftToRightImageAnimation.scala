@@ -9,9 +9,9 @@ import _root_.org.allbinary.animation.AnimationBehavior
 class AdjustedLeftToRightImageAnimation(param_image : Image, param_sequenceArray : Array[Int], param_dx : Int, param_dy : Int, param_animationBehavior : AnimationBehavior) extends LeftToRightImageAnimation(param_image, param_sequenceArray, param_animationBehavior) {
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    private var dx : Int = 0
+    private var dx : Int = scala.compiletime.uninitialized
 
-    private var dy : Int = 0
+    private var dy : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -33,6 +33,9 @@ class AdjustedLeftToRightImageAnimation(param_image : Image, param_sequenceArray
         super.paintXY(graphics, x + this.dx, y + this.dy)
     }
 
+}
+
+object AdjustedLeftToRightImageAnimation {
 }
 
 

@@ -57,4 +57,7 @@ class GameScrollMenuPaintable(param_mainDemoStatePaintable : Paintable, param_ow
 
 }
 
+object GameScrollMenuPaintable {
+}
+
 

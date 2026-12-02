@@ -30,7 +30,7 @@ class HighScoresPaintable() extends Paintable with ColorChangeListener with Upda
 
     private var anchor : Int = Anchor.TOP_LEFT
 
-    private var charHeight : Int = 0
+    private var charHeight : Int = scala.compiletime.uninitialized
 
     override def updateMeasurement(graphics : Graphics) : Unit = {
         val font : Font = graphics.getFont()
@@ -101,6 +101,9 @@ class HighScoresPaintable() extends Paintable with ColorChangeListener with Upda
         this.highScores = highScores
     }
 
+}
+
+object HighScoresPaintable {
 }
 
 

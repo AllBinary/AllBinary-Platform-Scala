@@ -19,6 +19,8 @@ import _root_.org.allbinary.logic.communication.smtp.info.EmailInfo
 import _root_.org.allbinary.logic.communication.smtp.info.StoreEmailInfo
 import _root_.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class OrderStatusEmail(param_abeClientInformation : AbeClientInformationInterface, param_orderHistory : OrderHistory) {
 
@@ -26,13 +28,13 @@ class OrderStatusEmail(param_abeClientInformation : AbeClientInformationInterfac
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var abeClientInformation : AbeClientInformationInterface = null
+    private var abeClientInformation : AbeClientInformationInterface = scala.compiletime.uninitialized
 
-    private var orderHistory : OrderHistory = null
+    private var orderHistory : OrderHistory = scala.compiletime.uninitialized
 
-    private var storeFrontInterface : StoreFrontInterface = null
+    private var storeFrontInterface : StoreFrontInterface = scala.compiletime.uninitialized
 
-    private var user : UserInterface = null
+    private var user : UserInterface = scala.compiletime.uninitialized
 
     /* import org.allbinary.business.user.commerce.inventory.order.OrderHistoryData;       OrderHistoryData.PREPROCESSING       OrderHistoryData.PROCESSING        OrderHistoryData.PARTIALLYSHIPPED       OrderHistoryData.CANCELLED       OrderHistoryData.SHIPPED  **/
     //Constructor
@@ -53,7 +55,7 @@ class OrderStatusEmail(param_abeClientInformation : AbeClientInformationInterfac
 
     private def notifyStoreAdmin() : Unit = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
                 this.logUtil.putF("Order Email", this, "emailStoreAdmin")
             }
             var adminEmailSubject : String = ("Order " + this.orderHistory.getStatus()) + " Attempt"
@@ -70,7 +72,7 @@ class OrderStatusEmail(param_abeClientInformation : AbeClientInformationInterfac
             adminUserEmailEventHandler.receiveEmailInfo(userEmailEventNameData, adminEmailInfo)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "emailAdmin", e)
                 }
             }
@@ -80,7 +82,7 @@ class OrderStatusEmail(param_abeClientInformation : AbeClientInformationInterfac
     ///String subject, String textBody
     private def notifyUser() : Unit = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
                 this.logUtil.putF("Email User", this, "notifyUser()")
             }
             var subject : String = ("Order " + this.orderHistory.getStatus()) + " Attempt"
@@ -92,7 +94,7 @@ class OrderStatusEmail(param_abeClientInformation : AbeClientInformationInterfac
             userEmailEventHandler.receiveEmailInfo(userEmailEventNameData, emailInfo)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "notifyUser", e)
                 }
                 throw e
@@ -100,6 +102,9 @@ class OrderStatusEmail(param_abeClientInformation : AbeClientInformationInterfac
         }
     }
 
+}
+
+object OrderStatusEmail {
 }
 
 

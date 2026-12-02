@@ -13,4 +13,7 @@ class TrackingEventFactory() extends AllBinaryEventObjectFactoryInterface {
 
 }
 
+object TrackingEventFactory {
+}
+
 

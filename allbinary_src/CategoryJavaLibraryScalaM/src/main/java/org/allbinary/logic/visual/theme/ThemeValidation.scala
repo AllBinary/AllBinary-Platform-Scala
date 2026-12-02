@@ -34,6 +34,8 @@ import _root_.org.allbinary.logic.visual.transform.template.customizer.includes.
 import _root_.org.allbinary.string.CommonStrings
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class ThemeValidation private () extends ThemeInterface with ValidationInterface with DomNodeInterface with CompositeTransformInfoInterface {
 
@@ -41,19 +43,19 @@ class ThemeValidation private () extends ThemeInterface with ValidationInterface
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var transformInfoInterface : TransformInfoInterface = null
+    private var transformInfoInterface : TransformInfoInterface = scala.compiletime.uninitialized
 
-    private var styleValidationInterface : ValidationInterface = null
+    private var styleValidationInterface : ValidationInterface = scala.compiletime.uninitialized
 
-    private var themeName : String = null
+    private var themeName : String = scala.compiletime.uninitialized
 
-    private var themePreviewImageName : String = null
+    private var themePreviewImageName : String = scala.compiletime.uninitialized
 
-    private var webAppAbPath : AbPath = null
+    private var webAppAbPath : AbPath = scala.compiletime.uninitialized
 
-    private var categoryAbPath : AbPath = null
+    private var categoryAbPath : AbPath = scala.compiletime.uninitialized
 
-    private var fileAbPath : AbPath = null
+    private var fileAbPath : AbPath = scala.compiletime.uninitialized
 
     def this(transformInfoInterface : TransformInfoInterface, cssStyleValidation : CssStyleValidation, categoryThemePath : String) = {
         this()
@@ -74,7 +76,7 @@ class ThemeValidation private () extends ThemeInterface with ValidationInterface
         val pathUtil : PathUtil = PathUtil.getInstance()
         this.categoryAbPath = pathUtil.removeNameFromPath(categoryThemeAbPath.toString())
         this.themeName = pathData.getNameFromPath(categoryThemeAbPath.toString())
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             var stringBuffer : StringMaker = new StringMaker()
             stringBuffer.append("CategoryThemePath: ")
             stringBuffer.append(categoryThemeAbPath.toString())
@@ -149,7 +151,7 @@ class ThemeValidation private () extends ThemeInterface with ValidationInterface
     def isValid() : _root_.java.lang.Boolean = {
         try {
             var isValid : _root_.java.lang.Boolean = _root_.java.lang.Boolean.TRUE
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.IS_VALID)
             }
             if (!StringValidationUtil.getInstance().isValidRequired(this.categoryAbPath.toString(), AbSqlData.MINSTRING, AbSqlData.MAXSTRING)) {
@@ -161,13 +163,13 @@ class ThemeValidation private () extends ThemeInterface with ValidationInterface
             if (!this.getCssStyleValidation().isValid().booleanValue()) {
                 isValid = _root_.java.lang.Boolean.FALSE
             }
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("End: " + isValid, this, this.commonStrings.IS_VALID)
             }
             return isValid
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put("Failed to validate form", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -183,7 +185,7 @@ class ThemeValidation private () extends ThemeInterface with ValidationInterface
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Validating Form"
@@ -230,6 +232,9 @@ class ThemeValidation private () extends ThemeInterface with ValidationInterface
         return node
     }
 
+}
+
+object ThemeValidation {
 }
 
 

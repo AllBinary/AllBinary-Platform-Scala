@@ -13,10 +13,11 @@ import _root_.org.allbinary.image.sprite.AnimationFactorySpriteScaleUtil
 import _root_.org.allbinary.logic.math.PrimitiveIntUtil
 
 class ColorCompositeSpriteIndexedAnimationFactory(param_image : Image, param_basicColorArray : Array[BasicColor], param_width : Int, param_height : Int, param_animationBehaviorFactory : AnimationBehaviorFactory) extends BaseImageAnimationFactory(param_image, PrimitiveIntUtil.getArrayInstance(), param_width, param_height, 0, 0, param_animationBehaviorFactory) with ProceduralAnimationInterfaceFactoryInterface {
+    import _root_.org.allbinary.animation.image.sprite.ColorCompositeSpriteIndexedAnimationFactory.*
 
     private val animationFactorySpriteScaleUtil : AnimationFactorySpriteScaleUtil = AnimationFactorySpriteScaleUtil.getInstance()
 
-    private var basicColorArray : Array[BasicColor] = null
+    private var basicColorArray : Array[BasicColor] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -38,6 +39,10 @@ class ColorCompositeSpriteIndexedAnimationFactory(param_image : Image, param_bas
         return this.getInstance(0)
     }
 
+}
+
+object ColorCompositeSpriteIndexedAnimationFactory {
+    export BaseImageAnimationFactory.{*}
 }
 
 

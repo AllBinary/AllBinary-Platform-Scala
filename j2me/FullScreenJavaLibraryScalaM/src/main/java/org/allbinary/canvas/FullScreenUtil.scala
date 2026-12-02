@@ -11,7 +11,7 @@ class FullScreenUtil {
     import _root_.org.allbinary.canvas.FullScreenUtil.{*}
 
     final def initOnRun(fullScreenInterface : Canvas, commandListener : CommandListener) : Unit = {
-        (fullScreenInterface.asInstanceOf[RunnableCanvas]).waitOnNotify(0)
+        ((fullScreenInterface.asInstanceOf[RunnableCanvas]) : Canvas).waitOnNotify(0)
         if (commandListener != null) {
             this.init(fullScreenInterface)
         }

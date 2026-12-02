@@ -29,9 +29,9 @@ class ColorAtActionScriptCondition private (super_1 : String, super_2 : Node, co
 
     val logUtil_ColorAtActionScriptCondition : LogUtil = LogUtil.getInstance()
 
-    private var colorAtActionScriptConditionJPanel : ColorAtActionScriptConditionJPanel = null
+    private var colorAtActionScriptConditionJPanel : ColorAtActionScriptConditionJPanel = scala.compiletime.uninitialized
 
-    private var point : Point = null
+    private var point : Point = scala.compiletime.uninitialized
 
     private var colorRangeInterface : ColorRangeInterface = (new ColorRange()).asInstanceOf[ColorRangeInterface]
 
@@ -81,7 +81,7 @@ class ColorAtActionScriptCondition private (super_1 : String, super_2 : Node, co
     }
 
     def this() = {
-        this(ColorAtActionScriptCondition.NAME, null, ())
+        this(ColorAtActionScriptCondition.NAME, null.asInstanceOf[Node], ())
         this.point = new Point(0, 0)
         this.init()
     }

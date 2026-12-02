@@ -9,9 +9,9 @@ import _root_.jsinterop.annotations.JsConstructor
 class StringMaker() {
 
     //private final StringUtil stringUtil = StringUtil.getInstance();
-    private var charArray : Array[Char] = null
+    private var charArray : Array[Char] = scala.compiletime.uninitialized
 
-    private var currentLength : Int = 0
+    private var currentLength : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -31,7 +31,7 @@ class StringMaker() {
     @JsMethod
     def appendchar(c : Char) : StringMaker = {
         this.ensureCapacity(this.currentLength + 1)
-        this.charArray({ val value_N68311 = this.currentLength; this.currentLength += 1; value_N68311 }) = c
+        this.charArray({ val value_N67271 = this.currentLength; this.currentLength += 1; value_N67271 }) = c
         return this
     }
 
@@ -42,7 +42,7 @@ class StringMaker() {
         {
             var index : Int = start
             while (index < end) {
-                this.charArray({ val value_N68501 = this.currentLength; this.currentLength += 1; value_N68501 }) = charArray(index)
+                this.charArray({ val value_N67461 = this.currentLength; this.currentLength += 1; value_N67461 }) = charArray(index)
                 index += 1
             }
         }
@@ -89,17 +89,17 @@ class StringMaker() {
     def appendboolean(bool : Boolean) : StringMaker = {
         if (bool) {
             this.ensureCapacity(this.currentLength + 4)
-            this.charArray({ val value_N69659 = this.currentLength; this.currentLength += 1; value_N69659 }) = 't'
-            this.charArray({ val value_N69703 = this.currentLength; this.currentLength += 1; value_N69703 }) = 'r'
-            this.charArray({ val value_N69747 = this.currentLength; this.currentLength += 1; value_N69747 }) = 'u'
-            this.charArray({ val value_N69791 = this.currentLength; this.currentLength += 1; value_N69791 }) = 'e'
+            this.charArray({ val value_N68619 = this.currentLength; this.currentLength += 1; value_N68619 }) = 't'
+            this.charArray({ val value_N68663 = this.currentLength; this.currentLength += 1; value_N68663 }) = 'r'
+            this.charArray({ val value_N68707 = this.currentLength; this.currentLength += 1; value_N68707 }) = 'u'
+            this.charArray({ val value_N68751 = this.currentLength; this.currentLength += 1; value_N68751 }) = 'e'
         } else {
             this.ensureCapacity(this.currentLength + 5)
-            this.charArray({ val value_N69394 = this.currentLength; this.currentLength += 1; value_N69394 }) = 'f'
-            this.charArray({ val value_N69438 = this.currentLength; this.currentLength += 1; value_N69438 }) = 'a'
-            this.charArray({ val value_N69482 = this.currentLength; this.currentLength += 1; value_N69482 }) = 'l'
-            this.charArray({ val value_N69526 = this.currentLength; this.currentLength += 1; value_N69526 }) = 's'
-            this.charArray({ val value_N69570 = this.currentLength; this.currentLength += 1; value_N69570 }) = 'e'
+            this.charArray({ val value_N68354 = this.currentLength; this.currentLength += 1; value_N68354 }) = 'f'
+            this.charArray({ val value_N68398 = this.currentLength; this.currentLength += 1; value_N68398 }) = 'a'
+            this.charArray({ val value_N68442 = this.currentLength; this.currentLength += 1; value_N68442 }) = 'l'
+            this.charArray({ val value_N68486 = this.currentLength; this.currentLength += 1; value_N68486 }) = 's'
+            this.charArray({ val value_N68530 = this.currentLength; this.currentLength += 1; value_N68530 }) = 'e'
         }
         return this
     }
@@ -141,6 +141,9 @@ class StringMaker() {
         return new String(this.charArray, 0, this.currentLength)
     }
 
+}
+
+object StringMaker {
 }
 
 

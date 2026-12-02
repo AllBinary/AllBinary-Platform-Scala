@@ -5,8 +5,9 @@ package org.allbinary.graphics.form
 import _root_.org.allbinary.graphics.form.item.ABCustomItem
 
 class TempHorizontalItemIndexDx(param_scrollCurrentSelectionForm : ScrollCurrentSelectionForm) extends ItemIndexDx {
+    import _root_.org.allbinary.graphics.form.TempHorizontalItemIndexDx.*
 
-    private var scrollCurrentSelectionForm : ScrollCurrentSelectionForm = null
+    private var scrollCurrentSelectionForm : ScrollCurrentSelectionForm = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -18,6 +19,10 @@ class TempHorizontalItemIndexDx(param_scrollCurrentSelectionForm : ScrollCurrent
         return this.scrollCurrentSelectionForm.getXTempHorizontalForm(index, item, dx, dy)
     }
 
+}
+
+object TempHorizontalItemIndexDx {
+    export ItemIndexDx.{*}
 }
 
 

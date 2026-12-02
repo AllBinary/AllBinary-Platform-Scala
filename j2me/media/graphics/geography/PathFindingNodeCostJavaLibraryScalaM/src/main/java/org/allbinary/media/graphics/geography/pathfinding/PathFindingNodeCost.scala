@@ -13,7 +13,7 @@ class PathFindingNodeCost(param_parent : Object, param_geographicMapCellPosition
 
     private val commonSeps : CommonSeps = CommonSeps.getInstance()
 
-    var pathFindingNodeCostInfoP : PathFindingNodeCostInfo = null
+    var pathFindingNodeCostInfoP : PathFindingNodeCostInfo = scala.compiletime.uninitialized
 
     //Constructor
     {

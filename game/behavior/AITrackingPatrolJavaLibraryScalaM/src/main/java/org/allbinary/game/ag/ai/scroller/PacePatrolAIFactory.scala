@@ -18,4 +18,7 @@ class PacePatrolAIFactory extends ArtificialIntelligenceInterfaceFactoryInterfac
 
 }
 
+object PacePatrolAIFactory {
+}
+
 

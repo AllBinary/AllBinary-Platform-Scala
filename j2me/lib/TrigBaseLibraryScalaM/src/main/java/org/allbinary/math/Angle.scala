@@ -10,7 +10,7 @@ import _root_.jsinterop.annotations.JsConstructor
 class Angle(param_angle : Short) {
 
     //private Integer value;
-    private var value : Short = 0
+    private var value : Short = scala.compiletime.uninitialized
 
     //protected 
     //Constructor
@@ -25,6 +25,9 @@ class Angle(param_angle : Short) {
         return this.value
     }
 
+}
+
+object Angle {
 }
 
 

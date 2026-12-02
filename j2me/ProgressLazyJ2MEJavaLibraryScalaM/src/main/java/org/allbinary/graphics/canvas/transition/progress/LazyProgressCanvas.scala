@@ -54,4 +54,7 @@ class LazyProgressCanvas(param_title : String, param_backgroundBasicColor : Basi
 
 }
 
+object LazyProgressCanvas {
+}
+
 

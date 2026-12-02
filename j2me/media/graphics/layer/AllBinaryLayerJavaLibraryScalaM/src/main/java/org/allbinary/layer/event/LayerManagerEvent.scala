@@ -8,10 +8,11 @@ import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.util.event.AllBinaryEventObject
 
 class LayerManagerEvent(param_layerManager : LayerManager, param_crud : String) extends AllBinaryEventObject(param_layerManager) {
+    import _root_.org.allbinary.layer.event.LayerManagerEvent.*
 
     private var layerInterface : AllBinaryLayer = AllBinaryLayer.NULL_ALLBINARY_LAYER
 
-    private var crud : String = null
+    private var crud : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -40,6 +41,10 @@ class LayerManagerEvent(param_layerManager : LayerManager, param_crud : String) 
         return stringBuffer.toString()
     }
 
+}
+
+object LayerManagerEvent {
+    export AllBinaryEventObject.{*}
 }
 
 

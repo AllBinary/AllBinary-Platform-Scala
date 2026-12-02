@@ -26,4 +26,7 @@ class CachingGeographicMapCellPositionFactory(param_geographicMapInterface : Bas
 
 }
 
+object CachingGeographicMapCellPositionFactory {
+}
+
 

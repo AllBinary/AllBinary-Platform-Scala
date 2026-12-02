@@ -20,4 +20,7 @@ class BasicProfileActionScriptInputNode() {
 
 }
 
+object BasicProfileActionScriptInputNode {
+}
+
 

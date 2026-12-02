@@ -9,7 +9,7 @@ class LayerProcessor(param_layerManager : LayerManager) extends LayerProcessorIn
     //protected final LogUtil logUtil = LogUtil.getInstance();
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var layerManager : LayerManager = null
+    private var layerManager : LayerManager = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -44,6 +44,9 @@ class LayerProcessor(param_layerManager : LayerManager) extends LayerProcessorIn
         }
     }
 
+}
+
+object LayerProcessor {
 }
 
 

@@ -25,4 +25,7 @@ class AllAnalogControllerVisitor extends AnalogControllerVisitor {
 
 }
 
+object AllAnalogControllerVisitor {
+}
+
 

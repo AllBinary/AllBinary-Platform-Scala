@@ -6,9 +6,9 @@ import _root_.javax.swing.tree.MutableTreeNode
 
 class MyCanvasEventSource private () {
 
-    private var command : String = null
+    private var command : String = scala.compiletime.uninitialized
 
-    private var treeNode : MutableTreeNode = null
+    private var treeNode : MutableTreeNode = scala.compiletime.uninitialized
 
     private var angle : Double = 0
 
@@ -41,6 +41,9 @@ class MyCanvasEventSource private () {
         this.angle = angle
     }
 
+}
+
+object MyCanvasEventSource {
 }
 
 

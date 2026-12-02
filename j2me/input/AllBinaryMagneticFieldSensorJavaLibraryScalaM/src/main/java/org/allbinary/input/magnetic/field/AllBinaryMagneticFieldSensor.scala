@@ -5,7 +5,12 @@ package org.allbinary.input.magnetic.field
 import _root_.org.allbinary.input.AllBinarySensor
 
 class AllBinaryMagneticFieldSensor() extends AllBinarySensor {
+    import _root_.org.allbinary.input.magnetic.field.AllBinaryMagneticFieldSensor.*
 
+}
+
+object AllBinaryMagneticFieldSensor {
+    export AllBinarySensor.{*}
 }
 
 

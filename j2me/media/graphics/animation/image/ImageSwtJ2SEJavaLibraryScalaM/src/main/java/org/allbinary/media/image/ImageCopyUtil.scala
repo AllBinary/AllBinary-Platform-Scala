@@ -52,7 +52,7 @@ class ImageCopyUtil private() {
     def createImageForRotation(originalImage : Image) : Image = {
         if (this.features.isFeature(this.openGLFeatureFactory.OPENGL)) {
             var image : Image = originalImage
-            image = this.openGLUtil.addImage(image)
+            image = SwtOpenGLESImageBridge.addImage(this.openGLUtil, image)
             return image
         } else {
             return this.createImage(originalImage)
@@ -70,8 +70,8 @@ class ImageCopyUtil private() {
         if (this.features.isFeature(this.openGLFeatureFactory.OPENGL)) {
             //this.logUtil.putF(new StringMaker().append(NO_COPY2).append(" from: ").append(originalImage.getWidth()).append(commonSeps.SPACE).append(originalImage.getHeight()).append(" to: ").append(width).append(commonSeps.SPACE).append(height).toString(), this, this.commonStrings.CONSTRUCTOR);
             if (originalImage.getType() >= OpenGLESImage.TYPE) {
-                val openGLESImage : OpenGLESImage = (originalImage.asInstanceOf[OpenGLESImage])
-                originalImage2 = openGLESImage.openGLBitmap.getImage()
+                val openGLESImage : OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(originalImage)
+                originalImage2 = SwtOpenGLESImageBridge.getBitmapImage(openGLESImage)
             }
         }
         //Image image = null;
@@ -87,7 +87,7 @@ class ImageCopyUtil private() {
             image = new SwtMutableImage(SwtDeviceComponent.createImage(originalImmutableImage.image.getImageData()))
         }
         //            
-        image = this.openGLUtil.addImage(image)
+        image = SwtOpenGLESImageBridge.addImage(this.openGLUtil, image)
         return image
     }
 
@@ -99,13 +99,13 @@ class ImageCopyUtil private() {
         }
         //if(originalImage instanceof OpenGLESImage) {
         if (this.features.isFeature(this.openGLFeatureFactory.OPENGL)) {
-            if (this.openGLESImageExclusionUtil.isCustomScaling(originalImage)) {
+            if (SwtOpenGLESImageBridge.isCustomScaling(this.openGLESImageExclusionUtil, originalImage)) {
                 return this.createImage2(originalImage, width, height, mutable)
             }
             //this.logUtil.putF(new StringMaker().append(NO_COPY2).append(" from: ").append(originalImage.getWidth()).append(commonSeps.SPACE).append(originalImage.getHeight()).append(" to: ").append(width).append(commonSeps.SPACE).append(height).toString(), this, this.commonStrings.CONSTRUCTOR);
             if (originalImage.getType() >= OpenGLESImage.TYPE) {
-                val openGLESImage : OpenGLESImage = (originalImage.asInstanceOf[OpenGLESImage])
-                originalImage2 = openGLESImage.openGLBitmap.getImage()
+                val openGLESImage : OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(originalImage)
+                originalImage2 = SwtOpenGLESImageBridge.getBitmapImage(openGLESImage)
             }
         }
         var image : Image = null
@@ -135,7 +135,7 @@ class ImageCopyUtil private() {
                 image = new SwtImmutableImage(originalImmutableImage.getName(), new PostLoadSwtImmutableImageProcessor(originalImmutableImage))
             }
         }
-        image = this.openGLUtil.addImage(image)
+        image = SwtOpenGLESImageBridge.addImage(this.openGLUtil, image)
         return image
     }
 
@@ -153,7 +153,7 @@ class ImageCopyUtil private() {
             val displayInfoSingleton : DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
             if (originalImage.getType() >= OpenGLESImage.TYPE) {
                 //this.logUtil.putF("TWB0: " + originalImage.getWidth() + " h: " + originalImage.getHeight(), this, this.commonStrings.CONSTRUCTOR);
-                val openGLESImage : OpenGLESImage = (originalImage.asInstanceOf[OpenGLESImage])
+                val openGLESImage : OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(originalImage)
                 val openGLESImageProperties : OpenGLESImageProperties = openGLESImage.openGLESImageProperties
                 //this.logUtil.putF(new StringMaker().append("0sx: ").append(openGLESImageProperties.scaleX2).append(" sy: ").append(openGLESImageProperties.scaleY2).toString(), this, this.commonStrings.CONSTRUCTOR);
                 val openGLWidth : Int = openGLESImage.openGLBitmap.getWidth()
@@ -168,11 +168,11 @@ class ImageCopyUtil private() {
                     openGLESImageProperties.scaleY2 += 1.0f / openGLHeight
                 }
                 //openGLESImageProperties.translateY = -displayInfoSingleton.getLastHeight() / 40 / openGLESImage.scaleY;
-                image = openGLESImage
+                image = SwtOpenGLESImageBridge.asImage(openGLESImage)
             } else {
                 //this.logUtil.putF("type: " + originalImage.getType(), this, this.commonStrings.CONSTRUCTOR);
                 image = originalImage
-                val openGLESImage : OpenGLESImage = this.openGLUtil.addImage(image).asInstanceOf[OpenGLESImage]
+                val openGLESImage : OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(SwtOpenGLESImageBridge.addImage(this.openGLUtil, image))
                 val openGLESImageProperties : OpenGLESImageProperties = openGLESImage.openGLESImageProperties
                 openGLESImageProperties.scaleX = { openGLESImageProperties.scaleX2 = ((width.toFloat) / openGLESImage.getWidth()).toFloat; openGLESImageProperties.scaleX2 }
                 openGLESImageProperties.scaleY = { openGLESImageProperties.scaleY2 = ((height.toFloat) / openGLESImage.getHeight()).toFloat; openGLESImageProperties.scaleY2 }
@@ -200,7 +200,7 @@ class ImageCopyUtil private() {
                     }
                 }
                 //this.logUtil.putF(new StringMaker().append("sx: ").append(openGLESImageProperties.scaleX).append(" sy: ").append(openGLESImage.scaleY).append(" tx: ").append(openGLESImageProperties.translateX).append(" ty: ").append(openGLESImageProperties.translateY).toString(), this, this.commonStrings.CONSTRUCTOR);
-                image = openGLESImage
+                image = SwtOpenGLESImageBridge.asImage(openGLESImage)
             }
         } else {
             if (originalImage2.isMutable() && mutable) {
@@ -224,7 +224,7 @@ class ImageCopyUtil private() {
                     image = new SwtImmutableImage(originalImmutableImage.getName(), new PostLoadSwtImmutableImageProcessor(originalImmutableImage))
                 }
             }
-            image = this.openGLUtil.addImage(image)
+            image = SwtOpenGLESImageBridge.addImage(this.openGLUtil, image)
         }
         return image
     }

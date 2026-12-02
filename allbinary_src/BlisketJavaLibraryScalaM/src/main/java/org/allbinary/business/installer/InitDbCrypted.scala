@@ -39,15 +39,15 @@ class InitDbCrypted(param_databaseConnectionInfoInterface : DatabaseConnectionIn
     //extends InitSql
     val logUtil_InitDbCrypted : LogUtil = LogUtil.getInstance()
 
-    private var userDbInitInfo : UserDbInitInfo = null
+    private var userDbInitInfo : UserDbInitInfo = scala.compiletime.uninitialized
 
-    private var inventoryDbInitInfo : InventoryDbInitInfo = null
+    private var inventoryDbInitInfo : InventoryDbInitInfo = scala.compiletime.uninitialized
 
-    private var historyDbInitInfo : HistoryDbInitInfo = null
+    private var historyDbInitInfo : HistoryDbInitInfo = scala.compiletime.uninitialized
 
-    private var staticpagesDbInitInfo : StaticPagesDbInitInfo = null
+    private var staticpagesDbInitInfo : StaticPagesDbInitInfo = scala.compiletime.uninitialized
 
-    private var logDbInitInfo : LogDbInitInfo = null
+    private var logDbInitInfo : LogDbInitInfo = scala.compiletime.uninitialized
 
     private val SQL_FILE : String = "initWeblisket.sql"
 
@@ -194,6 +194,9 @@ class InitDbCrypted(param_databaseConnectionInfoInterface : DatabaseConnectionIn
         throw new IllegalStateException()
     }
 
+}
+
+object InitDbCrypted {
 }
 
 

@@ -5,10 +5,11 @@ package org.allbinary.media.image.comparison.motion
 import _root_.org.allbinary.logic.util.event.AllBinaryEventObject
 
 class MotionRectanglesResultsEvent(param_anyType : Object, param_frame : _root_.java.lang.Long, param_motionRectangles : MotionRectangles) extends AllBinaryEventObject(param_anyType) {
+    import _root_.org.allbinary.media.image.comparison.motion.MotionRectanglesResultsEvent.*
 
-    private var frame : _root_.java.lang.Long = null
+    private var frame : _root_.java.lang.Long = scala.compiletime.uninitialized
 
-    private var motionRectangles : MotionRectangles = null
+    private var motionRectangles : MotionRectangles = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -31,6 +32,10 @@ class MotionRectanglesResultsEvent(param_anyType : Object, param_frame : _root_.
         return this.frame
     }
 
+}
+
+object MotionRectanglesResultsEvent {
+    export AllBinaryEventObject.{*}
 }
 
 

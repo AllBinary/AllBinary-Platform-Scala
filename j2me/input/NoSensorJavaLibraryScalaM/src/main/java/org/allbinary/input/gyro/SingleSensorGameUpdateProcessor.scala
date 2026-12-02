@@ -15,4 +15,7 @@ class SingleSensorGameUpdateProcessor extends SensorGameUpdateProcessor {
 
 }
 
+object SingleSensorGameUpdateProcessor {
+}
+
 

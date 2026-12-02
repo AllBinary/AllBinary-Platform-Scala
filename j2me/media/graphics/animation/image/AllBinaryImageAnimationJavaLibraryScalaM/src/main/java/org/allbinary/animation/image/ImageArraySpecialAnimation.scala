@@ -69,4 +69,7 @@ class ImageArraySpecialAnimation(param_imageArray : Array[Image], param_animatio
 
 }
 
+object ImageArraySpecialAnimation {
+}
+
 

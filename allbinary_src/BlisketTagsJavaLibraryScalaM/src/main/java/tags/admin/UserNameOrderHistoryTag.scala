@@ -5,11 +5,12 @@ package tags.admin
 import _root_.javax.servlet.jsp.JspTagException
 import _root_.org.allbinary.logic.communication.http.request.AbResponseHandler
 import _root_.tags.StoreValidationTransformTag
+import _root_.org.allbinary.globals.GLOBALS2
 
 class UserNameOrderHistoryTag() extends StoreValidationTransformTag() {
 
     //private String id;
-    private var status : String = null
+    private var status : String = scala.compiletime.uninitialized
 
     /*    public void setId(String id)    {       this.id=id;    }  */
     def setStatus(value : String) : Unit = {
@@ -22,7 +23,7 @@ class UserNameOrderHistoryTag() extends StoreValidationTransformTag() {
             this.setName("Range Order History View")
             this.setObjectFile("views.admin.orderhistory.UserNameOrderHistoryView")
             if (this.getCommand() != null) {
-                if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.VIEW) == 0) {
+                if (this.getCommand().compareTo(GLOBALS2.VIEW) == 0) {
                 } else {
                     throw new Exception("No Such View Command: " + this.getCommand())
                 }
@@ -38,6 +39,9 @@ class UserNameOrderHistoryTag() extends StoreValidationTransformTag() {
         throw new IllegalStateException()
     }
 
+}
+
+object UserNameOrderHistoryTag {
 }
 
 

@@ -7,7 +7,7 @@ import _root_.org.allbinary.time.TimeDelayHelper
 
 class AnalogControllerHelper(param_reduceTimeFactor : Int) {
 
-    private var reduceTimeFactor : Int = 0
+    private var reduceTimeFactor : Int = scala.compiletime.uninitialized
 
     private val SCALE_VALUE : Int = AnalogControllerConfigurationFactory.getInstance().SCALE_VALUE
 
@@ -53,6 +53,9 @@ class AnalogControllerHelper(param_reduceTimeFactor : Int) {
         }
     }
 
+}
+
+object AnalogControllerHelper {
 }
 
 

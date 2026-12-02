@@ -12,21 +12,21 @@ class RaceTrackGeographicMapCellTypeFactory() extends GeographicMapCellTypeFacto
 
     var EASY_CELL_TYPE : GeographicMapCellType = this.EMPTY_CELL_TYPE
 
-    var BOTTOM_LEFT_TURN_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = null
+    var BOTTOM_LEFT_TURN_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = scala.compiletime.uninitialized
 
-    var BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = null
+    var BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = scala.compiletime.uninitialized
 
-    var TOP_LEFT_TURN_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = null
+    var TOP_LEFT_TURN_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = scala.compiletime.uninitialized
 
-    var TOP_RIGHT_TURN_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = null
+    var TOP_RIGHT_TURN_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = scala.compiletime.uninitialized
 
-    var HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = null
+    var HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = scala.compiletime.uninitialized
 
-    var VERTICAL_STRAIGHT_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = null
+    var VERTICAL_STRAIGHT_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = scala.compiletime.uninitialized
 
-    var START_LINE_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = null
+    var START_LINE_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = scala.compiletime.uninitialized
 
-    var DEFAULT_FINISH_LINE_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = null
+    var DEFAULT_FINISH_LINE_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = scala.compiletime.uninitialized
 
     var FINISH_LINE_ROAD_CELL_TYPE : GeographicMapCellType = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE
 
@@ -66,6 +66,7 @@ class RaceTrackGeographicMapCellTypeFactory() extends GeographicMapCellTypeFacto
 }
 
 object RaceTrackGeographicMapCellTypeFactory {
+    export GeographicMapCellTypeFactory.{getInstance as _, *}
     private val instanceC : RaceTrackGeographicMapCellTypeFactory = new RaceTrackGeographicMapCellTypeFactory()
 
     def getInstance() : RaceTrackGeographicMapCellTypeFactory = {

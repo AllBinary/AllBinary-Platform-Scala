@@ -18,10 +18,11 @@ import _root_.org.allbinary.media.image.ImageToRotationImageArrayUtil
 import _root_.org.allbinary.vector.VectorInfo
 
 class VectorToImageArrayRotationAnimationFactory(param_vectorInfo : VectorInfo, param_basicColor : BasicColor, param_animationBehaviorFactory : AnimationBehaviorFactory) extends BaseImageAnimationFactory(AnimationFrameToImageUtil.getInstance().getInstanceTranslate(param_vectorInfo.getWidth(), param_vectorInfo.getHeight(), VectorAnimation.createVectorAnimation(param_vectorInfo.getPoints(), param_basicColor, param_animationBehaviorFactory.getOrCreateInstance())), PrimitiveIntUtil.getArrayInstance(), 0, 0, 0, 0, param_animationBehaviorFactory) {
+    import _root_.org.allbinary.animation.image.VectorToImageArrayRotationAnimationFactory.*
 
     private var imageArray : Array[Image] = NullImage.NULL_IMAGE_ARRAY
 
-    private var angleIncrement : Int = 0
+    private var angleIncrement : Int = scala.compiletime.uninitialized
 
     //    }
     //Constructor
@@ -55,6 +56,10 @@ class VectorToImageArrayRotationAnimationFactory(param_vectorInfo : VectorInfo, 
     override def setInitialScale(scaleProperties : ScaleProperties) : Unit = {
     }
 
+}
+
+object VectorToImageArrayRotationAnimationFactory {
+    export BaseImageAnimationFactory.{*}
 }
 
 

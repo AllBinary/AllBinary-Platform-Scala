@@ -6,8 +6,9 @@ import _root_.javax.microedition.lcdui.Graphics
 import _root_.org.allbinary.graphics.form.item.ABCustomItem
 
 class ScrollSelectionFormTempHorizontalPaintable(param_scrollSelectionForm : ScrollSelectionForm) extends ItemIndexPaintable {
+    import _root_.org.allbinary.graphics.form.ScrollSelectionFormTempHorizontalPaintable.*
 
-    private var scrollSelectionForm : ScrollSelectionForm = null
+    private var scrollSelectionForm : ScrollSelectionForm = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -19,6 +20,10 @@ class ScrollSelectionFormTempHorizontalPaintable(param_scrollSelectionForm : Scr
         return this.scrollSelectionForm.paintItemTempHorizontal(graphics, index, item, dx, dy)
     }
 
+}
+
+object ScrollSelectionFormTempHorizontalPaintable {
+    export ItemIndexPaintable.{*}
 }
 
 

@@ -22,4 +22,7 @@ class NullPriorityRunnable extends PriorityRunnable {
 
 }
 
+object NullPriorityRunnable {
+}
+
 

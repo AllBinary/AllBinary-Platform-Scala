@@ -28,11 +28,11 @@ class SavedCaptureImagesWorker(param_savedCaptureGenericProfileDataWorkerType : 
 
     private val commonStrings_SavedCaptureImagesWorker : CommonStrings = CommonStrings.getInstance()
 
-    private var running : Boolean = false
+    private var running : Boolean = scala.compiletime.uninitialized
 
-    private var screenScavangerRobot : ScreenScavangerRobot = null
+    private var screenScavangerRobot : ScreenScavangerRobot = scala.compiletime.uninitialized
 
-    private var savedCaptureGenericProfileDataWorkerType : SavedCaptureGenericProfileDataWorkerType = null
+    private var savedCaptureGenericProfileDataWorkerType : SavedCaptureGenericProfileDataWorkerType = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -94,6 +94,7 @@ class SavedCaptureImagesWorker(param_savedCaptureGenericProfileDataWorkerType : 
 }
 
 object SavedCaptureImagesWorker {
+    export BasicEventHandler.{*}
     private var index : Long = 0L
 
 }

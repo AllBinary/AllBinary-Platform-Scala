@@ -11,13 +11,13 @@ class SimpleGeographicMap(param_id : Integer, param_name : String, param_cellTyp
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var id : Integer = null
+    private var id : Integer = scala.compiletime.uninitialized
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    var cellTypeIdToGeographicMapCellType : Array[Int] = null
+    var cellTypeIdToGeographicMapCellType : Array[Int] = scala.compiletime.uninitialized
 
-    private var tiledLayer : AllBinaryTiledLayer = null
+    private var tiledLayer : AllBinaryTiledLayer = scala.compiletime.uninitialized
 
     private var foregroundBasicColor : BasicColor = BasicColorFactory.getInstance().NULL_COLOR
 
@@ -86,6 +86,9 @@ class SimpleGeographicMap(param_id : Integer, param_name : String, param_cellTyp
         this.backgroundBasicColor = backgroundBasicColor
     }
 
+}
+
+object SimpleGeographicMap {
 }
 
 

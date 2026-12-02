@@ -36,4 +36,7 @@ class BuildingScrollTouchButtonsBuilder extends BaseTouchInput {
 
 }
 
+object BuildingScrollTouchButtonsBuilder {
+}
+
 

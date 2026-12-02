@@ -33,21 +33,21 @@ class BasicPopupMenuPaintable(param_rectangle : Rectangle, param_backgroundBasic
 
     private val drawStringUtil : DrawVerticalStringUtil = DrawVerticalStringUtil.getInstance()
 
-    private var label : String = null
+    private var label : String = scala.compiletime.uninitialized
 
-    private var foregroundBasicColor : BasicColor = null
+    private var foregroundBasicColor : BasicColor = scala.compiletime.uninitialized
 
     private var myFontProcessor : MyFontProcessor = new UpdateMyFontProcessor(this)
 
-    private var rectangle : Rectangle = null
+    private var rectangle : Rectangle = scala.compiletime.uninitialized
 
-    private var BORDER : Int = 0
+    private var BORDER : Int = scala.compiletime.uninitialized
 
-    private var heightOffset : Int = 0
+    private var heightOffset : Int = scala.compiletime.uninitialized
 
-    private var offset : Int = 0
+    private var offset : Int = scala.compiletime.uninitialized
 
-    private var animationInterface : Animation = null
+    private var animationInterface : Animation = scala.compiletime.uninitialized
 
     //Constructor
     {

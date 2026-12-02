@@ -15,13 +15,13 @@ import _root_.org.allbinary.media.AllBinaryVibrationME
 class AdvancedRTSProperties(param_shakeListener : ShakeAnimationListener, param_vibration : AllBinaryVibrationME, param_duration : Int, param_waypointBehaviorBase : TickableInterface) {
     import _root_.org.allbinary.game.layer.AdvancedRTSProperties.{*}
 
-    var shakeListener : ShakeAnimationListener = null
+    var shakeListener : ShakeAnimationListener = scala.compiletime.uninitialized
 
-    var vibration : AllBinaryVibrationME = null
+    var vibration : AllBinaryVibrationME = scala.compiletime.uninitialized
 
-    var duration : Int = 0
+    var duration : Int = scala.compiletime.uninitialized
 
-    var waypointBehaviorBase : TickableInterface = null
+    var waypointBehaviorBase : TickableInterface = scala.compiletime.uninitialized
 
     //Constructor
     {

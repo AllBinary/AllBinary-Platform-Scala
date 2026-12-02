@@ -7,4 +7,7 @@ class ShakeEvent() {
 
 }
 
+object ShakeEvent {
+}
+
 

@@ -13,4 +13,7 @@ class VectorAnimationFactory extends VectorAnimationFactoryInterface {
 
 }
 
+object VectorAnimationFactory {
+}
+
 

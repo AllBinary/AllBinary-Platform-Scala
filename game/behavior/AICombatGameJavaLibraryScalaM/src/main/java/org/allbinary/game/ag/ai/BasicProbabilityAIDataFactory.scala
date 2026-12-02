@@ -40,4 +40,7 @@ class BasicProbabilityAIDataFactory {
 
 }
 
+object BasicProbabilityAIDataFactory {
+}
+
 

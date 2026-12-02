@@ -25,4 +25,7 @@ class CustomTextBox2(param_cmdListener : CommandListener, param_label : String, 
 
 }
 
+object CustomTextBox2 {
+}
+
 

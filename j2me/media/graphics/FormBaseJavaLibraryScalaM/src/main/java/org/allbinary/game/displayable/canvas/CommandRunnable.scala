@@ -14,9 +14,9 @@ class CommandRunnable(param_commandFormInputProcessor : CommandFormInputProcesso
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var commandFormInputProcessor : CommandFormInputProcessor = null
+    private var commandFormInputProcessor : CommandFormInputProcessor = scala.compiletime.uninitialized
 
-    private var command : Command = null
+    private var command : Command = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -40,6 +40,9 @@ class CommandRunnable(param_commandFormInputProcessor : CommandFormInputProcesso
         }
     }
 
+}
+
+object CommandRunnable {
 }
 
 

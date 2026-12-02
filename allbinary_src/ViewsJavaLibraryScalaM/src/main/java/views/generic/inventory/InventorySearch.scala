@@ -21,6 +21,8 @@ import _root_.org.allbinary.logic.system.security.licensing.ServiceClientInforma
 import _root_.org.allbinary.string.CommonSeps
 import _root_.org.allbinary.string.CommonStrings
 import _root_.views.admin.inventory.listings.InventoryViewSearchInterface
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 /*  *This class updates the static page db table and generates/updates the html  *associated with each keyword filename pair listed in the static page db table  *when a client request a search this class returns a static page  */
 class InventorySearch(param_searchRequest : SearchRequest) extends InventoryViewSearchInterface {
@@ -31,7 +33,7 @@ class InventorySearch(param_searchRequest : SearchRequest) extends InventoryView
 
     val basicItemData : BasicItemData = BasicItemData.getInstance()
 
-    private var searchRequest : SearchRequest = null
+    private var searchRequest : SearchRequest = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -62,7 +64,7 @@ class InventorySearch(param_searchRequest : SearchRequest) extends InventoryView
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
                     this.logUtil.put(this.commonStrings.FAILURE, this, "searchSingleStaticPage", e)
                 }
                 throw new Exception("Failed retrieve Single Product Page Static")
@@ -77,7 +79,7 @@ class InventorySearch(param_searchRequest : SearchRequest) extends InventoryView
             return str(this.searchRequest.getParams().getStartPageInt().intValue())
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGINGERROR)) {
                     this.logUtil.put(this.commonStrings.FAILURE, this, "searchSingleDynamicPage", e)
                 }
                 throw new Exception("Failed retrieve Single Product Page Dynamically")
@@ -99,6 +101,9 @@ class InventorySearch(param_searchRequest : SearchRequest) extends InventoryView
         return InventorySearchProductUtil.getInstance().getProduct(abeClientInformation, this.searchRequest, product)
     }
 
+}
+
+object InventorySearch {
 }
 
 

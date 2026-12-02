@@ -17,11 +17,11 @@ class BasicPlayer() extends Player with TimeBaseInterface with Controllable2 {
 
     val listenersList : BasicArrayList = new BasicArrayListD()
 
-    private var timeBase : TimeBase = null
+    private var timeBase : TimeBase = scala.compiletime.uninitialized
 
-    var stateP : Int = 0
+    var stateP : Int = scala.compiletime.uninitialized
 
-    var loopCountP : Int = 0
+    var loopCountP : Int = scala.compiletime.uninitialized
 
     //Constructor
     {

@@ -30,6 +30,7 @@ class MineWeaponResources() extends BasicGameResources {
 }
 
 object MineWeaponResources {
+    export BasicGameResources.{*}
     private var instance : Object = NullUtil.getInstance().NULL_OBJECT
 
     def getInstance() : MineWeaponResources = {

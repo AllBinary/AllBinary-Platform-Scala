@@ -23,6 +23,8 @@ import _root_.org.allbinary.string.CommonStrings
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.org.w3c.dom.NodeList
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 /**  *  * @author user  */
 class PaymentTypeUtil private() {
@@ -32,7 +34,7 @@ class PaymentTypeUtil private() {
 
     private val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var PAYMENTGATEWAYFILEPATHSTRING : String = null
+    private var PAYMENTGATEWAYFILEPATHSTRING : String = scala.compiletime.uninitialized
 
     private val SHIPPINGMETHODSFILENAME : String = "paymentGatewayTypes.xml"
 
@@ -81,7 +83,7 @@ class PaymentTypeUtil private() {
     }
 
     def initDefault(storeName : String) : Unit = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PAYMENT)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENT)) {
             this.logUtil.putF("initDefault Payment: " + this.defaultName, this, "initDefault")
         }
         if (StringValidationUtil.getInstance().isEmpty(this.defaultName)) {
@@ -104,7 +106,7 @@ class PaymentTypeUtil private() {
                     var defaultPaymentGatewayNode : Node = DomSearchHelper.getNode(EntryData.getInstance().DEFAULT, node.getChildNodes())
                     //paymentGatewayNode.getChildNodes()
                     var defaultPaymentGatewayNodeValue : String = DomNodeHelper.getTextNodeValue(defaultPaymentGatewayNode)
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PAYMENT)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENT)) {
                         this.logUtil.putF("DefaultPaymentGatewayNodeValue: " + defaultPaymentGatewayNodeValue, this, "initDefault")
                     }
                     if (!StringValidationUtil.getInstance().isEmpty(defaultPaymentGatewayNodeValue)) {
@@ -117,7 +119,7 @@ class PaymentTypeUtil private() {
     }
 
     def getDefault(storeName : String) : PaymentType = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PAYMENT)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENT)) {
             this.logUtil.putF(this.commonStrings.START, this, "getDefault")
         }
         this.initDefault(storeName)

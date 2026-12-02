@@ -14,6 +14,8 @@ import _root_.org.allbinary.string.CommonStrings
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.org.w3c.dom.NodeList
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class UserEmailConfigurationView private () extends DomNodeInterface {
 
@@ -21,11 +23,11 @@ class UserEmailConfigurationView private () extends DomNodeInterface {
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var userEmailConfigurationInterface : UserEmailConfigurationInterface = null
+    private var userEmailConfigurationInterface : UserEmailConfigurationInterface = scala.compiletime.uninitialized
 
     def this(node : Node) = {
         this()
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             this.logUtil.putF(this.commonStrings.CONSTRUCTOR, this, this.commonStrings.CONSTRUCTOR)
         }
         this.userEmailConfigurationInterface = (new UserEmailConfiguration()).asInstanceOf[UserEmailConfigurationInterface]
@@ -55,6 +57,9 @@ class UserEmailConfigurationView private () extends DomNodeInterface {
         return node
     }
 
+}
+
+object UserEmailConfigurationView {
 }
 
 

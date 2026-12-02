@@ -8,9 +8,9 @@ import _root_.org.allbinary.logic.util.cache.CacheableInterface
 
 class BufferedImageFrameCacheable(param_bufferedImage : BufferedImage, param_frame : _root_.java.lang.Long) extends CacheableInterface {
 
-    private var frame : _root_.java.lang.Long = null
+    private var frame : _root_.java.lang.Long = scala.compiletime.uninitialized
 
-    private var bufferedImage : BufferedImage = null
+    private var bufferedImage : BufferedImage = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -48,6 +48,9 @@ class BufferedImageFrameCacheable(param_bufferedImage : BufferedImage, param_fra
         return stringBuffer.toString()
     }
 
+}
+
+object BufferedImageFrameCacheable {
 }
 
 

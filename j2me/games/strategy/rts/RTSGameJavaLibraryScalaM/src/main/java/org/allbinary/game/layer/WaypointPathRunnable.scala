@@ -40,4 +40,7 @@ class WaypointPathRunnable() extends WaypointPathRunnableBase {
 
 }
 
+object WaypointPathRunnable {
+}
+
 

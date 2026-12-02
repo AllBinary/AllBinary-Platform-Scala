@@ -29,4 +29,7 @@ class CollidableInterfaceLayerProcessor() extends LayerProcessor(new CollidableI
 
 }
 
+object CollidableInterfaceLayerProcessor {
+}
+
 

@@ -8,17 +8,17 @@ import _root_.org.allbinary.string.CommonSeps
 class MathData private() {
     import _root_.org.allbinary.logic.math.MathData.{*}
 
-    var EQUALS : String = null
+    var EQUALS : String = scala.compiletime.uninitialized
 
     val PLUS : String = "+"
 
     val GREATER_THAN : String = ">"
 
-    var MINUS : String = null
+    var MINUS : String = scala.compiletime.uninitialized
 
-    var DIVIDE : String = null
+    var DIVIDE : String = scala.compiletime.uninitialized
 
-    var MULTIPLY : String = null
+    var MULTIPLY : String = scala.compiletime.uninitialized
 
     //Constructor
     {

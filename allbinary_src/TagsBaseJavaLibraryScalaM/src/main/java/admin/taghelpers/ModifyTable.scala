@@ -26,4 +26,7 @@ class ModifyTable extends ModifyTableInterface {
 
 }
 
+object ModifyTable {
+}
+
 

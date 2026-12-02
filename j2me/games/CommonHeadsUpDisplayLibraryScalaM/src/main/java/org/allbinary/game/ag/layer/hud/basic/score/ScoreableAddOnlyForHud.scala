@@ -5,8 +5,9 @@ package org.allbinary.game.ag.layer.hud.basic.score
 import _root_.org.allbinary.game.score.Scoreable
 
 class ScoreableAddOnlyForHud(param_scoreVectorGraphic : ScoreHudWidget) extends Scoreable(0) {
+    import _root_.org.allbinary.game.ag.layer.hud.basic.score.ScoreableAddOnlyForHud.*
 
-    private var scoreHudWidget : ScoreHudWidget = null
+    private var scoreHudWidget : ScoreHudWidget = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -27,6 +28,10 @@ class ScoreableAddOnlyForHud(param_scoreVectorGraphic : ScoreHudWidget) extends 
         return this.scoreHudWidget
     }
 
+}
+
+object ScoreableAddOnlyForHud {
+    export Scoreable.{*}
 }
 
 

@@ -18,6 +18,7 @@ class BuildingEventHandler private() extends BasicEventHandler {
 }
 
 object BuildingEventHandler {
+    export BasicEventHandler.{*}
     private var eventHandler : BuildingEventHandler = new BuildingEventHandler()
 
     def getInstance() : BuildingEventHandler = {

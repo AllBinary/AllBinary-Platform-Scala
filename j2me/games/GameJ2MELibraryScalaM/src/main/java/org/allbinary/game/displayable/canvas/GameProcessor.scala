@@ -5,8 +5,9 @@ package org.allbinary.game.displayable.canvas
 import _root_.org.allbinary.canvas.Processor
 
 class GameProcessor(param_gameCanvas : AllBinaryGameCanvas) extends Processor {
+    import _root_.org.allbinary.game.displayable.canvas.GameProcessor.*
 
-    private var gameCanvas : AllBinaryGameCanvas = null
+    private var gameCanvas : AllBinaryGameCanvas = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -18,6 +19,10 @@ class GameProcessor(param_gameCanvas : AllBinaryGameCanvas) extends Processor {
         this.gameCanvas.processPlayingGame()
     }
 
+}
+
+object GameProcessor {
+    export Processor.{*}
 }
 
 

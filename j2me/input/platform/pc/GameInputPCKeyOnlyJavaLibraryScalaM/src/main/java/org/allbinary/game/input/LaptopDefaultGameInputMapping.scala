@@ -7,6 +7,7 @@ import _root_.org.allbinary.game.input.mapping.InputToGameKeyMapping
 import _root_.org.allbinary.game.input.mapping.PersistentInputMapping
 
 class LaptopDefaultGameInputMapping() extends PersistentInputMapping(GamePersistanceStrings.getInstance().DEFAULT_INPUT_MAPPING_RECORD_ID) {
+    import _root_.org.allbinary.game.input.LaptopDefaultGameInputMapping.*
 
     //Constructor
     {
@@ -73,6 +74,10 @@ class LaptopDefaultGameInputMapping() extends PersistentInputMapping(GamePersist
         inputToGameKeyMapping.add(gameKeyFactory.LEVEL_UP, pcKeyFactory.PERIOD)
     }
 
+}
+
+object LaptopDefaultGameInputMapping {
+    export PersistentInputMapping.{*}
 }
 
 

@@ -13,4 +13,7 @@ class LinesGraphicItemFactory extends GraphicsItemInterfaceFactoryInterface {
 
 }
 
+object LinesGraphicItemFactory {
+}
+
 

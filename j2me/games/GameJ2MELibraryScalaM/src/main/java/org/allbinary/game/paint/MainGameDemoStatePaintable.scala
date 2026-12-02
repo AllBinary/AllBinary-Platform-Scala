@@ -7,9 +7,9 @@ import _root_.org.allbinary.graphics.paint.Paintable
 
 class MainGameDemoStatePaintable(param_ownershipPaintableInterface : Paintable, param_menuPaintableInterface : Paintable) extends Paintable {
 
-    private var ownershipPaintableInterface : Paintable = null
+    private var ownershipPaintableInterface : Paintable = scala.compiletime.uninitialized
 
-    private var menuPaintableInterface : Paintable = null
+    private var menuPaintableInterface : Paintable = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -35,6 +35,9 @@ class MainGameDemoStatePaintable(param_ownershipPaintableInterface : Paintable, 
         return this.menuPaintableInterface
     }
 
+}
+
+object MainGameDemoStatePaintable {
 }
 
 

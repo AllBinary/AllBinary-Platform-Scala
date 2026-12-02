@@ -8,6 +8,8 @@ import _root_.org.allbinary.logic.visual.transform.generator.TransformsGenerator
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfosData
 import _root_.views.business.context.modules.storefront.HttpStoreComponentView
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class GeneratorStoreFrontContextView(param_transformInfoInterface : TransformInfoInterface) extends HttpStoreComponentView(param_transformInfoInterface) {
 
@@ -16,14 +18,14 @@ class GeneratorStoreFrontContextView(param_transformInfoInterface : TransformInf
     //Constructor
     {
         val transformInfoInterface : TransformInfoInterface = param_transformInfoInterface
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil_GeneratorStoreFrontContextView.putF("View Name: " + transformInfoInterface.getName(), this, this.commonStrings.CONSTRUCTOR)
         }
     }
 
     def view(group : String) : String = {
         var result : String = TransformsGeneratorUtil.getInstance().generateComponentsFromObjectConfig(this.abeClientInformation, this.getTransformInfoInterface(), group)
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPEXTRAOUTPUT)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPEXTRAOUTPUT)) {
             return result
         } else {
             return StringUtil.getInstance().EMPTY_STRING
@@ -37,7 +39,7 @@ class GeneratorStoreFrontContextView(param_transformInfoInterface : TransformInf
         } catch {
             case e : Exception => {
                 //String error = "Failed To Generate StoreFront Context";
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil_GeneratorStoreFrontContextView.put(this.commonStrings.EXCEPTION, this, "view()", e)
                 }
                 throw e
@@ -46,6 +48,9 @@ class GeneratorStoreFrontContextView(param_transformInfoInterface : TransformInf
         throw new IllegalStateException()
     }
 
+}
+
+object GeneratorStoreFrontContextView {
 }
 
 

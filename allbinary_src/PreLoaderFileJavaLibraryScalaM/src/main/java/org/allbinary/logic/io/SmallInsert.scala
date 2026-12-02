@@ -7,6 +7,8 @@ import _root_.java.io.FileOutputStream
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.io.file.AbFileSystem
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class SmallInsert(param_fileName : String) {
 
@@ -14,9 +16,9 @@ class SmallInsert(param_fileName : String) {
 
     private val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var fileName : String = null
+    private var fileName : String = scala.compiletime.uninitialized
 
-    private var string : String = null
+    private var string : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -34,7 +36,7 @@ class SmallInsert(param_fileName : String) {
             return true
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().IDLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().IDLOGGING)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "insertAtBeginning", e)
                 }
                 return false
@@ -62,7 +64,7 @@ class SmallInsert(param_fileName : String) {
             return true
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().IDLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().IDLOGGING)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "after", e)
                 }
                 return false
@@ -79,7 +81,7 @@ class SmallInsert(param_fileName : String) {
             return true
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().IDLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().IDLOGGING)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "insertAtEnd", e)
                 }
                 return false
@@ -88,6 +90,9 @@ class SmallInsert(param_fileName : String) {
         throw new IllegalStateException()
     }
 
+}
+
+object SmallInsert {
 }
 
 

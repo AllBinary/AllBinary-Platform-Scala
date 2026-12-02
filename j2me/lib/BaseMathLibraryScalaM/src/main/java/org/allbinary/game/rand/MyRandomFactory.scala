@@ -17,7 +17,7 @@ class MyRandomFactory private() {
 
     private val mathUtil : MathUtil = MathUtil.getInstance()
 
-    private var rand : Random = null
+    private var rand : Random = scala.compiletime.uninitialized
 
     //Constructor
     {

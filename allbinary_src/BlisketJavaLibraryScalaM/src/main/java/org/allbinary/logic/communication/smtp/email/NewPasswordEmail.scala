@@ -13,6 +13,8 @@ import _root_.org.allbinary.logic.communication.smtp.info.BasicEmailInfo
 import _root_.org.allbinary.logic.communication.smtp.info.EmailInfo
 import _root_.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class NewPasswordEmail(param_abeClientInformation : AbeClientInformationInterface, param_userInterface : UserInterface, param_newPassword : String) {
 
@@ -20,11 +22,11 @@ class NewPasswordEmail(param_abeClientInformation : AbeClientInformationInterfac
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var abeClientInformation : AbeClientInformationInterface = null
+    private var abeClientInformation : AbeClientInformationInterface = scala.compiletime.uninitialized
 
-    private var userInterface : UserInterface = null
+    private var userInterface : UserInterface = scala.compiletime.uninitialized
 
-    private var newPassword : String = null
+    private var newPassword : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -43,7 +45,7 @@ class NewPasswordEmail(param_abeClientInformation : AbeClientInformationInterfac
 
     private def notifyStoreAdmin() : Unit = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
                 this.logUtil.putF("notifyStoreAdmin", this, "notifyStoreAdmin")
             }
             var emailSubject : String = "New Password For User: " + this.userInterface.getUserName()
@@ -57,7 +59,7 @@ class NewPasswordEmail(param_abeClientInformation : AbeClientInformationInterfac
             adminUserEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.NEWPASSWORD, emailInfo)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "emailAdmin", e)
                 }
             }
@@ -67,7 +69,7 @@ class NewPasswordEmail(param_abeClientInformation : AbeClientInformationInterfac
     ///String subject, String textBody
     private def notifyUser() : Unit = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
                 this.logUtil.putF("Email User", this, "notifyUser()")
             }
             var subject : String = "New Password"
@@ -79,7 +81,7 @@ class NewPasswordEmail(param_abeClientInformation : AbeClientInformationInterfac
             userEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.NEWPASSWORD, emailInfo)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "notifyUser", e)
                 }
                 throw e
@@ -87,6 +89,9 @@ class NewPasswordEmail(param_abeClientInformation : AbeClientInformationInterfac
         }
     }
 
+}
+
+object NewPasswordEmail {
 }
 
 

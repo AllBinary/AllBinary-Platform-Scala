@@ -12,14 +12,16 @@ import _root_.org.allbinary.logic.StdUtil
 import _root_.org.allbinary.logic.communication.http.request.AbResponseHandler
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.system.security.licensing.LicensingException
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class PaymentTag() extends TableTag {
 
     val logUtil_PaymentTag : LogUtil = LogUtil.getInstance()
 
-    private var storeName : String = null
+    private var storeName : String = scala.compiletime.uninitialized
 
-    private var propertiesHashMap : HashMap[Object, Object] = null
+    private var propertiesHashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -44,7 +46,7 @@ class PaymentTag() extends TableTag {
             }
             case e : Exception => {
                 var error : String = "Failed to select Payment"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil_PaymentTag.put(this.commonStrings.EXCEPTION, this, "selectPayment()", e)
                 }
                 return error
@@ -61,7 +63,7 @@ class PaymentTag() extends TableTag {
                 if (this.getCommand() != null) {
                     if (this.getCommand().compareTo(PaymentData.SELECT) == 0) {
                         var output : String = this.select()
-                        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
                             this.pageContext.getOut().print(output + "<br />")
                         }
                         return this.EVAL_BODY_INCLUDE
@@ -70,20 +72,23 @@ class PaymentTag() extends TableTag {
                     }
                 }
             }
-            return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+            return SKIP_BODY
         } catch {
             case e : LicensingException => {
                 AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
             case e : Exception => {
                 AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
         }
         throw new IllegalStateException()
     }
 
+}
+
+object PaymentTag {
 }
 
 

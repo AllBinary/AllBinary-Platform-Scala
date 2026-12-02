@@ -24,4 +24,7 @@ class PointsLayerCircularStaticPool(param_allbinaryLayerFactoryInterface : AllBi
 
 }
 
+object PointsLayerCircularStaticPool {
+}
+
 

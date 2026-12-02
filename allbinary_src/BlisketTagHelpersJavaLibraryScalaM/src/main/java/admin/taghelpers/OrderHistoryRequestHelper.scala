@@ -16,6 +16,8 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 import _root_.org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory
 import _root_.org.allbinary.string.CommonPhoneStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class OrderHistoryRequestHelper(param_hashMap : HashMap[Object, Object], param_pageContext : PageContext) extends TagHelper {
 
@@ -23,13 +25,13 @@ class OrderHistoryRequestHelper(param_hashMap : HashMap[Object, Object], param_p
 
     private val abeClientInformation : AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
 
-    private var request : HttpServletRequest = null
+    private var request : HttpServletRequest = scala.compiletime.uninitialized
 
-    private var id : String = null
+    private var id : String = scala.compiletime.uninitialized
 
-    private var groupId : String = null
+    private var groupId : String = scala.compiletime.uninitialized
 
-    private var status : String = null
+    private var status : String = scala.compiletime.uninitialized
 
     //private String path;
     //Constructor
@@ -60,14 +62,14 @@ class OrderHistoryRequestHelper(param_hashMap : HashMap[Object, Object], param_p
             }
             var success : String = "Status successfully set to: " + this.status
             OrderHistoryEntityFactory.getInstance().setStatus(this.id, this.status)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF("Success", this, "setOrderStatus()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to set order status"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "setOrderStatus()", e)
                 }
                 return error
@@ -86,14 +88,14 @@ class OrderHistoryRequestHelper(param_hashMap : HashMap[Object, Object], param_p
             OrderHistoryEntityFactory.getInstance().setStatus(this.id, newStatus)
             val orderHistory : OrderHistory = OrderHistoryEntityFactory.getInstance().getOrder(this.id)
             new OrderStatusEmail(this.abeClientInformation, orderHistory).process()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF("Success", this, "setOrderStatus()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to view order table"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "setOrderStatus(newStatus)", e)
                 }
                 return error
@@ -102,6 +104,9 @@ class OrderHistoryRequestHelper(param_hashMap : HashMap[Object, Object], param_p
         throw new IllegalStateException()
     }
 
+}
+
+object OrderHistoryRequestHelper {
 }
 
 

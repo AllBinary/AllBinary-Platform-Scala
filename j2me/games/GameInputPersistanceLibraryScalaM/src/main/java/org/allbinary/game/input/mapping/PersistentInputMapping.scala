@@ -33,7 +33,7 @@ class PersistentInputMapping(param_name : String) {
 
     private var inputMappingEventListenerInterface : InputMappingEventListenerInterface = NullInputMappingEventListener.NULL_INPUT_MAPPING_EVENT_LISTENER
 
-    private var inputPersistance : InputPersistance = null
+    private var inputPersistance : InputPersistance = scala.compiletime.uninitialized
 
     private var inputMappingEvent : InputMappingEvent = new InputMappingEvent(this)
 

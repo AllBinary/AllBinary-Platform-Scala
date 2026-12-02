@@ -26,4 +26,7 @@ class NoButtonsBuilder extends BaseTouchInput {
 
 }
 
+object NoButtonsBuilder {
+}
+
 

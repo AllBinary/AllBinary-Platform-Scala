@@ -13,7 +13,7 @@ class KeyCharDefaultComboBoxModelFactory private() {
 
 object KeyCharDefaultComboBoxModelFactory {
     def getInstance() : DefaultComboBoxModel[Object] = {
-        var defaultComboBoxModel : DefaultComboBoxModel[Object] = new DefaultComboBoxModel[Object]()
+        var defaultComboBoxModel : DefaultComboBoxModel[Object] = new DefaultComboBoxModel()
         var keyArray : Array[Integer] = KeySingletonFactory.getArray()
 
         {

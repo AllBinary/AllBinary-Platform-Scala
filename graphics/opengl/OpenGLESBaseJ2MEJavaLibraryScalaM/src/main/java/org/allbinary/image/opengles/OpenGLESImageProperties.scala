@@ -17,7 +17,7 @@ class OpenGLESImageProperties {
 
     var scaleY2 : Float = 1.0f
 
-    var angle : Int = 0
+    var angle : Int = scala.compiletime.uninitialized
 
     var redf : Float = 1.0f
 
@@ -25,8 +25,11 @@ class OpenGLESImageProperties {
 
     var bluef : Float = 1.0f
 
-    var alphaf : Float = 0.0f
+    var alphaf : Float = scala.compiletime.uninitialized
 
+}
+
+object OpenGLESImageProperties {
 }
 
 

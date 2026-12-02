@@ -44,4 +44,7 @@ class CategoryComponent(param_categoryInterface : CategoryInterface) extends Cat
 
 }
 
+object CategoryComponent {
+}
+
 

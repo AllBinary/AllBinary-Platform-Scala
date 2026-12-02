@@ -19,4 +19,7 @@ class StoreTransformer(param_abeClientInformation : AbeClientInformationInterfac
 
 }
 
+object StoreTransformer {
+}
+
 

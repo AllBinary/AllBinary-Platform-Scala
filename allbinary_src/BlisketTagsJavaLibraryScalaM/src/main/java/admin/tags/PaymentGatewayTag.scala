@@ -8,6 +8,9 @@ import _root_.admin.taghelpers.PaymentGatewayHelperFactory
 import _root_.org.allbinary.logic.communication.http.request.AbResponseHandler
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.system.security.licensing.LicensingException
+import _root_.org.allbinary.globals.GLOBALS2
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class PaymentGatewayTag() extends TableTag {
 
@@ -32,7 +35,7 @@ class PaymentGatewayTag() extends TableTag {
                 throw e
             }
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil_PaymentGatewayTag.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e)
                 }
                 throw e
@@ -44,14 +47,14 @@ class PaymentGatewayTag() extends TableTag {
     override def doStartTag() : Int = {
         try {
             if (this.isEnabled()) {
-                if (((this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0) || (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.AUTHORIZEORDERANDEVALBODY) == 0)) || (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0)) {
+                if (((this.getCommand().compareTo(GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0) || (this.getCommand().compareTo(GLOBALS2.AUTHORIZEORDERANDEVALBODY) == 0)) || (this.getCommand().compareTo(GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0)) {
                     var output : String = this.process()
                     //if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT))
 
                     {
                         this.pageContext.getOut().print(output + "<br />")
                     }
-                    if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0) {
+                    if (this.getCommand().compareTo(GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0) {
                         return this.SKIP_BODY
                     } else {
                         return this.EVAL_BODY_INCLUDE
@@ -60,16 +63,19 @@ class PaymentGatewayTag() extends TableTag {
                     return super.doStartTag()
                 }
             }
-            return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+            return SKIP_BODY
         } catch {
             case e : Exception => {
                 AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
         }
         throw new IllegalStateException()
     }
 
+}
+
+object PaymentGatewayTag {
 }
 
 

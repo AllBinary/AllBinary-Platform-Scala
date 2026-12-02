@@ -6,6 +6,8 @@ import _root_.javax.mail.Transport
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.communication.smtp.EmailInterface
 import _root_.org.allbinary.logic.util.queue.BasicQueue
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class BasicEmailQueue private() extends BasicQueue with EmailQueueInterface {
     import _root_.org.allbinary.logic.communication.smtp.queue.BasicEmailQueue.{*}
@@ -53,18 +55,18 @@ class BasicEmailQueue private() extends BasicQueue with EmailQueueInterface {
     private def send(emailInterface : EmailInterface) : Boolean = this.synchronized {
         try {
             //Should start thread here
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
                 this.logUtil.putF("Sending: " + emailInterface.log(), this, "send")
             }
             Transport.send(emailInterface.getMimeMessage())
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
                 this.logUtil.putF("Email Send Debug: " + emailInterface.getDebugInfo(), this, "send")
             }
             return true
         } catch {
             case e : Exception => {
                 //Should fire email send event error
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
                     this.logUtil.put("Failed Email Send Debug: " + emailInterface.getDebugInfo(), this, "send", e)
                 }
                 return false

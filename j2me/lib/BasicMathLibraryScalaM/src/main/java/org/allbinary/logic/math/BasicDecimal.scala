@@ -7,9 +7,9 @@ class BasicDecimal(param_units : Long) {
     import _root_.org.allbinary.logic.math.BasicDecimal.{ZERO_BIGDECIMAL as _, *}
     def ZERO_BIGDECIMAL : BasicDecimal = _root_.org.allbinary.logic.math.BasicDecimal.ZERO_BIGDECIMAL
 
-    private var units : Long = 0L
+    private var units : Long = scala.compiletime.uninitialized
 
-    private var scaled : Int = 0
+    private var scaled : Int = scala.compiletime.uninitialized
 
     private val factor : Int = ScaleFactorFactory.getInstance().DEFAULT_SCALE_FACTOR
 

@@ -5,9 +5,9 @@ package org.allbinary.android.input.motion
 
 class GameInputMotionInfo(param_maxApi : Int, param_maxPointers : Int) {
 
-    var MAX_API : Int = 0
+    var MAX_API : Int = scala.compiletime.uninitialized
 
-    var MAX_POINTERS : Int = 0
+    var MAX_POINTERS : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -17,6 +17,9 @@ class GameInputMotionInfo(param_maxApi : Int, param_maxPointers : Int) {
         this.MAX_POINTERS = maxPointers
     }
 
+}
+
+object GameInputMotionInfo {
 }
 
 

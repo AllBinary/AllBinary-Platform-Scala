@@ -14,7 +14,7 @@ import _root_.org.allbinary.util.BasicArrayListS
 
 class WaypointBehaviorBase() extends TickableInterface {
 
-    private var ownedWaypointList : BasicArrayList = null
+    private var ownedWaypointList : BasicArrayList = scala.compiletime.uninitialized
 
     var waypointOverridesAttacking : Boolean = true
 
@@ -126,6 +126,9 @@ class WaypointBehaviorBase() extends TickableInterface {
     def updatePathOnTargetMove(reason : String) : Unit = {
     }
 
+}
+
+object WaypointBehaviorBase {
 }
 
 

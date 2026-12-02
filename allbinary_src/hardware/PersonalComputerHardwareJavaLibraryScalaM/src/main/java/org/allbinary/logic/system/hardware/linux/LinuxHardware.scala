@@ -39,29 +39,29 @@ class LinuxHardware() extends HardwareInterface {
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var componentInterfaceVector : BasicArrayList = null
+    private var componentInterfaceVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var videoInterfaceVector : BasicArrayList = null
+    private var videoInterfaceVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var hardDriveControllerInterfaceVector : BasicArrayList = null
+    private var hardDriveControllerInterfaceVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var cpuInterfaceVector : BasicArrayList = null
+    private var cpuInterfaceVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var usbInterfaceVector : BasicArrayList = null
+    private var usbInterfaceVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var ethernetInterfaceVector : BasicArrayList = null
+    private var ethernetInterfaceVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var multimediaInterfaceVector : BasicArrayList = null
+    private var multimediaInterfaceVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var fireWireInterfaceVector : BasicArrayList = null
+    private var fireWireInterfaceVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var bridgeInterfaceVector : BasicArrayList = null
+    private var bridgeInterfaceVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var hardDriveInterfaceVector : BasicArrayList = null
+    private var hardDriveInterfaceVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var macInterfaceVector : BasicArrayList = null
+    private var macInterfaceVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var monitorInterfaceVector : BasicArrayList = null
+    private var monitorInterfaceVector : BasicArrayList = scala.compiletime.uninitialized
 
     private val NAME : String = "Linux Hardware Profile"
 
@@ -140,11 +140,11 @@ class LinuxHardware() extends HardwareInterface {
                 //lineNumberReader != null && 
 
                 {
-                    scala.util.boundary { (break_N76249 : scala.util.boundary.Label[Unit]) ?=>
+                    scala.util.boundary { (break_N93301 : scala.util.boundary.Label[Unit]) ?=>
                         while (nextLine != null) {
                             //System.out.println(nextLine);
                             if (this.isNextHardware(nextLine)) {
-                                scala.util.boundary.break()(using break_N76249)
+                                scala.util.boundary.break()(using break_N93301)
                             }
                             nextLine = lineNumberReader.readLine()
                         }
@@ -165,13 +165,13 @@ class LinuxHardware() extends HardwareInterface {
                         //lineNumberReader != null
 
                         {
-                            scala.util.boundary { (break_N76715 : scala.util.boundary.Label[Unit]) ?=>
+                            scala.util.boundary { (break_N93767 : scala.util.boundary.Label[Unit]) ?=>
                                 while (true) {
                                     componentData.append(nextLine)
                                     componentData.append(CommonSeps.getInstance().NEW_LINE)
                                     nextLine = lineNumberReader.readLine()
                                     if ((nextLine == null) || this.isNextHardware(nextLine)) {
-                                        scala.util.boundary.break()(using break_N76715)
+                                        scala.util.boundary.break()(using break_N93767)
                                     }
                                 }
                             }

@@ -9,6 +9,8 @@ import _root_.org.allbinary.logic.visual.transform.data.TransformHttpRequestDocu
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.allbinary.string.CommonStrings
 import _root_.views.HttpComponentView
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class HttpContextView(param_transformInfoInterface : TransformInfoInterface) extends HttpComponentView(param_transformInfoInterface) {
 
@@ -19,7 +21,7 @@ class HttpContextView(param_transformInfoInterface : TransformInfoInterface) ext
     //Constructor
     {
         val transformInfoInterface : TransformInfoInterface = param_transformInfoInterface
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil_HttpContextView.putF("View Name: " + transformInfoInterface.getName(), this, this.commonStrings_HttpContextView.CONSTRUCTOR)
         }
         this.setTransformDocumentInterface(TransformHttpRequestDocumentFactory.getInstance(this.getPageContext(), this.getWeblisketSession()))
@@ -33,7 +35,7 @@ class HttpContextView(param_transformInfoInterface : TransformInfoInterface) ext
             return result
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_HttpContextView.put(this.commonStrings_HttpContextView.EXCEPTION, this, "view", e)
                 }
                 throw e
@@ -42,6 +44,9 @@ class HttpContextView(param_transformInfoInterface : TransformInfoInterface) ext
         throw new IllegalStateException()
     }
 
+}
+
+object HttpContextView {
 }
 
 

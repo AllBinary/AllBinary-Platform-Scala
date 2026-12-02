@@ -6,6 +6,7 @@ import _root_.javax.servlet.jsp.JspTagException
 import _root_.org.allbinary.logic.communication.http.request.AbResponseHandler
 import _root_.org.allbinary.logic.system.security.licensing.LicensingException
 import _root_.tags.StoreValidationTransformTag
+import _root_.org.allbinary.globals.GLOBALS2
 
 class StoreFrontTag() extends StoreValidationTransformTag {
 
@@ -15,9 +16,9 @@ class StoreFrontTag() extends StoreValidationTransformTag {
                 if (this.getCommand().compareTo(this.commonStrings.INSERT) == 0) {
                     this.setName("Add Validation StoreFront View")
                     this.setObjectFile("views.admin.storefront.AddValidationStoreFrontView")
-                } else if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.VIEW) == 0) {
+                } else if (this.getCommand().compareTo(GLOBALS2.VIEW) == 0) {
                     throw new Exception("View not implemented")
-                } else if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.EDIT) == 0) {
+                } else if (this.getCommand().compareTo(GLOBALS2.EDIT) == 0) {
                     this.setName("Edit Validation StoreFront View")
                     this.setObjectFile("views.admin.storefront.EditValidationStoreFrontView")
                 } else if (this.getCommand().compareTo(this.commonStrings.UPDATE) == 0) {
@@ -26,9 +27,9 @@ class StoreFrontTag() extends StoreValidationTransformTag {
                 } else if (this.getCommand().compareTo(this.commonStrings.DELETE) == 0) {
                     this.setName("Delete Validation StoreFront View")
                     this.setObjectFile("views.admin.storefront.DeleteValidationStoreFrontView")
-                } else if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.BACKUP) == 0) {
+                } else if (this.getCommand().compareTo(GLOBALS2.BACKUP) == 0) {
                     throw new Exception("View not implemented")
-                } else if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.RESTORE) == 0) {
+                } else if (this.getCommand().compareTo(GLOBALS2.RESTORE) == 0) {
                     throw new Exception("View not implemented")
                 } else if (this.getCommand().compareTo(this.commonStrings.DROP) == 0) {
                     throw new Exception("View not implemented")
@@ -43,16 +44,19 @@ class StoreFrontTag() extends StoreValidationTransformTag {
         } catch {
             case e : LicensingException => {
                 AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
             case e : Exception => {
                 AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
         }
         throw new IllegalStateException()
     }
 
+}
+
+object StoreFrontTag {
 }
 
 

@@ -9,13 +9,15 @@ import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 //extends StoreFrontComponent
 class ValidationStoreFrontStatisticsView(param_transformInfoInterface : TransformInfoInterface) extends StoreFrontStatisticsComponent(param_transformInfoInterface) with ValidationComponentInterface {
 
     val logUtil_ValidationStoreFrontStatisticsView : LogUtil = LogUtil.getInstance()
 
-    var newStoreFrontInterface_ValidationStoreFrontStatisticsView : StoreFrontInterface = null
+    var newStoreFrontInterface_ValidationStoreFrontStatisticsView : StoreFrontInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -28,7 +30,7 @@ class ValidationStoreFrontStatisticsView(param_transformInfoInterface : Transfor
             return valid
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_ValidationStoreFrontStatisticsView.put("Failed to validate form", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -44,7 +46,7 @@ class ValidationStoreFrontStatisticsView(param_transformInfoInterface : Transfor
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_ValidationStoreFrontStatisticsView.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Validating Form"
@@ -66,6 +68,9 @@ class ValidationStoreFrontStatisticsView(param_transformInfoInterface : Transfor
         return super.getTransformInfoInterface()
     }
 
+}
+
+object ValidationStoreFrontStatisticsView {
 }
 
 

@@ -13,4 +13,7 @@ class IIOImageCacheableFactory() extends CacheableInterfaceFactoryInterface {
 
 }
 
+object IIOImageCacheableFactory {
+}
+
 

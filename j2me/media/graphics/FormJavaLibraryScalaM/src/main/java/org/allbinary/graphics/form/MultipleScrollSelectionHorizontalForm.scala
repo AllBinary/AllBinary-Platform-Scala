@@ -129,6 +129,7 @@ class MultipleScrollSelectionHorizontalForm(param_title : String, param_items : 
 }
 
 object MultipleScrollSelectionHorizontalForm {
+    export ScrollSelectionForm.{*}
     def createForm(title : String, items : Array[ABCustomItem], rectangle : Rectangle, formType : FormType, border : Int, backgroundBasicColor : BasicColor, foregroundBasicColor : BasicColor) : ScrollSelectionForm = {
         val scrollSelectionForm : ScrollSelectionForm = new MultipleScrollSelectionHorizontalForm(title, items, ItemPaintableFactory.getInstance(), border, backgroundBasicColor, foregroundBasicColor)
         scrollSelectionForm.init(rectangle, formType)

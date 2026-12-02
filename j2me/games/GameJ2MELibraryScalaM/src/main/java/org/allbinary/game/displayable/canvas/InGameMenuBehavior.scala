@@ -35,6 +35,7 @@ class InGameMenuBehavior extends BaseMenuBehavior {
 }
 
 object InGameMenuBehavior {
+    export BaseMenuBehavior.{getInstance as _, *}
     private val instanceC : InGameMenuBehavior = new InGameMenuBehavior()
 
     /**      * @return the instance      */

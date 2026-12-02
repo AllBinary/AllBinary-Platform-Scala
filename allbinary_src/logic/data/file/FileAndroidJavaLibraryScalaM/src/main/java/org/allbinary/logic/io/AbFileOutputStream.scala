@@ -14,7 +14,7 @@ import _root_.org.allbinary.logic.io.file.AbFileNativeUtil
 class AbFileOutputStream(param_fileOutputStream : FileOutputStream) extends OutputStream {
     import _root_.org.allbinary.logic.io.AbFileOutputStream.{*}
 
-    private var fileOutputStream : FileOutputStream = null
+    private var fileOutputStream : FileOutputStream = scala.compiletime.uninitialized
 
     //    }
     //Constructor

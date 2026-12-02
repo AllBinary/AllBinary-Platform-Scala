@@ -12,9 +12,9 @@ import _root_.org.allbinary.logic.util.event.AllBinaryEventObjectFactoryInterfac
 class MotionEventFactory(param_source : Object, param_id : Int) extends AllBinaryEventObjectFactoryInterface {
     import _root_.org.allbinary.input.motion.gesture.observer.MotionEventFactory.{*}
 
-    private var source : Object = null
+    private var source : Object = scala.compiletime.uninitialized
 
-    private var id : Int = 0
+    private var id : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -27,7 +27,7 @@ class MotionEventFactory(param_source : Object, param_id : Int) extends AllBinar
 
     override def getInstance() : AllBinaryEventObject = {
         val inputFactory : InputFactory = InputFactory.getInstance()
-        val input : Input = inputFactory.getInstanceById({ val value_N67166 = MotionEventFactory.index; MotionEventFactory.index += 1; value_N67166 })
+        val input : Input = inputFactory.getInstanceById({ val value_N67480 = MotionEventFactory.index; MotionEventFactory.index += 1; value_N67480 })
         //this.logUtil.putF("Input: " + input, this, this.commonStrings.GET_INSTANCE);
         if (input eq inputFactory.NO_INPUT) {
             return new MotionGestureEvent(this.source, this.id, TouchMotionGestureFactory.getInstance().NO_MOTION.asInstanceOf[MotionGestureInput])

@@ -40,4 +40,7 @@ class SensorGameUpdateProcessor {
 
 }
 
+object SensorGameUpdateProcessor {
+}
+
 

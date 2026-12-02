@@ -5,7 +5,7 @@ package org.allbinary.logic.system.hardware.components
 
 class Component(param_componentName : String) {
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -17,6 +17,9 @@ class Component(param_componentName : String) {
         return this.name
     }
 
+}
+
+object Component {
 }
 
 

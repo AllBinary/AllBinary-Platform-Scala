@@ -21,12 +21,13 @@ import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.thread.MusicThreadPool
 
 class PCClipWavPlayer(param_inputStream : InputStream) extends BasicPlayer with LineListener {
+    import _root_.org.allbinary.media.audio.PCClipWavPlayer.*
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var audioInputStream : AudioInputStream = null
+    private var audioInputStream : AudioInputStream = scala.compiletime.uninitialized
 
-    private var clip : Clip = null
+    private var clip : Clip = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -172,6 +173,10 @@ class PCClipWavPlayer(param_inputStream : InputStream) extends BasicPlayer with 
         }
     }
 
+}
+
+object PCClipWavPlayer {
+    export BasicPlayer.{*}
 }
 
 

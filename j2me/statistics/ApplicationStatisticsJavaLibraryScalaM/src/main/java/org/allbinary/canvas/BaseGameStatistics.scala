@@ -18,9 +18,9 @@ class BaseGameStatistics() {
 
     private val updateDelayHelper : TimeDelayHelper = new TimeDelayHelper(2000)
 
-    private var totalRefreshes : Long = 0L
+    private var totalRefreshes : Long = scala.compiletime.uninitialized
 
-    private var totalFrames : Long = 0L
+    private var totalFrames : Long = scala.compiletime.uninitialized
 
     val gameTickTimeDelayHelper : GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()
 
@@ -162,6 +162,9 @@ class BaseGameStatistics() {
         throw new IllegalStateException()
     }
 
+}
+
+object BaseGameStatistics {
 }
 
 

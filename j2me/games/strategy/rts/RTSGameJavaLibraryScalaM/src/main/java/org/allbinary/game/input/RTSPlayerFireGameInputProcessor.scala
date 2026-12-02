@@ -18,4 +18,7 @@ class RTSPlayerFireGameInputProcessor(param_rtsPlayerGameInput : RTSPlayerGameIn
 
 }
 
+object RTSPlayerFireGameInputProcessor {
+}
+
 

@@ -8,7 +8,7 @@ import _root_.javax.microedition.lcdui.Image
 import _root_.org.eclipse.swt.SWT
 import _root_.org.eclipse.swt.graphics.ImageData
 import _root_.org.eclipse.swt.graphics.ImageLoader
-import _root_.org.microemu.device.swt.SwtMutableImage
+import _root_.org.eclipse.swt.graphics.PaletteData
 import _root_.org.allbinary.AvianUtil
 import _root_.org.allbinary.data.resource.ResourceUtil
 import _root_.org.allbinary.graphics.PointFactory
@@ -29,11 +29,11 @@ class TrueTypeFontUtil private() extends TrueTypeFontUtilBase(2) {
 
     private val preResourceImageUtil : PreResourceImageUtil = PreResourceImageUtil.getInstance()
 
-    private var widthFloatArray : Array[Float] = null
+    private var widthFloatArray : Array[Float] = scala.compiletime.uninitialized
 
     var fontImage : OpenGLESImage = OpenGLESImage.NULL_OPENGL_IMAGE
 
-    private var widthScale : Float = 0.0f
+    private var widthScale : Float = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -52,17 +52,17 @@ class TrueTypeFontUtil private() extends TrueTypeFontUtilBase(2) {
                 val openGLCapabilities : OpenGLCapabilities = OpenGLCapabilities.getInstance()
                 if (openGLCapabilities.isTextureSizeValid(1024) && (this.scale == 2)) {
                     val FONT_ATLAS_1024 : String = "/font_1024.png"
-                    val image : Image = Image.createImage(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_1024))
+                    val image : Image = Image.createImageFromInputStream(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_1024))
                     image.setName(canvasStrings.FONT_ATLAS)
                     this.fontImage = this.preResourceImageUtil.encapsulate(image).asInstanceOf[OpenGLESImage]
                 } else if (openGLCapabilities.isTextureSizeValid(512)) {
                     val FONT_ATLAS_512 : String = "/font_512.png"
-                    val image : Image = Image.createImage(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_512))
+                    val image : Image = Image.createImageFromInputStream(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_512))
                     image.setName(canvasStrings.FONT_ATLAS)
                     this.fontImage = this.preResourceImageUtil.encapsulate(image).asInstanceOf[OpenGLESImage]
                 } else {
                     val FONT_ATLAS_512 : String = "/font_512.png"
-                    val image : Image = Image.createImage(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_512))
+                    val image : Image = Image.createImageFromInputStream(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_512))
                     image.setName(canvasStrings.FONT_ATLAS)
                     this.fontImage = this.preResourceImageUtil.encapsulate(image).asInstanceOf[OpenGLESImage]
                 }
@@ -85,7 +85,28 @@ class TrueTypeFontUtil private() extends TrueTypeFontUtilBase(2) {
         //this.logUtil.putF(commonStrings.START, this, "saveFontAtlasAsFile");
         val image : Image = this.getFontBitmap(null, cellSize, BasicColorFactory.getInstance().WHITE)
         val imageLoader : ImageLoader = new ImageLoader()
-        val imageData : ImageData = (image.asInstanceOf[SwtMutableImage]).image.getImageData()
+        //final ImageData imageData = ((SwtMutableImage) image).image.getImageData();
+        val width : Int = image.getWidth()
+        val height : Int = image.getHeight()
+        val pixels : Array[Int] = new Array[Int](width * height)
+        image.getRGB(pixels, 0, width, 0, 0, width, height)
+        val imageData : ImageData = new ImageData(width, height, 32, new PaletteData(0xFF0000, 0xFF00, 0xFF))
+
+        {
+            var index : Int = 0
+            while (index < pixels.length) {
+                pixels(index) &= 0xFFFFFF
+                index += 1
+            }
+        }
+
+        {
+            var row : Int = 0
+            while (row < height) {
+                imageData.setPixels(0, row, width, pixels, row * width)
+                row += 1
+            }
+        }
         imageData.transparentPixel = imageData.getPixel(0, 0)
         imageLoader.data = Array[ImageData](imageData)
         imageLoader.save(CommonSeps.getInstance().PERIOD + CanvasStrings.getInstance().FONT_ATLAS, SWT.IMAGE_PNG)

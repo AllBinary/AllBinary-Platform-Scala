@@ -13,13 +13,13 @@ class HighScores(param_name : String, param_heading : String, param_columnTwoHea
     private var orderedHighScoresList : BasicArrayList = new BasicArrayListD()
 
     // = "Score"
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var heading : String = null
+    private var heading : String = scala.compiletime.uninitialized
 
     private val columnOneHeading : String = "Name"
 
-    private var columnTwoHeading : String = null
+    private var columnTwoHeading : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -79,6 +79,9 @@ class HighScores(param_name : String, param_heading : String, param_columnTwoHea
         return stringBuffer.toString()
     }
 
+}
+
+object HighScores {
 }
 
 

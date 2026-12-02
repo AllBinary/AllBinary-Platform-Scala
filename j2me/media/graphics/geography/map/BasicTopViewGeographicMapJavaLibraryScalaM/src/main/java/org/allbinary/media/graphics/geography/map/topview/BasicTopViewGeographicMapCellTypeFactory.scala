@@ -13,22 +13,23 @@ import _root_.org.allbinary.util.HashtableUtil
 
 /**  *  * @author User  */
 class BasicTopViewGeographicMapCellTypeFactory(param_tileTypeToTileIdsMap : ABHashtable[Object, Object], param_maxTileId : Int) extends GeographicMapCellTypeFactory {
+    import _root_.org.allbinary.media.graphics.geography.map.topview.BasicTopViewGeographicMapCellTypeFactory.*
 
-    var BLOCK_CELL_TYPE : BasicTopViewGeographicMapCellType = null
+    var BLOCK_CELL_TYPE : BasicTopViewGeographicMapCellType = scala.compiletime.uninitialized
 
-    var OFF_MAP_CELL_TYPE : BasicTopViewGeographicMapCellType = null
+    var OFF_MAP_CELL_TYPE : BasicTopViewGeographicMapCellType = scala.compiletime.uninitialized
 
-    var FLOOR_CELL_TYPE : BasicTopViewGeographicMapCellType = null
+    var FLOOR_CELL_TYPE : BasicTopViewGeographicMapCellType = scala.compiletime.uninitialized
 
-    var DOOR_CELL_TYPE : BasicTopViewGeographicMapCellType = null
+    var DOOR_CELL_TYPE : BasicTopViewGeographicMapCellType = scala.compiletime.uninitialized
 
-    var STAIRS_UP_CELL_TYPE : BasicTopViewGeographicMapCellType = null
+    var STAIRS_UP_CELL_TYPE : BasicTopViewGeographicMapCellType = scala.compiletime.uninitialized
 
-    var STAIRS_DOWN_CELL_TYPE : BasicTopViewGeographicMapCellType = null
+    var STAIRS_DOWN_CELL_TYPE : BasicTopViewGeographicMapCellType = scala.compiletime.uninitialized
 
-    var OTHER_CELL_TYPE : BasicTopViewGeographicMapCellType = null
+    var OTHER_CELL_TYPE : BasicTopViewGeographicMapCellType = scala.compiletime.uninitialized
 
-    private var maxTileId : Int = 0
+    private var maxTileId : Int = scala.compiletime.uninitialized
 
     //    }
     //Constructor
@@ -138,6 +139,10 @@ class BasicTopViewGeographicMapCellTypeFactory(param_tileTypeToTileIdsMap : ABHa
         return new StringMaker().append("key: WALL/BLOCK_CELL_TYPE: ").append(this.BLOCK_CELL_TYPE.toString()).append("key: FLOOR_CELL_TYPE: ").append(this.FLOOR_CELL_TYPE.toString()).append("key: OTHER_CELL_TYPE: ").append(this.OTHER_CELL_TYPE.toString()).append("key: OFF_MAP_CELL_TYPE: ").append(this.OFF_MAP_CELL_TYPE.toString()).append("key: DOOR_CELL_TYPE: ").append(this.DOOR_CELL_TYPE.toString()).append("key: STAIRS_DOWN_CELL_TYPE: ").append(this.STAIRS_DOWN_CELL_TYPE.toString()).append("key: STAIRS_UP_CELL_TYPE: ").append(this.STAIRS_UP_CELL_TYPE.toString()).toString()
     }
 
+}
+
+object BasicTopViewGeographicMapCellTypeFactory {
+    export GeographicMapCellTypeFactory.{*}
 }
 
 

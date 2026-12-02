@@ -18,7 +18,7 @@ class GameStateFactory private() {
     val SHOW_HIGH_SCORE_GAME_STATE : GameState = this.createGameState("SHOW_HIGH_SCORE_GAME_STATE")
 
     def createGameState(name : String) : GameState = {
-        return new GameState(name, { val value_N67006 = this.index; this.index += 1; value_N67006 })
+        return new GameState(name, { val value_N66630 = this.index; this.index += 1; value_N66630 })
     }
 
 }

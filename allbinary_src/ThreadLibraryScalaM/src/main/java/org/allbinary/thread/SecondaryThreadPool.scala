@@ -33,6 +33,7 @@ class SecondaryThreadPool(param_poolName : String, param_numThreads : Int, param
 }
 
 object SecondaryThreadPool {
+    export ThreadPool.{*}
     private val instance : ThreadPool = new SecondaryThreadPool("Secondary", 1, ThreadPool.NORMAL_PRIORITY)
 
     def getInstance() : ThreadPool = {

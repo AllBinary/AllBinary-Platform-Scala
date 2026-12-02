@@ -5,10 +5,11 @@ package org.allbinary.layer.event
 import _root_.org.allbinary.logic.util.event.AllBinaryEventObject
 
 class ScrollMapEvent(param_anyType : Object) extends AllBinaryEventObject(param_anyType) {
+    import _root_.org.allbinary.layer.event.ScrollMapEvent.*
 
-    private var dx : Int = 0
+    private var dx : Int = scala.compiletime.uninitialized
 
-    private var dy : Int = 0
+    private var dy : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -36,6 +37,10 @@ class ScrollMapEvent(param_anyType : Object) extends AllBinaryEventObject(param_
         this.dy = dy
     }
 
+}
+
+object ScrollMapEvent {
+    export AllBinaryEventObject.{*}
 }
 
 

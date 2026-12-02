@@ -26,4 +26,7 @@ class OptimizedTickableLayerProcessor() extends LayerProcessor(new OptimizedTick
 
 }
 
+object OptimizedTickableLayerProcessor {
+}
+
 

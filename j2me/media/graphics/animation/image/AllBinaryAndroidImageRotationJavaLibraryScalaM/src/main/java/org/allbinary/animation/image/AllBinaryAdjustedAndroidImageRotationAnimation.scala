@@ -10,9 +10,9 @@ import _root_.org.allbinary.math.AngleInfo
 class AllBinaryAdjustedAndroidImageRotationAnimation(param_originalImage : Image, param_image : Image, param_angleInfo : AngleInfo, param_totalAngle : Short, param_dx : Int, param_dy : Int, param_animationBehavior : AnimationBehavior) extends AllBinaryFlickerAndroidImageRotationAnimation(param_originalImage, param_image, param_angleInfo, param_totalAngle, param_animationBehavior) {
 
     //extends AllBinaryNoFlickerAndroidImageRotationAnimation
-    private var dx : Int = 0
+    private var dx : Int = scala.compiletime.uninitialized
 
-    private var dy : Int = 0
+    private var dy : Int = scala.compiletime.uninitialized
 
     //protected
     //Constructor
@@ -52,6 +52,9 @@ class AllBinaryAdjustedAndroidImageRotationAnimation(param_originalImage : Image
         super.paintXY(graphics, x + this.dx, y + this.dy)
     }
 
+}
+
+object AllBinaryAdjustedAndroidImageRotationAnimation {
 }
 
 

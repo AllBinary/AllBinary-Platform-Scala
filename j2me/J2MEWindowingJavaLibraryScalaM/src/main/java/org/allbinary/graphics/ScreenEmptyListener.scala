@@ -13,4 +13,7 @@ class ScreenEmptyListener extends ScreenListenerInterface {
 
 }
 
+object ScreenEmptyListener {
+}
+
 

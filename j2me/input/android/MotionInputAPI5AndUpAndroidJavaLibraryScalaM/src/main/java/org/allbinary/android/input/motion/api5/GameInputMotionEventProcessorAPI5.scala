@@ -19,15 +19,15 @@ class GameInputMotionEventProcessorAPI5 private() extends BaseGameInputMotionEve
 
     private val displayInfo : DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
 
-    private var motionRecognizerArray : Array[MotionRecognizer] = null
+    private var motionRecognizerArray : Array[MotionRecognizer] = scala.compiletime.uninitialized
 
-    private var TOTAL_MINUS_ONE : Int = 0
+    private var TOTAL_MINUS_ONE : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
         //PreLogUtil.put("Single-Touch API Through API 4", this, this.commonStrings.CONSTRUCTOR);
         val size : Int = GameInputMotionInfoAPI5.getInstance().MAX_POINTERS
-        this.motionRecognizerArray = new Array[AllMotionRecognizer](size)
+        this.motionRecognizerArray = new Array[AllMotionRecognizer](size).asInstanceOf[Array[MotionRecognizer]]
         this.TOTAL_MINUS_ONE = size
 
         {

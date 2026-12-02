@@ -45,11 +45,11 @@ class UnitWaypointBehavior2(param_ownerAdvancedRTSGameLayer : UnitLayer, param_f
 
     private val pathFindingThreadPool : ThreadPool = PathFindingThreadPool.getInstance()
 
-    private var progressTimeDelayHelper : TimeDelayHelper = null
+    private var progressTimeDelayHelper : TimeDelayHelper = scala.compiletime.uninitialized
 
-    private var wanderPathsList : BasicArrayList = null
+    private var wanderPathsList : BasicArrayList = scala.compiletime.uninitialized
 
-    private var waypointPathRunnable : WaypointPathRunnableBase = null
+    private var waypointPathRunnable : WaypointPathRunnableBase = scala.compiletime.uninitialized
 
     private var sensorRange : Int = 0
 
@@ -59,9 +59,9 @@ class UnitWaypointBehavior2(param_ownerAdvancedRTSGameLayer : UnitLayer, param_f
 
     private var afterNextUnvisitedPathGeographicMapCellPosition : GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
 
-    private var waitingOnTargetPath : Boolean = false
+    private var waitingOnTargetPath : Boolean = scala.compiletime.uninitialized
 
-    private var waitingOnWaypointPath : Boolean = false
+    private var waitingOnWaypointPath : Boolean = scala.compiletime.uninitialized
 
     private var targetWithoutCachedPathLayerInterface : CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer.getNullInstance()
 
@@ -484,7 +484,7 @@ class UnitWaypointBehavior2(param_ownerAdvancedRTSGameLayer : UnitLayer, param_f
 
     class BuildingSteeringVisitor extends SteeringVisitor {
 
-        private[BuildingSteeringVisitor] val positionList : BasicArrayList = new BasicArrayListD()
+        private[UnitWaypointBehavior2] val positionList : BasicArrayList = new BasicArrayListD()
 
         override def visit(anyType : Object) : Object = {
             val logUtil : LogUtil = LogUtil.getInstance()

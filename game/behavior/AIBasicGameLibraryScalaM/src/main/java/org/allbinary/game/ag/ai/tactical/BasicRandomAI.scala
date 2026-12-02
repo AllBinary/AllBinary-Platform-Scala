@@ -13,12 +13,13 @@ import _root_.org.allbinary.logic.util.visitor.Visitor
 import _root_.org.allbinary.time.GameTickTimeDelayHelperFactory
 
 class BasicRandomAI(param_ownerLayerInterface : AllBinaryLayer, param_gameInput : GameInput, param_inputProbability : InputProbability, param_visitor : Visitor) extends BasicAI(param_ownerLayerInterface, param_gameInput) {
+    import _root_.org.allbinary.game.ag.ai.tactical.BasicRandomAI.*
 
     private var i_random : Int = 0
 
-    private var inputProbability : InputProbability = null
+    private var inputProbability : InputProbability = scala.compiletime.uninitialized
 
-    private var visitor : Visitor = null
+    private var visitor : Visitor = scala.compiletime.uninitialized
 
     private val keyArray : Array[Int] = Array[Int](Canvas.UP, Canvas.DOWN, Canvas.LEFT, Canvas.RIGHT, Canvas.KEY_NUM1, Canvas.KEY_NUM7, Canvas.KEY_NUM9)
 
@@ -50,14 +51,14 @@ class BasicRandomAI(param_ownerLayerInterface : AllBinaryLayer, param_gameInput 
 
                 {
                     var index : Int = 0
-                    scala.util.boundary { (break_N71075 : scala.util.boundary.Label[Unit]) ?=>
+                    scala.util.boundary { (break_N73862 : scala.util.boundary.Label[Unit]) ?=>
                         while (index < size) {
                             var key : Int = this.keyArray(index)
                             likelyhoodIntegerKeyArray = likelyhoodIntegerArray(key)
                             if ((likelyhoodIntegerArray.length >= key) && (likelyhoodIntegerKeyArray(0) != null)) {
                                 if ((this.i_random >= likelyhoodIntegerKeyArray(0).intValue()) && (this.i_random < likelyhoodIntegerKeyArray(1).intValue())) {
                                     this.setLastKey(key)
-                                    scala.util.boundary.break()(using break_N71075)
+                                    scala.util.boundary.break()(using break_N73862)
                                 }
                             }
                             index += 1
@@ -69,6 +70,10 @@ class BasicRandomAI(param_ownerLayerInterface : AllBinaryLayer, param_gameInput 
         }
     }
 
+}
+
+object BasicRandomAI {
+    export BasicAI.{*}
 }
 
 

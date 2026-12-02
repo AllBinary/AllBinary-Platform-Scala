@@ -11,4 +11,7 @@ class NoCacheableFactory() extends CacheableInterfaceFactoryInterface {
 
 }
 
+object NoCacheableFactory {
+}
+
 

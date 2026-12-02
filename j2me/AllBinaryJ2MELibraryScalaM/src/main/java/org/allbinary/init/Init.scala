@@ -13,4 +13,7 @@ class Init extends InitInterface {
 
 }
 
+object Init {
+}
+
 

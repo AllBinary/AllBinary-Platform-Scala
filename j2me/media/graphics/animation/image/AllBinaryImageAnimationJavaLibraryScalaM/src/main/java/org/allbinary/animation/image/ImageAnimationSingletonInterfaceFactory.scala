@@ -18,4 +18,7 @@ class ImageAnimationSingletonInterfaceFactory(param_animationInterface : Animati
 
 }
 
+object ImageAnimationSingletonInterfaceFactory {
+}
+
 

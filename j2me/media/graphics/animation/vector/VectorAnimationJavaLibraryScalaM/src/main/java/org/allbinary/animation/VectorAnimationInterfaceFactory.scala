@@ -8,11 +8,11 @@ import _root_.org.allbinary.media.ScaleProperties
 
 class VectorAnimationInterfaceFactory(param_currentPoints : Array[Array[Array[Int]]], param_basicColor : BasicColor, param_animationBehaviorFactory : AnimationBehaviorFactory) extends AnimationInterfaceFactoryInterface {
 
-    private var currentPoints : Array[Array[Array[Int]]] = null
+    private var currentPoints : Array[Array[Array[Int]]] = scala.compiletime.uninitialized
 
     private var basicColor : BasicColor = BasicColorFactory.getInstance().WHITE
 
-    var animationBehaviorFactory : AnimationBehaviorFactory = null
+    var animationBehaviorFactory : AnimationBehaviorFactory = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -39,6 +39,9 @@ class VectorAnimationInterfaceFactory(param_currentPoints : Array[Array[Array[In
     override def setInitialScale(scaleProperties : ScaleProperties) : Unit = {
     }
 
+}
+
+object VectorAnimationInterfaceFactory {
 }
 
 

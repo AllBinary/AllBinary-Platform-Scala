@@ -6,7 +6,7 @@ import _root_.org.allbinary.game.input.event.GameKeyEvent
 
 class ReleaseHelper(param_touchButtonRecognizer : TouchButtonRecognizer) {
 
-    var touchButtonRecognizer : TouchButtonRecognizer = null
+    var touchButtonRecognizer : TouchButtonRecognizer = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -31,6 +31,9 @@ class ReleaseHelper(param_touchButtonRecognizer : TouchButtonRecognizer) {
         }
     }
 
+}
+
+object ReleaseHelper {
 }
 
 

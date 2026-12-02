@@ -13,7 +13,7 @@ import _root_.org.w3c.dom.Node
 
 class UserDomNode(param_dataMappingInterface : TableMappingInterface) extends DomNodeInterface {
 
-    private var dataMappingInterface : TableMappingInterface = null
+    private var dataMappingInterface : TableMappingInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -38,6 +38,9 @@ class UserDomNode(param_dataMappingInterface : TableMappingInterface) extends Do
         return null
     }
 
+}
+
+object UserDomNode {
 }
 
 

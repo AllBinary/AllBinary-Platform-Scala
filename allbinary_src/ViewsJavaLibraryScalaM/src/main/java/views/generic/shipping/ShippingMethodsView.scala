@@ -24,15 +24,17 @@ import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.views.business.context.modules.storefront.HttpStoreComponentView
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class ShippingMethodsView(param_transformInfoInterface : TransformInfoInterface) extends HttpStoreComponentView(param_transformInfoInterface) with DomNodeInterface {
 
     //extends allbinary.business.component.user.commerce.inventory.shipping.ShippingMethods
     val logUtil_ShippingMethodsView : LogUtil = LogUtil.getInstance()
 
-    private var shippingMethods : ShippingMethods = null
+    private var shippingMethods : ShippingMethods = scala.compiletime.uninitialized
 
-    private var storeFrontInterface : StoreFrontInterface = null
+    private var storeFrontInterface : StoreFrontInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -81,7 +83,7 @@ class ShippingMethodsView(param_transformInfoInterface : TransformInfoInterface)
             return shippingMethodsNode
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
                     this.logUtil_ShippingMethodsView.put(this.commonStrings.FAILURE, this, "toXmlNode", e)
                 }
                 throw e
@@ -101,7 +103,7 @@ class ShippingMethodsView(param_transformInfoInterface : TransformInfoInterface)
         } catch {
             case e : Exception => {
                 var error : String = "Failed to view ShippingMethods"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil_ShippingMethodsView.put(this.commonStrings.EXCEPTION, this, "view()", e)
                 }
                 return error
@@ -110,6 +112,9 @@ class ShippingMethodsView(param_transformInfoInterface : TransformInfoInterface)
         throw new IllegalStateException()
     }
 
+}
+
+object ShippingMethodsView {
 }
 
 

@@ -14,8 +14,9 @@ import _root_.org.allbinary.util.BasicArrayListD
 import _root_.org.allbinary.view.StaticViewPosition
 
 class PlayerGameInputGameLayer(param_playerInputId : Int) extends AllBinaryGameLayer(StringUtil.getInstance().EMPTY_STRING, new Rectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0), new StaticViewPosition(0, 0, 0)) with PlayerGameInputCompositeInterface {
+    import _root_.org.allbinary.game.layer.PlayerGameInputGameLayer.*
 
-    private var playerGameInput : PlayerGameInput = null
+    private var playerGameInput : PlayerGameInput = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -38,6 +39,10 @@ class PlayerGameInputGameLayer(param_playerInputId : Int) extends AllBinaryGameL
     override def paint(graphics : Graphics) : Unit = {
     }
 
+}
+
+object PlayerGameInputGameLayer {
+    export AllBinaryGameLayer.{*}
 }
 
 

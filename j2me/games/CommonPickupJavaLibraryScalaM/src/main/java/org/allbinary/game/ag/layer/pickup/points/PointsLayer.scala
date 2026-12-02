@@ -11,9 +11,10 @@ import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.view.ViewPosition
 
 class PointsLayer(param_points : Int) extends AllBinaryLayer(StringUtil.getInstance().EMPTY_STRING, new Rectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0), ViewPosition.getInstanceD()) {
+    import _root_.org.allbinary.game.ag.layer.pickup.points.PointsLayer.*
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    private var points : Int = 0
+    private var points : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -29,6 +30,10 @@ class PointsLayer(param_points : Int) extends AllBinaryLayer(StringUtil.getInsta
         scoreableInterface.addPoints(this.points)
     }
 
+}
+
+object PointsLayer {
+    export AllBinaryLayer.{*}
 }
 
 

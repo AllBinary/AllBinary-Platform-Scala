@@ -14,7 +14,7 @@ import _root_.org.allbinary.string.CommonSeps
 class FrameLog(param_frame : _root_.java.lang.Long) {
     import _root_.org.allbinary.input.automation.log.FrameLog.{*}
 
-    private var frame : _root_.java.lang.Long = null
+    private var frame : _root_.java.lang.Long = scala.compiletime.uninitialized
 
     private var infoStringBuffer : StringMaker = new StringMaker()
 

@@ -23,4 +23,7 @@ class ShaderOpenGLProcessor() extends OpenGLProcessor {
 
 }
 
+object ShaderOpenGLProcessor {
+}
+
 

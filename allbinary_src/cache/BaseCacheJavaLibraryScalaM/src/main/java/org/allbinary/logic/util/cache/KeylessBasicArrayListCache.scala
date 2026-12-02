@@ -9,6 +9,7 @@ import _root_.org.allbinary.util.BasicArrayListUtil
 
 /**  *  * @author user  */
 class KeylessBasicArrayListCache() extends IndexedBasicArrayListCache {
+    import _root_.org.allbinary.logic.util.cache.KeylessBasicArrayListCache.*
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
@@ -19,7 +20,7 @@ class KeylessBasicArrayListCache() extends IndexedBasicArrayListCache {
             if (this.index >= this.list.size()) {
                 this.addDefault()
             }
-            val list : BasicArrayList = this.getAt({ val value_N68374 = this.index; this.index += 1; value_N68374 }).asInstanceOf[BasicArrayList]
+            val list : BasicArrayList = this.getAt({ val value_N68139 = this.index; this.index += 1; value_N68139 }).asInstanceOf[BasicArrayList]
             return list
         } catch {
             case e : Exception => {
@@ -63,6 +64,10 @@ class KeylessBasicArrayListCache() extends IndexedBasicArrayListCache {
         return stringBuffer.toString()
     }
 
+}
+
+object KeylessBasicArrayListCache {
+    export IndexedBasicArrayListCache.{*}
 }
 
 

@@ -22,4 +22,7 @@ class NullServiceReference {
 
 }
 
+object NullServiceReference {
+}
+
 

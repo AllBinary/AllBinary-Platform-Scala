@@ -28,4 +28,7 @@ class RectangleLayerBounds(param_rectangle : Rectangle) extends LayerBounds(para
 
 }
 
+object RectangleLayerBounds {
+}
+
 

@@ -6,4 +6,7 @@ class CustomScreen extends CustomDisplayable {
 
 }
 
+object CustomScreen {
+}
+
 

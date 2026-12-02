@@ -17,11 +17,11 @@ class BasicVelocityProperties() extends BasicVelocityInterface {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    var velocityXBasicDecimal : BasicDecimal = null
+    var velocityXBasicDecimal : BasicDecimal = scala.compiletime.uninitialized
 
-    var velocityYBasicDecimal : BasicDecimal = null
+    var velocityYBasicDecimal : BasicDecimal = scala.compiletime.uninitialized
 
-    var velocityZBasicDecimal : BasicDecimal = null
+    var velocityZBasicDecimal : BasicDecimal = scala.compiletime.uninitialized
 
     private val axisMathVectorUtil : AxisMathVectorUtil = AxisMathVectorUtil.getInstance()
 
@@ -133,6 +133,9 @@ class BasicVelocityProperties() extends BasicVelocityInterface {
         return stringBuffer.toString()
     }
 
+}
+
+object BasicVelocityProperties {
 }
 
 

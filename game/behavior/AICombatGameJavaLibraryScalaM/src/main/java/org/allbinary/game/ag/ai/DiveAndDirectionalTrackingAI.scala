@@ -35,6 +35,7 @@ import _root_.org.allbinary.util.BasicArrayList
 import _root_.org.allbinary.util.BasicArrayListD
 
 class DiveAndDirectionalTrackingAI(param_ownerLayerInterface : AllBinaryLayer, param_artificialIntelligenceInterface : ArtificialIntelligenceInterface, param_gameInput : GameInput, param_visitor : Visitor) extends BasicAI(param_ownerLayerInterface, param_gameInput) with TrackingEventListenerInterface with DestroyedEventListenerInterface {
+    import _root_.org.allbinary.game.ag.ai.DiveAndDirectionalTrackingAI.*
 
     private val mathUtil : MathUtil = MathUtil.getInstance()
 
@@ -48,15 +49,15 @@ class DiveAndDirectionalTrackingAI(param_ownerLayerInterface : AllBinaryLayer, p
     private val list : BasicArrayList = new BasicArrayListD()
 
     // Yes really an interface oh the horror
-    private var directionalInterface : DirectionalInterface = null
+    private var directionalInterface : DirectionalInterface = scala.compiletime.uninitialized
 
-    private var velocityInterface : BasicVelocityProperties = null
+    private var velocityInterface : BasicVelocityProperties = scala.compiletime.uninitialized
 
     private val directionToKeyMap : Array[Int] = Array[Int](Canvas.LEFT, Canvas.DOWN, Canvas.UP, Canvas.RIGHT)
 
-    private var initialDropped : Boolean = false
+    private var initialDropped : Boolean = scala.compiletime.uninitialized
 
-    private var diveP : Boolean = false
+    private var diveP : Boolean = scala.compiletime.uninitialized
 
     // private boolean targeting;
     private var directionOfTarget : Direction = Direction.getInstance(0)
@@ -66,9 +67,9 @@ class DiveAndDirectionalTrackingAI(param_ownerLayerInterface : AllBinaryLayer, p
     private var lastTrackingLayerInterface : AllBinaryLayer = AllBinaryLayer.NULL_ALLBINARY_LAYER
 
     // When this AI can't do anything
-    private var artificialIntelligenceInterface : ArtificialIntelligenceInterface = null
+    private var artificialIntelligenceInterface : ArtificialIntelligenceInterface = scala.compiletime.uninitialized
 
-    private var aiVistor : Visitor = null
+    private var aiVistor : Visitor = scala.compiletime.uninitialized
 
     private var lastDirection : Direction = DirectionFactory.getInstance().NO_DIRECTION
 
@@ -313,6 +314,10 @@ class DiveAndDirectionalTrackingAI(param_ownerLayerInterface : AllBinaryLayer, p
         return stringBuffer.toString()
     }
 
+}
+
+object DiveAndDirectionalTrackingAI {
+    export BasicAI.{*}
 }
 
 

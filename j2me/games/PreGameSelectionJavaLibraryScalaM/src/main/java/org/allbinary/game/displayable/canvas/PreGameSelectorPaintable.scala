@@ -11,11 +11,11 @@ import _root_.org.allbinary.graphics.paint.InitUpdatePaintable
 /**  *  * @author user  */
 class PreGameSelectorPaintable(param_title : String, param_preGameScrollSelectionForm : PreGameScrollSelectionForm) extends InitUpdatePaintable {
 
-    private var title : String = null
+    private var title : String = scala.compiletime.uninitialized
 
-    private var canvasDrawLineString : CanvasDrawLineString = null
+    private var canvasDrawLineString : CanvasDrawLineString = scala.compiletime.uninitialized
 
-    private var preGameScrollSelectionForm : PreGameScrollSelectionForm = null
+    private var preGameScrollSelectionForm : PreGameScrollSelectionForm = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -43,6 +43,9 @@ class PreGameSelectorPaintable(param_title : String, param_preGameScrollSelectio
         return this.preGameScrollSelectionForm
     }
 
+}
+
+object PreGameSelectorPaintable {
 }
 
 

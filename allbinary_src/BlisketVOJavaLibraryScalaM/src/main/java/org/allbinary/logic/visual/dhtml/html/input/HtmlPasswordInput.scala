@@ -17,4 +17,7 @@ class HtmlPasswordInput(param_before : String, param_name : String, param_value 
 
 }
 
+object HtmlPasswordInput {
+}
+
 

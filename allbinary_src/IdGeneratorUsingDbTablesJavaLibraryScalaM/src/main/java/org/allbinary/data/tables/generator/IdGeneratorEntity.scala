@@ -17,7 +17,7 @@ class IdGeneratorEntity() extends AbSqlBean(new UserDbInitInfo()) with IdGenerat
 
     private val tableName : String = "idgenerator"
 
-    private var tableData : String = null
+    private var tableData : String = scala.compiletime.uninitialized
 
     val NAME : String = "NAME"
 
@@ -89,6 +89,9 @@ class IdGeneratorEntity() extends AbSqlBean(new UserDbInitInfo()) with IdGenerat
         super.deleteWhere(key, value)
     }
 
+}
+
+object IdGeneratorEntity {
 }
 
 

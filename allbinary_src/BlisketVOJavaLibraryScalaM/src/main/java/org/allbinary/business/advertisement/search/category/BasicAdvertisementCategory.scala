@@ -5,7 +5,7 @@ package org.allbinary.business.advertisement.search.category
 
 class BasicAdvertisementCategory(param_categoryId : String) extends AdvertisementCategoryInterface {
 
-    private var categoryId : String = null
+    private var categoryId : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -17,6 +17,9 @@ class BasicAdvertisementCategory(param_categoryId : String) extends Advertisemen
         return this.categoryId
     }
 
+}
+
+object BasicAdvertisementCategory {
 }
 
 

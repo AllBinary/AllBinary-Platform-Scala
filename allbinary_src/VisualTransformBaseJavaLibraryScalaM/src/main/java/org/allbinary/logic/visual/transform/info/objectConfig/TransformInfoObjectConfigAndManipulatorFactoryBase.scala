@@ -27,4 +27,7 @@ class TransformInfoObjectConfigAndManipulatorFactoryBase extends TransformInfoOb
 
 }
 
+object TransformInfoObjectConfigAndManipulatorFactoryBase {
+}
+
 

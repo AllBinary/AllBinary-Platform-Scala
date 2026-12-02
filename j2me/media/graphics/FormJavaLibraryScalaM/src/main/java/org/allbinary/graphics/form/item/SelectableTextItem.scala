@@ -31,4 +31,7 @@ class SelectableTextItem(param_label : String, param_layout : Int, param_altText
 
 }
 
+object SelectableTextItem {
+}
+
 

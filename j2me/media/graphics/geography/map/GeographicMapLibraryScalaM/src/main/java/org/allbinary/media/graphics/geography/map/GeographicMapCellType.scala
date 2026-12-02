@@ -12,7 +12,7 @@ class GeographicMapCellType(param_type : Int, param_reset : Int) {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var `type` : Int = 0
+    private var `type` : Int = scala.compiletime.uninitialized
 
     //   }
     //Constructor

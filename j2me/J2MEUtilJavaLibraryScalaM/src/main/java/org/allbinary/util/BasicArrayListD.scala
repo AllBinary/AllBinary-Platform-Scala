@@ -11,4 +11,7 @@ class BasicArrayListD() extends BasicArrayListS(7) {
 
 }
 
+object BasicArrayListD {
+}
+
 

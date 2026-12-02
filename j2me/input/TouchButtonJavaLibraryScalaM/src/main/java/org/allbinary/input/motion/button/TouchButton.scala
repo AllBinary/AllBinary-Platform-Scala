@@ -23,27 +23,27 @@ class TouchButton(param_touchButtonInput : TouchButtonInput, param_animationInte
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var touchButtonInput : TouchButtonInput = null
+    private var touchButtonInput : TouchButtonInput = scala.compiletime.uninitialized
 
-    private var animationInterface : Animation = null
+    private var animationInterface : Animation = scala.compiletime.uninitialized
 
-    private var hintAnimationInterface : Animation = null
+    private var hintAnimationInterface : Animation = scala.compiletime.uninitialized
 
-    var rawRectangle : Rectangle = null
+    var rawRectangle : Rectangle = scala.compiletime.uninitialized
 
-    var xBorder : Int = 0
+    var xBorder : Int = scala.compiletime.uninitialized
 
-    var yBorder : Int = 0
+    var yBorder : Int = scala.compiletime.uninitialized
 
     var rectangleP : Rectangle = RectangleFactory.SINGLETON
 
-    var cellPositionP : CellPosition = null
+    var cellPositionP : CellPosition = scala.compiletime.uninitialized
 
-    var animationX : Int = 0
+    var animationX : Int = scala.compiletime.uninitialized
 
-    var animationY : Int = 0
+    var animationY : Int = scala.compiletime.uninitialized
 
-    var hintAnimationY : Int = 0
+    var hintAnimationY : Int = scala.compiletime.uninitialized
 
     //Constructor
     {

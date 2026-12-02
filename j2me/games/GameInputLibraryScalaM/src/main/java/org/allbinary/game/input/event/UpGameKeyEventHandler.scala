@@ -58,6 +58,7 @@ class UpGameKeyEventHandler private() extends UpGameKeyEventHandlerBase {
 }
 
 object UpGameKeyEventHandler {
+    export UpGameKeyEventHandlerBase.{*}
     private val instance : UpGameKeyEventHandler = new UpGameKeyEventHandler()
 
     private val instanceArray : Array[UpGameKeyEventHandlerBase] = Array[UpGameKeyEventHandlerBase](new UpGameKeyEventHandlerBase(), new UpGameKeyEventHandlerBase(), new UpGameKeyEventHandlerBase(), new UpGameKeyEventHandlerBase(), new UpGameKeyEventHandlerBase(), new UpGameKeyEventHandlerBase())

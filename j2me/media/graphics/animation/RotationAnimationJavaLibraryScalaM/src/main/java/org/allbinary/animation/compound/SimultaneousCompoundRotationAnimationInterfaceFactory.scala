@@ -29,4 +29,7 @@ class SimultaneousCompoundRotationAnimationInterfaceFactory(param_basicAnimation
 
 }
 
+object SimultaneousCompoundRotationAnimationInterfaceFactory {
+}
+
 

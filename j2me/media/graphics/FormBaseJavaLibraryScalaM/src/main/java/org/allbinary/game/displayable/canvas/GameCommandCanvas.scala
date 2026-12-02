@@ -61,9 +61,9 @@ class GameCommandCanvas(param_cmdListener : CommandListener, param_name : String
 
     val gameInputStrings : GameInputStrings = GameInputStrings.getInstance()
 
-    var foregroundBasicColor : BasicColor = null
+    var foregroundBasicColor : BasicColor = scala.compiletime.uninitialized
 
-    var backgroundBasicColor : BasicColor = null
+    var backgroundBasicColor : BasicColor = scala.compiletime.uninitialized
 
     val inputToGameKeyMapping : InputToGameKeyMapping = PlatformInputMappingFactory.getInstance().getPersistentInputMappingInstance().getInputMapping()
 
@@ -75,15 +75,15 @@ class GameCommandCanvas(param_cmdListener : CommandListener, param_name : String
 
     private val upGameKeyEventHandler : UpGameKeyEventHandler = UpGameKeyEventHandler.getInstance()
 
-    var repaintBehavior : RepaintBehavior = null
+    var repaintBehavior : RepaintBehavior = scala.compiletime.uninitialized
 
     val updateMyFontProcessor : MyFontProcessor = new UpdateMyFontProcessor(this)
 
     var myFontProcessor : MyFontProcessor = this.updateMyFontProcessor
 
-    var foregroundColor : Int = 0
+    var foregroundColor : Int = scala.compiletime.uninitialized
 
-    var backgroundColor : Int = 0
+    var backgroundColor : Int = scala.compiletime.uninitialized
 
     private var menuInputProcessor : BasicMenuInputProcessor = NoMenuInputProcessor.getInstance()
 

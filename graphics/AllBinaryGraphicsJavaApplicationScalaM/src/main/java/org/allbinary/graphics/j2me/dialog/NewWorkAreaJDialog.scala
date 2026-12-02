@@ -10,19 +10,23 @@ import _root_.org.allbinary.graphics.j2me.GraphicsException
 import _root_.org.allbinary.graphics.j2me.MyFrame
 import _root_.org.allbinary.graphics.j2me.workarea.WorkAreaJPanel
 import _root_.org.allbinary.graphics.j2me.workarea.WorkAreaJPanelInterface
+import _root_.java.awt.Frame
+import _root_.java.awt.event.WindowAdapter
+import _root_.java.awt.event.WindowEvent
+import _root_.javax.swing.JDialog
 
-class NewWorkAreaJDialog(param_parent : MyFrame, param_modal : Boolean, param_dimension : Dimension, param_newName : String) extends _root_.javax.swing.JDialog(param_parent.asInstanceOf[_root_.java.awt.Frame], param_modal) {
+class NewWorkAreaJDialog(param_parent : MyFrame, param_modal : Boolean, param_dimension : Dimension, param_newName : String) extends JDialog(param_parent.asInstanceOf[Frame], param_modal) {
     import _root_.org.allbinary.graphics.j2me.dialog.NewWorkAreaJDialog.{*}
 
-    private var parent_NewWorkAreaJDialog : MyFrame = null
+    private var parent_NewWorkAreaJDialog : MyFrame = scala.compiletime.uninitialized
 
-    private var dimension : Dimension = null
+    private var dimension : Dimension = scala.compiletime.uninitialized
 
-    private var xSizeJTextField : JTextField = null
+    private var xSizeJTextField : JTextField = scala.compiletime.uninitialized
 
-    private var ySizeJTextField : JTextField = null
+    private var ySizeJTextField : JTextField = scala.compiletime.uninitialized
 
-    private var nameJTextField : JTextField = null
+    private var nameJTextField : JTextField = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -88,8 +92,8 @@ class NewWorkAreaJDialog(param_parent : MyFrame, param_modal : Boolean, param_di
     }
 
     private def initComponents() : Unit = {
-        addWindowListener(new _root_.java.awt.event.WindowAdapter {
-                override def windowClosing(evt : _root_.java.awt.event.WindowEvent) : Unit = {
+        addWindowListener(new WindowAdapter {
+                override def windowClosing(evt : WindowEvent) : Unit = {
                     closeDialog(evt)
                 }
 
@@ -98,7 +102,7 @@ class NewWorkAreaJDialog(param_parent : MyFrame, param_modal : Boolean, param_di
     }
 
     /** Closes the dialog */
-    private def closeDialog(evt : _root_.java.awt.event.WindowEvent) : Unit = {
+    private def closeDialog(evt : WindowEvent) : Unit = {
         //GEN-FIRST:event_closeDialog
         setVisible(false)
         dispose()

@@ -14,6 +14,7 @@ import _root_.org.allbinary.util.BasicArrayListUtil
 
 /**  *  * @author user  */
 class GeographicMapCellPositionArea(param_layerInterface : AllBinaryLayer) extends GeographicMapCellPositionAreaBase {
+    import _root_.org.allbinary.game.layer.GeographicMapCellPositionArea.*
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
     private val cellPositionsUtil : CellPositionsUtil = CellPositionsUtil.getInstance()
@@ -26,7 +27,7 @@ class GeographicMapCellPositionArea(param_layerInterface : AllBinaryLayer) exten
 
     private val surroundingCircularIndexUtil : CircularIndexUtil = CircularIndexUtil.createInstance(0)
 
-    private var layerInterface : AllBinaryLayer = null
+    private var layerInterface : AllBinaryLayer = scala.compiletime.uninitialized
 
     private var LIST : BasicArrayList = BasicArrayListUtil.getInstance().getImmutableInstance()
 
@@ -63,6 +64,10 @@ class GeographicMapCellPositionArea(param_layerInterface : AllBinaryLayer) exten
         return geographicMapCellPosition
     }
 
+}
+
+object GeographicMapCellPositionArea {
+    export GeographicMapCellPositionAreaBase.{*}
 }
 
 

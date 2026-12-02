@@ -9,11 +9,11 @@ class CombatBaseBehavior(param_damageableBaseBehavior : DamageableBaseBehavior, 
     import _root_.org.allbinary.game.combat.CombatBaseBehavior.{NULL_COMBAT_BEHAVIOR as _, *}
     def NULL_COMBAT_BEHAVIOR : CombatBaseBehavior = _root_.org.allbinary.game.combat.CombatBaseBehavior.NULL_COMBAT_BEHAVIOR
 
-    private var damageableBaseBehavior : DamageableBaseBehavior = null
+    private var damageableBaseBehavior : DamageableBaseBehavior = scala.compiletime.uninitialized
 
-    private var destroyableBaseBehavior : DestroyableBaseBehavior = null
+    private var destroyableBaseBehavior : DestroyableBaseBehavior = scala.compiletime.uninitialized
 
-    private var readyForExplosion : Boolean = false
+    private var readyForExplosion : Boolean = scala.compiletime.uninitialized
 
     //Constructor
     {

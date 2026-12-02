@@ -4,6 +4,8 @@ package org.allbinary.data.tables.user.commerce.inventory.order
 
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class OrderHistoryEntityFactory private() {
     import _root_.org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityFactory.{*}
@@ -15,11 +17,11 @@ object OrderHistoryEntityFactory {
         val logUtil : LogUtil = LogUtil.getInstance()
         try {
             //return (OrderHistoryEntityInterface) InterfaceCastProxy.newInstance(object);
-            return new _root_.org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntity()
+            return new OrderHistoryEntity()
         } catch {
             case e : Exception => {
                 val commonStrings : CommonStrings = CommonStrings.getInstance()
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                     logUtil.put(commonStrings.EXCEPTION, "OrderHistoryEntityFactory", commonStrings.GET_INSTANCE, e)
                 }
                 return null

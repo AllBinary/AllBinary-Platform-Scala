@@ -3,8 +3,9 @@
 package org.allbinary.graphics.j2me.workarea.canvas.event
 
 import _root_.javax.swing.tree.MutableTreeNode
+import _root_.java.util.EventObject
 
-class MyCanvasEvent(param_source : Object) extends _root_.java.util.EventObject(param_source) {
+class MyCanvasEvent(param_source : Object) extends EventObject(param_source) {
 
     //Constructor
     {
@@ -34,6 +35,9 @@ class MyCanvasEvent(param_source : Object) extends _root_.java.util.EventObject(
         return myEventSource.getAngle()
     }
 
+}
+
+object MyCanvasEvent {
 }
 
 

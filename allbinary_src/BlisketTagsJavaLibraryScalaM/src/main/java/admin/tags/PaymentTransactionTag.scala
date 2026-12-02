@@ -14,4 +14,7 @@ class PaymentTransactionTag() extends TableTag {
 
 }
 
+object PaymentTransactionTag {
+}
+
 

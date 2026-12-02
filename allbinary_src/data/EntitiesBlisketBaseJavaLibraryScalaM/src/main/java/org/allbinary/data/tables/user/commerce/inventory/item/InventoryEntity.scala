@@ -17,6 +17,8 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.communication.sql.AbSqlBean
 import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.string.StringValidationUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class InventoryEntity() extends AbSqlBean(new InventoryDbInitInfo()) with InventoryEntityInterface {
 
@@ -34,12 +36,12 @@ class InventoryEntity() extends AbSqlBean(new InventoryDbInitInfo()) with Invent
     override def insert(values : BasicArrayList) : Unit = {
         try {
             super.insert(values)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_InventoryEntity.putF(this.commonStrings.SUCCESS, this, INSERT)
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_InventoryEntity.put(this.commonStrings.FAILURE, this, INSERT, e)
                 }
             }
@@ -49,12 +51,12 @@ class InventoryEntity() extends AbSqlBean(new InventoryDbInitInfo()) with Invent
     def delete(value : String) : Unit = {
         try {
             super.deleteWhere(basicItemData.ID, value)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_InventoryEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete)
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_InventoryEntity.put(this.commonStrings.FAILURE, this, this.commonStrings.delete, e)
                 }
             }
@@ -63,7 +65,7 @@ class InventoryEntity() extends AbSqlBean(new InventoryDbInitInfo()) with Invent
 
     //I could create a factory to output the results that excepts a productId and xslt file
     def getItems(storeFrontInterface : StoreFrontInterface) : BasicArrayList = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
             this.logUtil_InventoryEntity.putF("Getting Items For: " + storeFrontInterface.getName(), this, "getItems")
         }
         var itemVector : BasicArrayList = new BasicArrayListD()
@@ -197,6 +199,9 @@ class InventoryEntity() extends AbSqlBean(new InventoryDbInitInfo()) with Invent
         super.deleteWhere(key, value)
     }
 
+}
+
+object InventoryEntity {
 }
 
 

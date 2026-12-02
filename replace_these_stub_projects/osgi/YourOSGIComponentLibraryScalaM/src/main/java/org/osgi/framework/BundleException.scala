@@ -6,4 +6,7 @@ class BundleException extends Exception {
 
 }
 
+object BundleException {
+}
+
 

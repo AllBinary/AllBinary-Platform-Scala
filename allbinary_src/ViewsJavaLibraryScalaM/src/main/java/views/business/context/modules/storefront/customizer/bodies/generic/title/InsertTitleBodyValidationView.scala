@@ -14,8 +14,11 @@ import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.views.business.context.modules.storefront.customizer.CustomizerUtil
 import _root_.views.business.context.modules.storefront.customizer.StoreCustomizerComponentUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class InsertTitleBodyValidationView(param_transformInfoInterface : TransformInfoInterface) extends TitleBodyCustomizerView(param_transformInfoInterface) with ValidationComponentInterface {
+    import _root_.views.business.context.modules.storefront.customizer.bodies.generic.title.InsertTitleBodyValidationView.*
 
     val logUtil_InsertTitleBodyValidationView : LogUtil = LogUtil.getInstance()
 
@@ -32,7 +35,7 @@ class InsertTitleBodyValidationView(param_transformInfoInterface : TransformInfo
 
     def isValid() : _root_.java.lang.Boolean = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil_InsertTitleBodyValidationView.putF("Started Validation", this, this.commonStrings.IS_VALID)
             }
             var isValid : _root_.java.lang.Boolean = this.titleBody.isValid()
@@ -43,7 +46,7 @@ class InsertTitleBodyValidationView(param_transformInfoInterface : TransformInfo
             return isValid
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_InsertTitleBodyValidationView.put("Failed to validate", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -59,7 +62,7 @@ class InsertTitleBodyValidationView(param_transformInfoInterface : TransformInfo
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_InsertTitleBodyValidationView.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Getting Validation Info"
@@ -81,7 +84,7 @@ class InsertTitleBodyValidationView(param_transformInfoInterface : TransformInfo
             return StoreCustomizerComponentUtil.getInstance().generate(this.abeClientInformation, this.getTransformInfoInterface())
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil_InsertTitleBodyValidationView.put(this.commonStrings.EXCEPTION, this, "view()", e)
                 }
                 throw e
@@ -95,6 +98,10 @@ class InsertTitleBodyValidationView(param_transformInfoInterface : TransformInfo
         return super.getTransformInfoInterface()
     }
 
+}
+
+object InsertTitleBodyValidationView {
+    export TitleBodyCustomizerView.{*}
 }
 
 

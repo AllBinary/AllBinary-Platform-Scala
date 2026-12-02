@@ -17,6 +17,7 @@ class DisplayChangeEventHandler private() extends BasicEventHandler {
 }
 
 object DisplayChangeEventHandler {
+    export BasicEventHandler.{*}
     private val SINGLETON : DisplayChangeEventHandler = new DisplayChangeEventHandler()
 
     def getInstance() : DisplayChangeEventHandler = {

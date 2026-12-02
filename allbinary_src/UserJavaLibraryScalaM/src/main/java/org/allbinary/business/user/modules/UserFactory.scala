@@ -14,4 +14,7 @@ class UserFactory() extends UserFactoryInterface {
 
 }
 
+object UserFactory {
+}
+
 

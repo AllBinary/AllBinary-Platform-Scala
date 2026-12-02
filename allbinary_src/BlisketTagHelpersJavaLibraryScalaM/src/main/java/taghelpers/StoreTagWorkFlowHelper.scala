@@ -10,6 +10,8 @@ import _root_.org.allbinary.logic.control.workflow.StoreTagWorkFlowFactory
 import _root_.org.allbinary.logic.control.workflow.StoreWorkFlowInterface
 import _root_.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 import _root_.org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class StoreTagWorkFlowHelper(param_hashMap : HashMap[Object, Object], param_pageContext : PageContext) extends TagHelper {
 
@@ -18,14 +20,14 @@ class StoreTagWorkFlowHelper(param_hashMap : HashMap[Object, Object], param_page
 
     private val abeClientInformation : AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
 
-    private var storeWorkFlowInterface : StoreWorkFlowInterface = null
+    private var storeWorkFlowInterface : StoreWorkFlowInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
         val hashMap : HashMap[Object, Object] = param_hashMap
         val pageContext : PageContext = param_pageContext
         /*       StoreFrontInterface storeFrontInterface =          StoreFrontFactory.getInstance(             new WeblisketSession(hashMap, pageContext).getStoreName());              viewName = storeFrontInterface.getName() + " " + viewName + " " + CustomizerTransformInfoData.NAME ;       hashMap.put(TransformInfoData.NAME, viewName);       */
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
             this.logUtil.putF("Properties: " + hashMap.toString(), this, "StoreTagWorkFlowHelper()")
         }
         this.storeWorkFlowInterface = StoreTagWorkFlowFactory.getInstance().getInstance(this.abeClientInformation, hashMap, pageContext)
@@ -33,7 +35,7 @@ class StoreTagWorkFlowHelper(param_hashMap : HashMap[Object, Object], param_page
 
     def process() : Integer = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                 this.logUtil.putF("Process", this, this.commonStrings.PROCESS)
             }
             return this.storeWorkFlowInterface.process()
@@ -41,7 +43,7 @@ class StoreTagWorkFlowHelper(param_hashMap : HashMap[Object, Object], param_page
             case e : Exception => {
                 var error : String = "Failed to process workflow: "
                 //else error += "Unknown";
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "view()", e)
                 }
                 throw e
@@ -50,6 +52,9 @@ class StoreTagWorkFlowHelper(param_hashMap : HashMap[Object, Object], param_page
         throw new IllegalStateException()
     }
 
+}
+
+object StoreTagWorkFlowHelper {
 }
 
 

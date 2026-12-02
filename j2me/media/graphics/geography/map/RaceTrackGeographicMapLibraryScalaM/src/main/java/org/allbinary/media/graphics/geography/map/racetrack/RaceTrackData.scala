@@ -30,7 +30,7 @@ class RaceTrackData(param_id : Integer, param_cellWidth : Int, param_cellHeight 
 
     private var overPassGeographicMapCellPositionArray : Array[CellPosition] = this.NO_OVER_PASSES_ARRAY
 
-    private var id : Integer = null
+    private var id : Integer = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -131,6 +131,9 @@ class RaceTrackData(param_id : Integer, param_cellWidth : Int, param_cellHeight 
         return this.id
     }
 
+}
+
+object RaceTrackData {
 }
 
 

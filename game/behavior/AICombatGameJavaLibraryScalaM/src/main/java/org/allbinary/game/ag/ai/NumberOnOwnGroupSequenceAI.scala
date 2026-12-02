@@ -10,8 +10,9 @@ import _root_.org.allbinary.layer.AllBinaryLayer
 import _root_.org.allbinary.layer.AllBinaryLayerManager
 
 class NumberOnOwnGroupSequenceAI(param_numberOnSameTeam : Array[Integer], param_artificialIntelligenceInterface : Array[ArtificialIntelligenceInterface], param_ownerLayerInterface : AllBinaryLayer, param_gameInput : GameInput) extends SequenceAI(param_artificialIntelligenceInterface, param_ownerLayerInterface, param_gameInput) {
+    import _root_.org.allbinary.game.ag.ai.NumberOnOwnGroupSequenceAI.*
 
-    private var numberOnSameTeam : Array[Integer] = null
+    private var numberOnSameTeam : Array[Integer] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -34,6 +35,10 @@ class NumberOnOwnGroupSequenceAI(param_numberOnSameTeam : Array[Integer], param_
         super.processAI(allBinaryLayerManager)
     }
 
+}
+
+object NumberOnOwnGroupSequenceAI {
+    export SequenceAI.{*}
 }
 
 

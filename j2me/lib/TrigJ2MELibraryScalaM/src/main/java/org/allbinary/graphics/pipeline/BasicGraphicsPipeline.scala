@@ -12,7 +12,7 @@ import _root_.org.allbinary.util.BasicArrayListD
 class BasicGraphicsPipeline(param_points : BasicArrayList) {
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    var pointBasicArrayList : BasicArrayList = null
+    var pointBasicArrayList : BasicArrayList = scala.compiletime.uninitialized
 
     private val noDecimalTrigTable : NoDecimalTrigTable = NoDecimalTrigTable.getInstance()
 
@@ -128,6 +128,9 @@ class BasicGraphicsPipeline(param_points : BasicArrayList) {
         return this.pointBasicArrayList
     }
 
+}
+
+object BasicGraphicsPipeline {
 }
 
 

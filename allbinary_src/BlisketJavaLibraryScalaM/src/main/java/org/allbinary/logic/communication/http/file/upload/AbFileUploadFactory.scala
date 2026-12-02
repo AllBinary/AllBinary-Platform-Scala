@@ -11,6 +11,8 @@ import _root_.org.allbinary.string.CommonStrings
 import _root_.org.apache.commons.fileupload.FileItemIterator
 import _root_.org.apache.commons.fileupload.FileItemStream
 import _root_.org.apache.commons.fileupload.FileItemUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class AbFileUploadFactory private() {
     import _root_.org.allbinary.logic.communication.http.file.upload.AbFileUploadFactory.{*}
@@ -21,7 +23,7 @@ class AbFileUploadFactory private() {
         try {
             var fileUpload : AbFileUpload = new AbFileUpload(new AbFileItemFactory())
             var iterator : FileItemIterator = fileUpload.getItemIterator(httpServletRequest)
-            var items : List[Object] = new ArrayList[Object]()
+            var items : List[Object] = new ArrayList()
 
             {
                 while (iterator.hasNext()) {
@@ -34,7 +36,7 @@ class AbFileUploadFactory private() {
             return items
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPERROR)) {
                     val commonStrings : CommonStrings = CommonStrings.getInstance()
                     this.logUtil.put(commonStrings.EXCEPTION, this, "get()", e)
                 }
@@ -48,11 +50,11 @@ class AbFileUploadFactory private() {
     def getFileItemList(httpServletRequest : HttpServletRequest) : List[Object] = {
         try {
             var abFileUpload : AbFileUpload = new AbFileUpload(new AbFileItemFactory())
-            return abFileUpload.parseRequest(httpServletRequest)
+            return abFileUpload.parseRequest(httpServletRequest).asInstanceOf[List[Object]]
         } catch {
             case e : Exception => {
                 val commonStrings : CommonStrings = CommonStrings.getInstance()
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPERROR)) {
                     this.logUtil.put(commonStrings.EXCEPTION, this, "get()", e)
                 }
                 throw e

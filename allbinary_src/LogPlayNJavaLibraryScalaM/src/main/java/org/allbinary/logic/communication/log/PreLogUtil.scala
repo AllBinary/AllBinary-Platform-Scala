@@ -15,6 +15,7 @@ class PreLogUtil() {
 }
 
 object PreLogUtil {
+    @scala.annotation.static private val jclinit_ : AnyRef = PreLogUtil
     //ActualPlatform
     def put(specialMessage : String, anyType : Object, functionName : String) : Unit = {
         //       String className = EMPTY;
@@ -54,7 +55,7 @@ object PreLogUtil {
     }
 
     //ActualPlatform
-    def getClassName(anyType : Object) : String
+    @scala.annotation.static @native def getClassName(anyType : Object) : String
 
 }
 

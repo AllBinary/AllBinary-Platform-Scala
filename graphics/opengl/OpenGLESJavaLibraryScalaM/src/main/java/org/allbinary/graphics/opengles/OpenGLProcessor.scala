@@ -16,4 +16,7 @@ class OpenGLProcessor {
 
 }
 
+object OpenGLProcessor {
+}
+
 

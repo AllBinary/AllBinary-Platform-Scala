@@ -12,11 +12,11 @@ import _root_.org.allbinary.logic.communication.smtp.info.EmailInfo
 
 class UserEmailEventHandler() {
 
-    private var emailVector : BasicArrayList = null
+    private var emailVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var emailInfo : EmailInfo = null
+    private var emailInfo : EmailInfo = scala.compiletime.uninitialized
 
-    private var userEmailEventNameData : UserEmailEventNameData = null
+    private var userEmailEventNameData : UserEmailEventNameData = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -64,6 +64,9 @@ class UserEmailEventHandler() {
         }
     }
 
+}
+
+object UserEmailEventHandler {
 }
 
 

@@ -110,4 +110,7 @@ class VectorBaseRotationAnimation(param_angleInfo : AngleInfo, param_currentPoin
 
 }
 
+object VectorBaseRotationAnimation {
+}
+
 

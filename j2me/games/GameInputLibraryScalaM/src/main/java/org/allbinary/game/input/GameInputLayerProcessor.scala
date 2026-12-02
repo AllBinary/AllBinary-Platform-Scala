@@ -24,4 +24,7 @@ class GameInputLayerProcessor() extends LayerProcessor(new GameInputLayerManager
 
 }
 
+object GameInputLayerProcessor {
+}
+
 

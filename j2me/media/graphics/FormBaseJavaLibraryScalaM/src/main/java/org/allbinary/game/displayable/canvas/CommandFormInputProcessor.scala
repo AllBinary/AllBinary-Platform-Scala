@@ -40,7 +40,7 @@ class CommandFormInputProcessor(param_gameKeyEventList : BasicArrayList, param_p
 
     val isSingleKeyProcessing : Boolean = InputFeatureFactory.getInstance().isSingleKeyProcessing()
 
-    private var form : ScrollSelectionForm = null
+    private var form : ScrollSelectionForm = scala.compiletime.uninitialized
 
     private var hasPressed : Boolean = false
 
@@ -104,14 +104,14 @@ class CommandFormInputProcessor(param_gameKeyEventList : BasicArrayList, param_p
 
             {
                 var index : Int = 0
-                scala.util.boundary { (break_N75550 : scala.util.boundary.Label[Unit]) ?=>
+                scala.util.boundary { (break_N78519 : scala.util.boundary.Label[Unit]) ?=>
                     while (index < size) {
                         gameKeyEvent = list.objectArray(index).asInstanceOf[GameKeyEvent]
                         key = gameKeyEvent.getKey()
                         // CanvasUtil.getKeyName(key), this, GameInputStrings.getInstance());
                         if (gameKeyEvent.getSourceId() != this.MOTION_GESTURE_SOURCE_ID) {
                             if (this.processInput(key) == 1) {
-                                scala.util.boundary.break()(using break_N75550)
+                                scala.util.boundary.break()(using break_N78519)
                             }
                         }
                         index += 1
@@ -189,6 +189,9 @@ class CommandFormInputProcessor(param_gameKeyEventList : BasicArrayList, param_p
         return new StringMaker().append(super.toString()).append(this.NAME_LABEL).append(this.form.toString()).toString()
     }
 
+}
+
+object CommandFormInputProcessor {
 }
 
 

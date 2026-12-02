@@ -23,6 +23,11 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.util.BasicArrayList
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.java.awt.GridBagConstraints
+import _root_.java.awt.GridLayout
+import _root_.java.awt.event.KeyAdapter
+import _root_.java.awt.event.KeyEvent
+import _root_.javax.swing.JPanel
 
 class WorkAreaJPanel private () extends JPanel with WorkAreaJPanelInterface with MyCanvasEventListener with EventListener with Runnable {
     import _root_.org.allbinary.graphics.j2me.workarea.WorkAreaJPanel.{*}
@@ -30,23 +35,23 @@ class WorkAreaJPanel private () extends JPanel with WorkAreaJPanelInterface with
     val logUtil : LogUtil = LogUtil.getInstance()
 
     //linked list of CanvasJPanels
-    private var canvasJPanelList : LinkedList[Object] = null
+    private var canvasJPanelList : LinkedList[Object] = scala.compiletime.uninitialized
 
-    private var canvasHolderJPanel : JPanel = null
+    private var canvasHolderJPanel : JPanel = scala.compiletime.uninitialized
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var selectedFrame : Int = 0
+    private var selectedFrame : Int = scala.compiletime.uninitialized
 
-    private var propertiesJPanel : PropertiesJPanel = null
+    private var propertiesJPanel : PropertiesJPanel = scala.compiletime.uninitialized
 
-    private var workAreaJTreeJPanel : WorkAreaJTreeJPanel = null
+    private var workAreaJTreeJPanel : WorkAreaJTreeJPanel = scala.compiletime.uninitialized
 
     //workarea animation
     private var isPlaying_WorkAreaJPanel : Boolean = false
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private var innerJPanel : _root_.javax.swing.JPanel = null
+    private var innerJPanel : JPanel = scala.compiletime.uninitialized
 
     def this(name : String, dimension : Dimension, x : Int, y : Int) = {
         this()
@@ -104,7 +109,7 @@ class WorkAreaJPanel private () extends JPanel with WorkAreaJPanelInterface with
         this.canvasHolderJPanel.setSize(dimension)
         this.canvasHolderJPanel.setLayout(new GridLayout(1, 1))
         this.setSize(dimension)
-        this.canvasJPanelList = new LinkedList[Object]()
+        this.canvasJPanelList = new LinkedList()
         var gridBagLayout : GridBagLayout = new GridBagLayout()
         var gridBagConstraints : GridBagConstraints = new GridBagConstraints()
         this.innerJPanel.setLayout(gridBagLayout)
@@ -113,7 +118,7 @@ class WorkAreaJPanel private () extends JPanel with WorkAreaJPanelInterface with
         gridBagConstraints.gridy = 0
         gridBagConstraints.gridwidth = 1
         //gridBagConstraints.gridheight =;
-        gridBagConstraints.fill = _root_.java.awt.GridBagConstraints.BOTH
+        gridBagConstraints.fill = GridBagConstraints.BOTH
         gridBagConstraints.weightx = 0.05
         gridBagConstraints.weighty = 0.05
         var toolJPanel : ToolJPanel = new ToolJPanel()
@@ -124,7 +129,7 @@ class WorkAreaJPanel private () extends JPanel with WorkAreaJPanelInterface with
         gridBagConstraints.gridy = 0
         gridBagConstraints.gridwidth = 6
         //gridBagConstraints.gridheight =400;
-        gridBagConstraints.fill = _root_.java.awt.GridBagConstraints.BOTH
+        gridBagConstraints.fill = GridBagConstraints.BOTH
         gridBagConstraints.weightx = 1
         gridBagConstraints.weighty = 1
         gridBagLayout.setConstraints(this.canvasHolderJPanel, gridBagConstraints)
@@ -132,9 +137,9 @@ class WorkAreaJPanel private () extends JPanel with WorkAreaJPanelInterface with
         gridBagConstraints = new GridBagConstraints()
         gridBagConstraints.gridx = 8
         gridBagConstraints.gridy = 0
-        gridBagConstraints.gridwidth = _root_.java.awt.GridBagConstraints.REMAINDER
+        gridBagConstraints.gridwidth = GridBagConstraints.REMAINDER
         //gridBagConstraints.gridheight =400;
-        gridBagConstraints.fill = _root_.java.awt.GridBagConstraints.BOTH
+        gridBagConstraints.fill = GridBagConstraints.BOTH
         gridBagConstraints.weightx = 0.1
         gridBagConstraints.weighty = 0.1
         //this);
@@ -324,18 +329,18 @@ class WorkAreaJPanel private () extends JPanel with WorkAreaJPanelInterface with
     }
 
     private def initComponents() : Unit = {
-        this.innerJPanel = new _root_.javax.swing.JPanel()
-        setLayout(new _root_.java.awt.GridLayout(1, 1))
-        this.innerJPanel.addKeyListener(new _root_.java.awt.event.KeyAdapter {
-                override def keyTyped(evt : _root_.java.awt.event.KeyEvent) : Unit = {
+        this.innerJPanel = new JPanel()
+        setLayout(new GridLayout(1, 1))
+        this.innerJPanel.addKeyListener(new KeyAdapter {
+                def keyTyped(evt : KeyEvent) : Unit = {
                     innerJPanelKeyTyped(evt)
                 }
 
-                override def keyPressed(evt : _root_.java.awt.event.KeyEvent) : Unit = {
+                override def keyPressed(evt : KeyEvent) : Unit = {
                     innerJPanelKeyPressed(evt)
                 }
 
-                override def keyReleased(evt : _root_.java.awt.event.KeyEvent) : Unit = {
+                override def keyReleased(evt : KeyEvent) : Unit = {
                     innerJPanelKeyReleased(evt)
                 }
 
@@ -344,32 +349,32 @@ class WorkAreaJPanel private () extends JPanel with WorkAreaJPanelInterface with
     }
 
     //event methods
-    private def innerJPanelKeyReleased(evt : _root_.java.awt.event.KeyEvent) : Unit = {
+    private def innerJPanelKeyReleased(evt : KeyEvent) : Unit = {
         // Add your handling code here:
         StatusFactory.getInstance().setStatus("Key Pressed1")
     }
 
     //GEN-LAST:event_innerJPanelKeyReleased
-    private def innerJPanelKeyPressed(evt : _root_.java.awt.event.KeyEvent) : Unit = {
+    private def innerJPanelKeyPressed(evt : KeyEvent) : Unit = {
         // Add your handling code here:
         StatusFactory.getInstance().setStatus("Key Pressed2")
     }
 
     //GEN-LAST:event_innerJPanelKeyPressed
-    private def innerJPanelKeyTyped(evt : _root_.java.awt.event.KeyEvent) : Unit = {
+    private def innerJPanelKeyTyped(evt : KeyEvent) : Unit = {
         // Add your handling code here:
         StatusFactory.getInstance().setStatus("Key Pressed3")
     }
 
     //GEN-LAST:event_innerJPanelKeyTyped
-    def keyPressed(keyEvent : _root_.java.awt.event.KeyEvent) : Unit = {
+    def keyPressed(keyEvent : KeyEvent) : Unit = {
         this.getCurrentFrame().keyPressed(keyEvent)
     }
 
-    def keyReleased(keyEvent : _root_.java.awt.event.KeyEvent) : Unit = {
+    def keyReleased(keyEvent : KeyEvent) : Unit = {
     }
 
-    def keyTyped(keyEvent : _root_.java.awt.event.KeyEvent) : Unit = {
+    def keyTyped(keyEvent : KeyEvent) : Unit = {
     }
 
     def delete(evt : MyCanvasEvent) : Unit = {
@@ -430,10 +435,10 @@ class WorkAreaJPanel private () extends JPanel with WorkAreaJPanelInterface with
 
                         {
                             var index : Int = 0
-                            scala.util.boundary { (break_N91203 : scala.util.boundary.Label[Unit]) ?=>
+                            scala.util.boundary { (break_N89669 : scala.util.boundary.Label[Unit]) ?=>
                                 while (index < size) {
                                     if (!this.isPlaying()) {
-                                        scala.util.boundary.break()(using break_N91203)
+                                        scala.util.boundary.break()(using break_N89669)
                                     }
                                     this.select(index)
                                     Thread.sleep(100)
@@ -457,7 +462,7 @@ class WorkAreaJPanel private () extends JPanel with WorkAreaJPanelInterface with
 }
 
 object WorkAreaJPanel {
-    private var document : _root_.org.w3c.dom.Document = null
+    private var document : Document = null
 
     //dom methods excluding constructor
     def getDocument() : Document = {

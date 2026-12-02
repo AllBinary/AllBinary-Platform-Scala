@@ -8,6 +8,9 @@ import _root_.java.util.Set
 import _root_.org.allbinary.business.init.db.DbConnectionInfo
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.string.StringMaker
+import _root_.org.allbinary.globals.GLOBALS2
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class AbSqlBean(param_databaseConnectionInfoInterface : DbConnectionInfo) extends AbSqlRow(param_databaseConnectionInfoInterface) {
 
@@ -41,7 +44,7 @@ class AbSqlBean(param_databaseConnectionInfoInterface : DbConnectionInfo) extend
             {
                 while (rset.next()) {
                     field = rset.getString(requestedField)
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                         stringBuffer.delete(0, stringBuffer.length())
                         stringBuffer.append(this.sqlStrings.SQL_STATEMENT_LABEL)
                         stringBuffer.append(sqlStatement)
@@ -55,7 +58,7 @@ class AbSqlBean(param_databaseConnectionInfoInterface : DbConnectionInfo) extend
             return null
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                     this.logUtil_AbSqlBean.put(this.FAILED_SQL_STATEMENT + sqlStatement, this, METHOD_GET_FIELD, e)
                 }
                 return this.FAILED_SQL_STATEMENT + sqlStatement
@@ -100,7 +103,7 @@ class AbSqlBean(param_databaseConnectionInfoInterface : DbConnectionInfo) extend
             {
                 while (rset.next()) {
                     field = rset.getString(requestedField)
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                         stringBuffer.delete(0, stringBuffer.length())
                         stringBuffer.append(this.sqlStrings.SQL_STATEMENT_LABEL)
                         stringBuffer.append(sqlStatement)
@@ -115,7 +118,7 @@ class AbSqlBean(param_databaseConnectionInfoInterface : DbConnectionInfo) extend
         } catch {
             case e : Exception => {
                 val sqlStatement : String = stringBuffer.toString()
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                     this.logUtil_AbSqlBean.put(this.FAILED_SQL_STATEMENT + sqlStatement, this, METHOD_GET_FIELD, e)
                 }
                 return this.FAILED_SQL_STATEMENT + sqlStatement
@@ -165,7 +168,7 @@ class AbSqlBean(param_databaseConnectionInfoInterface : DbConnectionInfo) extend
                             columnName = keyArray2(i).toString()
                             field = rset.getObject(columnName).toString()
                             if (field.compareTo(columnsAndValues.get(columnName).asInstanceOf[String]) != 0) {
-                                return _root_.org.allbinary.globals.GLOBALS2.NOTASUBSET
+                                return GLOBALS2.NOTASUBSET
                             }
                             i += 1
                         }
@@ -173,14 +176,14 @@ class AbSqlBean(param_databaseConnectionInfoInterface : DbConnectionInfo) extend
                 }
             }
             if (rset.getRow() != 1) {
-                return _root_.org.allbinary.globals.GLOBALS2.NOTASUBSET
+                return GLOBALS2.NOTASUBSET
             } else {
-                return _root_.org.allbinary.globals.GLOBALS2.ISASUBSET
+                return GLOBALS2.ISASUBSET
             }
         } catch {
             case e : Exception => {
                 val sqlStatement : String = stringBuffer.toString()
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                     this.logUtil_AbSqlBean.put(this.FAILED_SQL_STATEMENT + sqlStatement, this, METHOD_IS_SUBSET_OF_ENTRY, e)
                 }
                 return this.FAILED_SQL_STATEMENT + sqlStatement
@@ -189,6 +192,9 @@ class AbSqlBean(param_databaseConnectionInfoInterface : DbConnectionInfo) extend
         throw new IllegalStateException()
     }
 
+}
+
+object AbSqlBean {
 }
 
 

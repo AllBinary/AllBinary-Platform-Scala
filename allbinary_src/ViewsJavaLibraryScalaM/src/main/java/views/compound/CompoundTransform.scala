@@ -12,6 +12,8 @@ import _root_.org.allbinary.logic.system.security.licensing.ServiceClientInforma
 import _root_.org.allbinary.logic.visual.transform.AbTransformer
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.views.compound.objectConfig.CompoundContextTransformInfoObjectConfig
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class CompoundTransform(param_transformInfoInterface : TransformInfoInterface) extends AbTransformer(param_transformInfoInterface) {
 
@@ -24,13 +26,16 @@ class CompoundTransform(param_transformInfoInterface : TransformInfoInterface) e
         val transformInfoInterface : TransformInfoInterface = param_transformInfoInterface
         this.setURIResolver((new StoreUriResolver(this.getTransformInfoInterface(), this.getURIResolver().asInstanceOf[BasicUriResolver])).asInstanceOf[URIResolver])
         var objectConfig : CompoundContextTransformInfoObjectConfig = new CompoundContextTransformInfoObjectConfig(this.abeClientInformation, this.getTransformInfoInterface(), this.getTransformInfoInterface().getObjectConfigInterface().toXmlDoc())
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil_CompoundTransform.putF("\nObjectConfig: \n" + objectConfig.toString(), this, this.commonStrings.CONSTRUCTOR)
         }
         var templateInputStream : InputStream = objectConfig.createInputStream()
         this.setInputStream(templateInputStream)
     }
 
+}
+
+object CompoundTransform {
 }
 
 

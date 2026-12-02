@@ -12,6 +12,8 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.string.StringValidationUtil
 import _root_.org.apache.commons.fileupload.FileItem
 import _root_.org.apache.commons.fileupload.FileUploadBase.InvalidContentTypeException
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class MultipartRequestParams private () extends RequestParams {
 
@@ -39,7 +41,7 @@ class MultipartRequestParams private () extends RequestParams {
             var multipartRequestList : List[Object] = AbFileUploadFactory.getInstance().getFileItemStreamList(request).asInstanceOf[List[Object]]
             //List multipartRequestList = AbFileUploadFactory.getFileItemList(request);
             if (multipartRequestList != null) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
                     this.logUtil_MultipartRequestParams.putF("FileItem List Size: " + multipartRequestList.size(), this, "processMultipartRequest()")
                 }
                 val fileItemArray : Array[Object] = multipartRequestList.toArray()
@@ -59,7 +61,7 @@ class MultipartRequestParams private () extends RequestParams {
                         index += 1
                     }
                 }
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
                     this.logUtil_MultipartRequestParams.putF("Special Request Data: " + specialRequest.toString(), this, "processMultipartRequest()")
                 }
                 this.setSpecial()
@@ -67,13 +69,13 @@ class MultipartRequestParams private () extends RequestParams {
             }
         } catch {
             case e : InvalidContentTypeException => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
                     this.logUtil_MultipartRequestParams.putF("Using Normal RequestParams", this, "processMultipartRequest()")
                 }
                 super.setMap(request.getParameterMap())
             }
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUESTERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUESTERROR)) {
                     this.logUtil_MultipartRequestParams.putF("Should Not Occur", this, "processMultipartRequest()")
                 }
                 super.setMap(request.getParameterMap())
@@ -85,11 +87,14 @@ class MultipartRequestParams private () extends RequestParams {
         if (this.special) {
             return this.getMap().asInstanceOf[HashMap[Object, Object]]
         } else {
-            return super.toHashMap()
+            return super.toHashMap().asInstanceOf[HashMap[Object, Object]]
         }
         throw new IllegalStateException()
     }
 
+}
+
+object MultipartRequestParams {
 }
 
 

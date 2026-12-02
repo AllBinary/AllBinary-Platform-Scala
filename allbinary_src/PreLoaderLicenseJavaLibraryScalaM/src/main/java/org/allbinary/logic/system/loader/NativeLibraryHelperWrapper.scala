@@ -8,11 +8,11 @@ import _root_.org.allbinary.string.CommonStrings
 
 class NativeLibraryHelperWrapper(param_libraryName : String) {
 
-    private var libraryName : String = null
+    private var libraryName : String = scala.compiletime.uninitialized
 
-    private var loader : ClassLoader = null
+    private var loader : ClassLoader = scala.compiletime.uninitialized
 
-    private var anyType : Object = null
+    private var anyType : Object = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -53,6 +53,9 @@ class NativeLibraryHelperWrapper(param_libraryName : String) {
         this.libraryName = libraryName
     }
 
+}
+
+object NativeLibraryHelperWrapper {
 }
 
 

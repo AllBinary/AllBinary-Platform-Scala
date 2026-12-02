@@ -23,11 +23,11 @@ class BasicCryptUtil {
         //while ((ch = inputStream.read()) != -1)
 
         {
-            scala.util.boundary { (break_N68152 : scala.util.boundary.Label[Unit]) ?=>
+            scala.util.boundary { (break_N68922 : scala.util.boundary.Label[Unit]) ?=>
                 while (true) {
                     ch = inputStream.read()
                     if (ch == -1) {
-                        scala.util.boundary.break()(using break_N68152)
+                        scala.util.boundary.break()(using break_N68922)
                     }
                     //buffer.write((byte) ch);
                     buffer.write(ch)

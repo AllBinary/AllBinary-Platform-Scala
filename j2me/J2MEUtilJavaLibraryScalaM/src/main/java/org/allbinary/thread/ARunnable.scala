@@ -15,4 +15,7 @@ class ARunnable extends Runnable {
 
 }
 
+object ARunnable {
+}
+
 

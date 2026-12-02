@@ -29,11 +29,11 @@ import _root_.org.w3c.dom.NodeList
 class ShippingMethodsFactory(param_abeClientInformation : AbeClientInformationInterface, param_storeFrontInterface : StoreFrontInterface) {
     import _root_.org.allbinary.business.user.commerce.shipping.ShippingMethodsFactory.{*}
 
-    private var defaultShippingMethodInterface : ShippingInterface = null
+    private var defaultShippingMethodInterface : ShippingInterface = scala.compiletime.uninitialized
 
-    private var document : Document = null
+    private var document : Document = scala.compiletime.uninitialized
 
-    private var shippingVector : BasicArrayList = null
+    private var shippingVector : BasicArrayList = scala.compiletime.uninitialized
 
     //Constructor
     {

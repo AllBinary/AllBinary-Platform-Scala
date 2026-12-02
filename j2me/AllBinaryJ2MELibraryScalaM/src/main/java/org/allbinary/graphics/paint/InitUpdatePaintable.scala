@@ -13,4 +13,7 @@ class InitUpdatePaintable() extends Paintable with InitUpdatePaintableInterface 
 
 }
 
+object InitUpdatePaintable {
+}
+
 

@@ -17,6 +17,7 @@ class BoundsChangeEventHandler private() extends BasicEventHandler {
 }
 
 object BoundsChangeEventHandler {
+    export BasicEventHandler.{*}
     private var SINGLETON : BasicEventHandler = new BoundsChangeEventHandler()
 
     def getInstance() : BasicEventHandler = {

@@ -13,17 +13,17 @@ import _root_.org.w3c.dom.Node
 
 class SearchParams(param_request : HttpServletRequest) {
 
-    private var columnsAndSearchValues : HashMap[Object, Object] = null
+    private var columnsAndSearchValues : HashMap[Object, Object] = scala.compiletime.uninitialized
 
-    private var order : String = null
+    private var order : String = scala.compiletime.uninitialized
 
-    private var sortBy : String = null
+    private var sortBy : String = scala.compiletime.uninitialized
 
-    private var listLength : String = null
+    private var listLength : String = scala.compiletime.uninitialized
 
-    private var startPage : String = null
+    private var startPage : String = scala.compiletime.uninitialized
 
-    private var endPage : String = null
+    private var endPage : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -167,6 +167,9 @@ class SearchParams(param_request : HttpServletRequest) {
         return ModDomHelper.createNameValueNodes(document, SearchData.LENGTH, ToDomHelper.convertNull(this.getLength()))
     }
 
+}
+
+object SearchParams {
 }
 
 

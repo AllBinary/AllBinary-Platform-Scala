@@ -6,6 +6,7 @@ import _root_.javax.microedition.khronos.opengles.GL10
 
 /**  *  * @author User  */
 class OpenGLESDeviceImageTranslate extends OpenGLESImageTranslate {
+    import _root_.org.allbinary.image.opengles.OpenGLESDeviceImageTranslate.*
 
     var translateX : Float = 0
 
@@ -23,6 +24,10 @@ class OpenGLESDeviceImageTranslate extends OpenGLESImageTranslate {
         openGLESImage.imageProcessor.translate(gl, this.translateX2, this.translateY2)
     }
 
+}
+
+object OpenGLESDeviceImageTranslate {
+    export OpenGLESImageTranslate.{*}
 }
 
 

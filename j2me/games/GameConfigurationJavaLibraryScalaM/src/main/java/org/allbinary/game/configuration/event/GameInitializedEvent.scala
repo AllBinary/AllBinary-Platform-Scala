@@ -7,10 +7,11 @@ import _root_.org.allbinary.game.resource.ResourceLoadingLevelFactory
 import _root_.org.allbinary.logic.util.event.AllBinaryEventObject
 
 class GameInitializedEvent(param_anyType : Object) extends AllBinaryEventObject(param_anyType) {
+    import _root_.org.allbinary.game.configuration.event.GameInitializedEvent.*
 
     private var resourceLoadingLevel : ResourceLoadingLevel = ResourceLoadingLevelFactory.getInstance().LEVEL
 
-    private var level : Int = 0
+    private var level : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -35,6 +36,10 @@ class GameInitializedEvent(param_anyType : Object) extends AllBinaryEventObject(
         return this.resourceLoadingLevel
     }
 
+}
+
+object GameInitializedEvent {
+    export AllBinaryEventObject.{*}
 }
 
 

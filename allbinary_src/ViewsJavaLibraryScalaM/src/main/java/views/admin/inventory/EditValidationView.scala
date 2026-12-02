@@ -18,9 +18,10 @@ import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 
 class EditValidationView(param_transformInfoInterface : TransformInfoInterface) extends InventoryItemView(param_transformInfoInterface, StringUtil.getInstance().EMPTY_STRING) with ValidationComponentInterface {
+    import _root_.views.admin.inventory.EditValidationView.*
 
     //private TransformInfoInterface transformInfoInterface;
-    private var id_EditValidationView : String = null
+    private var id : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -28,19 +29,19 @@ class EditValidationView(param_transformInfoInterface : TransformInfoInterface) 
         this.getFormData()
     }
 
-    override def getFormData() : Unit = {
+    def getFormData() : Unit = {
         var hashMap : HashMap[Object, Object] = new RequestParams(request).toHashMap().asInstanceOf[HashMap[Object, Object]]
         if (hashMap == null) {
             throw new Exception("No Request Params Found")
         }
-        this.id_EditValidationView = hashMap.get(basicItemData.ID).asInstanceOf[String]
+        this.id = hashMap.get(basicItemData.ID).asInstanceOf[String]
     }
 
     def isValid() : _root_.java.lang.Boolean = {
-        if ((this.id_EditValidationView == null) || !StringValidationUtil.getInstance().isNumber(this.id_EditValidationView)) {
+        if ((this.id == null) || !StringValidationUtil.getInstance().isNumber(this.id)) {
             return _root_.java.lang.Boolean.FALSE
         }
-        this.itemInterface = InventoryEntityFactory.getInstance().getInventoryEntityInstance().getItem(this.id_EditValidationView)
+        this.itemInterface = InventoryEntityFactory.getInstance().getInventoryEntityInstance().getItem(this.id)
         if (this.itemInterface == null) {
             return _root_.java.lang.Boolean.FALSE
         }
@@ -63,10 +64,10 @@ class EditValidationView(param_transformInfoInterface : TransformInfoInterface) 
 
     def validationInfo() : String = {
         var stringBuffer : StringMaker = new StringMaker()
-        if ((this.id_EditValidationView == null) || !StringValidationUtil.getInstance().isNumber(this.id_EditValidationView)) {
+        if ((this.id == null) || !StringValidationUtil.getInstance().isNumber(this.id)) {
             stringBuffer.append("Id is not valid.<br />")
         }
-        if (InventoryEntityFactory.getInstance().getInventoryEntityInstance().getItem(this.id_EditValidationView) == null) {
+        if (InventoryEntityFactory.getInstance().getInventoryEntityInstance().getItem(this.id) == null) {
             stringBuffer.append("Item does not exist.<br />")
         }
         return stringBuffer.toString()
@@ -77,6 +78,10 @@ class EditValidationView(param_transformInfoInterface : TransformInfoInterface) 
         return super.getTransformInfoInterface()
     }
 
+}
+
+object EditValidationView {
+    export InventoryItemView.{*}
 }
 
 

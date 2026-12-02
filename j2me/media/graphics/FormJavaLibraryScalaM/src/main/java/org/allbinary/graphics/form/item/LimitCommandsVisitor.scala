@@ -10,8 +10,9 @@ import _root_.org.allbinary.logic.java.bool.BooleanFactory
 import _root_.org.allbinary.logic.util.visitor.Visitor
 
 class LimitCommandsVisitor() extends Visitor {
+    import _root_.org.allbinary.graphics.form.item.LimitCommandsVisitor.*
 
-    private var isNotSmallDisplay : Boolean = false
+    private var isNotSmallDisplay : Boolean = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -30,6 +31,10 @@ class LimitCommandsVisitor() extends Visitor {
         throw new IllegalStateException()
     }
 
+}
+
+object LimitCommandsVisitor {
+    export Visitor.{*}
 }
 
 

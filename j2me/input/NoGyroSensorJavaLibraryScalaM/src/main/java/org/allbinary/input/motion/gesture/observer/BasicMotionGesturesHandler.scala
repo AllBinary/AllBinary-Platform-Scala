@@ -17,6 +17,7 @@ class BasicMotionGesturesHandler() extends BasicEventHandler {
 }
 
 object BasicMotionGesturesHandler {
+    export BasicEventHandler.{*}
     private val SINGLETON : BasicMotionGesturesHandler = new BasicMotionGesturesHandler()
 
     def getInstance() : BasicMotionGesturesHandler = {

@@ -23,4 +23,7 @@ class BaseScalable extends ScalableListener {
 
 }
 
+object BaseScalable {
+}
+
 

@@ -46,7 +46,7 @@ class MusicManager(param_musicServiceClass : Class[?], param_songList : BasicArr
     private val timeDelayHelper2 : TimeDelayHelper = new TimeDelayHelper(1200)
 
     //private final String NEXT_SONG = "nextSong - this does not change the MusicService";
-    private var songList : BasicArrayList = null
+    private var songList : BasicArrayList = scala.compiletime.uninitialized
 
     private var currentSongSound : Sound = NoSound.getInstance()
 
@@ -57,9 +57,9 @@ class MusicManager(param_musicServiceClass : Class[?], param_songList : BasicArr
     private var rightVolume : Int = 100
 
     //MusicService.class
-    private var musicServiceClass : Class[?] = null
+    private var musicServiceClass : Class[?] = scala.compiletime.uninitialized
 
-    private var currentIntent : Intent = null
+    private var currentIntent : Intent = scala.compiletime.uninitialized
 
     //Constructor
     {

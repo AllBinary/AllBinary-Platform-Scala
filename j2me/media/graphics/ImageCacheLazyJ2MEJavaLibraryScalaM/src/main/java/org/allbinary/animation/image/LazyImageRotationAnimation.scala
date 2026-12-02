@@ -26,15 +26,15 @@ class LazyImageRotationAnimation(param_layoutIndex : Int, param_instanceId : Int
 
     val logUtil_LazyImageRotationAnimation : LogUtil = LogUtil.getInstance()
 
-    var layoutIndex : Int = 0
+    var layoutIndex : Int = scala.compiletime.uninitialized
 
-    var instanceId : Int = 0
+    var instanceId : Int = scala.compiletime.uninitialized
 
-    var animationInterfaceFactoryInterface : BaseImageAnimationFactory = null
+    var animationInterfaceFactoryInterface : BaseImageAnimationFactory = scala.compiletime.uninitialized
 
-    private var NULL_INDEX_ANIMATION : IndexedAnimation = null
+    private var NULL_INDEX_ANIMATION : IndexedAnimation = scala.compiletime.uninitialized
 
-    private var animation : IndexedAnimation = null
+    private var animation : IndexedAnimation = scala.compiletime.uninitialized
 
     var scaleProperties : ScaleProperties = ScaleProperties.instance
 
@@ -56,9 +56,9 @@ class LazyImageRotationAnimation(param_layoutIndex : Int, param_instanceId : Int
         //this.logUtil.putF(this.NULL_INDEX_ANIMATION.toString(), this, this.commonStrings.PROCESS);
         class ActualRotationAnimation(param_lazyImageRotationAnimation : LazyImageRotationAnimation) extends RotationAnimation(AngleInfo.getInstance(AngleFactory.getInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil.createInstance(4), param_animationBehavior) {
 
-            private[ActualRotationAnimation] var lazyImageRotationAnimation : LazyImageRotationAnimation = null
+            private[LazyImageRotationAnimation] var lazyImageRotationAnimation : LazyImageRotationAnimation = scala.compiletime.uninitialized
 
-            private[ActualRotationAnimation] var index : Int = 0
+            private[LazyImageRotationAnimation] var index : Int = scala.compiletime.uninitialized
 
             //Constructor
             {

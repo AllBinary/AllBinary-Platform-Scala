@@ -7,6 +7,7 @@ import _root_.javax.servlet.jsp.tagext.Tag
 import _root_.admin.taghelpers.DownloadItemsHelperFactory
 import _root_.admin.taghelpers.DownloadItemsRequestHelperFactory
 import _root_.org.allbinary.logic.communication.http.request.AbResponseHandler
+import _root_.org.allbinary.globals.GLOBALS2
 
 class DownloadItemsTag() extends TableTag {
 
@@ -20,7 +21,7 @@ class DownloadItemsTag() extends TableTag {
         try {
             if (this.isEnabled()) {
                 if (this.getCommand() != null) {
-                    if ((((this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.BACKUP) != 0) && (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.RESTORE) != 0)) && (this.getCommand().compareTo(this.commonStrings.CREATE) != 0)) && (this.getCommand().compareTo(this.commonStrings.DROP) != 0)) {
+                    if ((((this.getCommand().compareTo(GLOBALS2.BACKUP) != 0) && (this.getCommand().compareTo(GLOBALS2.RESTORE) != 0)) && (this.getCommand().compareTo(this.commonStrings.CREATE) != 0)) && (this.getCommand().compareTo(this.commonStrings.DROP) != 0)) {
                         var parentTag : Tag = this.getParent()
                         ParentInventoryTagHelper.getInstance().isValid(this, parentTag)
                         this.getPropertiesHashMap().put(AbTagData.PARENT, parentTag)
@@ -28,16 +29,19 @@ class DownloadItemsTag() extends TableTag {
                     return super.doStartTag()
                 }
             }
-            return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+            return SKIP_BODY
         } catch {
             case e : Exception => {
                 AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
         }
         throw new IllegalStateException()
     }
 
+}
+
+object DownloadItemsTag {
 }
 
 

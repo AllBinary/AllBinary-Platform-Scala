@@ -4,19 +4,21 @@ package tags
 
 import _root_.admin.taghelpers.TagHelperFactoryInterface
 import _root_.org.allbinary.logic.communication.log.LogUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class HelperTag(param_tagHelperFactoryInterface : TagHelperFactoryInterface) extends PropertiesTag {
 
     val logUtil_HelperTag : LogUtil = LogUtil.getInstance()
 
-    private var tagHelperFactoryInterface : TagHelperFactoryInterface = null
+    private var tagHelperFactoryInterface : TagHelperFactoryInterface = scala.compiletime.uninitialized
 
-    private var anyType : Object = null
+    private var anyType : Object = scala.compiletime.uninitialized
 
     //Constructor
     {
         val tagHelperFactoryInterface : TagHelperFactoryInterface = param_tagHelperFactoryInterface
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
             this.logUtil_HelperTag.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
         }
         this.tagHelperFactoryInterface = tagHelperFactoryInterface
@@ -25,7 +27,7 @@ class HelperTag(param_tagHelperFactoryInterface : TagHelperFactoryInterface) ext
     //This must occur in do start tag after properties are set
     def setHelper() : Unit = {
         if (this.anyType == null) {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                 this.logUtil_HelperTag.putF("Creating TagHelper with: \n" + this.getPropertiesHashMap().toString(), this, "doStartTag")
             }
             this.anyType = this.tagHelperFactoryInterface.getInstance(this.getPropertiesHashMap(), this.pageContext)
@@ -38,13 +40,16 @@ class HelperTag(param_tagHelperFactoryInterface : TagHelperFactoryInterface) ext
     }
 
     override def doEndTag() : Int = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
             this.logUtil_HelperTag.putF("Tag Ended", this, "doEndTag")
         }
         this.anyType = null
         return super.doEndTag()
     }
 
+}
+
+object HelperTag {
 }
 
 

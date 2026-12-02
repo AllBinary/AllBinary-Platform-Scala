@@ -8,11 +8,11 @@ import _root_.org.allbinary.media.image.comparison.ImageComparisonResult
 
 class MotionRectangles(param_name : String, param_imageComparisonResult : ImageComparisonResult) {
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var rectangleVector : BasicArrayList = null
+    private var rectangleVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var imageComparisonResult : ImageComparisonResult = null
+    private var imageComparisonResult : ImageComparisonResult = scala.compiletime.uninitialized
 
     val MAX_PIXEL_DISTANCE_THRESHOLD : Int = 2
 
@@ -46,6 +46,9 @@ class MotionRectangles(param_name : String, param_imageComparisonResult : ImageC
         this.imageComparisonResult = imageComparisonResult
     }
 
+}
+
+object MotionRectangles {
 }
 
 

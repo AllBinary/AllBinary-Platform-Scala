@@ -18,4 +18,7 @@ class SpinnerAIFactory extends ArtificialIntelligenceInterfaceFactoryInterface {
 
 }
 
+object SpinnerAIFactory {
+}
+
 

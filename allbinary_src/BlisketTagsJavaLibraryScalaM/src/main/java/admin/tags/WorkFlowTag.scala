@@ -14,4 +14,7 @@ class WorkFlowTag() extends TableTag {
 
 }
 
+object WorkFlowTag {
+}
+
 

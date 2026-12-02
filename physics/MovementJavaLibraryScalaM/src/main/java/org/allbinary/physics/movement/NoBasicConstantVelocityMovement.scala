@@ -13,4 +13,7 @@ class NoBasicConstantVelocityMovement() extends BasicConstantVelocityMovement(Ba
 
 }
 
+object NoBasicConstantVelocityMovement {
+}
+
 

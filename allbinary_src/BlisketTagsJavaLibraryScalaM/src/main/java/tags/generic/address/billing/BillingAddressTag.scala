@@ -7,6 +7,7 @@ import _root_.org.allbinary.business.user.address.BillingAddressData
 import _root_.org.allbinary.logic.communication.http.request.AbResponseHandler
 import _root_.org.allbinary.logic.system.security.licensing.LicensingException
 import _root_.tags.StoreValidationTransformTag
+import _root_.org.allbinary.globals.GLOBALS2
 
 class BillingAddressTag() extends StoreValidationTransformTag {
 
@@ -15,13 +16,13 @@ class BillingAddressTag() extends StoreValidationTransformTag {
         try {
             //this.getPropertiesHashMap().put(StreetAddressData.INDEX,this.value);
             if (this.getCommand() != null) {
-                if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.VIEW) == 0) {
+                if (this.getCommand().compareTo(GLOBALS2.VIEW) == 0) {
                     this.setName("Basic Billing Address View")
                     this.setObjectFile("views.generic.address.billing.ValidationView")
-                } else if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.EDIT) == 0) {
+                } else if (this.getCommand().compareTo(GLOBALS2.EDIT) == 0) {
                     this.setName("Basic Billing Address View")
                     this.setObjectFile("views.generic.address.billing.EditValidationView")
-                } else if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.NEW) == 0) {
+                } else if (this.getCommand().compareTo(GLOBALS2.NEW) == 0) {
                     this.setName("Basic Billing Address View")
                     this.setObjectFile("views.generic.address.billing.NewValidationView")
                 } else if (this.getCommand().compareTo(this.commonStrings.INSERT) == 0) {
@@ -45,16 +46,19 @@ class BillingAddressTag() extends StoreValidationTransformTag {
         } catch {
             case e : LicensingException => {
                 AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
             case e : Exception => {
                 AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
         }
         throw new IllegalStateException()
     }
 
+}
+
+object BillingAddressTag {
 }
 
 

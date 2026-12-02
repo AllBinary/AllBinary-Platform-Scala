@@ -11,7 +11,7 @@ import _root_.org.allbinary.logic.string.StringMaker
 class ServiceReferenceMap(param_serviceReference : ServiceReference) extends Map[Object, Object] {
     import _root_.bundle.input.automation.ServiceReferenceMap.{*}
 
-    private var serviceReference : ServiceReference = null
+    private var serviceReference : ServiceReference = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -70,7 +70,7 @@ class ServiceReferenceMap(param_serviceReference : ServiceReference) extends Map
 }
 
 object ServiceReferenceMap {
-    def toString(map : Map[?, ?]) : String = {
+    def toString(map : Map[? <: Object, ? <: Object]) : String = {
         var stringBuffer : StringMaker = new StringMaker()
         /*         for(int index2 = 0; index2 < map.keySet().length; index2++)         {             stringBuffer.append(keyStringArray[index2]);             stringBuffer.append(" = ");             Object value = serviceReference.getProperty(keyStringArray[index2]);             if(value instanceof String)             {                 stringBuffer.append(value);             }             else                 if(value instanceof String[])                 {                 String[] stringArray = (String[]) value;                 for(int index3 = 0; index3 < stringArray.length; index3++)                 {                     stringBuffer.append(stringArray[index3]);                     stringBuffer.append(", ");                 }                 }             stringBuffer.append(" ");         }         */
         return stringBuffer.toString()

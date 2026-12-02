@@ -6,6 +6,7 @@ import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.util.event.AllBinaryEventObject
 
 class RTSLayerEvent(param_rtsLayer : PathFindingLayerInterface) extends AllBinaryEventObject(param_rtsLayer) {
+    import _root_.org.allbinary.game.layer.RTSLayerEvent.*
 
     private var rtsLayer : PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
 
@@ -32,6 +33,10 @@ class RTSLayerEvent(param_rtsLayer : PathFindingLayerInterface) extends AllBinar
         this.rtsLayer = rtsLayer
     }
 
+}
+
+object RTSLayerEvent {
+    export AllBinaryEventObject.{*}
 }
 
 

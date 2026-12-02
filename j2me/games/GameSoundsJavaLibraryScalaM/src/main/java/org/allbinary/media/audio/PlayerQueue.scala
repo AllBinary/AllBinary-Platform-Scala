@@ -17,7 +17,7 @@ class PlayerQueue(param_max : Int) {
 
     private val list : BasicArrayList = new BasicArrayListD()
 
-    private var max : Int = 0
+    private var max : Int = scala.compiletime.uninitialized
 
     //Constructor
     {

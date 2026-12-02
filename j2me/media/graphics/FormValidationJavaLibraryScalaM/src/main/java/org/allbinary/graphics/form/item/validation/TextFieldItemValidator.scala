@@ -10,15 +10,16 @@ import _root_.org.allbinary.util.BasicArrayList
 import _root_.org.allbinary.util.BasicArrayListD
 
 class TextFieldItemValidator(param_textFieldItem : ABTextFieldItem, param_min : Int, param_max : Int, param_allowOnEmpty : Boolean) extends ValidatorBase {
+    import _root_.org.allbinary.graphics.form.item.validation.TextFieldItemValidator.*
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    private var textFieldItem : ABTextFieldItem = null
+    private var textFieldItem : ABTextFieldItem = scala.compiletime.uninitialized
 
-    private var min : Int = 0
+    private var min : Int = scala.compiletime.uninitialized
 
-    private var max : Int = 0
+    private var max : Int = scala.compiletime.uninitialized
 
-    private var allowOnEmpty : Boolean = false
+    private var allowOnEmpty : Boolean = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -65,6 +66,10 @@ class TextFieldItemValidator(param_textFieldItem : ABTextFieldItem, param_min : 
         return list
     }
 
+}
+
+object TextFieldItemValidator {
+    export ValidatorBase.{*}
 }
 
 

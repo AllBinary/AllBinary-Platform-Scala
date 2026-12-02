@@ -20,4 +20,7 @@ class XAxisMathVector(param_magnitudeBasicDecimal : BasicDecimal, param_directio
 
 }
 
+object XAxisMathVector {
+}
+
 

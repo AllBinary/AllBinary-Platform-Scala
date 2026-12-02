@@ -50,6 +50,7 @@ class ViewPosition(param_x : Int, param_y : Int, param_z : Int) extends ViewPosi
 }
 
 object ViewPosition {
+    export ViewPositionBase.{*}
     def getInstanceD() : ViewPosition = {
         return new ViewPosition(0, 0, 0)
     }

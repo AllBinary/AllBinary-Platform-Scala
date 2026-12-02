@@ -16,7 +16,7 @@ import _root_.org.allbinary.util.CircularIndexUtil
 /**  *  * @author Berthelot, Travis  * @version 1.0  */
 class SimultaneousCompoundRotationAnimation(param_animationInterfaceArray : Array[RotationAnimation], param_animationBehavior : AnimationBehavior) extends RotationAnimation(AngleInfo.getInstance(AngleFactory.getInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil.createInstance(4), param_animationBehavior) {
 
-    private var animationInterfaceArray : Array[RotationAnimation] = null
+    private var animationInterfaceArray : Array[RotationAnimation] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -172,6 +172,9 @@ class SimultaneousCompoundRotationAnimation(param_animationInterfaceArray : Arra
         }
     }
 
+}
+
+object SimultaneousCompoundRotationAnimation {
 }
 
 

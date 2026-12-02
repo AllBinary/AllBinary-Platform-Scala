@@ -6,7 +6,7 @@ import _root_.org.allbinary.input.automation.robot.InputRobotInterface
 
 class InputAutomationRobotService(param_inputRobotInterfaceArray : Array[InputRobotInterface]) extends InputAutomationRobotServiceInterface {
 
-    private var inputRobotInterfaceArray : Array[InputRobotInterface] = null
+    private var inputRobotInterfaceArray : Array[InputRobotInterface] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -22,6 +22,9 @@ class InputAutomationRobotService(param_inputRobotInterfaceArray : Array[InputRo
         this.inputRobotInterfaceArray = inputRobotInterfaceArray
     }
 
+}
+
+object InputAutomationRobotService {
 }
 
 

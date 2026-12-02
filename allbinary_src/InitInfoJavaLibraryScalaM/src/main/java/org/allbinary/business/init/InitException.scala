@@ -10,9 +10,12 @@ class InitException private (super_1 : String, constructor_ : Unit) extends Exce
     }
 
     def this() = {
-        this(null, ())
+        this(null.asInstanceOf[String], ())
     }
 
+}
+
+object InitException {
 }
 
 

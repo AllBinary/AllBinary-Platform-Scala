@@ -8,13 +8,13 @@ import _root_.org.allbinary.logic.NullUtil
 class TrackballMotionGestureFactory private() {
     import _root_.org.allbinary.input.motion.gesture.TrackballMotionGestureFactory.{*}
 
-    var LEFT : MotionGestureInput = null
+    var LEFT : MotionGestureInput = scala.compiletime.uninitialized
 
-    var RIGHT : MotionGestureInput = null
+    var RIGHT : MotionGestureInput = scala.compiletime.uninitialized
 
-    var UP : MotionGestureInput = null
+    var UP : MotionGestureInput = scala.compiletime.uninitialized
 
-    var DOWN : MotionGestureInput = null
+    var DOWN : MotionGestureInput = scala.compiletime.uninitialized
 
     //Constructor
     {

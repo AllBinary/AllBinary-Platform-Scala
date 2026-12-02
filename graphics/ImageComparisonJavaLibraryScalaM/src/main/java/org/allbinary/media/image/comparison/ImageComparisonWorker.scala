@@ -16,6 +16,7 @@ import _root_.org.allbinary.string.CommonStrings
 import _root_.org.allbinary.time.TimeDelayHelper
 
 class ImageComparisonWorker(param_imageComparatorConstraintsInterface : ImageComparatorConstraintsInterface) extends BasicEventHandler with CapturedImageWorkerResultsListener {
+    import _root_.org.allbinary.media.image.comparison.ImageComparisonWorker.*
 
     val logUtil_ImageComparisonWorker : LogUtil = LogUtil.getInstance()
 
@@ -23,13 +24,13 @@ class ImageComparisonWorker(param_imageComparatorConstraintsInterface : ImageCom
 
     private val bufferedImageVector : BasicArrayList = new BasicArrayListD()
 
-    private var imageComparatorConstraintsInterface : ImageComparatorConstraintsInterface = null
+    private var imageComparatorConstraintsInterface : ImageComparatorConstraintsInterface = scala.compiletime.uninitialized
 
-    private var imageComparator : ImageComparator = null
+    private var imageComparator : ImageComparator = scala.compiletime.uninitialized
 
-    private var running : Boolean = false
+    private var running : Boolean = scala.compiletime.uninitialized
 
-    private var index2 : Int = 0
+    private var index2 : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -92,6 +93,10 @@ class ImageComparisonWorker(param_imageComparatorConstraintsInterface : ImageCom
         }
     }
 
+}
+
+object ImageComparisonWorker {
+    export BasicEventHandler.{*}
 }
 
 

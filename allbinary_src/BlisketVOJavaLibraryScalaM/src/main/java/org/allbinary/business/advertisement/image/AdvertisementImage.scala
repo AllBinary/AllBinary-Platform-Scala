@@ -6,11 +6,11 @@ import _root_.org.allbinary.logic.control.contraints.size.TwoDimensionalConstrai
 
 class AdvertisementImage() extends AdvertisementImageInterface {
 
-    private var imageFileName : String = null
+    private var imageFileName : String = scala.compiletime.uninitialized
 
-    private var imageUrl : String = null
+    private var imageUrl : String = scala.compiletime.uninitialized
 
-    private var constraint : TwoDimensionalConstraintInterface = null
+    private var constraint : TwoDimensionalConstraintInterface = scala.compiletime.uninitialized
 
     def getFileName() : String = {
         return this.imageFileName
@@ -24,6 +24,9 @@ class AdvertisementImage() extends AdvertisementImageInterface {
         return this.constraint
     }
 
+}
+
+object AdvertisementImage {
 }
 
 

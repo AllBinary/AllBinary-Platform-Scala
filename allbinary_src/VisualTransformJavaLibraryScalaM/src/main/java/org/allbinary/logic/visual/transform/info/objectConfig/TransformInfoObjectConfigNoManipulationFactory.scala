@@ -8,6 +8,8 @@ import _root_.org.allbinary.logic.control.crypt.file.CryptFileReader
 import _root_.org.allbinary.logic.io.path.AbPath
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class TransformInfoObjectConfigNoManipulationFactory private() {
     import _root_.org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigNoManipulationFactory.{*}
@@ -22,7 +24,7 @@ class TransformInfoObjectConfigNoManipulationFactory private() {
         } catch {
             case e : Exception => {
                 val commonStrings : CommonStrings = CommonStrings.getInstance()
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil.put("Could Not Load Object Config", this, commonStrings.GET_INSTANCE, e)
                 }
                 throw e

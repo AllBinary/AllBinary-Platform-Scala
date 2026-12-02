@@ -10,11 +10,11 @@ class CellPosition(param_column : Int, param_row : Int, param_columns : Int, par
     import _root_.org.allbinary.graphics.CellPosition.{*}
 
     //TWB - SmallIntegerSingletonFactory may not be needed
-    private var id : Int = 0
+    private var id : Int = scala.compiletime.uninitialized
 
-    private var column : Int = 0
+    private var column : Int = scala.compiletime.uninitialized
 
-    private var row : Int = 0
+    private var row : Int = scala.compiletime.uninitialized
 
     //Constructor
     {

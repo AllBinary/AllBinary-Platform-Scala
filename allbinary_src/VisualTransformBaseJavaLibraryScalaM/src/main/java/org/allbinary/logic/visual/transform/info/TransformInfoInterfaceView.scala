@@ -9,7 +9,7 @@ import _root_.org.w3c.dom.Node
 
 class TransformInfoInterfaceView(param_transformInfoInterface : TransformInfoInterface) extends DomNodeInterface {
 
-    private var transformInfoInterface : TransformInfoInterface = null
+    private var transformInfoInterface : TransformInfoInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -21,6 +21,9 @@ class TransformInfoInterfaceView(param_transformInfoInterface : TransformInfoInt
         return ModDomHelper.createNameValueNodes(document, TransformInfoData.getInstance().NAME, this.transformInfoInterface.toHashMap())
     }
 
+}
+
+object TransformInfoInterfaceView {
 }
 
 

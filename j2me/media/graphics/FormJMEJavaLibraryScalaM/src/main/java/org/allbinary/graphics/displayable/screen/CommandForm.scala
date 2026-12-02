@@ -27,7 +27,7 @@ class CommandForm(param_commandListener : CommandListener, param_formTitle : Str
 
     private val repaintProcessor : Processor = ScreenRepaintProcessorFactory.getInstance().create(this)
 
-    private var commandStack : ABStack[Object] = null
+    private var commandStack : ABStack[Object] = scala.compiletime.uninitialized
 
     //Constructor
     {

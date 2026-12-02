@@ -14,7 +14,7 @@ class ContextConfiguration() extends ContextConfigurationInterface {
 
     private val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var emailServerConfigurationInterface : EmailServerConfigurationInterface = null
+    private var emailServerConfigurationInterface : EmailServerConfigurationInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -36,6 +36,9 @@ class ContextConfiguration() extends ContextConfigurationInterface {
         this.emailServerConfigurationInterface = emailServerConfigurationInterface
     }
 
+}
+
+object ContextConfiguration {
 }
 
 

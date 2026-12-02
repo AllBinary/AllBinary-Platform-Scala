@@ -9,12 +9,14 @@ import _root_.org.allbinary.business.installer.Portion
 import _root_.org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.communication.sql.AbSqlTableUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class TransformInfoHelper(param_hashMap : HashMap[Object, Object], param_pageContext : PageContext) extends BasicTable {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var portion : Portion = null
+    private var portion : Portion = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -29,7 +31,7 @@ class TransformInfoHelper(param_hashMap : HashMap[Object, Object], param_pageCon
         } catch {
             case e : Exception => {
                 var error : String = "Failed to drop view info table"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.DROP, e)
                 }
                 return error
@@ -44,7 +46,7 @@ class TransformInfoHelper(param_hashMap : HashMap[Object, Object], param_pageCon
         } catch {
             case e : Exception => {
                 var error : String = "Failed to create view info table"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "create()", e)
                 }
                 return error
@@ -57,14 +59,14 @@ class TransformInfoHelper(param_hashMap : HashMap[Object, Object], param_pageCon
         try {
             val success : String = "Restore Successful"
             val result : String = AbSqlTableUtil.getInstance().restoreTable(TransformInfoEntityBuilder.getInstance(), this.portion)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "restore()")
             }
             return result
         } catch {
             case e : Exception => {
                 var error : String = "Failed to restore backup"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "restore()", e)
                 }
                 return error
@@ -77,14 +79,14 @@ class TransformInfoHelper(param_hashMap : HashMap[Object, Object], param_pageCon
         try {
             val success : String = "Backup Successful"
             val result : String = AbSqlTableUtil.getInstance().backupTable(TransformInfoEntityBuilder.getInstance())
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "backup()")
             }
             return result
         } catch {
             case e : Exception => {
                 var error : String = "Failed to make backup"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "backup()", e)
                 }
                 return error
@@ -93,6 +95,9 @@ class TransformInfoHelper(param_hashMap : HashMap[Object, Object], param_pageCon
         throw new IllegalStateException()
     }
 
+}
+
+object TransformInfoHelper {
 }
 
 

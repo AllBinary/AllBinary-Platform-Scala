@@ -7,11 +7,11 @@ package org.allbinary.input.motion
 class AllMotionRecognizer() {
     import _root_.org.allbinary.input.motion.AllMotionRecognizer.{*}
 
-    private var id : Int = 0
+    private var id : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
-        this.id = { val value_N66271 = AllMotionRecognizer.index; AllMotionRecognizer.index += 1; value_N66271 }
+        this.id = { val value_N66438 = AllMotionRecognizer.index; AllMotionRecognizer.index += 1; value_N66438 }
     }
 
     def processStartMotionEvent(x : Int, y : Int, deviceId : Int, modifiers : Int) : Unit = {

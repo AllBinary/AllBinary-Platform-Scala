@@ -15,15 +15,15 @@ class Layer(param_width : Int, param_height : Int) {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    var x : Int = 0
+    var x : Int = scala.compiletime.uninitialized
 
-    var y : Int = 0
+    var y : Int = scala.compiletime.uninitialized
 
     var z : Int = 3
 
-    private var width : Int = 0
+    private var width : Int = scala.compiletime.uninitialized
 
-    private var height : Int = 0
+    private var height : Int = scala.compiletime.uninitialized
 
     private var visible : Boolean = true
 

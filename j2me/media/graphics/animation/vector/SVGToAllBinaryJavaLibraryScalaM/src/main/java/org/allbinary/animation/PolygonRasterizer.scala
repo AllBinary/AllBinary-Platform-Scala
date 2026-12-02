@@ -73,7 +73,7 @@ class PolygonRasterizer {
                             // Avoid division by zero
                             if (y2 != y1) {
                                 var interX : Int = x1 + (((scanY - y1) * (x2 - x1)) / (y2 - y1))
-                                scanlineX({ val value_N68295 = intersectCount; intersectCount += 1; value_N68295 }) = interX
+                                scanlineX({ val value_N67810 = intersectCount; intersectCount += 1; value_N67810 }) = interX
                             }
                         }
                         i += 1
@@ -103,10 +103,10 @@ class PolygonRasterizer {
 
                 {
                     var i : Int = 0
-                    scala.util.boundary { (break_N68766 : scala.util.boundary.Label[Unit]) ?=>
+                    scala.util.boundary { (break_N68281 : scala.util.boundary.Label[Unit]) ?=>
                         while (i < intersectCount) {
                             if ((i + 1) >= intersectCount) {
-                                scala.util.boundary.break()(using break_N68766)
+                                scala.util.boundary.break()(using break_N68281)
                             }
                             var startX : Int = scanlineX(i)
                             var endX : Int = scanlineX(i + 1)

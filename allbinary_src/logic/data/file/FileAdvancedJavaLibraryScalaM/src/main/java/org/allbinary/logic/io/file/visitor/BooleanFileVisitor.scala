@@ -13,7 +13,7 @@ class BooleanFileVisitor(param_filterStringBasicArrayList : BasicArrayList) exte
     //protected final LogUtil logUtil = LogUtil.getInstance();
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var filterStringBasicArrayList : BasicArrayList = null
+    private var filterStringBasicArrayList : BasicArrayList = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -56,6 +56,9 @@ class BooleanFileVisitor(param_filterStringBasicArrayList : BasicArrayList) exte
         return _root_.java.lang.Boolean.FALSE
     }
 
+}
+
+object BooleanFileVisitor {
 }
 
 

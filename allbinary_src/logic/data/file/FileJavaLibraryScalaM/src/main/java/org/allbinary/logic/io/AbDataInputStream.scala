@@ -7,12 +7,17 @@ import _root_.java.io.InputStream
 
 /**  *  * @author user  */
 class AbDataInputStream(param_out : InputStream) extends DataInputStream(param_out) {
+    import _root_.org.allbinary.logic.io.AbDataInputStream.*
 
     //Constructor
     {
         val out : InputStream = param_out
     }
 
+}
+
+object AbDataInputStream {
+    export DataInputStream.{*}
 }
 
 

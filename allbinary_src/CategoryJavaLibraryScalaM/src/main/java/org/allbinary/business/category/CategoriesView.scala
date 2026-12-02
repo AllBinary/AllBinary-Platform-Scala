@@ -8,7 +8,7 @@ import _root_.org.w3c.dom.Node
 
 class CategoriesView(param_categoryInterface : CategoryInterface) extends DomNodeInterface {
 
-    private var categoryInterface : CategoryInterface = null
+    private var categoryInterface : CategoryInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -33,6 +33,9 @@ class CategoriesView(param_categoryInterface : CategoryInterface) extends DomNod
         return node
     }
 
+}
+
+object CategoriesView {
 }
 
 

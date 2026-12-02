@@ -9,4 +9,7 @@ class CustomDisplayable {
 
 }
 
+object CustomDisplayable {
+}
+
 

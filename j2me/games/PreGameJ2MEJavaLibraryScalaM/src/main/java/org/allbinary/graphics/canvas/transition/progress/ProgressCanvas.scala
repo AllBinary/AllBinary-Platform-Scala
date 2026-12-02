@@ -30,15 +30,15 @@ import _root_.org.allbinary.thread.ThreadPool
 class ProgressCanvas(param_title : String, param_backgroundBasicColor : BasicColor, param_foregroundBasicColor : BasicColor) extends RunnableCanvas(NullCommandListener.NULL_COMMAND_LISTENER, CanvasStrings.getInstance().EMPTY_CHILD_NAME_LIST, false) with PaintableInterface with UpdateMyFontInterface {
 
     //protected static final String END_FROM_INITIAL_LAZY_LOADING_COMPLETE = "endFromInitialLazyLoadingComplete";
-    var hasPainted : Boolean = false
+    var hasPainted : Boolean = scala.compiletime.uninitialized
 
-    private var backgroundBasicColor : BasicColor = null
+    private var backgroundBasicColor : BasicColor = scala.compiletime.uninitialized
 
     val GAUGE_PAINTABLE : Paintable = new ProgressPaintable(this)
 
     private val maxValue : Float = 100.0f
 
-    var gauge : ABCustomGaugeItem = null
+    var gauge : ABCustomGaugeItem = scala.compiletime.uninitialized
 
     private val TEXT : String = this.commonStrings.LOADING
 
@@ -48,7 +48,7 @@ class ProgressCanvas(param_title : String, param_backgroundBasicColor : BasicCol
 
     var allbinaryMidlet : AllBinaryMidlet = AllBinaryMidlet.getNullInstance()
 
-    private var value : Float = 0.0f
+    private var value : Float = scala.compiletime.uninitialized
 
     private var text : String = this.TEXT
 
@@ -234,6 +234,9 @@ class ProgressCanvas(param_title : String, param_backgroundBasicColor : BasicCol
         return this.background
     }
 
+}
+
+object ProgressCanvas {
 }
 
 

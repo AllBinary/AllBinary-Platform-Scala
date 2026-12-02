@@ -16,7 +16,7 @@ class HideVirtualKeyboardRunnable(param_activity : Activity) extends Runnable {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var activity : Activity = null
+    private var activity : Activity = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -47,6 +47,9 @@ class HideVirtualKeyboardRunnable(param_activity : Activity) extends Runnable {
         }
     }
 
+}
+
+object HideVirtualKeyboardRunnable {
 }
 
 

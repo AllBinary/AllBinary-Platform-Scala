@@ -9,7 +9,7 @@ import _root_.org.allbinary.logic.communication.log.ForcedLogUtil
 class ImmutableBasicArrayList(param_name : String, param_size : Int) extends BasicArrayListS(param_size) {
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -31,6 +31,9 @@ class ImmutableBasicArrayList(param_name : String, param_size : Int) extends Bas
         return this.name
     }
 
+}
+
+object ImmutableBasicArrayList {
 }
 
 

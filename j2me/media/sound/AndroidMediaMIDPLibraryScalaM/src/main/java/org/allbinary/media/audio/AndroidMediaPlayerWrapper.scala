@@ -146,6 +146,7 @@ class AndroidMediaPlayerWrapper(param_resource : String) extends BasicPlayer {
 }
 
 object AndroidMediaPlayerWrapper {
+    export BasicPlayer.{*}
     //implements LineListener
     def createPlayerWrapper() : AndroidMediaPlayerWrapper = {
         try {

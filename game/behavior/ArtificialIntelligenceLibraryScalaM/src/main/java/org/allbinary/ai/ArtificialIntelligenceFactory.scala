@@ -12,4 +12,7 @@ class ArtificialIntelligenceFactory extends ArtificialIntelligenceFactoryInterfa
 
 }
 
+object ArtificialIntelligenceFactory {
+}
+
 

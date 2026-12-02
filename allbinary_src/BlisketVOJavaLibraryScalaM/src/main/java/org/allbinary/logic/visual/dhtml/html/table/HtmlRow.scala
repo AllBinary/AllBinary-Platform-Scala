@@ -18,11 +18,11 @@ class HtmlRow(param_before : String, param_after : String) extends HtmlTag {
 
     private var numberOfColumns : Int = 0
 
-    private var before : String = null
+    private var before : String = scala.compiletime.uninitialized
 
-    private var after : String = null
+    private var after : String = scala.compiletime.uninitialized
 
-    private var htmlCellsVector : BasicArrayList = null
+    private var htmlCellsVector : BasicArrayList = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -81,6 +81,9 @@ class HtmlRow(param_before : String, param_after : String) extends HtmlTag {
         return result
     }
 
+}
+
+object HtmlRow {
 }
 
 

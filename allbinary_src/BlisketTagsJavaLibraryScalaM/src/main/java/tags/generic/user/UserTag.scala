@@ -6,10 +6,11 @@ import _root_.javax.servlet.jsp.JspTagException
 import _root_.org.allbinary.business.user.role.UserRoleData
 import _root_.org.allbinary.logic.communication.http.request.AbResponseHandler
 import _root_.tags.StoreValidationTransformTag
+import _root_.org.allbinary.globals.GLOBALS2
 
 class UserTag() extends StoreValidationTransformTag {
 
-    private var role : String = null
+    private var role : String = scala.compiletime.uninitialized
 
     def setRole(value : String) : Unit = {
         this.role = value
@@ -19,20 +20,20 @@ class UserTag() extends StoreValidationTransformTag {
     override def doStartTag() : Int = {
         try {
             if (this.getCommand() != null) {
-                if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.EDIT + _root_.org.allbinary.globals.GLOBALS2.EDIT) == 0) {
+                if (this.getCommand().compareTo(GLOBALS2.EDIT + GLOBALS2.EDIT) == 0) {
                     this.setName("Edit Session Validation User View - i.e. User Profile Edit")
                     this.setObjectFile("views.generic.user.EditValidationView")
                 }
-                if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.NEW) == 0) {
+                if (this.getCommand().compareTo(GLOBALS2.NEW) == 0) {
                     this.setName("New User View")
                     this.setObjectFile("views.generic.user.NewUserView")
                 } else if (this.getCommand().compareTo(this.commonStrings.INSERT) == 0) {
                     this.setName("Add Validation User View")
                     this.setObjectFile("views.generic.user.AddValidationUserView")
-                } else if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.VIEW) == 0) {
+                } else if (this.getCommand().compareTo(GLOBALS2.VIEW) == 0) {
                     this.setName("Validation User View")
                     this.setObjectFile("views.generic.user.ViewValidationUserView")
-                } else if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.EDIT) == 0) {
+                } else if (this.getCommand().compareTo(GLOBALS2.EDIT) == 0) {
                     this.setName("Validation User View")
                     this.setObjectFile("views.generic.user.EditValidationUserView")
                 } else if (this.getCommand().compareTo(this.commonStrings.UPDATE) == 0) {
@@ -41,9 +42,9 @@ class UserTag() extends StoreValidationTransformTag {
                 } else if (this.getCommand().compareTo(this.commonStrings.DELETE) == 0) {
                     this.setName("Delete Validation User View")
                     this.setObjectFile("views.generic.user.DeleteValidationUserView")
-                } else if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.BACKUP) == 0) {
+                } else if (this.getCommand().compareTo(GLOBALS2.BACKUP) == 0) {
                     throw new Exception("View not implemented")
-                } else if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.RESTORE) == 0) {
+                } else if (this.getCommand().compareTo(GLOBALS2.RESTORE) == 0) {
                     throw new Exception("View not implemented")
                 } else if (this.getCommand().compareTo(this.commonStrings.DROP) == 0) {
                     throw new Exception("View not implemented")
@@ -58,12 +59,15 @@ class UserTag() extends StoreValidationTransformTag {
         } catch {
             case e : Exception => {
                 AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
         }
         throw new IllegalStateException()
     }
 
+}
+
+object UserTag {
 }
 
 

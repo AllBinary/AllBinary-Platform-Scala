@@ -29,12 +29,13 @@ import _root_.org.allbinary.util.BasicArrayListUtil
 
 /**  *  * @author user  */
 class Waypoint(param_ownerLayer : PathFindingLayerInterface, param_sound : Sound) extends WaypointBase(param_sound) with BuildingEventListenerInterface {
+    import _root_.org.allbinary.game.layer.waypoint.Waypoint.*
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
     val basicArrayListUtil : BasicArrayListUtil = BasicArrayListUtil.getInstance()
 
-    var ownerLayer : PathFindingLayerInterface = null
+    var ownerLayer : PathFindingLayerInterface = scala.compiletime.uninitialized
 
     private var endList : BasicArrayList = this.basicArrayListUtil.getImmutableInstance()
 
@@ -100,11 +101,11 @@ class Waypoint(param_ownerLayer : PathFindingLayerInterface, param_sound : Sound
 
             {
                 var index : Int = this.endList.size() - 1
-                scala.util.boundary { (break_N78642 : scala.util.boundary.Label[Unit]) ?=>
+                scala.util.boundary { (break_N79712 : scala.util.boundary.Label[Unit]) ?=>
                     while (index >= 0) {
                         endGeographicMapCellPosition = this.endList.get(index).asInstanceOf[GeographicMapCellPosition]
                         if (startGeographicMapCellPosition ne endGeographicMapCellPosition) {
-                            scala.util.boundary.break()(using break_N78642)
+                            scala.util.boundary.break()(using break_N79712)
                         }
                         index -= 1
                     }
@@ -195,7 +196,7 @@ class Waypoint(param_ownerLayer : PathFindingLayerInterface, param_sound : Sound
             val unitWaypointBehavior : UnitWaypointBehavior = unitLayer.getWaypointBehavior().asInstanceOf[UnitWaypointBehavior]
 
             {
-                scala.util.boundary { (break_N80783 : scala.util.boundary.Label[Unit]) ?=>
+                scala.util.boundary { (break_N81853 : scala.util.boundary.Label[Unit]) ?=>
                     while (this.getConnectedWaypointList().size() > 0) {
                         val rtsLayer : CollidableDestroyableDamageableLayer = this.getConnectedWaypointList().get(0).asInstanceOf[CollidableDestroyableDamageableLayer]
                         if (rtsLayer.isDestroyed()) {
@@ -205,7 +206,7 @@ class Waypoint(param_ownerLayer : PathFindingLayerInterface, param_sound : Sound
                             unitLayer.handleCost(this.ownerLayer)
                             //this.logUtil.putF("Sending: " + unitLayer.getName(), this, "visit");
                             unitWaypointBehavior.insertWaypoint(0, rtsLayer)
-                            scala.util.boundary.break()(using break_N80783)
+                            scala.util.boundary.break()(using break_N81853)
                         }
                     }
                 }
@@ -213,6 +214,10 @@ class Waypoint(param_ownerLayer : PathFindingLayerInterface, param_sound : Sound
         }
     }
 
+}
+
+object Waypoint {
+    export WaypointBase.{*}
 }
 
 

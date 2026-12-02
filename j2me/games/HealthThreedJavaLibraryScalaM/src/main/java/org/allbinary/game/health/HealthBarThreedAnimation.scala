@@ -18,7 +18,7 @@ import _root_.org.allbinary.view.ViewPositionBase
 class HealthBarThreedAnimation(param_layerInterface : AllBinaryLayer, param_location : Int) extends HealthBarAnimation(param_layerInterface, param_location) {
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    private var rectangle : Rectangle = null
+    private var rectangle : Rectangle = scala.compiletime.uninitialized
 
     private val basicColorFactory : BasicColorFactory = BasicColorFactory.getInstance()
 
@@ -69,7 +69,7 @@ class HealthBarThreedAnimation(param_layerInterface : AllBinaryLayer, param_loca
                 {
                     col = 0
                     while (col <= segsW) {
-                        number3dBufferList.set({ val value_N70866 = index; index += 1; value_N70866 }, (col.toFloat * w) - width5, (row.toFloat * h) - height5, 0f)
+                        number3dBufferList.set({ val value_N72586 = index; index += 1; value_N72586 }, (col.toFloat * w) - width5, (row.toFloat * h) - height5, 0f)
                         col += 1
                     }
                 }
@@ -96,6 +96,9 @@ class HealthBarThreedAnimation(param_layerInterface : AllBinaryLayer, param_loca
         this.object3dProcessor.drawObject(gl, this.rectangle)
     }
 
+}
+
+object HealthBarThreedAnimation {
 }
 
 

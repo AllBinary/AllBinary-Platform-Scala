@@ -83,4 +83,7 @@ class GeographicMapTopViewLayerBehavior(param_maxGravityActionIndex : Int) exten
 
 }
 
+object GeographicMapTopViewLayerBehavior {
+}
+
 

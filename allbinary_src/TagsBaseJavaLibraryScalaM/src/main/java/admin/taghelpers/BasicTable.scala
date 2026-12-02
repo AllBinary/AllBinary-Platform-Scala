@@ -27,4 +27,7 @@ class BasicTable extends BasicTableInterface {
 
 }
 
+object BasicTable {
+}
+
 

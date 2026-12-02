@@ -13,7 +13,7 @@ class CountedPickedUpLayerInterfaceFactory(param_pickeUpLayerType : PickedUpLaye
     import _root_.org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactory.{NULL_COUNTED_PICKUP_LAYER_FACTORY as _, *}
     def NULL_COUNTED_PICKUP_LAYER_FACTORY : CountedPickedUpLayerInterfaceFactory = _root_.org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY
 
-    private var id : Int = 0
+    private var id : Int = scala.compiletime.uninitialized
 
     //Constructor
     {

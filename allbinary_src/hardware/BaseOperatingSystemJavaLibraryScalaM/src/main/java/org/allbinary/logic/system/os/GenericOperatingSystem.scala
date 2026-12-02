@@ -10,11 +10,11 @@ import _root_.org.allbinary.string.CommonSeps
 
 class GenericOperatingSystem() extends OperatingSystemInterface {
 
-    private var osName : String = null
+    private var osName : String = scala.compiletime.uninitialized
 
-    private var osArch : String = null
+    private var osArch : String = scala.compiletime.uninitialized
 
-    private var osVersion : String = null
+    private var osVersion : String = scala.compiletime.uninitialized
 
     private val characterSet : CharacterSet = new CharacterSet()
 
@@ -93,6 +93,9 @@ class GenericOperatingSystem() extends OperatingSystemInterface {
         return osBuffer.toString()
     }
 
+}
+
+object GenericOperatingSystem {
 }
 
 

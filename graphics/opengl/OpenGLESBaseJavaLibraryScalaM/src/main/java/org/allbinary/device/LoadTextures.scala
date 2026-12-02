@@ -12,4 +12,7 @@ class LoadTextures {
 
 }
 
+object LoadTextures {
+}
+
 

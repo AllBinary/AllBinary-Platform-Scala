@@ -10,4 +10,7 @@ class TickableLayerManager() extends LayerManager(LayerManagerNoDebug.getInstanc
 
 }
 
+object TickableLayerManager {
+}
+
 

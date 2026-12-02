@@ -10,14 +10,16 @@ import _root_.org.w3c.dom.Attr
 import _root_.org.w3c.dom.NamedNodeMap
 import _root_.org.w3c.dom.Node
 import _root_.org.w3c.dom.NodeList
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class TransformInfoDomNode private () {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var transformInfoInterface : TransformInfoInterface = null
+    private var transformInfoInterface : TransformInfoInterface = scala.compiletime.uninitialized
 
-    private var mappedName : String = null
+    private var mappedName : String = scala.compiletime.uninitialized
 
     def this(transformInfoInterface : TransformInfoInterface, mappedName : String) = {
         this()
@@ -34,7 +36,7 @@ class TransformInfoDomNode private () {
 
     def this(node : Node) = {
         this()
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("Constructing TransformInfo From TransformInfoDomNode: " + node.getNodeName(), this, "TransformInfoDomNode(Node node)")
         }
         var transformInfoData : TransformInfoData = TransformInfoData.getInstance()
@@ -43,7 +45,7 @@ class TransformInfoDomNode private () {
         var name : String = attrNode.getValue()
         var nodeList : NodeList = node.getChildNodes()
         if (nodeList.getLength() > 1) {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 var stringBuffer : StringMaker = new StringMaker()
                 stringBuffer.append("Constructing Complete TransformInfo Node For: ")
                 stringBuffer.append(name)
@@ -63,7 +65,7 @@ class TransformInfoDomNode private () {
             //Assumes that the transform info has absolute URIs unlike Store/Context requests
             this.transformInfoInterface = (new TransformInfo(name, objectFileName, objectConfigFileName, templateFileName, dataFileName)).asInstanceOf[TransformInfoInterface]
         } else {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 var stringBuffer : StringMaker = new StringMaker()
                 stringBuffer.append("Constructing Partial TransformInfo Node For: ")
                 stringBuffer.append(name)
@@ -88,6 +90,77 @@ class TransformInfoDomNode private () {
         this.mappedName = transformInfoInterface.getName()
     }
 
+    def this(jsel_ : Unit, jsel : String, jargs : Array[Any]) = {
+        this()
+        if (jsel == "Node|") {
+            val node : Node = jargs(0).asInstanceOf[Node]
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                this.logUtil.putF("Constructing TransformInfo From TransformInfoDomNode: " + node.getNodeName(), this, "TransformInfoDomNode(Node node)")
+            }
+            var transformInfoData : TransformInfoData = TransformInfoData.getInstance()
+            var attributes : NamedNodeMap = node.getAttributes()
+            var attrNode : Attr = attributes.getNamedItem(transformInfoData.NAME).asInstanceOf[Attr]
+            var name : String = attrNode.getValue()
+            var nodeList : NodeList = node.getChildNodes()
+            if (nodeList.getLength() > 1) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                    var stringBuffer : StringMaker = new StringMaker()
+                    stringBuffer.append("Constructing Complete TransformInfo Node For: ")
+                    stringBuffer.append(name)
+                    stringBuffer.append(" with ")
+                    stringBuffer.appendint(nodeList.getLength())
+                    stringBuffer.append(" children")
+                    this.logUtil.putF(stringBuffer.toString(), this, "TransformInfoObjectConfigComponent(Node node)")
+                }
+                var objectFileNameNode : Node = DomSearchHelper.getNode(transformInfoData.OBJECTFILENAME, nodeList)
+                var objectFileName : String = DomNodeHelper.getTextNodeValue(objectFileNameNode)
+                var objectConfigFileNameNode : Node = DomSearchHelper.getNode(transformInfoData.OBJECTCONFIGFILENAME, nodeList)
+                var objectConfigFileName : String = DomNodeHelper.getTextNodeValue(objectConfigFileNameNode)
+                var templateFileNameNode : Node = DomSearchHelper.getNode(transformInfoData.TEMPLATEFILENAME, nodeList)
+                var templateFileName : String = DomNodeHelper.getTextNodeValue(templateFileNameNode)
+                var dataFileNameNode : Node = DomSearchHelper.getNode(transformInfoData.DATAFILENAME, nodeList)
+                var dataFileName : String = DomNodeHelper.getTextNodeValue(dataFileNameNode)
+                //Assumes that the transform info has absolute URIs unlike Store/Context requests
+                this.transformInfoInterface = (new TransformInfo(name, objectFileName, objectConfigFileName, templateFileName, dataFileName)).asInstanceOf[TransformInfoInterface]
+            } else {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                    var stringBuffer : StringMaker = new StringMaker()
+                    stringBuffer.append("Constructing Partial TransformInfo Node For: ")
+                    stringBuffer.append(name)
+                    stringBuffer.append(" with ")
+                    stringBuffer.appendint(nodeList.getLength())
+                    stringBuffer.append(" children")
+                    this.logUtil.putF(stringBuffer.toString(), this, "TransformInfoObjectConfigComponent(Node node)")
+                }
+                this.transformInfoInterface = (new TransformInfo(name)).asInstanceOf[TransformInfoInterface]
+            }
+            var templateAttrNode : Attr = attributes.getNamedItem(transformInfoData.MAPPED).asInstanceOf[Attr]
+            if (templateAttrNode != null) {
+                this.mappedName = templateAttrNode.getValue()
+            } else {
+                this.mappedName = this.getTransformInfoInterface().getName()
+            }
+        }
+        if (jsel == "TransformInfoInterface|") {
+            val transformInfoInterface : TransformInfoInterface = jargs(0).asInstanceOf[TransformInfoInterface]
+            this.transformInfoInterface = transformInfoInterface
+            this.mappedName = transformInfoInterface.getName()
+        }
+        if (jsel == "TransformInfoInterface|String|") {
+            val transformInfoInterface : TransformInfoInterface = jargs(0).asInstanceOf[TransformInfoInterface]
+            val mappedName : String = jargs(1).asInstanceOf[String]
+            this.transformInfoInterface = transformInfoInterface
+            this.mappedName = mappedName
+        }
+        if (jsel == "String|String|") {
+            val name : String = jargs(0).asInstanceOf[String]
+            val mappedName : String = jargs(1).asInstanceOf[String]
+            this.transformInfoInterface = new TransformInfo(name)
+            //new TransformInfo(name, null, null, null, null);
+            this.mappedName = mappedName
+        }
+    }
+
     def getTransformInfoInterface() : TransformInfoInterface = {
         return this.transformInfoInterface
     }
@@ -105,12 +178,15 @@ class TransformInfoDomNode private () {
         stringBuffer.append("body")
         stringBuffer.append("\"/>")
         var key : String = stringBuffer.toString()
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("Component Key: " + key, this, "getReplaceKey()")
         }
         return key
     }
 
+}
+
+object TransformInfoDomNode {
 }
 
 

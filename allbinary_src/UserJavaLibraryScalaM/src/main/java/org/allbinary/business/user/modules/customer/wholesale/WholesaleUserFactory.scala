@@ -18,4 +18,7 @@ class WholesaleUserFactory() extends UserFactoryInterface {
 
 }
 
+object WholesaleUserFactory {
+}
+
 

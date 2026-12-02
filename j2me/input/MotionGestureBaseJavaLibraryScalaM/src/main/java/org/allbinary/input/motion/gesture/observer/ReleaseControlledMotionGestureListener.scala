@@ -26,7 +26,7 @@ class ReleaseControlledMotionGestureListener(param_signed : CompleteMotionGestur
 
     private var motionGestureCollection : BasicArrayList = new BasicArrayListD()
 
-    private var signed : CompleteMotionGestureListenerInterface = null
+    private var signed : CompleteMotionGestureListenerInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -115,6 +115,9 @@ class ReleaseControlledMotionGestureListener(param_signed : CompleteMotionGestur
         }
     }
 
+}
+
+object ReleaseControlledMotionGestureListener {
 }
 
 

@@ -15,7 +15,7 @@ class RawKeyEventHandler() {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    var eventListenerInterfaceList : BasicArrayList = null
+    var eventListenerInterfaceList : BasicArrayList = scala.compiletime.uninitialized
 
     //Constructor
     {

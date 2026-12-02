@@ -8,7 +8,7 @@ import _root_.org.allbinary.view.ViewPosition
 
 class AllBinaryLayerFactory(param_rectangle : Rectangle) extends AllBinaryLayerFactoryInterface {
 
-    private var rectangle : Rectangle = null
+    private var rectangle : Rectangle = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -20,6 +20,9 @@ class AllBinaryLayerFactory(param_rectangle : Rectangle) extends AllBinaryLayerF
         return new AllBinaryLayer(StringUtil.getInstance().EMPTY_STRING, this.rectangle, ViewPosition.getInstanceD())
     }
 
+}
+
+object AllBinaryLayerFactory {
 }
 
 

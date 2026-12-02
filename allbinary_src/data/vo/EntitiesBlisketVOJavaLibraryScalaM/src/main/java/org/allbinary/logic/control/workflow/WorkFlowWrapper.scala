@@ -5,6 +5,8 @@ package org.allbinary.logic.control.workflow
 import _root_.java.lang.reflect.Method
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class WorkFlowWrapper(param_anyType : Object) extends WorkFlowInterface {
 
@@ -12,7 +14,7 @@ class WorkFlowWrapper(param_anyType : Object) extends WorkFlowInterface {
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var anyType : Object = null
+    private var anyType : Object = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -33,7 +35,7 @@ class WorkFlowWrapper(param_anyType : Object) extends WorkFlowInterface {
         } catch {
             case e : Exception => {
                 var error : String = "Reflection Exception"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "getName()", e)
                 }
                 throw new Exception(error)
@@ -51,7 +53,7 @@ class WorkFlowWrapper(param_anyType : Object) extends WorkFlowInterface {
         } catch {
             case e : Exception => {
                 var error : String = "Reflection Exception"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "getStoreName()", e)
                 }
                 throw new Exception(error)
@@ -69,7 +71,7 @@ class WorkFlowWrapper(param_anyType : Object) extends WorkFlowInterface {
         } catch {
             case e : Exception => {
                 var error : String = "Reflection Exception"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e)
                 }
                 throw new Exception(error)
@@ -78,6 +80,9 @@ class WorkFlowWrapper(param_anyType : Object) extends WorkFlowInterface {
         throw new IllegalStateException()
     }
 
+}
+
+object WorkFlowWrapper {
 }
 
 

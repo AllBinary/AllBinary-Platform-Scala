@@ -27,4 +27,7 @@ class HealthBarAnimationInterfaceFactory() extends AnimationInterfaceFactoryInte
 
 }
 
+object HealthBarAnimationInterfaceFactory {
+}
+
 

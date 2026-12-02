@@ -42,4 +42,7 @@ class LapWidget(param_location : Int, param_direction : Int, param_basicColor : 
 
 }
 
+object LapWidget {
+}
+
 

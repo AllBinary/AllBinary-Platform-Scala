@@ -7,6 +7,8 @@ import _root_.org.allbinary.logic.control.search.SearchRequest
 import _root_.org.allbinary.logic.system.security.licensing.LicensingException
 import _root_.org.allbinary.string.CommonStrings
 import _root_.views.generic.inventory.InventorySearch
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class InventoryViewFactory private() {
     import _root_.views.admin.inventory.listings.InventoryViewFactory.{*}
@@ -21,7 +23,7 @@ object InventoryViewFactory {
             return new InventorySearch(searchRequest)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
                     val commonStrings : CommonStrings = CommonStrings.getInstance()
                     logUtil.put(commonStrings.EXCEPTION, "InventoryViewFactory", "getInstance(SearchRequest)", e)
                 }

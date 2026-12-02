@@ -5,10 +5,11 @@ package org.allbinary.animation
 
 /**  *  * @author User  */
 class IndexedAnimationBehaviorFactory(param_loopTotal : Int, param_frameDelayTime : Long) extends AnimationBehaviorFactory {
+    import _root_.org.allbinary.animation.IndexedAnimationBehaviorFactory.*
 
-    var frameDelayTime : Long = 0L
+    var frameDelayTime : Long = scala.compiletime.uninitialized
 
-    var loopTotal : Int = 0
+    var loopTotal : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -22,6 +23,10 @@ class IndexedAnimationBehaviorFactory(param_loopTotal : Int, param_frameDelayTim
         return new IndexedAnimationBehavior(this.loopTotal, this.frameDelayTime)
     }
 
+}
+
+object IndexedAnimationBehaviorFactory {
+    export AnimationBehaviorFactory.{*}
 }
 
 

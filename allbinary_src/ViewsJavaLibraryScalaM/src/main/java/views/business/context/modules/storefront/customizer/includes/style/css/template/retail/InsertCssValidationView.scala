@@ -15,6 +15,8 @@ import _root_.org.w3c.dom.Node
 import _root_.views.business.context.modules.storefront.customizer.CustomizerUtil
 import _root_.views.business.context.modules.storefront.customizer.StoreCustomizerComponentUtil
 import _root_.views.business.context.modules.storefront.customizer.includes.style.css.CssCustomizerView
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class InsertCssValidationView(param_transformInfoInterface : TransformInfoInterface) extends CssCustomizerView(param_transformInfoInterface) with ValidationComponentInterface {
 
@@ -34,7 +36,7 @@ class InsertCssValidationView(param_transformInfoInterface : TransformInfoInterf
     def isValid() : _root_.java.lang.Boolean = {
         try {
             var isValid : _root_.java.lang.Boolean = _root_.java.lang.Boolean.TRUE
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil_InsertCssValidationView.putF("Started Validation", this, this.commonStrings.IS_VALID)
             }
             //Boolean isValid = this.body.isValid();
@@ -45,7 +47,7 @@ class InsertCssValidationView(param_transformInfoInterface : TransformInfoInterf
             return isValid
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_InsertCssValidationView.put("Failed to validate", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -61,7 +63,7 @@ class InsertCssValidationView(param_transformInfoInterface : TransformInfoInterf
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_InsertCssValidationView.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Getting Validation Info"
@@ -83,7 +85,7 @@ class InsertCssValidationView(param_transformInfoInterface : TransformInfoInterf
             return StoreCustomizerComponentUtil.getInstance().generate(this.abeClientInformation, this.getTransformInfoInterface())
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil_InsertCssValidationView.put(this.commonStrings.EXCEPTION, this, "view()", e)
                 }
                 throw e
@@ -97,6 +99,9 @@ class InsertCssValidationView(param_transformInfoInterface : TransformInfoInterf
         return super.getTransformInfoInterface()
     }
 
+}
+
+object InsertCssValidationView {
 }
 
 

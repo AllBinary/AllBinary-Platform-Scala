@@ -5,8 +5,9 @@ package org.allbinary.graphics.form
 import _root_.org.allbinary.graphics.form.item.ABCustomItem
 
 class ScrollSelectionFormHorizontalDx(param_scrollSelectionForm : ScrollSelectionForm) extends ItemIndexDx {
+    import _root_.org.allbinary.graphics.form.ScrollSelectionFormHorizontalDx.*
 
-    private var scrollSelectionForm : ScrollSelectionForm = null
+    private var scrollSelectionForm : ScrollSelectionForm = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -18,6 +19,10 @@ class ScrollSelectionFormHorizontalDx(param_scrollSelectionForm : ScrollSelectio
         return this.scrollSelectionForm.getSelectedIndexForPointHorizontalDx(index, item, dx, dy)
     }
 
+}
+
+object ScrollSelectionFormHorizontalDx {
+    export ItemIndexDx.{*}
 }
 
 

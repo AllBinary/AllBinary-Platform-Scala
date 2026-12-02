@@ -10,12 +10,14 @@ import _root_.org.allbinary.data.tree.dom.DomNodeInterface
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.views.business.context.modules.storefront.HttpStoreComponentView
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class PaymentGatewayComponent(param_transformInfoInterface : TransformInfoInterface, param_paymentGatewayInterface : PaymentGatewayInterface) extends HttpStoreComponentView(param_transformInfoInterface) {
 
     val logUtil_PaymentGatewayComponent : LogUtil = LogUtil.getInstance()
 
-    private var paymentGatewayInterface : PaymentGatewayInterface = null
+    private var paymentGatewayInterface : PaymentGatewayInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -38,7 +40,7 @@ class PaymentGatewayComponent(param_transformInfoInterface : TransformInfoInterf
         } catch {
             case e : Exception => {
                 var error : String = "Failed to view payment gateway"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil_PaymentGatewayComponent.put(this.commonStrings.EXCEPTION, this, "view()", e)
                 }
                 return error
@@ -47,6 +49,9 @@ class PaymentGatewayComponent(param_transformInfoInterface : TransformInfoInterf
         throw new IllegalStateException()
     }
 
+}
+
+object PaymentGatewayComponent {
 }
 
 

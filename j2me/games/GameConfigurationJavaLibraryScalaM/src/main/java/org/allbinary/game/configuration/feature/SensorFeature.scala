@@ -4,12 +4,17 @@ package org.allbinary.game.configuration.feature
 
 
 class SensorFeature(param_name : String) extends Feature(param_name) {
+    import _root_.org.allbinary.game.configuration.feature.SensorFeature.*
 
     //Constructor
     {
         val name : String = param_name
     }
 
+}
+
+object SensorFeature {
+    export Feature.{*}
 }
 
 

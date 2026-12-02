@@ -18,4 +18,7 @@ class Special5GameInputProcessor(param_collidableDestroyableDamageableLayer : Co
 
 }
 
+object Special5GameInputProcessor {
+}
+
 

@@ -17,12 +17,14 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.communication.sql.AbSqlBean
 import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.string.StringUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class StreetAddressesEntity private (super_1 : UserDbInitInfo, constructor_ : Unit) extends AbSqlBean(super_1) with StreetAddressesEntityInterface {
 
     val logUtil_StreetAddressesEntity : LogUtil = LogUtil.getInstance()
 
-    private var userName : String = null
+    private var userName : String = scala.compiletime.uninitialized
 
     def this(userName : String) = {
         this(new UserDbInitInfo(), ())
@@ -39,12 +41,12 @@ class StreetAddressesEntity private (super_1 : UserDbInitInfo, constructor_ : Un
             whereHashMap.put(UserData.USERNAME, this.userName)
             whereHashMap.put(StreetAddressData.ID, index.toString().asInstanceOf[String])
             super.deleteWhere(whereHashMap)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_StreetAddressesEntity.putF(this.commonStrings.SUCCESS, this, "remove")
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_StreetAddressesEntity.put(this.commonStrings.FAILURE, this, "remove", e)
                 }
             }
@@ -72,12 +74,12 @@ class StreetAddressesEntity private (super_1 : UserDbInitInfo, constructor_ : Un
             values.add(time)
             super.insert(values)
             this.setDefault(getLastId())
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_StreetAddressesEntity.putF(this.commonStrings.SUCCESS, this, "add")
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_StreetAddressesEntity.put(this.commonStrings.FAILURE, this, "add", e)
                 }
             }
@@ -93,12 +95,12 @@ class StreetAddressesEntity private (super_1 : UserDbInitInfo, constructor_ : Un
             whereKeyValuePairs.put(UserData.USERNAME, this.userName)
             super.updateWhere(whereKeyValuePairs, addressHashMap)
             this.setDefault(address.getId())
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_StreetAddressesEntity.putF(this.commonStrings.SUCCESS, this, "update")
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_StreetAddressesEntity.put(this.commonStrings.FAILURE, this, "add", e)
                 }
             }
@@ -132,7 +134,7 @@ class StreetAddressesEntity private (super_1 : UserDbInitInfo, constructor_ : Un
             return streetAddressVector
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_StreetAddressesEntity.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e)
                 }
                 return null
@@ -155,7 +157,7 @@ class StreetAddressesEntity private (super_1 : UserDbInitInfo, constructor_ : Un
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_StreetAddressesEntity.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e)
                 }
                 return null
@@ -173,19 +175,19 @@ class StreetAddressesEntity private (super_1 : UserDbInitInfo, constructor_ : Un
             addressHashMap = super.getRow(updateKeyAndValue).asInstanceOf[HashMap[Object, Object]]
             if (addressHashMap != null) {
                 var streetAddress : StreetAddress = new StreetAddress(addressHashMap)
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_StreetAddressesEntity.putF(this.commonStrings.SUCCESS, this, "getDefault")
                 }
                 return streetAddress
             } else {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_StreetAddressesEntity.putF("No Default Address Found", this, "getDefault")
                 }
                 return null
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_StreetAddressesEntity.put(this.commonStrings.FAILURE, this, "getDefault", e)
                 }
                 return null
@@ -210,12 +212,12 @@ class StreetAddressesEntity private (super_1 : UserDbInitInfo, constructor_ : Un
             whereKeyAndValue.put(StreetAddressData.ID, value)
             updateKeyAndValue.put(StreetAddressData.DEFAULT, StreetAddressData.DEFAULT)
             super.updateWhere(whereKeyAndValue, updateKeyAndValue)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_StreetAddressesEntity.putF(this.commonStrings.SUCCESS, this, "setDefault")
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_StreetAddressesEntity.put(this.commonStrings.FAILURE, this, "setShippingAddress", e)
                 }
             }
@@ -246,6 +248,9 @@ class StreetAddressesEntity private (super_1 : UserDbInitInfo, constructor_ : Un
         return super.dropTable()
     }
 
+}
+
+object StreetAddressesEntity {
 }
 
 

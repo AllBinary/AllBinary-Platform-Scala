@@ -9,50 +9,68 @@ import _root_.org.allbinary.logic.communication.http.request.RequestParams
 import _root_.org.allbinary.logic.communication.http.request.session.WeblisketSession
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.control.search.SearchRequest
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
-class TransformStoreDocument private (super_1 : PageContext, super_2 : WeblisketSession, constructor_ : Unit) extends TransformHttpRequestDocument(super_1, super_2) {
+class TransformStoreDocument protected (jsel_ : Unit, jsel : String, jargs : Array[Any]) extends TransformHttpRequestDocument((), if (jsel == "PageContext|WeblisketSession|") "PageContext|WeblisketSession|" else if (jsel == "SearchRequest|") "SearchRequest|" else "", if (jsel == "PageContext|WeblisketSession|") { val pageContext : PageContext = jargs(0).asInstanceOf[PageContext]; val weblisketSession : WeblisketSession = jargs(1).asInstanceOf[WeblisketSession]; Array[Any](pageContext, weblisketSession) } else if (jsel == "SearchRequest|") { val searchRequest : SearchRequest = jargs(0).asInstanceOf[SearchRequest]; Array[Any](searchRequest) } else null) {
+    import _root_.org.allbinary.logic.visual.transform.data.TransformStoreDocument.*
 
     val logUtil_TransformStoreDocument : LogUtil = LogUtil.getInstance()
 
-    def this(pageContext : PageContext, weblisketSession : WeblisketSession) = {
-        this(pageContext, weblisketSession, ())
-        try {
-            // UrlGlobalsViewFactory.getInstance().toXmlNode(this.getDoc()));
-            var storeName : String = weblisketSession.getStoreName()
-            /*          if(StringValidationUtil.isEmpty(storeName))          {             storeName = pageContext.getRequest().getParameter(StoreFrontData.NAME);             if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW))             {                this.logUtil.putF("Using Request StoreName: " + storeName, this, this.commonStrings.CONSTRUCTOR);             }          }          else          {*/
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
-                this.logUtil_TransformStoreDocument.putF("Using Session StoreName: " + storeName, this, this.commonStrings.CONSTRUCTOR)
-            }
-            //}
-            this.getBaseNode().appendChild(StoreFrontViewFactory.getInstance(storeName).toXmlNode(this.getDoc()))
-            this.getBaseNode().appendChild(new RequestParams(pageContext.getRequest().asInstanceOf[HttpServletRequest]).toXmlNode(this.getDoc()))
-        } catch {
-            case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
-                    this.logUtil_TransformStoreDocument.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
+    //Constructor
+    {
+        if (jsel == "PageContext|WeblisketSession|") {
+            val pageContext : PageContext = jargs(0).asInstanceOf[PageContext]
+            val weblisketSession : WeblisketSession = jargs(1).asInstanceOf[WeblisketSession]
+            try {
+                // UrlGlobalsViewFactory.getInstance().toXmlNode(this.getDoc()));
+                var storeName : String = weblisketSession.getStoreName()
+                /*          if(StringValidationUtil.isEmpty(storeName))          {             storeName = pageContext.getRequest().getParameter(StoreFrontData.NAME);             if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().VIEW))             {                this.logUtil.putF("Using Request StoreName: " + storeName, this, this.commonStrings.CONSTRUCTOR);             }          }          else          {*/
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                    this.logUtil_TransformStoreDocument.putF("Using Session StoreName: " + storeName, this, this.commonStrings.CONSTRUCTOR)
                 }
-                throw e
+                //}
+                this.getBaseNode().appendChild(StoreFrontViewFactory.getInstance(storeName).toXmlNode(this.getDoc()))
+                this.getBaseNode().appendChild(new RequestParams(pageContext.getRequest().asInstanceOf[HttpServletRequest]).toXmlNode(this.getDoc()))
+            } catch {
+                case e : Exception => {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                        this.logUtil_TransformStoreDocument.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
+                    }
+                    throw e
+                }
             }
         }
+        if (jsel == "SearchRequest|") {
+            val searchRequest : SearchRequest = jargs(0).asInstanceOf[SearchRequest]
+            try {
+                // UrlGlobalsViewFactory.getInstance().toXmlNode(this.getDoc()));
+                this.getBaseNode().appendChild(StoreFrontViewFactory.getInstance(searchRequest.getStoreFront().getName()).toXmlNode(this.getDoc()))
+                this.getBaseNode().appendChild(searchRequest.getParams().getParamsNode(this.getDoc()))
+            } catch {
+                case e : Exception => {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                        this.logUtil_TransformStoreDocument.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
+                    }
+                    throw e
+                }
+            }
+        }
+    }
+
+    def this(pageContext : PageContext, weblisketSession : WeblisketSession) = {
+        this((), "PageContext|WeblisketSession|", Array[Any](pageContext, weblisketSession))
     }
 
     //, WeblisketSession weblisketSession
     def this(searchRequest : SearchRequest) = {
-        this(searchRequest, null, ())
-        try {
-            // UrlGlobalsViewFactory.getInstance().toXmlNode(this.getDoc()));
-            this.getBaseNode().appendChild(StoreFrontViewFactory.getInstance(searchRequest.getStoreFront().getName()).toXmlNode(this.getDoc()))
-            this.getBaseNode().appendChild(searchRequest.getParams().getParamsNode(this.getDoc()))
-        } catch {
-            case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
-                    this.logUtil_TransformStoreDocument.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
-                }
-                throw e
-            }
-        }
+        this((), "SearchRequest|", Array[Any](searchRequest))
     }
 
+}
+
+object TransformStoreDocument {
+    export TransformHttpRequestDocument.{*}
 }
 
 

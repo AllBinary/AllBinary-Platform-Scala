@@ -11,11 +11,11 @@ import _root_.org.allbinary.graphics.paint.StatePaintable
 class BasicGameDemoPaintable(param_mainDemoStatePaintable : Paintable, param_ownershipPaintable : Paintable, param_helpPaintableInterface : Paintable) extends StatePaintable {
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    private var mainDemoStatePaintable : Paintable = null
+    private var mainDemoStatePaintable : Paintable = scala.compiletime.uninitialized
 
-    private var ownershipPaintable : Paintable = null
+    private var ownershipPaintable : Paintable = scala.compiletime.uninitialized
 
-    private var helpPaintableInterface : Paintable = null
+    private var helpPaintableInterface : Paintable = scala.compiletime.uninitialized
 
     private var currentStatePaintable : Paintable = NullPaintable.getInstance()
 
@@ -64,6 +64,9 @@ class BasicGameDemoPaintable(param_mainDemoStatePaintable : Paintable, param_own
         return this.mainDemoStatePaintable
     }
 
+}
+
+object BasicGameDemoPaintable {
 }
 
 

@@ -16,6 +16,7 @@ import _root_.org.allbinary.string.CommonSeps
 import _root_.org.allbinary.util.ABHashtable
 
 class XmlRpcRemoteLogClient(param_clientInfo : AbeClientInformationInterface) extends XmlRpcAbeClient(param_clientInfo, "SSLLogServ.logUtil") {
+    import _root_.org.allbinary.logic.communication.log.XmlRpcRemoteLogClient.*
 
     //private final LogFormatUtil logFormatUtil = LogFormatUtil.getInstance();
     private val noCrypt : NoCrypt = new NoCrypt()
@@ -68,6 +69,10 @@ class XmlRpcRemoteLogClient(param_clientInfo : AbeClientInformationInterface) ex
         throw new IllegalStateException()
     }
 
+}
+
+object XmlRpcRemoteLogClient {
+    export XmlRpcAbeClient.{*}
 }
 
 

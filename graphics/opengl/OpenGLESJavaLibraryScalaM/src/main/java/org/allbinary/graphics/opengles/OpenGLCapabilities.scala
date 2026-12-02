@@ -42,7 +42,7 @@ class OpenGLCapabilities private() {
 
     private var glExtensions : String = this.stringUtil.EMPTY_STRING
 
-    private var possiblyAccelerated : Boolean = false
+    private var possiblyAccelerated : Boolean = scala.compiletime.uninitialized
 
     private var acceleratedString : String = this.stringUtil.EMPTY_STRING
 
@@ -73,15 +73,15 @@ class OpenGLCapabilities private() {
 
     var glInstanceVersion : String = this.VERSION_UNK
 
-    private var glExtensionDrawTexture : Boolean = false
+    private var glExtensionDrawTexture : Boolean = scala.compiletime.uninitialized
 
-    private var glThreedDrawTexture : Boolean = false
+    private var glThreedDrawTexture : Boolean = scala.compiletime.uninitialized
 
-    private var glExtensionGPUShader4 : Boolean = false
+    private var glExtensionGPUShader4 : Boolean = scala.compiletime.uninitialized
 
-    private var glExtensionGPUShader100 : Boolean = false
+    private var glExtensionGPUShader100 : Boolean = scala.compiletime.uninitialized
 
-    private var vertexBufferObjectSupport : Boolean = false
+    private var vertexBufferObjectSupport : Boolean = scala.compiletime.uninitialized
 
     def isInitialized() : Boolean = {
         return this.initialized

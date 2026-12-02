@@ -9,11 +9,12 @@ import _root_.org.allbinary.layer.AllBinaryLayer
 import _root_.org.allbinary.layer.AllBinaryLayerManager
 
 class SpinnerAI(param_direction : Array[Int], param_ownerLayerInterface : AllBinaryLayer, param_gameInput : GameInput) extends BasicAI(param_ownerLayerInterface, param_gameInput) {
+    import _root_.org.allbinary.game.ag.ai.SpinnerAI.*
 
-    private var isEven : Boolean = false
+    private var isEven : Boolean = scala.compiletime.uninitialized
 
     //private IndexedAnimation rotationAnimationInterface;
-    private var direction : Array[Int] = null
+    private var direction : Array[Int] = scala.compiletime.uninitialized
 
     //int fireAngles[],
     //Constructor
@@ -34,6 +35,10 @@ class SpinnerAI(param_direction : Array[Int], param_ownerLayerInterface : AllBin
         }
     }
 
+}
+
+object SpinnerAI {
+    export BasicAI.{*}
 }
 
 

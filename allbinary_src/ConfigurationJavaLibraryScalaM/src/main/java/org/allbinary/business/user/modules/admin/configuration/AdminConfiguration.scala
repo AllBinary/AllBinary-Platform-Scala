@@ -21,7 +21,7 @@ class AdminConfiguration() extends AdminConfigurationInterface {
 
     private val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var contextConfigurationInterface : ContextConfigurationInterface = null
+    private var contextConfigurationInterface : ContextConfigurationInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -60,6 +60,9 @@ class AdminConfiguration() extends AdminConfigurationInterface {
         this.contextConfigurationInterface = contextConfigurationInterface
     }
 
+}
+
+object AdminConfiguration {
 }
 
 

@@ -6,12 +6,14 @@ import _root_.java.util.HashMap
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class CategoryPropertiesFactory private () extends CategoryPropertiesFactoryInterface {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var categoryPropertiesInterface : CategoryPropertiesInterface = null
+    private var categoryPropertiesInterface : CategoryPropertiesInterface = scala.compiletime.uninitialized
 
     def this(name : String) = {
         this()
@@ -35,7 +37,7 @@ class CategoryPropertiesFactory private () extends CategoryPropertiesFactoryInte
         } catch {
             case e : Exception => {
                 val commonStrings : CommonStrings = CommonStrings.getInstance()
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                     this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
                 }
                 return null
@@ -44,6 +46,9 @@ class CategoryPropertiesFactory private () extends CategoryPropertiesFactoryInte
         throw new IllegalStateException()
     }
 
+}
+
+object CategoryPropertiesFactory {
 }
 
 

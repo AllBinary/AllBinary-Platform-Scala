@@ -16,15 +16,15 @@ import _root_.org.allbinary.time.TimeDelayHelper
 
 class HealthHudWidget(param_animationInterface : Animation, param_healthInterface : Health, param_location : Int, param_direction : Int) extends BasicHud(param_location, param_direction, 2, BasicColorFactory.getInstance().WHITE) with PaintableInterface with HealthListenerInterface {
 
-    private var healthScale : Int = 0
+    private var healthScale : Int = scala.compiletime.uninitialized
 
-    var animationInterface : Animation = null
+    var animationInterface : Animation = scala.compiletime.uninitialized
 
-    var healthInterface : Health = null
+    var healthInterface : Health = scala.compiletime.uninitialized
 
-    var max : Int = 0
+    var max : Int = scala.compiletime.uninitialized
 
-    private var xArray : Array[Int] = null
+    private var xArray : Array[Int] = scala.compiletime.uninitialized
 
     private val gameTickTimeDelayHelper : GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()
 
@@ -106,6 +106,9 @@ class HealthHudWidget(param_animationInterface : Animation, param_healthInterfac
     override def paintThreed(graphics : Graphics) : Unit = {
     }
 
+}
+
+object HealthHudWidget {
 }
 
 

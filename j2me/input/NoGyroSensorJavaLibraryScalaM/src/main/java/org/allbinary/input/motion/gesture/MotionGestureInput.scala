@@ -18,4 +18,7 @@ final class MotionGestureInput(param_id : Int, param_name : String) extends Inpu
 
 }
 
+object MotionGestureInput {
+}
+
 

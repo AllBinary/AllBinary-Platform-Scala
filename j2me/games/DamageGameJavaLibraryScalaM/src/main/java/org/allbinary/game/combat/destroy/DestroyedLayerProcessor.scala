@@ -51,6 +51,7 @@ class DestroyedLayerProcessor private() extends BasicLayerProcessor {
 }
 
 object DestroyedLayerProcessor {
+    export BasicLayerProcessor.{*}
     private var DESTROYED_LAYER_PROCESSOR : BasicLayerProcessor = BasicLayerProcessor.NULL_LAYER_PROCESSOR
 
     def init() : Unit = {

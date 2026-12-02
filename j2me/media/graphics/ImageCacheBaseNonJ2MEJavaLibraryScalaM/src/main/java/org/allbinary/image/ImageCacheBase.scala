@@ -162,4 +162,7 @@ class ImageCacheBase() {
 
 }
 
+object ImageCacheBase {
+}
+
 

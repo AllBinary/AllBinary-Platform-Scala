@@ -5,8 +5,9 @@ package org.allbinary.game.layer.unit
 import _root_.org.allbinary.game.input.GameInputProcessor
 
 class UnitGameInputProcessor(param_unitLayer : UnitLayer) extends GameInputProcessor {
+    import _root_.org.allbinary.game.layer.unit.UnitGameInputProcessor.*
 
-    var unitLayer : UnitLayer = null
+    var unitLayer : UnitLayer = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -14,6 +15,10 @@ class UnitGameInputProcessor(param_unitLayer : UnitLayer) extends GameInputProce
         this.unitLayer = unitLayer
     }
 
+}
+
+object UnitGameInputProcessor {
+    export GameInputProcessor.{*}
 }
 
 

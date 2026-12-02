@@ -8,19 +8,19 @@ import _root_.org.allbinary.string.CommonSeps
 
 class MeteredGameObject(param_bufferedImage : Array[BufferedImage], param_minX : Integer, param_maxX : Integer, param_y : Integer) extends MeteredGameObjectInterface {
 
-    private var ratios : Array[_root_.java.lang.Double] = null
+    private var ratios : Array[_root_.java.lang.Double] = scala.compiletime.uninitialized
 
     private var good : Boolean = false
 
     private var dropping : Boolean = false
 
-    private var minX : Integer = null
+    private var minX : Integer = scala.compiletime.uninitialized
 
-    private var maxX : Integer = null
+    private var maxX : Integer = scala.compiletime.uninitialized
 
-    private var y : Integer = null
+    private var y : Integer = scala.compiletime.uninitialized
 
-    private var size : Integer = null
+    private var size : Integer = scala.compiletime.uninitialized
 
     private val RATIOS_LABEL : String = "Ratios: "
 
@@ -141,6 +141,9 @@ class MeteredGameObject(param_bufferedImage : Array[BufferedImage], param_minX :
         this.size = size
     }
 
+}
+
+object MeteredGameObject {
 }
 
 

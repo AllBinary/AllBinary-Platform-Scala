@@ -19,4 +19,7 @@ class TiledLayerFactory {
 
 }
 
+object TiledLayerFactory {
+}
+
 

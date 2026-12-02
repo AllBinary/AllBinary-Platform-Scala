@@ -62,6 +62,7 @@ class UnitGameResources() extends BasicGameResources {
 }
 
 object UnitGameResources {
+    export BasicGameResources.{*}
     private val ICON : String = "_icon"
 
     private val BUILD : String = "_build"

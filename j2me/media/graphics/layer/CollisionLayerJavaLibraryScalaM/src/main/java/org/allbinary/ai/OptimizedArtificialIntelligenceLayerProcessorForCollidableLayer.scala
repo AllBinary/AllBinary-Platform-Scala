@@ -26,4 +26,7 @@ class OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer() extends 
 
 }
 
+object OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer {
+}
+
 

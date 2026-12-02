@@ -17,4 +17,7 @@ class LinuxOS() extends GenericOperatingSystem {
 
 }
 
+object LinuxOS {
+}
+
 

@@ -12,7 +12,7 @@ import _root_.java.util.jar.JarInputStream
 class JarUtil(param_jarURL : URL) {
     import _root_.org.allbinary.logic.java.jar.JarUtil.{*}
 
-    private var jarURL : URL = null
+    private var jarURL : URL = scala.compiletime.uninitialized
 
     /** Creates a new instance of JarUtil */
     //Constructor
@@ -28,7 +28,7 @@ class JarUtil(param_jarURL : URL) {
             var jis : JarInputStream = new JarInputStream(conn.getInputStream())
 
             {
-                scala.util.boundary { (break_N68675 : scala.util.boundary.Label[Unit]) ?=>
+                scala.util.boundary { (break_N68618 : scala.util.boundary.Label[Unit]) ?=>
                     while (true) {
                         var entry : JarEntry = jis.getNextJarEntry()
                         if (entry != null) {
@@ -51,7 +51,7 @@ class JarUtil(param_jarURL : URL) {
                                 System.out.println(entry.getName())
                             }
                         } else {
-                            scala.util.boundary.break()(using break_N68675)
+                            scala.util.boundary.break()(using break_N68618)
                         }
                     }
                 }

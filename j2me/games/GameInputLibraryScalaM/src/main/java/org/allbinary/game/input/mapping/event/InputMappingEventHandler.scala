@@ -17,6 +17,7 @@ class InputMappingEventHandler private() extends BasicEventHandler {
 }
 
 object InputMappingEventHandler {
+    export BasicEventHandler.{*}
     private val gameKeyEventHandler : InputMappingEventHandler = new InputMappingEventHandler()
 
     def getInstance() : InputMappingEventHandler = {

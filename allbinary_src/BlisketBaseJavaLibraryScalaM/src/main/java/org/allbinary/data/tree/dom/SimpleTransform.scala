@@ -13,9 +13,9 @@ import _root_.org.w3c.dom.Document
 
 class SimpleTransform(param_xsltFilePath : AbPath, param_dataFilePath : AbPath) {
 
-    private var xsltFilePath : AbPath = null
+    private var xsltFilePath : AbPath = scala.compiletime.uninitialized
 
-    private var dataFilePath : AbPath = null
+    private var dataFilePath : AbPath = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -32,6 +32,9 @@ class SimpleTransform(param_xsltFilePath : AbPath, param_dataFilePath : AbPath) 
         return result
     }
 
+}
+
+object SimpleTransform {
 }
 
 

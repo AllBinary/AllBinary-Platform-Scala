@@ -17,6 +17,8 @@ import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoHttpStoreInterface
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.allbinary.logic.visual.transform.info.template.TransformInfoTemplateData
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class StoreUriResolver(param_parentTransformInfoInterface : TransformInfoInterface, param_basicURIResolver : BasicUriResolver) extends URIResolver {
 
@@ -24,9 +26,9 @@ class StoreUriResolver(param_parentTransformInfoInterface : TransformInfoInterfa
 
     private val uriResolverStrings : URIResolverStrings = URIResolverStrings.getInstance()
 
-    private var basicURIResolver : BasicUriResolver = null
+    private var basicURIResolver : BasicUriResolver = scala.compiletime.uninitialized
 
-    private var parentTransformInfoInterface : TransformInfoInterface = null
+    private var parentTransformInfoInterface : TransformInfoInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -42,7 +44,7 @@ class StoreUriResolver(param_parentTransformInfoInterface : TransformInfoInterfa
             val transformInfoHttpStoreInterface : TransformInfoHttpStoreInterface = this.parentTransformInfoInterface.asInstanceOf[TransformInfoHttpStoreInterface]
             stringBuffer.append(URLGLOBALS.getMainPath()).append(FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH).append(transformInfoHttpStoreInterface.getStoreName()).append(AbPathData.getInstance().SEPARATOR).append(href)
             val fileAbPath : AbPath = (new AbFilePath(stringBuffer.toString())).asInstanceOf[AbPath]
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().XMLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XMLLOGGING)) {
                 stringBuffer.delete(0, stringBuffer.length())
                 stringBuffer.append(this.uriResolverStrings.ATTEMPT)
                 stringBuffer.append(href)
@@ -81,6 +83,9 @@ class StoreUriResolver(param_parentTransformInfoInterface : TransformInfoInterfa
         throw new IllegalStateException()
     }
 
+}
+
+object StoreUriResolver {
 }
 
 

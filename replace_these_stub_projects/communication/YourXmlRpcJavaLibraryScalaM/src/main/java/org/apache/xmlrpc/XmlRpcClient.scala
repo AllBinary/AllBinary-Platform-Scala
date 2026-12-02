@@ -11,7 +11,7 @@ import _root_.org.allbinary.logic.NullUtil
 
 class XmlRpcClient(param_url : String) extends XmlRpcHandler {
 
-    private var url : URL = null
+    private var url : URL = scala.compiletime.uninitialized
 
     //    }
     //Constructor
@@ -37,6 +37,9 @@ class XmlRpcClient(param_url : String) extends XmlRpcHandler {
         return NullUtil.getInstance().NULL_OBJECT
     }
 
+}
+
+object XmlRpcClient {
 }
 
 

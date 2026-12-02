@@ -6,7 +6,7 @@ import _root_.org.allbinary.logic.string.StringUtil
 
 class PlayerType(param_name : String, param_value : Int) {
 
-    private var id : Int = 0
+    private var id : Int = scala.compiletime.uninitialized
 
     private var name : String = StringUtil.getInstance().EMPTY_STRING
 
@@ -32,6 +32,9 @@ class PlayerType(param_name : String, param_value : Int) {
         return this.getName()
     }
 
+}
+
+object PlayerType {
 }
 
 

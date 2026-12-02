@@ -129,4 +129,7 @@ class KeyValuePersistance(param_recordId : String) extends BasicPersitance(param
 
 }
 
+object KeyValuePersistance {
+}
+
 

@@ -39,4 +39,7 @@ class DemoCanvasBasicStartInputProcessor(param_gameKeyEventList : BasicArrayList
 
 }
 
+object DemoCanvasBasicStartInputProcessor {
+}
+
 

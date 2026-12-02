@@ -7,4 +7,7 @@ class HtmlAnchor() {
 
 }
 
+object HtmlAnchor {
+}
+
 

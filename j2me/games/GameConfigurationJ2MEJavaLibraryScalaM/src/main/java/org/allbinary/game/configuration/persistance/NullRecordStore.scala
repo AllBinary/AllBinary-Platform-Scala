@@ -11,6 +11,7 @@ class NullRecordStore extends RecordStore {
 }
 
 object NullRecordStore {
+    export RecordStore.{*}
     var NULL_RECORD_STORE : NullRecordStore = new NullRecordStore()
 
 }

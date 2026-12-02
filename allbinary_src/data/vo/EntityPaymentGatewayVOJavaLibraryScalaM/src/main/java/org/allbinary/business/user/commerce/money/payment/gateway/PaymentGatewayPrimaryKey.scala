@@ -5,12 +5,13 @@ package org.allbinary.business.user.commerce.money.payment.gateway
 import _root_.org.allbinary.business.context.modules.storefront.StoreFront
 import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.string.CommonSeps
+import _root_.java.io.Serializable
 
-class PaymentGatewayPrimaryKey(param_storeName : String, param_gatewayName : String) extends _root_.java.io.Serializable {
+class PaymentGatewayPrimaryKey(param_storeName : String, param_gatewayName : String) extends Serializable {
 
-    private var storeName : String = null
+    private var storeName : String = scala.compiletime.uninitialized
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -49,6 +50,9 @@ class PaymentGatewayPrimaryKey(param_storeName : String, param_gatewayName : Str
         return stringBuffer.toString()
     }
 
+}
+
+object PaymentGatewayPrimaryKey {
 }
 
 

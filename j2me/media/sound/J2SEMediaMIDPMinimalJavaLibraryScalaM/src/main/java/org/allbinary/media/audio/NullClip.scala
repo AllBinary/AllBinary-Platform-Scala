@@ -9,7 +9,7 @@ import _root_.javax.sound.sampled.BooleanControl
 import _root_.javax.sound.sampled.Clip
 import _root_.javax.sound.sampled.Control
 import _root_.javax.sound.sampled.Control.Type
-import _root_.javax.sound.sampled.Line.Info
+import _root_.javax.sound.sampled.DataLine.Info
 import _root_.javax.sound.sampled.LineListener
 import _root_.javax.sound.sampled.LineUnavailableException
 

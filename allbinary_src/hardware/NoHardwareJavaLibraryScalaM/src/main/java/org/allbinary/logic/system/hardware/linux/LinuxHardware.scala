@@ -87,4 +87,7 @@ class LinuxHardware() extends HardwareInterface {
 
 }
 
+object LinuxHardware {
+}
+
 

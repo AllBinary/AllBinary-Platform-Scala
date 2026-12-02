@@ -71,7 +71,7 @@ class DrawStringUtil {
                                 }
                             }
                             //PreLogUtil.put("stringLength: ").append(string.length()).append(" offset: ").append(offset).append(" currentLength: ").append(currentLength, graphics, "drawCenterStrings");
-                            this.drawCenterString(graphics, string, offset, currentLength, x, y + ((index + { val value_N68739 = extraLines; extraLines += 1; value_N68739 }) * charHeight))
+                            this.drawCenterString(graphics, string, offset, currentLength, x, y + ((index + { val value_N69256 = extraLines; extraLines += 1; value_N69256 }) * charHeight))
                             offset = offset + currentLength
                             currentLength = linePortion
                         }

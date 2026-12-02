@@ -19,6 +19,7 @@ import _root_.org.allbinary.logic.StdUtil
 import _root_.org.allbinary.util.ABStack
 
 class MyCanvas(param_name : String, param_childNameList : BasicArrayList) extends Canvas with DisplayableInterface with MyCommandInterface {
+    import _root_.org.allbinary.graphics.displayable.MyCanvas.*
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
@@ -30,16 +31,16 @@ class MyCanvas(param_name : String, param_childNameList : BasicArrayList) extend
 
     val displayInfo : DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var childNameList : BasicArrayList = null
+    private var childNameList : BasicArrayList = scala.compiletime.uninitialized
 
-    private var commandStack : ABStack[Object] = null
+    private var commandStack : ABStack[Object] = scala.compiletime.uninitialized
 
     private var commandListener : CommandListener = NullCommandListener.NULL_COMMAND_LISTENER
 
     //private boolean displayed;
-    private var paused : Boolean = false
+    private var paused : Boolean = scala.compiletime.uninitialized
 
     private val touchME : TouchJ2ME = new TouchJ2ME()
 
@@ -192,6 +193,10 @@ class MyCanvas(param_name : String, param_childNameList : BasicArrayList) extend
     def nextSong(nextSongSound : Sound, leftVolume : Int, rightVolume : Int) : Unit = {
     }
 
+}
+
+object MyCanvas {
+    export Canvas.{*}
 }
 
 

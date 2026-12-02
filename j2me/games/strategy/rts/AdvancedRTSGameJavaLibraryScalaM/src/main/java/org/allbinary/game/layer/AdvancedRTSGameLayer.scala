@@ -50,11 +50,11 @@ import _root_.org.allbinary.view.ViewPositionBase
 class AdvancedRTSGameLayer(param_remoteInfo : RemoteInfo, param_parentLayer : PathFindingLayerInterface, param_advancedRTSProperties : AdvancedRTSProperties, param_groupInterface : Array[Group], param_rootName : String, param_name : String, param_healthInterface : Health, param_rtsFormInput : RTSFormInput, param_animationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, param_emptyAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, param_baseAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, param_buildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, param_verticleBuildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, param_proceduralAnimationInterfaceFactoryInterface : ProceduralAnimationInterfaceFactoryInterface, param_rectangle : Rectangle, param_x : Int, param_y : Int, param_viewPosition : ViewPositionBase) extends RTSLayer(param_remoteInfo, param_groupInterface, param_rootName, param_name, param_healthInterface, param_rtsFormInput, param_animationInterfaceFactoryInterface, param_emptyAnimationInterfaceFactoryInterface, param_baseAnimationInterfaceFactoryInterface, param_buildAnimationInterfaceFactoryInterface, param_verticleBuildAnimationInterfaceFactoryInterface, param_proceduralAnimationInterfaceFactoryInterface, param_rectangle, param_x, param_y, param_viewPosition) with DestroyedEventListenerInterface {
     import _root_.org.allbinary.game.layer.AdvancedRTSGameLayer.{*}
 
-    var shakeListener : ShakeAnimationListener = null
+    var shakeListener : ShakeAnimationListener = scala.compiletime.uninitialized
 
-    var vibration : AllBinaryVibrationME = null
+    var vibration : AllBinaryVibrationME = scala.compiletime.uninitialized
 
-    var duration : Int = 0
+    var duration : Int = scala.compiletime.uninitialized
 
     private var parentLayer : PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
 
@@ -286,6 +286,7 @@ class AdvancedRTSGameLayer(param_remoteInfo : RemoteInfo, param_parentLayer : Pa
 }
 
 object AdvancedRTSGameLayer {
+    export RTSLayer.{*}
     //used to simulate cost
     def createSimulated() : AdvancedRTSGameLayer = {
         val nullAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface = NullAnimationFactory.getFactoryInstance()

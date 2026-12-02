@@ -5,9 +5,9 @@ package org.allbinary.game.physics.acceleration
 
 class BasicAccelerationProperties(param_forward : Int, param_reverse : Int) {
 
-    private var forward : Int = 0
+    private var forward : Int = scala.compiletime.uninitialized
 
-    private var reverse : Int = 0
+    private var reverse : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -33,6 +33,9 @@ class BasicAccelerationProperties(param_forward : Int, param_reverse : Int) {
         return this.forward
     }
 
+}
+
+object BasicAccelerationProperties {
 }
 
 

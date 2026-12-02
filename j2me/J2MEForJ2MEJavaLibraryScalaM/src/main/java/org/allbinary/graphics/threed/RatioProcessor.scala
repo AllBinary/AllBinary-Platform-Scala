@@ -11,4 +11,7 @@ class RatioProcessor {
 
 }
 
+object RatioProcessor {
+}
+
 

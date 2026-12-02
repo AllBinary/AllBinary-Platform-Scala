@@ -10,4 +10,7 @@ class ProcessPaintable extends Paintable {
 
 }
 
+object ProcessPaintable {
+}
+
 

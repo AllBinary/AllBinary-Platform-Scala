@@ -28,4 +28,7 @@ class NoShippingModule() extends ShippingInterface {
 
 }
 
+object NoShippingModule {
+}
+
 

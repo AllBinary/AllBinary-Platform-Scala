@@ -16,4 +16,7 @@ class OpenGLObject3dProcessor {
 
 }
 
+object OpenGLObject3dProcessor {
+}
+
 

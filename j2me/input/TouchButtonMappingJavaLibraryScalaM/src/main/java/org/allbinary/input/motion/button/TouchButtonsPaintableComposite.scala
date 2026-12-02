@@ -27,10 +27,10 @@ class TouchButtonsPaintableComposite(param_inputMappingInterface : InputMappingI
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var inputMappingInterface : InputMappingInterface = null
+    private var inputMappingInterface : InputMappingInterface = scala.compiletime.uninitialized
 
     //private MotionGestureInput previousMotionGestureInput;
-    var touchButtonsPaintable : TouchButtonsMappingPaintable = null
+    var touchButtonsPaintable : TouchButtonsMappingPaintable = scala.compiletime.uninitialized
 
     private var timeHelper : TimeDelayHelper = new TimeDelayHelper(250)
 
@@ -94,6 +94,9 @@ class TouchButtonsPaintableComposite(param_inputMappingInterface : InputMappingI
         CompleteMotionGestureInputEventHandler.getInstance().removeListener(this)
     }
 
+}
+
+object TouchButtonsPaintableComposite {
 }
 
 

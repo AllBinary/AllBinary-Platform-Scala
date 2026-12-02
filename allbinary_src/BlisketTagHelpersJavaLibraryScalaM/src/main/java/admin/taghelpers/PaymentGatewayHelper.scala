@@ -14,16 +14,18 @@ import _root_.org.allbinary.logic.communication.http.request.session.WeblisketSe
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.communication.sql.AbSqlTableUtil
 import _root_.org.allbinary.logic.string.StringMaker
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class PaymentGatewayHelper(param_hashMap : HashMap[Object, Object], param_pageContext : PageContext) extends BasicTable {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var weblisketSession : WeblisketSession = null
+    private var weblisketSession : WeblisketSession = scala.compiletime.uninitialized
 
-    private var httpServletRequest : HttpServletRequest = null
+    private var httpServletRequest : HttpServletRequest = scala.compiletime.uninitialized
 
-    private var portion : Portion = null
+    private var portion : Portion = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -35,7 +37,7 @@ class PaymentGatewayHelper(param_hashMap : HashMap[Object, Object], param_pageCo
             this.portion = new Portion(hashMap)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PAYMENTERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENTERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
                 }
                 throw e
@@ -49,14 +51,14 @@ class PaymentGatewayHelper(param_hashMap : HashMap[Object, Object], param_pageCo
             paymentGatewayInterface.setStoreName(this.weblisketSession.getStoreName())
             PaymentGatewayEntityFactory.getInstance().add(paymentGatewayInterface)
             var success : String = "Successfully Added New Payment Gateway"
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "insert()")
             }
             return success + "<br/>"
         } catch {
             case e : Exception => {
                 var error : String = "Failed to add"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "add()", e)
                 }
                 return (((error + "<br>") + "Exception: ") + e) + "<br>"
@@ -69,7 +71,7 @@ class PaymentGatewayHelper(param_hashMap : HashMap[Object, Object], param_pageCo
         try {
             var paymentGatewayInterface : PaymentGatewayInterface = new PaymentGatewayInterfaceFactory().getInstance(this.httpServletRequest)
             paymentGatewayInterface.setStoreName(this.weblisketSession.getStoreName())
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 var stringBuffer : StringMaker = new StringMaker()
                 stringBuffer.append("Gateway Name: ")
                 stringBuffer.append(paymentGatewayInterface.getName())
@@ -79,14 +81,14 @@ class PaymentGatewayHelper(param_hashMap : HashMap[Object, Object], param_pageCo
             }
             PaymentGatewayEntityFactory.getInstance().update(paymentGatewayInterface)
             var success : String = "Successfully Updated Payment Gateway information"
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "update()")
             }
             return success + "<br/>"
         } catch {
             case e : Exception => {
                 var error : String = "Failed to update payment gateway information"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "update()", e)
                 }
                 return (((error + "<br/>") + "Exception: ") + e) + "<br/>"
@@ -108,14 +110,14 @@ class PaymentGatewayHelper(param_hashMap : HashMap[Object, Object], param_pageCo
             stringBuffer.append(" and gateway name=")
             stringBuffer.append(gatewayName)
             var success : String = stringBuffer.toString()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "delete()")
             }
             return success + "<br/>"
         } catch {
             case e : Exception => {
                 var error : String = "Failed to remove payment gateway from table"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "remove()", e)
                 }
                 return (((error + "<br/>") + "Exception: ") + e) + "<br>"
@@ -127,14 +129,14 @@ class PaymentGatewayHelper(param_hashMap : HashMap[Object, Object], param_pageCo
     override def drop() : String = {
         try {
             var success : String = PaymentGatewayEntityFactory.getInstance().dropTable()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, this.commonStrings.DROP)
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to drop payment transaction result table"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.DROP, e)
                 }
                 return error
@@ -146,14 +148,14 @@ class PaymentGatewayHelper(param_hashMap : HashMap[Object, Object], param_pageCo
     override def create() : String = {
         try {
             var success : String = PaymentGatewayEntityFactory.getInstance().createTable()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "create()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to create payment transaction result table"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "create()", e)
                 }
                 return error
@@ -166,14 +168,14 @@ class PaymentGatewayHelper(param_hashMap : HashMap[Object, Object], param_pageCo
         try {
             val success : String = "Restore Successful"
             val result : String = AbSqlTableUtil.getInstance().restoreTable(PaymentGatewayEntityFactory.getInstance(), this.portion)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "restore()")
             }
             return result
         } catch {
             case e : Exception => {
                 var error : String = "Failed to restore backup"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "restore()", e)
                 }
                 return error
@@ -186,14 +188,14 @@ class PaymentGatewayHelper(param_hashMap : HashMap[Object, Object], param_pageCo
         try {
             val success : String = "Restore Successful"
             val result : String = AbSqlTableUtil.getInstance().backupTable(PaymentGatewayEntityFactory.getInstance())
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "backup()")
             }
             return result
         } catch {
             case e : Exception => {
                 var error : String = "Failed to make backup"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "backup()", e)
                 }
                 return error
@@ -202,6 +204,9 @@ class PaymentGatewayHelper(param_hashMap : HashMap[Object, Object], param_pageCo
         throw new IllegalStateException()
     }
 
+}
+
+object PaymentGatewayHelper {
 }
 
 

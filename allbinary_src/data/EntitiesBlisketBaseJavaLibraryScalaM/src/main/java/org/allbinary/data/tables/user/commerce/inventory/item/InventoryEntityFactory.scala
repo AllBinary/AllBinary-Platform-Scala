@@ -4,6 +4,8 @@ package org.allbinary.data.tables.user.commerce.inventory.item
 
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class InventoryEntityFactory private() {
     import _root_.org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory.{*}
@@ -13,11 +15,11 @@ class InventoryEntityFactory private() {
     def getInventoryEntityInstance() : InventoryEntity = {
         try {
             //return (InventoryEntityInterface) InterfaceCastProxy.newInstance(object);
-            return new _root_.org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity()
+            return new InventoryEntity()
         } catch {
             case e : Exception => {
                 val commonStrings : CommonStrings = CommonStrings.getInstance()
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                     this.logUtil.put(commonStrings.EXCEPTION, this, "getInventoryEntityInstance()", e)
                 }
                 return null

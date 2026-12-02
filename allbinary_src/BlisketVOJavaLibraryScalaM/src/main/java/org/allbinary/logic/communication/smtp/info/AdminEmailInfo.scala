@@ -8,6 +8,8 @@ import _root_.org.allbinary.business.user.modules.admin.configuration.AdminConfi
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationInterface
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class AdminEmailInfo(param_subject : String, param_textBody : String) extends BasicEmailInfo(param_subject, param_textBody) {
 
@@ -17,7 +19,7 @@ class AdminEmailInfo(param_subject : String, param_textBody : String) extends Ba
     {
         val subject : String = param_subject
         val textBody : String = param_textBody
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             val commonStrings : CommonStrings = CommonStrings.getInstance()
             this.logUtil_AdminEmailInfo.putF(commonStrings.START, this, commonStrings.CONSTRUCTOR)
         }
@@ -31,6 +33,9 @@ class AdminEmailInfo(param_subject : String, param_textBody : String) extends Ba
         this.setEmailServerConfigurationInterface(emailServerConfigurationInterface)
     }
 
+}
+
+object AdminEmailInfo {
 }
 
 

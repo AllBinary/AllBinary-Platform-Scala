@@ -17,4 +17,7 @@ class WindowsOS() extends GenericOperatingSystem {
 
 }
 
+object WindowsOS {
+}
+
 

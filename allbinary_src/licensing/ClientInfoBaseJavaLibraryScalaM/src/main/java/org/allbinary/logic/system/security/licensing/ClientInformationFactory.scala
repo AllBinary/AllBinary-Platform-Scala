@@ -19,4 +19,7 @@ class ClientInformationFactory {
 
 }
 
+object ClientInformationFactory {
+}
+
 

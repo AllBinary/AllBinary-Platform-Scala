@@ -12,11 +12,11 @@ class TouchScreenFactory private() {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var touch : Boolean = false
+    private var touch : Boolean = scala.compiletime.uninitialized
 
-    private var multiTouch : Boolean = false
+    private var multiTouch : Boolean = scala.compiletime.uninitialized
 
-    private var multiTouchDistinct : Boolean = false
+    private var multiTouchDistinct : Boolean = scala.compiletime.uninitialized
 
     private var touchScreenType : TouchScreenType = TouchScreenTypesFactory.getInstance().NOTOUCH
 

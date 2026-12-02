@@ -10,4 +10,7 @@ class AllBinaryVibrationME {
 
 }
 
+object AllBinaryVibrationME {
+}
+
 

@@ -16,4 +16,7 @@ class RandomPatrolAIFactory extends ArtificialIntelligenceInterfaceFactoryInterf
 
 }
 
+object RandomPatrolAIFactory {
+}
+
 

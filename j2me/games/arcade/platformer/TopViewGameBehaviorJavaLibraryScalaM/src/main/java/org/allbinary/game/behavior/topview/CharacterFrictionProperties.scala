@@ -7,11 +7,11 @@ import _root_.org.allbinary.game.physics.friction.FrictionData
 
 class CharacterFrictionProperties(param_airFriction : Int, param_waterFriction : Int, param_collisionFriction : Int) extends FrictionProperties {
 
-    private var WATER_FRICTION_NOMINATOR : Int = 0
+    private var WATER_FRICTION_NOMINATOR : Int = scala.compiletime.uninitialized
 
-    private var AIR_FRICTION_NOMINATOR : Int = 0
+    private var AIR_FRICTION_NOMINATOR : Int = scala.compiletime.uninitialized
 
-    private var COLLISION_FRICTION_NOMINATOR : Int = 0
+    private var COLLISION_FRICTION_NOMINATOR : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -35,6 +35,9 @@ class CharacterFrictionProperties(param_airFriction : Int, param_waterFriction :
         return this.COLLISION_FRICTION_NOMINATOR
     }
 
+}
+
+object CharacterFrictionProperties {
 }
 
 

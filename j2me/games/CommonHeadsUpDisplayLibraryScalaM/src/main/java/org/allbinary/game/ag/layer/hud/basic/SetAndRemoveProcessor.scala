@@ -5,8 +5,9 @@ package org.allbinary.game.ag.layer.hud.basic
 import _root_.org.allbinary.canvas.Processor
 
 class SetAndRemoveProcessor(param_updateMeasurementProcessor : PlayerGameNotificationHud) extends Processor {
+    import _root_.org.allbinary.game.ag.layer.hud.basic.SetAndRemoveProcessor.*
 
-    private var updateMeasurementProcessor : PlayerGameNotificationHud = null
+    private var updateMeasurementProcessor : PlayerGameNotificationHud = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -18,6 +19,10 @@ class SetAndRemoveProcessor(param_updateMeasurementProcessor : PlayerGameNotific
         this.updateMeasurementProcessor.setAndRemoveProcess()
     }
 
+}
+
+object SetAndRemoveProcessor {
+    export Processor.{*}
 }
 
 

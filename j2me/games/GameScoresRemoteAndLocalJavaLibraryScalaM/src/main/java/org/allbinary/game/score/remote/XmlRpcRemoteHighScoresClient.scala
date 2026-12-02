@@ -17,10 +17,11 @@ import _root_.org.apache.xmlrpc.XmlRpcClient
 import _root_.org.apache.xmlrpc.XmlRpcException
 
 class XmlRpcRemoteHighScoresClient(param_clientInfo : AbeClientInformationInterface, param_page : String, param_remoteMethod : String) extends XmlRpcAbeClient(param_clientInfo, param_remoteMethod) {
+    import _root_.org.allbinary.game.score.remote.XmlRpcRemoteHighScoresClient.*
 
     val logUtil_XmlRpcRemoteHighScoresClient : LogUtil = LogUtil.getInstance()
 
-    private var page : String = null
+    private var page : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -88,6 +89,10 @@ class XmlRpcRemoteHighScoresClient(param_clientInfo : AbeClientInformationInterf
         throw new IllegalStateException()
     }
 
+}
+
+object XmlRpcRemoteHighScoresClient {
+    export XmlRpcAbeClient.{*}
 }
 
 

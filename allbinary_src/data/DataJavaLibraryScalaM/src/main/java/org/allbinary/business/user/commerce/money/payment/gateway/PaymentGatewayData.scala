@@ -38,7 +38,7 @@ class PaymentGatewayData private(param_value : String) {
     def SPECIAL8 : PaymentGatewayData = _root_.org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData.SPECIAL8
     def SPECIAL9 : PaymentGatewayData = _root_.org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData.SPECIAL9
 
-    private var key : String = null
+    private var key : String = scala.compiletime.uninitialized
 
     //Constructor
     {

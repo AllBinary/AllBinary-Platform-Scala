@@ -11,4 +11,7 @@ class MotionEventProcessor() {
 
 }
 
+object MotionEventProcessor {
+}
+
 

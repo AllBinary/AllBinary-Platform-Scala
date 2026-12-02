@@ -10,6 +10,8 @@ import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class ValidationView(param_transformInfoInterface : TransformInfoInterface) extends OrderView(param_transformInfoInterface) with ValidationComponentInterface {
 
@@ -39,7 +41,7 @@ class ValidationView(param_transformInfoInterface : TransformInfoInterface) exte
             return valid
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_ValidationView.put("Failed to validate form", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -75,7 +77,7 @@ class ValidationView(param_transformInfoInterface : TransformInfoInterface) exte
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_ValidationView.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Validating Form"
@@ -97,6 +99,9 @@ class ValidationView(param_transformInfoInterface : TransformInfoInterface) exte
         return super.getTransformInfoInterface()
     }
 
+}
+
+object ValidationView {
 }
 
 

@@ -7,13 +7,13 @@ import _root_.org.allbinary.logic.string.StringMaker
 class Direction(param_name : String, param_otherName : String, param_value : Int, param_frameFactor : Int) {
     import _root_.org.allbinary.direction.Direction.{*}
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var otherName : String = null
+    private var otherName : String = scala.compiletime.uninitialized
 
-    private var value : Int = 0
+    private var value : Int = scala.compiletime.uninitialized
 
-    private var frameFactor : Int = 0
+    private var frameFactor : Int = scala.compiletime.uninitialized
 
     //Constructor
     {

@@ -6,8 +6,9 @@ import _root_.android.view.View
 
 /**  *  * @author User  */
 class ViewWrapper(param_view : View) extends BaseViewWrapper {
+    import _root_.org.allbinary.android.view.ViewWrapper.*
 
-    private var view : View = null
+    private var view : View = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -23,6 +24,10 @@ class ViewWrapper(param_view : View) extends BaseViewWrapper {
         this.view.postInvalidate()
     }
 
+}
+
+object ViewWrapper {
+    export BaseViewWrapper.{*}
 }
 
 

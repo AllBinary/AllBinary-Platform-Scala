@@ -19,15 +19,15 @@ class GameInfo(param_gameType : GameType, param_gameMode : GameMode, param_playe
 
     private val gameInfoData : GameInfoData = GameInfoData.getInstance()
 
-    private var gameType : GameType = null
+    private var gameType : GameType = scala.compiletime.uninitialized
 
-    private var gameMode : GameMode = null
+    private var gameMode : GameMode = scala.compiletime.uninitialized
 
-    private var playerType : PlayerType = null
+    private var playerType : PlayerType = scala.compiletime.uninitialized
 
-    private var highestLevel : Int = 0
+    private var highestLevel : Int = scala.compiletime.uninitialized
 
-    private var currentLevel : Int = 0
+    private var currentLevel : Int = scala.compiletime.uninitialized
 
     private val NEW_LEVEL : String = "New Level: "
 

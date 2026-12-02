@@ -31,4 +31,7 @@ class Vertex() {
 
 }
 
+object Vertex {
+}
+
 

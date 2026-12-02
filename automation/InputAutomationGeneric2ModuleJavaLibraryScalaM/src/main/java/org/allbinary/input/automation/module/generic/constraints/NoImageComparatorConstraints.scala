@@ -24,4 +24,7 @@ class NoImageComparatorConstraints() extends ImageComparatorConstraints(1) {
 
 }
 
+object NoImageComparatorConstraints {
+}
+
 

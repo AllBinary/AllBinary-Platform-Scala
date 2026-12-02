@@ -59,4 +59,7 @@ class TouchJ2ME() {
 
 }
 
+object TouchJ2ME {
+}
+
 

@@ -17,21 +17,21 @@ class CustomTextAnimationFactory(param_text : String, param_fontSize : Int, para
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var animationBehaviorFactory : AnimationBehaviorFactory = null
+    private var animationBehaviorFactory : AnimationBehaviorFactory = scala.compiletime.uninitialized
 
     var basicColor : BasicColor = BasicColorFactory.getInstance().BLACK
 
-    private var text : String = null
+    private var text : String = scala.compiletime.uninitialized
 
-    private var initScaleHeight : Int = 0
+    private var initScaleHeight : Int = scala.compiletime.uninitialized
 
     var dx : Int = 0
 
     var dy : Int = 0
 
-    var font : Font = null
+    var font : Font = scala.compiletime.uninitialized
 
-    var scaleProperties : ScaleProperties = null
+    var scaleProperties : ScaleProperties = scala.compiletime.uninitialized
 
     //Constructor
     {

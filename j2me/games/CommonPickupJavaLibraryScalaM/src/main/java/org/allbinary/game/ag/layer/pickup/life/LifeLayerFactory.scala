@@ -14,4 +14,7 @@ class LifeLayerFactory extends AllBinaryLayerFactoryInterface {
 
 }
 
+object LifeLayerFactory {
+}
+
 

@@ -16,9 +16,9 @@ import _root_.org.allbinary.logic.NullUtil
 class CollidableWeaponBehavior(param_collidable : Boolean) extends CollidableDestroyableDamageableBehavior(param_collidable) {
     import _root_.org.allbinary.game.layer.weapon.CollidableWeaponBehavior.{*}
 
-    private var collided : Boolean = false
+    private var collided : Boolean = scala.compiletime.uninitialized
 
-    var collisionHelper : CollisionHelper = null
+    var collisionHelper : CollisionHelper = scala.compiletime.uninitialized
 
     //Constructor
     {

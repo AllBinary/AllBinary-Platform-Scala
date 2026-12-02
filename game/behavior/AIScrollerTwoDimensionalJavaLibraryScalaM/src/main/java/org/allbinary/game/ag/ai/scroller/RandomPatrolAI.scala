@@ -10,6 +10,7 @@ import _root_.org.allbinary.layer.AllBinaryLayerManager
 import _root_.org.allbinary.util.ABHashtable
 
 class RandomPatrolAI(param_hashtable : ABHashtable[Object, Object], param_ownerLayerInterface : AllBinaryLayer, param_gameInput : GameInput) extends BasePatrolAI(param_hashtable, param_ownerLayerInterface, param_gameInput) {
+    import _root_.org.allbinary.game.ag.ai.scroller.RandomPatrolAI.*
 
     private var changedDirection : Boolean = true
 
@@ -42,6 +43,10 @@ class RandomPatrolAI(param_hashtable : ABHashtable[Object, Object], param_ownerL
         this.changedDirection = true
     }
 
+}
+
+object RandomPatrolAI {
+    export BasePatrolAI.{*}
 }
 
 

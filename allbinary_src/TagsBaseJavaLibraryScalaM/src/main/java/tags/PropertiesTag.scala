@@ -5,16 +5,18 @@ package tags
 import _root_.java.util.HashMap
 import _root_.org.allbinary.logic.StdUtil
 import _root_.org.allbinary.logic.communication.log.LogUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class PropertiesTag() extends CommandTag {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var propertiesHashMap : HashMap[Object, Object] = null
+    private var propertiesHashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
     //Constructor
     {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
             this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
         }
         this.propertiesHashMap = StdUtil.getInstance().createHashMap().asInstanceOf[HashMap[Object, Object]]
@@ -24,14 +26,17 @@ class PropertiesTag() extends CommandTag {
         return this.propertiesHashMap
     }
 
-    override def doEndTag() : Int = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+    def doEndTag() : Int = {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
             this.logUtil.putF("Tag Ended", this, "doEndTag")
         }
         this.propertiesHashMap = StdUtil.getInstance().createHashMap().asInstanceOf[HashMap[Object, Object]]
-        return _root_.javax.servlet.jsp.tagext.Tag.EVAL_PAGE
+        return EVAL_PAGE
     }
 
+}
+
+object PropertiesTag {
 }
 
 

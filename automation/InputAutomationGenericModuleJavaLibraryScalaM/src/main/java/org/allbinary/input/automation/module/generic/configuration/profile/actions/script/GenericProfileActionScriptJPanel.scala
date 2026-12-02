@@ -11,9 +11,15 @@ import _root_.org.allbinary.input.automation.actions.script.JTreeInterface
 import _root_.org.allbinary.input.automation.actions.script.condition.CustomTreeNodeInterface
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.java.awt.Dimension
+import _root_.java.awt.GridLayout
+import _root_.java.awt.event.MouseAdapter
+import _root_.javax.swing.JPanel
+import _root_.javax.swing.JScrollPane
+import _root_.javax.swing.JTree
 
 /**  *  * @author  USER  */
-class GenericProfileActionScriptJPanel() extends _root_.javax.swing.JPanel with JTreeInterface {
+class GenericProfileActionScriptJPanel() extends JPanel with JTreeInterface {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
@@ -21,12 +27,12 @@ class GenericProfileActionScriptJPanel() extends _root_.javax.swing.JPanel with 
 
     private var defaultMutableTreeNode : DefaultMutableTreeNode = new DefaultMutableTreeNode("Root")
 
-    private var genericProfileActionScript : GenericProfileActionScript = null
+    private var genericProfileActionScript : GenericProfileActionScript = scala.compiletime.uninitialized
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private var actionScriptJTree : _root_.javax.swing.JTree = null
+    private var actionScriptJTree : JTree = scala.compiletime.uninitialized
 
-    private var jScrollPane1 : _root_.javax.swing.JScrollPane = null
+    private var jScrollPane1 : JScrollPane = scala.compiletime.uninitialized
 
     /** Creates new form GenericProfileActionScriptJPanel */
     //Constructor
@@ -50,26 +56,26 @@ class GenericProfileActionScriptJPanel() extends _root_.javax.swing.JPanel with 
         this.genericProfileActionScript = genericProfileActionScript
     }
 
-    def getActionScriptJTree() : _root_.javax.swing.JTree = {
+    def getActionScriptJTree() : JTree = {
         return this.actionScriptJTree
     }
 
-    def setActionScriptJTree(actionScriptJTree : _root_.javax.swing.JTree) : Unit = {
+    def setActionScriptJTree(actionScriptJTree : JTree) : Unit = {
         this.actionScriptJTree = actionScriptJTree
     }
 
     // <editor-fold defaultstate="collapsed" desc=" Generated Code ">//GEN-BEGIN:initComponents
     private def initComponents() : Unit = {
-        this.jScrollPane1 = new _root_.javax.swing.JScrollPane()
-        this.actionScriptJTree = new _root_.javax.swing.JTree()
-        setLayout(new _root_.java.awt.GridLayout(1, 0))
-        this.actionScriptJTree.setPreferredSize(new _root_.java.awt.Dimension(500, 500))
-        this.actionScriptJTree.addMouseListener(new _root_.java.awt.event.MouseAdapter {
-                override def mouseClicked(evt : _root_.java.awt.event.MouseEvent) : Unit = {
+        this.jScrollPane1 = new JScrollPane()
+        this.actionScriptJTree = new JTree()
+        setLayout(new GridLayout(1, 0))
+        this.actionScriptJTree.setPreferredSize(new Dimension(500, 500))
+        this.actionScriptJTree.addMouseListener(new MouseAdapter {
+                def mouseClicked(evt : MouseEvent) : Unit = {
                     actionScriptJTreeMouseClicked(evt)
                 }
 
-                override def mouseReleased(evt : _root_.java.awt.event.MouseEvent) : Unit = {
+                def mouseReleased(evt : MouseEvent) : Unit = {
                     actionScriptJTreeMouseReleased(evt)
                 }
 
@@ -79,7 +85,7 @@ class GenericProfileActionScriptJPanel() extends _root_.javax.swing.JPanel with 
     }
 
     // </editor-fold>//GEN-END:initComponents
-    private def actionScriptJTreeMouseReleased(evt : _root_.java.awt.event.MouseEvent) : Unit = {
+    private def actionScriptJTreeMouseReleased(evt : MouseEvent) : Unit = {
         //GEN-HEADEREND:event_actionScriptJTreeMouseReleased
         var button : Int = evt.getButton()
         if (button == MouseEvent.BUTTON3) {
@@ -96,9 +102,12 @@ class GenericProfileActionScriptJPanel() extends _root_.javax.swing.JPanel with 
     }
 
     //GEN-LAST:event_actionScriptJTreeMouseReleased
-    private def actionScriptJTreeMouseClicked(evt : _root_.java.awt.event.MouseEvent) : Unit = {
+    private def actionScriptJTreeMouseClicked(evt : MouseEvent) : Unit = {
     }
 
+}
+
+object GenericProfileActionScriptJPanel {
 }
 
 

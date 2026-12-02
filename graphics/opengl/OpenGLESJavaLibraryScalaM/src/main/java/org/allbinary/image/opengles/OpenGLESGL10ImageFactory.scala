@@ -7,6 +7,7 @@ import _root_.org.allbinary.platform.graphics.PlatformBitmapBaseFactory
 import _root_.org.allbinary.platform.opengles.PlatformTextureBaseFactory
 
 class OpenGLESGL10ImageFactory extends OpenGLImageFactory {
+    import _root_.org.allbinary.image.opengles.OpenGLESGL10ImageFactory.*
 
     /*     public Image getInstance(GL10 gl, Image image, boolean matchColor)     {         return new OpenGLESGL10Image(gl, image, matchColor);     }     */
     override def getInstance(image : Image, bitmapFactory : PlatformBitmapBaseFactory, textureFactory : PlatformTextureBaseFactory) : Image = {
@@ -14,6 +15,10 @@ class OpenGLESGL10ImageFactory extends OpenGLImageFactory {
         return new OpenGLESGL10Image(image, bitmapFactory, textureFactory)
     }
 
+}
+
+object OpenGLESGL10ImageFactory {
+    export OpenGLImageFactory.{*}
 }
 
 

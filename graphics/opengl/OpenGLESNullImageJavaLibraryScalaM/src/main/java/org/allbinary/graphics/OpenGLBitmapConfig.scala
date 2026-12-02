@@ -6,7 +6,7 @@ package org.allbinary.graphics
 /**  * The bitmap config of OpenGLBitmapFactory.createBitmap. It was the nested class OpenGLBitmapFactory.Config, which is  * its own class since most of the polyglot languages do not have nested classes.  */
 class OpenGLBitmapConfig(param_bitmapConfig : Object) {
 
-    var bitmapConfig : Object = null
+    var bitmapConfig : Object = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -14,6 +14,9 @@ class OpenGLBitmapConfig(param_bitmapConfig : Object) {
         this.bitmapConfig = bitmapConfig
     }
 
+}
+
+object OpenGLBitmapConfig {
 }
 
 

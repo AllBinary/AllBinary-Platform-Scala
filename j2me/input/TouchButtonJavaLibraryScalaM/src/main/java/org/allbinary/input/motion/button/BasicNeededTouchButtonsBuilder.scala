@@ -41,4 +41,7 @@ class BasicNeededTouchButtonsBuilder extends BaseTouchInput {
 
 }
 
+object BasicNeededTouchButtonsBuilder {
+}
+
 

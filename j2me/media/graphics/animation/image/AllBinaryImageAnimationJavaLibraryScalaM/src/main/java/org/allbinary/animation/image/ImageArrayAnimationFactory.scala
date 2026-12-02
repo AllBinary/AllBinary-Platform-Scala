@@ -16,9 +16,9 @@ class ImageArrayAnimationFactory(param_imageArray : Array[Image], param_dx : Int
 
     private var dy : Int = 0
 
-    private var imageArray : Array[Image] = null
+    private var imageArray : Array[Image] = scala.compiletime.uninitialized
 
-    private var animationBehaviorFactory : AnimationBehaviorFactory = null
+    private var animationBehaviorFactory : AnimationBehaviorFactory = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -44,6 +44,9 @@ class ImageArrayAnimationFactory(param_imageArray : Array[Image], param_dx : Int
     override def setInitialScale(scaleProperties : ScaleProperties) : Unit = {
     }
 
+}
+
+object ImageArrayAnimationFactory {
 }
 
 

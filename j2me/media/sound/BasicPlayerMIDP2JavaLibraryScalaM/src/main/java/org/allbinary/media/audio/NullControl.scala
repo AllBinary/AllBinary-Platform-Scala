@@ -9,4 +9,7 @@ class NullControl extends Control {
 
 }
 
+object NullControl {
+}
+
 

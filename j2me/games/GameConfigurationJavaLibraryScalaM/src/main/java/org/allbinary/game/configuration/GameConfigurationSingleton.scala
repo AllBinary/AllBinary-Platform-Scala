@@ -10,9 +10,9 @@ import _root_.org.allbinary.util.BasicArrayListD
 class GameConfigurationSingleton private() {
     import _root_.org.allbinary.game.configuration.GameConfigurationSingleton.{*}
 
-    private var list : BasicArrayList = null
+    private var list : BasicArrayList = scala.compiletime.uninitialized
 
-    private var hashtable : ABHashtable[Object, Object] = null
+    private var hashtable : ABHashtable[Object, Object] = scala.compiletime.uninitialized
 
     //Constructor
     {

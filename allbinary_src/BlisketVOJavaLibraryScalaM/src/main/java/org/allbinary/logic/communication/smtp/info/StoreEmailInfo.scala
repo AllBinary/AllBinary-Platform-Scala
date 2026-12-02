@@ -7,19 +7,21 @@ import _root_.org.allbinary.business.context.modules.storefront.StoreFrontInterf
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationInterface
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class StoreEmailInfo(param_storeFrontInterface : StoreFrontInterface, param_subject : String, param_textBody : String) extends BasicEmailInfo(param_subject, param_textBody) {
 
     val logUtil_StoreEmailInfo : LogUtil = LogUtil.getInstance()
 
-    private var storeFrontInterface : StoreFrontInterface = null
+    private var storeFrontInterface : StoreFrontInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
         val storeFrontInterface : StoreFrontInterface = param_storeFrontInterface
         val subject : String = param_subject
         val textBody : String = param_textBody
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             val commonStrings : CommonStrings = CommonStrings.getInstance()
             this.logUtil_StoreEmailInfo.putF(commonStrings.START, this, commonStrings.CONSTRUCTOR)
         }
@@ -33,6 +35,9 @@ class StoreEmailInfo(param_storeFrontInterface : StoreFrontInterface, param_subj
         this.setEmailServerConfigurationInterface(emailServerConfigurationInterface)
     }
 
+}
+
+object StoreEmailInfo {
 }
 
 

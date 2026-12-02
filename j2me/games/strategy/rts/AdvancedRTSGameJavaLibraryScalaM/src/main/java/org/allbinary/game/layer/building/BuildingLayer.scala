@@ -53,25 +53,25 @@ import _root_.org.allbinary.animation.RotationAnimation
 class BuildingLayer(param_remoteInfo : RemoteInfo, param_buildingPropertiesFactory : BuildingPropertiesFactory, param_advancedRTSProperties : AdvancedRTSProperties, param_groupInterface : Array[Group], param_rootName : String, param_name : String, param_healthInterface : Health, param_rtsFormInput : RTSFormInput, param_animationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, param_emptyAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, param_baseAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, param_buildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, param_verticleBuildAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, param_proceduralAnimationInterfaceFactoryInterface : ProceduralAnimationInterfaceFactoryInterface, param_rectangle : Rectangle, param_x : Int, param_y : Int) extends AdvancedRTSGameLayer(param_remoteInfo, NullPathFindingLayer.NULL_PATH_FINDING_LAYER, param_advancedRTSProperties, param_groupInterface, param_rootName, param_name, param_healthInterface, param_rtsFormInput, param_animationInterfaceFactoryInterface, param_emptyAnimationInterfaceFactoryInterface, param_baseAnimationInterfaceFactoryInterface, param_buildAnimationInterfaceFactoryInterface, param_verticleBuildAnimationInterfaceFactoryInterface, param_proceduralAnimationInterfaceFactoryInterface, param_rectangle, param_x, param_y, new TileLayerPositionIntoViewPosition()) with RotationAnimationInterfaceCompositeInterface with TrackingEventListenerInterface {
     import _root_.org.allbinary.game.layer.building.BuildingLayer.{*}
 
-    private var buildingLevelCost : Int = 0
+    private var buildingLevelCost : Int = scala.compiletime.uninitialized
 
-    private var productivity : Int = 0
+    private var productivity : Int = scala.compiletime.uninitialized
 
-    private var efficiency : Int = 0
+    private var efficiency : Int = scala.compiletime.uninitialized
 
-    private var efficiencyPerLevel : Int = 0
+    private var efficiencyPerLevel : Int = scala.compiletime.uninitialized
 
-    private var trackingEvent : TrackingEvent = null
+    private var trackingEvent : TrackingEvent = scala.compiletime.uninitialized
 
-    private var damageFloaters : DamageFloaters = null
+    private var damageFloaters : DamageFloaters = scala.compiletime.uninitialized
 
-    private var damageFloatersPaintableInterface : Paintable = null
+    private var damageFloatersPaintableInterface : Paintable = scala.compiletime.uninitialized
 
-    private var healthBar : Paintable = null
+    private var healthBar : Paintable = scala.compiletime.uninitialized
 
-    private var pathsHashtable : ABHashtable[Object, Object] = null
+    private var pathsHashtable : ABHashtable[Object, Object] = scala.compiletime.uninitialized
 
-    var local : Boolean = false
+    var local : Boolean = scala.compiletime.uninitialized
 
     val timeDelayHelper : TimeDelayHelper = new TimeDelayHelper(3000)
 
@@ -383,6 +383,7 @@ class BuildingLayer(param_remoteInfo : RemoteInfo, param_buildingPropertiesFacto
 }
 
 object BuildingLayer {
+    export AdvancedRTSGameLayer.{createSimulated as _, *}
     def createSimulated() : BuildingLayer = {
         val nullAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface = NullAnimationFactory.getFactoryInstance()
         val nullIndexedAnimationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface = NullIndexedAnimationFactory.getFactoryInstance()

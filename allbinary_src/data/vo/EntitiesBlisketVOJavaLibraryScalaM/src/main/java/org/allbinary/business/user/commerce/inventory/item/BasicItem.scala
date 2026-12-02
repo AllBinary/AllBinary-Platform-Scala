@@ -16,6 +16,8 @@ import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.logic.string.StringValidationUtil
 import _root_.org.allbinary.string.CommonPhoneStrings
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class BasicItem() extends ItemInterface {
 
@@ -25,69 +27,69 @@ class BasicItem() extends ItemInterface {
 
     val basicItemData : BasicItemData = BasicItemData.getInstance()
 
-    var itemId : String = null
+    var itemId : String = scala.compiletime.uninitialized
 
-    var number : String = null
+    var number : String = scala.compiletime.uninitialized
 
-    var inBaskets : String = null
+    var inBaskets : String = scala.compiletime.uninitialized
 
-    var weight : String = null
+    var weight : String = scala.compiletime.uninitialized
 
-    var enabled : String = null
+    var enabled : String = scala.compiletime.uninitialized
 
-    var newOrUsed : String = null
+    var newOrUsed : String = scala.compiletime.uninitialized
 
-    var summary : String = null
+    var summary : String = scala.compiletime.uninitialized
 
-    var distributor : String = null
+    var distributor : String = scala.compiletime.uninitialized
 
-    var idUsedByDistributor : String = null
+    var idUsedByDistributor : String = scala.compiletime.uninitialized
 
-    var producedBy : String = null
+    var producedBy : String = scala.compiletime.uninitialized
 
-    var productionDate : String = null
+    var productionDate : String = scala.compiletime.uninitialized
 
-    var startProductionDate : String = null
+    var startProductionDate : String = scala.compiletime.uninitialized
 
-    var description : String = null
+    var description : String = scala.compiletime.uninitialized
 
-    var keywords : String = null
+    var keywords : String = scala.compiletime.uninitialized
 
-    var category : String = null
+    var category : String = scala.compiletime.uninitialized
 
-    var `type` : String = null
+    var `type` : String = scala.compiletime.uninitialized
 
-    var smallImage : String = null
+    var smallImage : String = scala.compiletime.uninitialized
 
-    var mediumImage : String = null
+    var mediumImage : String = scala.compiletime.uninitialized
 
-    var largeImage : String = null
+    var largeImage : String = scala.compiletime.uninitialized
 
-    var price : Money = null
+    var price : Money = scala.compiletime.uninitialized
 
-    var comment : String = null
+    var comment : String = scala.compiletime.uninitialized
 
-    var customs : String = null
+    var customs : String = scala.compiletime.uninitialized
 
-    private var downloads : String = null
+    private var downloads : String = scala.compiletime.uninitialized
 
-    var groups : String = null
+    var groups : String = scala.compiletime.uninitialized
 
-    var options : String = null
+    var options : String = scala.compiletime.uninitialized
 
-    var permissions : String = null
+    var permissions : String = scala.compiletime.uninitialized
 
-    var specials : String = null
+    var specials : String = scala.compiletime.uninitialized
 
-    private var downloadable : Boolean = false
+    private var downloadable : Boolean = scala.compiletime.uninitialized
 
-    var timeEntered : String = null
+    var timeEntered : String = scala.compiletime.uninitialized
 
-    var lastModified : String = null
+    var lastModified : String = scala.compiletime.uninitialized
 
     //Constructor
     {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
             this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
         }
         var EMPTY : String = StringUtil.getInstance().EMPTY_STRING
@@ -124,7 +126,7 @@ class BasicItem() extends ItemInterface {
 
     def this(itemHashMap : HashMap[Object, Object]) = {
         this()
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
             this.logUtil.putF(this.commonStrings.START, this, "Constructor(HashMap)")
         }
         this.itemId = itemHashMap.get(basicItemData.ID).asInstanceOf[String]
@@ -157,6 +159,46 @@ class BasicItem() extends ItemInterface {
         this.options = itemHashMap.get(basicItemData.OPTIONS).asInstanceOf[String]
         this.permissions = itemHashMap.get(basicItemData.PERMISSIONS).asInstanceOf[String]
         this.specials = itemHashMap.get(basicItemData.SPECIALS).asInstanceOf[String]
+    }
+
+    def this(jsel_ : Unit, jsel : String, jargs : Array[Any]) = {
+        this()
+        if (jsel == "HashMap|") {
+            val itemHashMap : HashMap[Object, Object] = jargs(0).asInstanceOf[HashMap[Object, Object]]
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
+                this.logUtil.putF(this.commonStrings.START, this, "Constructor(HashMap)")
+            }
+            this.itemId = itemHashMap.get(basicItemData.ID).asInstanceOf[String]
+            this.number = itemHashMap.get(basicItemData.NUMBER).asInstanceOf[String]
+            /*          * String numberString = (String) itemHashMap.get(basicItemData.NUMBER);          * if(!StringValidationUtil.isEmpty(numberString)) { this.number = new          * Long(0).valueOf(numberString); } else { this.number }          */
+            this.inBaskets = itemHashMap.get(basicItemData.INBASKETS).asInstanceOf[String]
+            this.weight = itemHashMap.get(basicItemData.WEIGHT).asInstanceOf[String]
+            this.enabled = itemHashMap.get(EntryData.getInstance().ENABLE).asInstanceOf[String]
+            this.newOrUsed = itemHashMap.get(basicItemData.NEWORUSED).asInstanceOf[String]
+            this.summary = itemHashMap.get(basicItemData.SUMMARY).asInstanceOf[String]
+            this.distributor = itemHashMap.get(basicItemData.DISTRIBUTOR).asInstanceOf[String]
+            this.idUsedByDistributor = itemHashMap.get(basicItemData.IDUSEDBYDISTRIBUTOR).asInstanceOf[String]
+            this.producedBy = itemHashMap.get(basicItemData.PRODUCEDBY).asInstanceOf[String]
+            this.productionDate = itemHashMap.get(basicItemData.PRODUCTIONDATE).asInstanceOf[String]
+            this.startProductionDate = itemHashMap.get(basicItemData.STARTPRODUCTIONDATE).asInstanceOf[String]
+            this.description = itemHashMap.get(basicItemData.DESCRIPTION).asInstanceOf[String]
+            this.keywords = itemHashMap.get(basicItemData.KEYWORDS).asInstanceOf[String]
+            this.category = itemHashMap.get(basicItemData.CATEGORY).asInstanceOf[String]
+            this.`type` = itemHashMap.get(basicItemData.TYPE).asInstanceOf[String]
+            this.smallImage = itemHashMap.get(basicItemData.SMALLIMAGE).asInstanceOf[String]
+            this.mediumImage = itemHashMap.get(basicItemData.MEDIUMIMAGE).asInstanceOf[String]
+            this.largeImage = itemHashMap.get(basicItemData.LARGEIMAGE).asInstanceOf[String]
+            this.timeEntered = itemHashMap.get(EntryData.getInstance().TIMECREATED).asInstanceOf[String]
+            this.lastModified = itemHashMap.get(EntryData.getInstance().LASTMODIFIED).asInstanceOf[String]
+            this.price = new Money(itemHashMap.get(basicItemData.PRICE).asInstanceOf[String])
+            this.comment = itemHashMap.get(basicItemData.COMMENT).asInstanceOf[String]
+            this.customs = itemHashMap.get(basicItemData.CUSTOMS).asInstanceOf[String]
+            this.setDownloads(itemHashMap.get(basicItemData.DOWNLOADS).asInstanceOf[String])
+            this.groups = itemHashMap.get(basicItemData.GROUPS).asInstanceOf[String]
+            this.options = itemHashMap.get(basicItemData.OPTIONS).asInstanceOf[String]
+            this.permissions = itemHashMap.get(basicItemData.PERMISSIONS).asInstanceOf[String]
+            this.specials = itemHashMap.get(basicItemData.SPECIALS).asInstanceOf[String]
+        }
     }
 
     def setId(itemId : String) : Unit = {
@@ -413,7 +455,7 @@ class BasicItem() extends ItemInterface {
     }
 
     def toHashMap() : HashMap[Object, Object] = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
             this.logUtil.putF(this.commonStrings.START, this, "toHashMap")
         }
         var hashMap : HashMap[Object, Object] = StdUtil.getInstance().createHashMap().asInstanceOf[HashMap[Object, Object]]
@@ -454,7 +496,7 @@ class BasicItem() extends ItemInterface {
     }
 
     def toVector() : BasicArrayList = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
             this.logUtil.putF(this.commonStrings.START, this, "toVector")
         }
         var values : BasicArrayList = new BasicArrayListD()
@@ -496,6 +538,9 @@ class BasicItem() extends ItemInterface {
         return this.getId().asInstanceOf[Object]
     }
 
+}
+
+object BasicItem {
 }
 
 

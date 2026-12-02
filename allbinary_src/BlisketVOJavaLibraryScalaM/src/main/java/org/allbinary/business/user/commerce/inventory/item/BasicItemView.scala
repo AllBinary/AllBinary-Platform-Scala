@@ -13,6 +13,8 @@ import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.string.CommonStrings
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class BasicItemView(param_itemInterface : ItemInterface, param_vector : BasicArrayList) extends DomNodeInterface {
 
@@ -22,9 +24,9 @@ class BasicItemView(param_itemInterface : ItemInterface, param_vector : BasicArr
 
     val basicItemData : BasicItemData = BasicItemData.getInstance()
 
-    private var itemInterface : ItemInterface = null
+    private var itemInterface : ItemInterface = scala.compiletime.uninitialized
 
-    private var vector : BasicArrayList = null
+    private var vector : BasicArrayList = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -35,7 +37,7 @@ class BasicItemView(param_itemInterface : ItemInterface, param_vector : BasicArr
     }
 
     def toXmlNode(document : Document) : Node = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
             this.logUtil.putF(this.commonStrings.START, this, "toXmlNode")
         }
         /*       try       {        */
@@ -82,6 +84,9 @@ class BasicItemView(param_itemInterface : ItemInterface, param_vector : BasicArr
         return null
     }
 
+}
+
+object BasicItemView {
 }
 
 

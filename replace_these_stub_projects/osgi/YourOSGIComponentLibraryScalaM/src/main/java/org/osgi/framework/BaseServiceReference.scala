@@ -20,4 +20,7 @@ class BaseServiceReference extends ServiceReference {
 
 }
 
+object BaseServiceReference {
+}
+
 

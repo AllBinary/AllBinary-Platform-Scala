@@ -25,4 +25,7 @@ class BasicArrayListResetablePool(param_cacheableInterfaceFactoryInterface : Cac
 
 }
 
+object BasicArrayListResetablePool {
+}
+
 

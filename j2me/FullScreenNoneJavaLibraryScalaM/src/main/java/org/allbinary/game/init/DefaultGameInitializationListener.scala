@@ -59,4 +59,7 @@ class DefaultGameInitializationListener() extends GameInitializedListenerInterfa
 
 }
 
+object DefaultGameInitializationListener {
+}
+
 

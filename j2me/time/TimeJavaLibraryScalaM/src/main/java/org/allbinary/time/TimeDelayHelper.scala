@@ -12,7 +12,7 @@ class TimeDelayHelper(param_delay : Int) {
 
     private var elapsedTimeAtPause : Long = _root_.java.lang.Long.MIN_VALUE
 
-    var delay : Int = 0
+    var delay : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -140,6 +140,9 @@ class TimeDelayHelper(param_delay : Int) {
         throw new IllegalStateException()
     }
 
+}
+
+object TimeDelayHelper {
 }
 
 

@@ -21,4 +21,7 @@ class LogData {
 
 }
 
+object LogData {
+}
+
 

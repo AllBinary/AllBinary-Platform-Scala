@@ -17,4 +17,7 @@ class CryptFileWriter(param_decryptedExtension : String, param_encryptedExtensio
 
 }
 
+object CryptFileWriter {
+}
+
 

@@ -101,4 +101,7 @@ class MotionGestureConfiguration() {
 
 }
 
+object MotionGestureConfiguration {
+}
+
 

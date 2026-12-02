@@ -15,14 +15,16 @@ import _root_.org.allbinary.logic.visual.transform.template.customizer.widgets.t
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.org.w3c.dom.NodeList
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class HeadingValidation() extends Validation with DomNodeInterface {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var title : TitleValidation = null
+    private var title : TitleValidation = scala.compiletime.uninitialized
 
-    private var logo : LogoValidation = null
+    private var logo : LogoValidation = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -54,7 +56,7 @@ class HeadingValidation() extends Validation with DomNodeInterface {
             var valid : _root_.java.lang.Boolean = _root_.java.lang.Boolean.TRUE
             var titleValid : _root_.java.lang.Boolean = _root_.java.lang.Boolean.TRUE
             var logoValid : _root_.java.lang.Boolean = _root_.java.lang.Boolean.TRUE
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.IS_VALID)
             }
             if (!this.title.isValid().booleanValue()) {
@@ -68,13 +70,13 @@ class HeadingValidation() extends Validation with DomNodeInterface {
             if (!titleValid.booleanValue() && !logoValid.booleanValue()) {
                 valid = _root_.java.lang.Boolean.FALSE
             }
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("HeadingValidation: " + valid, this, this.commonStrings.IS_VALID)
             }
             return valid
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put("Failed to validate form", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -104,7 +106,7 @@ class HeadingValidation() extends Validation with DomNodeInterface {
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Validating Form"
@@ -128,6 +130,9 @@ class HeadingValidation() extends Validation with DomNodeInterface {
         return node
     }
 
+}
+
+object HeadingValidation {
 }
 
 

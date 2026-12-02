@@ -11,6 +11,7 @@ class AnimationEventHandler private() extends BasicEventHandler {
 }
 
 object AnimationEventHandler {
+    export BasicEventHandler.{*}
     private val eventHandler : AnimationEventHandler = new AnimationEventHandler()
 
     def getInstance() : AnimationEventHandler = this.synchronized {

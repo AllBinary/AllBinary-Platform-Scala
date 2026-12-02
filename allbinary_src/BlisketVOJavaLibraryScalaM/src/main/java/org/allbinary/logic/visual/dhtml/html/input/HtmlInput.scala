@@ -17,13 +17,13 @@ class HtmlInput(param_before : String, param_type : String, param_name : String,
 
     private val NAME : String = "NAME=\""
 
-    private var before : String = null
+    private var before : String = scala.compiletime.uninitialized
 
-    private var `type` : String = null
+    private var `type` : String = scala.compiletime.uninitialized
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var after : String = null
+    private var after : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -71,6 +71,9 @@ class HtmlInput(param_before : String, param_type : String, param_name : String,
         return result
     }
 
+}
+
+object HtmlInput {
 }
 
 

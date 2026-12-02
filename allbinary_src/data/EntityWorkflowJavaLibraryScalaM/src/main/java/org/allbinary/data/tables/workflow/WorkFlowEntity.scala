@@ -19,6 +19,8 @@ import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 import _root_.org.allbinary.logic.system.security.licensing.LicensingException
 import _root_.org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class WorkFlowEntity() extends AbSqlBean(new UserDbInitInfo()) with WorkFlowEntityInterface {
 
@@ -40,12 +42,12 @@ class WorkFlowEntity() extends AbSqlBean(new UserDbInitInfo()) with WorkFlowEnti
     override def insert(values : BasicArrayList) : Unit = {
         try {
             super.insert(values)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_WorkFlowEntity.putF(this.commonStrings.SUCCESS, this, INSERT)
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_WorkFlowEntity.put(this.commonStrings.FAILURE, this, INSERT, e)
                 }
             }
@@ -58,12 +60,12 @@ class WorkFlowEntity() extends AbSqlBean(new UserDbInitInfo()) with WorkFlowEnti
             keysAndValues.put(WorkFlowData.getInstance().NAME, name)
             keysAndValues.put(StoreFrontData.getInstance().NAME, storeName)
             super.deleteWhere(keysAndValues)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_WorkFlowEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete)
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_WorkFlowEntity.put(this.commonStrings.FAILURE, this, this.commonStrings.delete, e)
                 }
             }
@@ -79,13 +81,13 @@ class WorkFlowEntity() extends AbSqlBean(new UserDbInitInfo()) with WorkFlowEnti
             return DbWorkFlowFactory.getInstance().getInstance(this.abeClientInformation, hashMap).asInstanceOf[WorkFlowInterface]
         } catch {
             case e : LicensingException => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_WorkFlowEntity.put(this.commonStrings.FAILURE, this, METHOD_GET, e)
                 }
                 throw e
             }
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_WorkFlowEntity.put(this.commonStrings.FAILURE, this, METHOD_GET, e)
                 }
                 throw e
@@ -115,7 +117,7 @@ class WorkFlowEntity() extends AbSqlBean(new UserDbInitInfo()) with WorkFlowEnti
             return workFlowsVector
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_WorkFlowEntity.put(this.commonStrings.FAILURE, this, this.METHOD_GET, e)
                 }
                 return null
@@ -132,7 +134,7 @@ class WorkFlowEntity() extends AbSqlBean(new UserDbInitInfo()) with WorkFlowEnti
             super.updateWhere(wherekeysAndValues, updatedValues)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_WorkFlowEntity.put(this.commonStrings.FAILURE, this, METHOD_UPDATE, e)
                 }
             }
@@ -154,6 +156,9 @@ class WorkFlowEntity() extends AbSqlBean(new UserDbInitInfo()) with WorkFlowEnti
         return super.dropTable()
     }
 
+}
+
+object WorkFlowEntity {
 }
 
 

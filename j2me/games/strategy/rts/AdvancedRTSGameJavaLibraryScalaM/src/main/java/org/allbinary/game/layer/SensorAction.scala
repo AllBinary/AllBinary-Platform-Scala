@@ -6,7 +6,7 @@ package org.allbinary.game.layer
 /**  *  * @author user  */
 class SensorAction(param_name : String) {
 
-    var name : String = null
+    var name : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -14,6 +14,9 @@ class SensorAction(param_name : String) {
         this.name = name
     }
 
+}
+
+object SensorAction {
 }
 
 

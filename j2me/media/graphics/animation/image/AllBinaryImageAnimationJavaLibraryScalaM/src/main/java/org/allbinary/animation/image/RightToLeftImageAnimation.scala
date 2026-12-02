@@ -12,9 +12,9 @@ import _root_.org.allbinary.logic.math.PrimitiveIntUtil
 /**  *  * @author user  */
 class RightToLeftImageAnimation(param_image : Image, param_animationBehavior : AnimationBehavior) extends ImageSegmentAnimation(param_image, PrimitiveIntUtil.getArrayInstance(), param_animationBehavior) {
 
-    private var startWidth : Int = 0
+    private var startWidth : Int = scala.compiletime.uninitialized
 
-    private var currentWidth : Int = 0
+    private var currentWidth : Int = scala.compiletime.uninitialized
 
     private var anchor : Int = Anchor.TOP_LEFT
 
@@ -50,6 +50,9 @@ class RightToLeftImageAnimation(param_image : Image, param_animationBehavior : A
         graphics.drawRegion(this.getImage(), this.startWidth, this.getStartY(), this.currentWidth, this.getDrawHeight(), Sprite.TRANS_NONE, x + this.startWidth, y, this.anchor)
     }
 
+}
+
+object RightToLeftImageAnimation {
 }
 
 

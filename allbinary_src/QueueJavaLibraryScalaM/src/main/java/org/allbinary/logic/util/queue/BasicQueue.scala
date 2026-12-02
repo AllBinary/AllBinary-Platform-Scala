@@ -26,4 +26,7 @@ class BasicQueue() {
 
 }
 
+object BasicQueue {
+}
+
 

@@ -15,6 +15,8 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.string.StringValidationUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class Initializer private () {
     import _root_.org.allbinary.business.installer.Initializer.{*}
@@ -22,75 +24,75 @@ class Initializer private () {
     val logUtil : LogUtil = LogUtil.getInstance()
 
     //private HttpServletRequest request;
-    private var userJdbcDriver : String = null
+    private var userJdbcDriver : String = scala.compiletime.uninitialized
 
-    private var userName : String = null
+    private var userName : String = scala.compiletime.uninitialized
 
-    private var userUserName : String = null
+    private var userUserName : String = scala.compiletime.uninitialized
 
-    private var userPassword : String = null
+    private var userPassword : String = scala.compiletime.uninitialized
 
-    private var userSchema : String = null
+    private var userSchema : String = scala.compiletime.uninitialized
 
-    private var userServer : String = null
+    private var userServer : String = scala.compiletime.uninitialized
 
-    private var userPort : String = null
+    private var userPort : String = scala.compiletime.uninitialized
 
-    private var historyJdbcDriver : String = null
+    private var historyJdbcDriver : String = scala.compiletime.uninitialized
 
-    private var historyName : String = null
+    private var historyName : String = scala.compiletime.uninitialized
 
-    private var historyUserName : String = null
+    private var historyUserName : String = scala.compiletime.uninitialized
 
-    private var historyPassword : String = null
+    private var historyPassword : String = scala.compiletime.uninitialized
 
-    private var historySchema : String = null
+    private var historySchema : String = scala.compiletime.uninitialized
 
-    private var historyServer : String = null
+    private var historyServer : String = scala.compiletime.uninitialized
 
-    private var historyPort : String = null
+    private var historyPort : String = scala.compiletime.uninitialized
 
-    private var logJdbcDriver : String = null
+    private var logJdbcDriver : String = scala.compiletime.uninitialized
 
-    private var logName : String = null
+    private var logName : String = scala.compiletime.uninitialized
 
-    private var logUserName : String = null
+    private var logUserName : String = scala.compiletime.uninitialized
 
-    private var logPassword : String = null
+    private var logPassword : String = scala.compiletime.uninitialized
 
-    private var logSchema : String = null
+    private var logSchema : String = scala.compiletime.uninitialized
 
-    private var logServer : String = null
+    private var logServer : String = scala.compiletime.uninitialized
 
-    private var logPort : String = null
+    private var logPort : String = scala.compiletime.uninitialized
 
-    private var inventoryJdbcDriver : String = null
+    private var inventoryJdbcDriver : String = scala.compiletime.uninitialized
 
-    private var inventoryName : String = null
+    private var inventoryName : String = scala.compiletime.uninitialized
 
-    private var inventoryUserName : String = null
+    private var inventoryUserName : String = scala.compiletime.uninitialized
 
-    private var inventoryPassword : String = null
+    private var inventoryPassword : String = scala.compiletime.uninitialized
 
-    private var inventorySchema : String = null
+    private var inventorySchema : String = scala.compiletime.uninitialized
 
-    private var inventoryServer : String = null
+    private var inventoryServer : String = scala.compiletime.uninitialized
 
-    private var inventoryPort : String = null
+    private var inventoryPort : String = scala.compiletime.uninitialized
 
-    private var staticPagesJdbcDriver : String = null
+    private var staticPagesJdbcDriver : String = scala.compiletime.uninitialized
 
-    private var staticPagesName : String = null
+    private var staticPagesName : String = scala.compiletime.uninitialized
 
-    private var staticPagesUserName : String = null
+    private var staticPagesUserName : String = scala.compiletime.uninitialized
 
-    private var staticPagesPassword : String = null
+    private var staticPagesPassword : String = scala.compiletime.uninitialized
 
-    private var staticPagesSchema : String = null
+    private var staticPagesSchema : String = scala.compiletime.uninitialized
 
-    private var staticPagesServer : String = null
+    private var staticPagesServer : String = scala.compiletime.uninitialized
 
-    private var staticPagesPort : String = null
+    private var staticPagesPort : String = scala.compiletime.uninitialized
 
     def this(map : Map[Object, Object]) = {
         this()
@@ -175,7 +177,7 @@ class Initializer private () {
             return true
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PRELOADERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR)) {
                     val commonStrings : CommonStrings = CommonStrings.getInstance()
                     this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.IS_VALID, e)
                 }

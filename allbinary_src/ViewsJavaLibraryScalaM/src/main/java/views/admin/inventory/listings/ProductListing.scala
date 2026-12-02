@@ -38,6 +38,8 @@ import _root_.org.allbinary.string.CommonSeps
 import _root_.org.allbinary.util.BasicArrayList
 import _root_.views.generic.inventory.InventoryColumnUtil
 import _root_.views.generic.inventory.InventorySearchUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class ProductListing(param_searchRequest : SearchRequest) extends ProductListingInterface {
 
@@ -47,13 +49,13 @@ class ProductListing(param_searchRequest : SearchRequest) extends ProductListing
 
     val basicItemData : BasicItemData = BasicItemData.getInstance()
 
-    private var storeFronts : StoreFrontsEntity = null
+    private var storeFronts : StoreFrontsEntity = scala.compiletime.uninitialized
 
-    private var staticPages : StaticPagesEntity = null
+    private var staticPages : StaticPagesEntity = scala.compiletime.uninitialized
 
-    private var inventory : InventoryEntity = null
+    private var inventory : InventoryEntity = scala.compiletime.uninitialized
 
-    private var searchRequest : SearchRequest = null
+    private var searchRequest : SearchRequest = scala.compiletime.uninitialized
 
     private val INVENTORY : String = ".InventoryView"
 
@@ -89,7 +91,7 @@ class ProductListing(param_searchRequest : SearchRequest) extends ProductListing
     }
 
     private def savePage(file : String, data : String) : Unit = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING)) {
             //Creates a new File
             this.logUtil.putF("Creating File: " + file, this, "generateAll()")
         }
@@ -103,7 +105,7 @@ class ProductListing(param_searchRequest : SearchRequest) extends ProductListing
             idOutData.writeBytes(data)
             idOutData.flush()
             StreamUtil.getInstance().close(idOutData)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING)) {
                 this.logUtil.putF("Wrote Total Bytes: " + newFile.length(), this, "generateAll()")
             }
         } else {
@@ -130,12 +132,12 @@ class ProductListing(param_searchRequest : SearchRequest) extends ProductListing
 
         {
             var index : Int = 0
-            scala.util.boundary { (break_N81941 : scala.util.boundary.Label[Unit]) ?=>
+            scala.util.boundary { (break_N82179 : scala.util.boundary.Label[Unit]) ?=>
                 while (index < productListingPages.length) {
                     if (productListingPages(index) == null) {
-                        scala.util.boundary.break()(using break_N81941)
+                        scala.util.boundary.break()(using break_N82179)
                     }
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING)) {
                         this.logUtil.putF("Saving Listing: " + index, this, "generateAll()")
                     }
                     var indexStr : String = StringUtil.getInstance().EMPTY_STRING
@@ -192,7 +194,7 @@ class ProductListing(param_searchRequest : SearchRequest) extends ProductListing
             stringBuffer.append(storeFront.getStaticPath())
             //+ storeFront.getTestHtmlPath() + storeFront.getStaticPath()
             val staticPath : AbPath = new AbPath(stringBuffer.toString(), StringUtil.getInstance().EMPTY_STRING)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().STATICPAGEGENERATIONLOGGING)) {
                 this.logUtil.putF("Store Static Pages Path: " + staticPath, this, "generateAll()")
             }
             //compile a list of possible keywords
@@ -276,6 +278,9 @@ class ProductListing(param_searchRequest : SearchRequest) extends ProductListing
         throw new IllegalStateException()
     }
 
+}
+
+object ProductListing {
 }
 
 

@@ -17,4 +17,7 @@ class HorizontalScreenPatrolFiringAIFactory extends ArtificialIntelligenceInterf
 
 }
 
+object HorizontalScreenPatrolFiringAIFactory {
+}
+
 

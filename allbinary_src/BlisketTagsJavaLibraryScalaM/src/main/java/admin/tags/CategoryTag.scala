@@ -11,12 +11,14 @@ import _root_.org.allbinary.logic.communication.http.request.AbResponseHandler
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.system.security.licensing.LicensingException
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoData
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class CategoryTag() extends TableTag {
 
     val logUtil_CategoryTag : LogUtil = LogUtil.getInstance()
 
-    private var xsl : String = null
+    private var xsl : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -41,7 +43,7 @@ class CategoryTag() extends TableTag {
             }
             case e : Exception => {
                 var error : String = "Failed to view a Category"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil_CategoryTag.put(this.commonStrings.EXCEPTION, this, "viewCategory()", e)
                 }
                 return error
@@ -63,7 +65,7 @@ class CategoryTag() extends TableTag {
             }
             case e : Exception => {
                 var error : String = "Failed to view a Categories"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil_CategoryTag.put(this.commonStrings.EXCEPTION, this, "viewCategories()", e)
                 }
                 return error
@@ -79,12 +81,12 @@ class CategoryTag() extends TableTag {
                     this.getPropertiesHashMap().put(TransformInfoData.getInstance().TEMPLATEFILENAME, this.xsl)
                     if (this.getCommand().compareTo(CategoryData.getInstance().VIEW) == 0) {
                         var output : String = this.viewCategory()
-                        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
                             pageContext.getOut().print(output)
                         }
                     } else if (this.getCommand().compareTo(CategoryData.getInstance().VIEW) == 0) {
                         var output : String = this.viewCategories()
-                        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
                             pageContext.getOut().print(output)
                         }
                     } else {
@@ -92,20 +94,23 @@ class CategoryTag() extends TableTag {
                     }
                 }
             }
-            return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+            return SKIP_BODY
         } catch {
             case e : LicensingException => {
                 AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
             case e : Exception => {
                 AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
         }
         throw new IllegalStateException()
     }
 
+}
+
+object CategoryTag {
 }
 
 

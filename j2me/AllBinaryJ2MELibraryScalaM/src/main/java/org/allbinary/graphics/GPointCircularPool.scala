@@ -24,4 +24,7 @@ class GPointCircularPool(param_size : Int) extends BaseCircularPool {
 
 }
 
+object GPointCircularPool {
+}
+
 

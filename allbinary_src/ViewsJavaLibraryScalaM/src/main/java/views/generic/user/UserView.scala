@@ -8,12 +8,14 @@ import _root_.org.allbinary.data.tree.dom.DomNodeInterface
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.views.business.context.modules.storefront.HttpStoreComponentView
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class UserView(param_transformInfoInterface : TransformInfoInterface) extends HttpStoreComponentView(param_transformInfoInterface) {
 
     val logUtil_UserView : LogUtil = LogUtil.getInstance()
 
-    var user : UserInterface = null
+    var user : UserInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -30,7 +32,7 @@ class UserView(param_transformInfoInterface : TransformInfoInterface) extends Ht
             return super.view()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil_UserView.put(this.commonStrings.EXCEPTION, this, "view()", e)
                 }
                 throw e
@@ -39,6 +41,9 @@ class UserView(param_transformInfoInterface : TransformInfoInterface) extends Ht
         throw new IllegalStateException()
     }
 
+}
+
+object UserView {
 }
 
 

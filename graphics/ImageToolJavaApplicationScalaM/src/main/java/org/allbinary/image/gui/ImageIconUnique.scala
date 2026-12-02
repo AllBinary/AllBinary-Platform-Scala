@@ -7,7 +7,7 @@ import _root_.javax.swing.*
 
 class ImageIconUnique(param_bufferedImage : BufferedImage, param_index : Int) extends ImageIcon(param_bufferedImage) {
 
-    private var id : Int = 0
+    private var id : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -24,6 +24,9 @@ class ImageIconUnique(param_bufferedImage : BufferedImage, param_index : Int) ex
         this.id = id
     }
 
+}
+
+object ImageIconUnique {
 }
 
 

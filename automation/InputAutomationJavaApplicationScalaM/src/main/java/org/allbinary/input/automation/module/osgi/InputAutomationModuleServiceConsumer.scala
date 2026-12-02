@@ -15,4 +15,7 @@ class InputAutomationModuleServiceConsumer(param_bundleContext : BundleContext) 
 
 }
 
+object InputAutomationModuleServiceConsumer {
+}
+
 

@@ -7,7 +7,7 @@ import _root_.org.allbinary.logic.system.hardware.components.interfaces.UsbInter
 
 class Usb(param_data : String) extends HardwareComponentInterface with UsbInterface {
 
-    private var data : String = null
+    private var data : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -23,6 +23,9 @@ class Usb(param_data : String) extends HardwareComponentInterface with UsbInterf
         return this.data
     }
 
+}
+
+object Usb {
 }
 
 

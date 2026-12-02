@@ -18,11 +18,11 @@ class RTSLayerHudPaintable private() extends SelectionHudPaintable with UpdateMy
 
     private var rtsLayer : CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer.getNullInstance()
 
-    var costY : Int = 0
+    var costY : Int = scala.compiletime.uninitialized
 
-    var costY1 : Int = 0
+    var costY1 : Int = scala.compiletime.uninitialized
 
-    private var fontHeight : Int = 0
+    private var fontHeight : Int = scala.compiletime.uninitialized
 
     override def updateMeasurement(graphics : Graphics) : Unit = {
         super.updateMeasurement(graphics)

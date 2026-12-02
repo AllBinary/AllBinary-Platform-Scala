@@ -8,6 +8,7 @@ import _root_.org.allbinary.animation.AnimationBehaviorFactory
 
 /**  *  * @author user  */
 class TopToBottomImageAnimationFactory(param_image : Image, param_sequenceArray : Array[Int], param_animationBehaviorFactory : AnimationBehaviorFactory) extends BaseImageAnimationFactory(param_image, param_sequenceArray, param_image.getWidth(), param_image.getHeight(), 0, 0, param_animationBehaviorFactory) {
+    import _root_.org.allbinary.animation.image.TopToBottomImageAnimationFactory.*
 
     //Constructor
     {
@@ -21,6 +22,10 @@ class TopToBottomImageAnimationFactory(param_image : Image, param_sequenceArray 
         return new TopToBottomImageAnimation(scaledImage, this.getSequenceArray(), this.animationBehaviorFactory.getOrCreateInstance())
     }
 
+}
+
+object TopToBottomImageAnimationFactory {
+    export BaseImageAnimationFactory.{*}
 }
 
 

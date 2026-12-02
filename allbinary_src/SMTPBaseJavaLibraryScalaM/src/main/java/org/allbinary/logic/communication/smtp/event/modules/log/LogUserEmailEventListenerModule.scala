@@ -5,18 +5,23 @@ package org.allbinary.logic.communication.smtp.event.modules.log
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.communication.smtp.event.EmailEvent
 import _root_.org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class LogUserEmailEventListenerModule() extends UserEmailEventListenerInterface {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
     def onEmailSendRequest(userEmailInfoEvent : EmailEvent) : Unit = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             var message : String = "Logging EmailEvent - Temporary Listener for debugging.\n\n" + userEmailInfoEvent.toString()
             this.logUtil.putF(message, this, "onEmailSendRequest")
         }
     }
 
+}
+
+object LogUserEmailEventListenerModule {
 }
 
 

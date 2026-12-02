@@ -19,22 +19,25 @@ import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.logic.system.security.licensing.LicensingException
 import _root_.tags.CustomTagSupport
+import _root_.org.allbinary.globals.GLOBALS2
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class AuthenticationTag() extends CustomTagSupport {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var command : String = null
+    private var command : String = scala.compiletime.uninitialized
 
-    private var userName : String = null
+    private var userName : String = scala.compiletime.uninitialized
 
-    private var password : String = null
+    private var password : String = scala.compiletime.uninitialized
 
-    private var newPassword_AuthenticationTag : String = null
+    private var newPassword_AuthenticationTag : String = scala.compiletime.uninitialized
 
-    private var roles : BasicArrayList = null
+    private var roles : BasicArrayList = scala.compiletime.uninitialized
 
-    private var propertiesHashMap : HashMap[Object, Object] = null
+    private var propertiesHashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -75,7 +78,7 @@ class AuthenticationTag() extends CustomTagSupport {
                 throw e
             }
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "changePassword()", e)
                 }
                 return false
@@ -96,7 +99,7 @@ class AuthenticationTag() extends CustomTagSupport {
                 throw e
             }
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "newPassword()", e)
                 }
                 return false
@@ -117,7 +120,7 @@ class AuthenticationTag() extends CustomTagSupport {
                 throw e
             }
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "invalidateSession()", e)
                 }
                 return TagSupport.SKIP_BODY
@@ -138,7 +141,7 @@ class AuthenticationTag() extends CustomTagSupport {
                 throw e
             }
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "isSessionOld()", e)
                 }
                 return false
@@ -154,14 +157,14 @@ class AuthenticationTag() extends CustomTagSupport {
             var methodParams : Array[Class[?]] = Array[Class[?]](this.userName.getClass(), this.password.getClass(), this.roles.getClass())
             var method : Method = addressHelperClass.getMethod("isRoleValid", methodParams*)
             var methodArgs : Array[Object] = Array[Object](this.userName, this.password, this.roles)
-            var resultBoolean : _root_.java.lang.Boolean = method.invoke(anyType, methodArgs*).asInstanceOf[_root_.java.lang.Boolean]
+            var resultBoolean : _root_.java.lang.Boolean = method.invoke(anyType, methodArgs).asInstanceOf[_root_.java.lang.Boolean]
             return resultBoolean.booleanValue()
         } catch {
             case e : LicensingException => {
                 throw e
             }
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "isRoleValid()", e)
                 }
                 return false
@@ -183,7 +186,7 @@ class AuthenticationTag() extends CustomTagSupport {
             }
             case e : Exception => {
                 var error : String = "Failed to set valid role"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "validRole()", e)
                 }
                 return error
@@ -205,7 +208,7 @@ class AuthenticationTag() extends CustomTagSupport {
             }
             case e : Exception => {
                 var error : String = "Failed to set role invalid"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "invalidRole()", e)
                 }
                 return error
@@ -221,14 +224,14 @@ class AuthenticationTag() extends CustomTagSupport {
             var methodParams : Array[Class[?]] = Array[Class[?]](this.roles.getClass())
             var method : Method = addressHelperClass.getMethod("isAuthenticationSessionValid", methodParams*)
             var methodArgs : Array[Object] = Array[Object](this.roles)
-            var resultBoolean : _root_.java.lang.Boolean = method.invoke(anyType, methodArgs*).asInstanceOf[_root_.java.lang.Boolean]
+            var resultBoolean : _root_.java.lang.Boolean = method.invoke(anyType, methodArgs).asInstanceOf[_root_.java.lang.Boolean]
             return resultBoolean.booleanValue()
         } catch {
             case e : LicensingException => {
                 throw e
             }
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "isAuthenticationSessionValid()", e)
                 }
                 return false
@@ -244,14 +247,14 @@ class AuthenticationTag() extends CustomTagSupport {
             var methodParams : Array[Class[?]] = Array[Class[?]](this.userName.getClass(), this.password.getClass())
             var method : Method = helperClass.getMethod("processIfNewLogin", methodParams*)
             var methodArgs : Array[Object] = Array[Object](this.userName, this.password)
-            var resultBoolean : _root_.java.lang.Boolean = method.invoke(anyType, methodArgs*).asInstanceOf[_root_.java.lang.Boolean]
+            var resultBoolean : _root_.java.lang.Boolean = method.invoke(anyType, methodArgs).asInstanceOf[_root_.java.lang.Boolean]
             return resultBoolean.booleanValue()
         } catch {
             case e : LicensingException => {
                 throw e
             }
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "processIfNewLogin()", e)
                 }
                 return false
@@ -272,7 +275,7 @@ class AuthenticationTag() extends CustomTagSupport {
                 throw e
             }
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "isSetToInvalidate()", e)
                 }
                 return false
@@ -281,10 +284,10 @@ class AuthenticationTag() extends CustomTagSupport {
         throw new IllegalStateException()
     }
 
-    override def doStartTag() : Int = {
+    def doStartTag() : Int = {
         try {
             val stringUtil : StringUtil = StringUtil.getInstance()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                 var request : HttpServletRequest = this.pageContext.getRequest().asInstanceOf[HttpServletRequest]
                 var stringBuffer : StringMaker = new StringMaker()
                 stringBuffer.append(" Request URI: ")
@@ -294,30 +297,30 @@ class AuthenticationTag() extends CustomTagSupport {
             if (this.command != null) {
                 //if(command!=null) throw new LicensingException();
                 this.propertiesHashMap = StdUtil.getInstance().createHashMap().asInstanceOf[HashMap[Object, Object]]
-                if (this.command.compareTo(_root_.org.allbinary.globals.GLOBALS2.NEWPASSWORD) == 0) {
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+                if (this.command.compareTo(GLOBALS2.NEWPASSWORD) == 0) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                         this.logUtil.putF("New Password", this, tagStrings.DO_START_TAG)
                     }
                     if (!this.newPassword()) {
                         pageContext.getOut().print("New Password Request Failed.<p/>")
-                        return _root_.javax.servlet.jsp.tagext.Tag.EVAL_BODY_INCLUDE
+                        return EVAL_BODY_INCLUDE
                     } else {
                         pageContext.getOut().print("New Password Was Sent.<p/>")
-                        return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                        return SKIP_BODY
                     }
-                } else if (this.command.compareTo(_root_.org.allbinary.globals.GLOBALS2.CHANGEPASSWORD) == 0) {
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+                } else if (this.command.compareTo(GLOBALS2.CHANGEPASSWORD) == 0) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                         this.logUtil.putF("Change Password", this, tagStrings.DO_START_TAG)
                     }
                     if (!this.changePassword()) {
                         pageContext.getOut().print("Password Change Attempt Failed.<p/>")
-                        return _root_.javax.servlet.jsp.tagext.Tag.EVAL_BODY_INCLUDE
+                        return EVAL_BODY_INCLUDE
                     } else {
                         pageContext.getOut().print("Password Changed Successfully.<p/>")
-                        return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                        return SKIP_BODY
                     }
                 } else if (this.command.compareTo(WeblisketSessionData.INVALIDATESESSION) == 0) {
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                         this.logUtil.putF("INVALIDATESESSION", this, tagStrings.DO_START_TAG)
                     }
                     return this.invalidateSession()
@@ -326,22 +329,22 @@ class AuthenticationTag() extends CustomTagSupport {
                     if (this.isSessionOld()) {
                         //}
                         if (this.processInvalidation()) {
-                            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+                            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                                 this.logUtil.putF("Processing Invalidation", this, tagStrings.DO_START_TAG)
                             }
                             //invalidates session based on a timeout
                             pageContext.getOut().print("Please login again.<p>")
-                            if (this.command.compareTo(_root_.org.allbinary.globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
+                            if (this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
                                 return TagSupport.SKIP_BODY
                             } else {
                                 return TagSupport.EVAL_BODY_INCLUDE
                             }
                         } else {
-                            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+                            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                                 this.logUtil.putF("Preparing session for invalidation", this, tagStrings.DO_START_TAG)
                             }
                             //prepares session for timeout
-                            if (this.command.compareTo(_root_.org.allbinary.globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
+                            if (this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
                                 return TagSupport.SKIP_BODY
                             } else {
                                 return TagSupport.EVAL_BODY_INCLUDE
@@ -350,73 +353,76 @@ class AuthenticationTag() extends CustomTagSupport {
                     }
                     /*                     if(this.userName==null || this.userName.compareTo(stringUtil.EMPTY_STRING)==0)                     pageContext.getOut().print("UserName Empty<br>");                     if(this.password==null  || this.password.compareTo(stringUtil.EMPTY_STRING)==0)                     pageContext.getOut().print("Password Empty<br>");                     if(sessionUserName==null || sessionUserName.compareTo(stringUtil.EMPTY_STRING)==0)                     pageContext.getOut().print("Session UserName Null or Empty<br>");                     if(authenticated!=null)                     {                     pageContext.getOut().print("Auth Not Empty<br>");                     if(authenticated.compareTo("true")==0)                     pageContext.getOut().print("Auth==true<br>");                     }                      */
                     if (((((this.userName == null) || (this.userName.compareTo(stringUtil.EMPTY_STRING) == 0)) && ((this.password == null) || (this.password.compareTo(stringUtil.EMPTY_STRING) == 0))) && (this.roles != null)) && this.isAuthenticationSessionValid()) {
-                        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                             this.logUtil.putF("Authenticated session is valid", this, tagStrings.DO_START_TAG)
                         }
-                        if (this.command.compareTo(_root_.org.allbinary.globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
+                        if (this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
                             return TagSupport.EVAL_BODY_INCLUDE
                         } else {
                             return TagSupport.SKIP_BODY
                         }
                     }
                     if (((this.userName != null) && (this.password != null)) && this.processIfNewLogin()) {
-                        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                             this.logUtil.putF("Processing new login.", this, tagStrings.DO_START_TAG)
                         }
                         if (this.isRoleValid()) {
-                            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+                            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                                 this.logUtil.putF("Role is valid - Processing new login", this, tagStrings.DO_START_TAG)
                             }
                             pageContext.getOut().print(validRole())
-                            if (this.command.compareTo(_root_.org.allbinary.globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
-                                return _root_.javax.servlet.jsp.tagext.Tag.EVAL_BODY_INCLUDE
+                            if (this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
+                                return EVAL_BODY_INCLUDE
                             } else {
-                                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                                return SKIP_BODY
                             }
                         } else {
-                            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+                            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                                 this.logUtil.putF("Role is not valid - Processing new login", this, tagStrings.DO_START_TAG)
                             }
                             pageContext.getOut().print(invalidRole())
-                            if (this.command.compareTo(_root_.org.allbinary.globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
-                                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                            if (this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
+                                return SKIP_BODY
                             } else {
-                                return _root_.javax.servlet.jsp.tagext.Tag.EVAL_BODY_INCLUDE
+                                return EVAL_BODY_INCLUDE
                             }
                         }
                     } else {
-                        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                             this.logUtil.putF("Invalid Login", this, tagStrings.DO_START_TAG)
                         }
                         if ((((this.userName != null) && (this.userName.compareTo(stringUtil.EMPTY_STRING) != 0)) && (this.password != null)) && (this.password.compareTo(stringUtil.EMPTY_STRING) != 0)) {
                             pageContext.getOut().print("Sorry your username and/or password is invalid.<p/>")
                         }
                     }
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                         this.logUtil.putF(new StringMaker().append("Major authentication error - userName: ").append(this.userName).append(" Password: ").append(this.password).append(" Command: ").append(this.command).toString(), this, tagStrings.DO_START_TAG)
                     }
                     //I hope this never occurs - I may add an exception for this case in the future
-                    if (this.command.compareTo(_root_.org.allbinary.globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
+                    if (this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0) {
                         return TagSupport.SKIP_BODY
                     } else {
                         return TagSupport.EVAL_BODY_INCLUDE
                     }
                 }
             }
-            return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+            return SKIP_BODY
         } catch {
             case e : LicensingException => {
                 AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
             case e : Exception => {
                 AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
         }
         throw new IllegalStateException()
     }
 
+}
+
+object AuthenticationTag {
 }
 
 

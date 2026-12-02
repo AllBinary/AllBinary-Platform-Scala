@@ -7,7 +7,7 @@ package org.allbinary.input.automation.actions.script
 class JTreeInterfaceFactory {
     import _root_.org.allbinary.input.automation.actions.script.JTreeInterfaceFactory.{*}
 
-    private var jTreeInterface : JTreeInterface = null
+    private var jTreeInterface : JTreeInterface = scala.compiletime.uninitialized
 
     def set(jTreeInterface : JTreeInterface) : Unit = {
         this.jTreeInterface = jTreeInterface

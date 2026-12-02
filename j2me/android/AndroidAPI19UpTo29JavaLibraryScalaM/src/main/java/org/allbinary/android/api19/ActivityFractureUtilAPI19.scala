@@ -19,6 +19,7 @@ class ActivityFractureUtilAPI19 extends ActivityFractureUtilAPI5 {
 }
 
 object ActivityFractureUtilAPI19 {
+    export ActivityFractureUtilAPI5.{getInstance as _, *}
     //protected final LogUtil logUtil = LogUtil.getInstance();
     private val instance19 : ActivityFractureUtilAPI19 = new ActivityFractureUtilAPI19()
 

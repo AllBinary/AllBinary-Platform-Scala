@@ -11,8 +11,12 @@ import _root_.org.allbinary.logic.visual.transform.template.customizer.bodies.Ge
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.views.business.context.modules.storefront.customizer.CustomizerUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
+import _root_.views.ValidationOnlyTempUtil
 
 class NewGenericBodyValidationView(param_transformInfoInterface : TransformInfoInterface) extends GenericBodyCustomizerView(param_transformInfoInterface) with ValidationComponentInterface {
+    import _root_.views.business.context.modules.storefront.customizer.bodies.generic.NewGenericBodyValidationView.*
 
     val logUtil_NewGenericBodyValidationView : LogUtil = LogUtil.getInstance()
 
@@ -38,7 +42,7 @@ class NewGenericBodyValidationView(param_transformInfoInterface : TransformInfoI
             return _root_.java.lang.Boolean.TRUE
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_NewGenericBodyValidationView.put("Failed to validate", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -54,7 +58,7 @@ class NewGenericBodyValidationView(param_transformInfoInterface : TransformInfoI
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_NewGenericBodyValidationView.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Getting Validation Info"
@@ -72,7 +76,7 @@ class NewGenericBodyValidationView(param_transformInfoInterface : TransformInfoI
     }
 
     override def view() : String = {
-        return views.ValidationOnlyTempUtil.getInstance().view(this)
+        return ValidationOnlyTempUtil.getInstance().view(this)
     }
 
     //Needed for polyglot do not remove
@@ -80,6 +84,10 @@ class NewGenericBodyValidationView(param_transformInfoInterface : TransformInfoI
         return super.getTransformInfoInterface()
     }
 
+}
+
+object NewGenericBodyValidationView {
+    export GenericBodyCustomizerView.{*}
 }
 
 

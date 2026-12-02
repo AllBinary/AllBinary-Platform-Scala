@@ -28,4 +28,7 @@ class MagicGameObject(param_bufferedImage : Array[BufferedImage], param_minX : I
 
 }
 
+object MagicGameObject {
+}
+
 

@@ -20,4 +20,7 @@ class OverScanColorFillPaintable(param_basicColor : BasicColor) extends ColorFil
 
 }
 
+object OverScanColorFillPaintable {
+}
+
 

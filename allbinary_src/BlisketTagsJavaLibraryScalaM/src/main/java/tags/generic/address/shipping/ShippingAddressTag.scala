@@ -7,23 +7,24 @@ import _root_.org.allbinary.business.user.address.ShippingAddressData
 import _root_.org.allbinary.logic.communication.http.request.AbResponseHandler
 import _root_.org.allbinary.logic.system.security.licensing.LicensingException
 import _root_.tags.StoreValidationTransformTag
+import _root_.org.allbinary.globals.GLOBALS2
 
 class ShippingAddressTag() extends StoreValidationTransformTag {
 
-    private var value : String = null
+    private var value : String = scala.compiletime.uninitialized
 
     /*    public void setValue(String value)    {       this.value=value;    }    */
     override def doStartTag() : Int = {
         try {
             if (this.getCommand() != null) {
                 //this.getPropertiesHashMap().put(StreetAddressData.INDEX,this.value);
-                if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.VIEW) == 0) {
+                if (this.getCommand().compareTo(GLOBALS2.VIEW) == 0) {
                     this.setName("Basic Shipping Address View")
                     this.setObjectFile("views.generic.address.shipping.ViewShippingAddressesView")
-                } else if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.EDIT) == 0) {
+                } else if (this.getCommand().compareTo(GLOBALS2.EDIT) == 0) {
                     this.setName("Basic Shipping Address View")
                     this.setObjectFile("views.generic.address.shipping.EditShippingAddressesView")
-                } else if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.NEW) == 0) {
+                } else if (this.getCommand().compareTo(GLOBALS2.NEW) == 0) {
                     this.setName("Basic Shipping Address View")
                     this.setObjectFile("views.generic.address.shipping.NewShippingAddressesView")
                 } else if (this.getCommand().compareTo(this.commonStrings.INSERT) == 0) {
@@ -47,16 +48,19 @@ class ShippingAddressTag() extends StoreValidationTransformTag {
         } catch {
             case e : LicensingException => {
                 AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
             case e : Exception => {
                 AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
         }
         throw new IllegalStateException()
     }
 
+}
+
+object ShippingAddressTag {
 }
 
 

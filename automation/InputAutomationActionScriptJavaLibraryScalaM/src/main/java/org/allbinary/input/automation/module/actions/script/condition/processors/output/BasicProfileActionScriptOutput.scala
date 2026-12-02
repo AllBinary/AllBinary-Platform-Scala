@@ -13,7 +13,7 @@ class BasicProfileActionScriptOutput private (super_1 : String, super_2 : Node, 
     }
 
     def this(label : String) = {
-        this(label, null, ())
+        this(label, null.asInstanceOf[Node], ())
     }
 
     override def toXmlNode(document : Document) : Node = {
@@ -21,6 +21,9 @@ class BasicProfileActionScriptOutput private (super_1 : String, super_2 : Node, 
         return node
     }
 
+}
+
+object BasicProfileActionScriptOutput {
 }
 
 

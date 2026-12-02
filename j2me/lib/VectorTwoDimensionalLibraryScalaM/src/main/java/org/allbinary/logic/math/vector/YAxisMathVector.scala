@@ -24,4 +24,7 @@ class YAxisMathVector(param_magnitudeBasicDecimal : BasicDecimal, param_directio
 
 }
 
+object YAxisMathVector {
+}
+
 

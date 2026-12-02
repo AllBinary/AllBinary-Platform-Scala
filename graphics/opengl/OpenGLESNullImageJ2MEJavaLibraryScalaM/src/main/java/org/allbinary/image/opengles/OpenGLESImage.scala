@@ -22,9 +22,9 @@ class OpenGLESImage(param_image : Image, param_bitmapFactory : PlatformBitmapBas
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    var textureFactory : PlatformTextureBaseFactory = null
+    var textureFactory : PlatformTextureBaseFactory = scala.compiletime.uninitialized
 
-    var openGLBitmap : PlatformBitmapBase = null
+    var openGLBitmap : PlatformBitmapBase = scala.compiletime.uninitialized
 
     val openGLESImageProperties : OpenGLESImageProperties = new OpenGLESImageProperties()
 

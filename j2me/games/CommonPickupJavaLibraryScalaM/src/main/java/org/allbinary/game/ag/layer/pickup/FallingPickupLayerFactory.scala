@@ -14,4 +14,7 @@ class FallingPickupLayerFactory extends AllBinaryLayerFactoryInterface {
 
 }
 
+object FallingPickupLayerFactory {
+}
+
 

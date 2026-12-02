@@ -13,7 +13,7 @@ class TouchButtonsMappingPaintable(param_basicColor : BasicColor) extends Painta
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    var foregroundColor : Int = 0
+    var foregroundColor : Int = scala.compiletime.uninitialized
 
     private var paintableTable : Array[Array[Paintable]] = Array.ofDim[Paintable](0, 0)
 
@@ -81,6 +81,9 @@ class TouchButtonsMappingPaintable(param_basicColor : BasicColor) extends Painta
         }
     }
 
+}
+
+object TouchButtonsMappingPaintable {
 }
 
 

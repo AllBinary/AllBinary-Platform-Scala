@@ -11,7 +11,7 @@ import _root_.org.allbinary.media.graphics.geography.map.GeographicMapCellPositi
 /**  *  * @author user  */
 class GeologicalGeographicMapCellPositionFactory(param_resourcePerMapCellType : Array[Int]) extends GeographicMapCellPositionFactoryInterface {
 
-    private var resourcePerMapCellType : Array[Int] = null
+    private var resourcePerMapCellType : Array[Int] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -25,6 +25,9 @@ class GeologicalGeographicMapCellPositionFactory(param_resourcePerMapCellType : 
         return new GeologicalGeographicMapCellPosition(i_column, i_row, columns, rows, width, height, new GeologicalResource(resources))
     }
 
+}
+
+object GeologicalGeographicMapCellPositionFactory {
 }
 
 

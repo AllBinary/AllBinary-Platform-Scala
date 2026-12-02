@@ -12,6 +12,7 @@ import _root_.org.allbinary.time.TimeDelayHelper
 import _root_.org.allbinary.view.ViewPositionBase
 
 class TempExplosionWeaponLayer(param_name : String, param_movement : Movement, param_animationInterface : Animation, param_rectangle : Rectangle, param_viewPosition : ViewPositionBase, param_timeDelay : Int) extends SimpleWeaponLayer(param_name, RemoteInfo.REMOTE_INFO, -1, param_movement, param_animationInterface, SimpleWeaponLayer.createDestroyed(), param_rectangle, param_viewPosition) {
+    import _root_.org.allbinary.game.layer.weapon.TempExplosionWeaponLayer.*
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
     val weaponProperties : WeaponProperties = new WeaponProperties(-1L, -1L, 0, 1000, (0).toShort)
@@ -37,6 +38,10 @@ class TempExplosionWeaponLayer(param_name : String, param_movement : Movement, p
         super.processTick(allBinaryLayerManager)
     }
 
+}
+
+object TempExplosionWeaponLayer {
+    export SimpleWeaponLayer.{*}
 }
 
 

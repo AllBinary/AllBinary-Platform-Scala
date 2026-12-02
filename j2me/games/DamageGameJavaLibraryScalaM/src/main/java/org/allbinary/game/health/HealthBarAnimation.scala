@@ -11,13 +11,13 @@ class HealthBarAnimation(param_layerInterface : AllBinaryLayer, param_location :
 
     private val basicColorFactory : BasicColorFactory = BasicColorFactory.getInstance()
 
-    var x2 : Int = 0
+    var x2 : Int = scala.compiletime.uninitialized
 
-    var thickness : Int = 0
+    var thickness : Int = scala.compiletime.uninitialized
 
-    private var location : Int = 0
+    private var location : Int = scala.compiletime.uninitialized
 
-    var allbinaryLayer : AllBinaryLayer = null
+    var allbinaryLayer : AllBinaryLayer = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -66,6 +66,9 @@ class HealthBarAnimation(param_layerInterface : AllBinaryLayer, param_location :
         return -1
     }
 
+}
+
+object HealthBarAnimation {
 }
 
 

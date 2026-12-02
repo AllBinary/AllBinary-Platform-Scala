@@ -18,8 +18,9 @@ import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.string.CommonSeps
 
 class CustomTextBox(param_cmdListener : CommandListener, param_label : String, param_text : String, param_maxSize : Int, param_constraints : Int, param_font : Font, param_backgroundBasicColor : BasicColor, param_foregroundBasicColor : BasicColor) extends GameCommandCanvas(param_cmdListener, param_label, param_backgroundBasicColor, param_foregroundBasicColor) with RawKeyEventListener {
+    import _root_.org.allbinary.graphics.form.item.CustomTextBox.*
 
-    private var textFieldItem : ABTextFieldItem = null
+    private var textFieldItem : ABTextFieldItem = scala.compiletime.uninitialized
 
     private val inputFactory : InputFactory = InputFactory.getInstance()
 
@@ -103,6 +104,10 @@ class CustomTextBox(param_cmdListener : CommandListener, param_label : String, p
         return this.textFieldItem
     }
 
+}
+
+object CustomTextBox {
+    export GameCommandCanvas.{*}
 }
 
 

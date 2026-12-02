@@ -7,6 +7,7 @@ import _root_.org.allbinary.animation.AnimationBehaviorFactory
 
 /**  *  * @author User  */
 class AllBinaryPlatformImageRotationAnimationFactory(param_image : Image, param_width : Int, param_height : Int, param_angleIncrement : Short, param_animationBehaviorFactory : AnimationBehaviorFactory, param_resizeCanvasForRotation : Boolean) extends AllBinaryJ2SEImageRotationAnimationFactory(param_image, param_width, param_height, param_angleIncrement, param_animationBehaviorFactory, param_resizeCanvasForRotation) {
+    import _root_.org.allbinary.animation.image.AllBinaryPlatformImageRotationAnimationFactory.*
 
     //Constructor
     {
@@ -18,6 +19,10 @@ class AllBinaryPlatformImageRotationAnimationFactory(param_image : Image, param_
         val resizeCanvasForRotation : Boolean = param_resizeCanvasForRotation
     }
 
+}
+
+object AllBinaryPlatformImageRotationAnimationFactory {
+    export AllBinaryJ2SEImageRotationAnimationFactory.{*}
 }
 
 

@@ -16,14 +16,14 @@ class TimeHudWidget(param_location : Int, param_direction : Int, param_bufferZon
 
     private val TIME_CHAR_ARRAY : Array[Char] = Array[Char]('T', 'i', 'm', 'e', ' ')
 
-    private var offset : Int = 0
+    private var offset : Int = scala.compiletime.uninitialized
 
     // private String string = StringUtil.getInstance();
     private var string : Array[Char] = PrimitiveLongSingleton.getInstance().ZERO
 
     private var totalDigits : Int = 1
 
-    private var timer : HudTimer = null
+    private var timer : HudTimer = scala.compiletime.uninitialized
 
     //Constructor
     {

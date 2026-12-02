@@ -15,9 +15,9 @@ class DemoRunnable(param_demoGameMidlet : DemoGameMidlet) extends Runnable {
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var demoGameMidlet : DemoGameMidlet = null
+    private var demoGameMidlet : DemoGameMidlet = scala.compiletime.uninitialized
 
-    private var startDemoGameMidletEvent : DemoGameMidletEvent = null
+    private var startDemoGameMidletEvent : DemoGameMidletEvent = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -47,6 +47,9 @@ class DemoRunnable(param_demoGameMidlet : DemoGameMidlet) extends Runnable {
         }
     }
 
+}
+
+object DemoRunnable {
 }
 
 

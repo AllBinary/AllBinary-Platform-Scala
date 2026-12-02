@@ -12,11 +12,11 @@ import _root_.org.allbinary.logic.util.event.EventStrings
 class GameAdStateBase(param_adConfiguration : AdConfiguration) {
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    var adConfigurationP : AdConfiguration = null
+    var adConfigurationP : AdConfiguration = scala.compiletime.uninitialized
 
     val advertisementsP : Advertisements = new Advertisements()
 
-    var okayToShowAdsP : Boolean = false
+    var okayToShowAdsP : Boolean = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -99,6 +99,9 @@ class GameAdStateBase(param_adConfiguration : AdConfiguration) {
         return false
     }
 
+}
+
+object GameAdStateBase {
 }
 
 

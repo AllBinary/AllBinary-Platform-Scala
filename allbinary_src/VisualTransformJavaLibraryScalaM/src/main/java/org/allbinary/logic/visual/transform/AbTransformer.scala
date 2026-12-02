@@ -12,6 +12,8 @@ import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGenerator
 import _root_.org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactory
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class AbTransformer(param_transformInfoInterface : TransformInfoInterface) extends BasicTransformerInterface {
 
@@ -19,11 +21,11 @@ class AbTransformer(param_transformInfoInterface : TransformInfoInterface) exten
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var transformInfoInterface : TransformInfoInterface = null
+    private var transformInfoInterface : TransformInfoInterface = scala.compiletime.uninitialized
 
-    private var inputStream : InputStream = null
+    private var inputStream : InputStream = scala.compiletime.uninitialized
 
-    private var uriResolver : URIResolver = null
+    private var uriResolver : URIResolver = scala.compiletime.uninitialized
 
     //Constructor for template/xsl imports for an existing transform to get the imports source stream
     //Constructor
@@ -58,21 +60,21 @@ class AbTransformer(param_transformInfoInterface : TransformInfoInterface) exten
 
     def translate(xmlDocumentStr : String) : String = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().XMLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XMLLOGGING)) {
                 this.logUtil.putF("xml: \n" + xmlDocumentStr, this, "translate(String xmlDocumentStr)")
             }
             if (this.getURIResolver() == null) {
                 throw new Exception("No URIResolver")
             }
             var result : String = XslHelper.getInstance().translate(this.getURIResolver(), new StreamSource(this.getInputStream()), new StreamSource(new StringBufferInputStream(xmlDocumentStr)))
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().XSLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGING)) {
                 this.logUtil.putF("translated xml: " + result, this, "translate(String xmlDocumentStr)")
             }
             var transformInfoObjectConfigGeneratorInterface : TransformInfoObjectConfigGenerator = TransformInfoObjectConfigGeneratorFactory.getInstance().getInstance(this.getTransformInfoInterface())
             return transformInfoObjectConfigGeneratorInterface.process(result)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil.put(this.transformInfoInterface.log(), this, "translate(document)", e)
                 }
                 throw e
@@ -81,6 +83,9 @@ class AbTransformer(param_transformInfoInterface : TransformInfoInterface) exten
         throw new IllegalStateException()
     }
 
+}
+
+object AbTransformer {
 }
 
 

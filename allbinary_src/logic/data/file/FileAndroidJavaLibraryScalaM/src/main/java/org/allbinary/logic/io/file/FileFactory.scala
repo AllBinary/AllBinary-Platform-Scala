@@ -10,7 +10,7 @@ import _root_.org.allbinary.data.resource.ResourceUtil
 class FileFactory private(param_context : Context) {
     import _root_.org.allbinary.logic.io.file.FileFactory.{*}
 
-    private var context : Context = null
+    private var context : Context = scala.compiletime.uninitialized
 
     //Constructor
     {

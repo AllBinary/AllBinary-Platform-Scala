@@ -14,4 +14,7 @@ class SelectionToolFactory extends GraphicsItemInterfaceFactoryInterface {
 
 }
 
+object SelectionToolFactory {
+}
+
 

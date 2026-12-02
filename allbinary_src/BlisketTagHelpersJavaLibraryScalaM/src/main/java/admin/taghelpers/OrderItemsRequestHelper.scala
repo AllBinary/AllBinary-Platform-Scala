@@ -10,18 +10,20 @@ import _root_.org.allbinary.business.user.commerce.inventory.order.OrderHistoryD
 import _root_.org.allbinary.business.user.commerce.shipping.ShippingMethodData
 import _root_.org.allbinary.data.tables.user.commerce.inventory.order.OrderItemsEntityFactory
 import _root_.org.allbinary.logic.communication.log.LogUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class OrderItemsRequestHelper(param_hashMap : HashMap[Object, Object], param_pageContext : PageContext) extends TagHelper {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var request : HttpServletRequest = null
+    private var request : HttpServletRequest = scala.compiletime.uninitialized
 
-    private var id : String = null
+    private var id : String = scala.compiletime.uninitialized
 
-    private var groupId : String = null
+    private var groupId : String = scala.compiletime.uninitialized
 
-    private var status : String = null
+    private var status : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -45,14 +47,14 @@ class OrderItemsRequestHelper(param_hashMap : HashMap[Object, Object], param_pag
             }
             var success : String = "Status successfully set to: " + newStatus
             OrderItemsEntityFactory.getInstance().setStatus(this.id, this.groupId, newStatus)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "setOrderStatus(newStatus)")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to view order table"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "setOrderStatus(newStatus)", e)
                 }
                 return error
@@ -65,14 +67,14 @@ class OrderItemsRequestHelper(param_hashMap : HashMap[Object, Object], param_pag
         try {
             var success : String = "Status successfully set to: " + this.status
             OrderItemsEntityFactory.getInstance().setStatus(this.id, this.groupId, this.status)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "setOrderStatus(newStatus)")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to view order table"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "setOrderStatus(newStatus)", e)
                 }
                 return error
@@ -81,6 +83,9 @@ class OrderItemsRequestHelper(param_hashMap : HashMap[Object, Object], param_pag
         throw new IllegalStateException()
     }
 
+}
+
+object OrderItemsRequestHelper {
 }
 
 

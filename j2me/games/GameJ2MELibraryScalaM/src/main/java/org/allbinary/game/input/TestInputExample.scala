@@ -6,7 +6,7 @@ import _root_.javax.microedition.lcdui.Graphics
 
 class TestInputExample extends TestInputInterface {
 
-    private var testValue : Int = 0
+    private var testValue : Int = scala.compiletime.uninitialized
 
     override def up() : Unit = {
     }
@@ -34,6 +34,9 @@ class TestInputExample extends TestInputInterface {
     override def paintThreed(graphics : Graphics) : Unit = {
     }
 
+}
+
+object TestInputExample {
 }
 
 

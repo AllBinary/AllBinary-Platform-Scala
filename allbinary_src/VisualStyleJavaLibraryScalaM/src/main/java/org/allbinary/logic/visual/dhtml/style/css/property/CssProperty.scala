@@ -12,14 +12,16 @@ import _root_.org.allbinary.logic.StdUtil
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class CssProperty private () extends DomNodeInterface {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var propertyName : String = null
+    private var propertyName : String = scala.compiletime.uninitialized
 
-    private var cssPropertyValues : CssPropertyValues = null
+    private var cssPropertyValues : CssPropertyValues = scala.compiletime.uninitialized
 
     def this(name : String) = {
         this()
@@ -32,7 +34,7 @@ class CssProperty private () extends DomNodeInterface {
         this()
         var propertyNode : Node = DomSearchHelper.getNode(DomData.VALUE, node.getChildNodes())
         this.propertyName = DomNodeHelper.getTextNodeValue(propertyNode)
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().STYLE)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().STYLE)) {
             this.logUtil.putF("Name: " + this.getName(), this, "CssProperty()")
         }
         var propertyValuesNode : Node = DomSearchHelper.getNode(CssPropertyData.getInstance().VALUES, node.getChildNodes())
@@ -52,7 +54,7 @@ class CssProperty private () extends DomNodeInterface {
 
     def toXmlNode(document : Document) : Node = {
         var hashMap : HashMap[Object, Object] = this.toHashMap().asInstanceOf[HashMap[Object, Object]]
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("CssView HashMap: " + hashMap.toString(), this, "toXmlNode()")
         }
         var node : Node = ModDomHelper.createNameValueNodes(document, CssPropertyData.getInstance().NAME, this.propertyName)
@@ -60,6 +62,9 @@ class CssProperty private () extends DomNodeInterface {
         return node
     }
 
+}
+
+object CssProperty {
 }
 
 

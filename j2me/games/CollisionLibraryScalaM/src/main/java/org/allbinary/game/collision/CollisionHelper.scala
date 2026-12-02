@@ -8,7 +8,7 @@ import _root_.org.allbinary.layer.AllBinaryLayer
 /**  *  * @author user  */
 class CollisionHelper(param_sourceLayerInterface : AllBinaryLayer) {
 
-    var sourceLayerInterface : AllBinaryLayer = null
+    var sourceLayerInterface : AllBinaryLayer = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -30,6 +30,9 @@ class CollisionHelper(param_sourceLayerInterface : AllBinaryLayer) {
         this.sourceLayerInterface = sourceLayerInterface
     }
 
+}
+
+object CollisionHelper {
 }
 
 

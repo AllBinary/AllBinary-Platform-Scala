@@ -13,4 +13,7 @@ class CollidableAlwaysPickupNeverCollideBehavior() extends CollidableNeverCollid
 
 }
 
+object CollidableAlwaysPickupNeverCollideBehavior {
+}
+
 

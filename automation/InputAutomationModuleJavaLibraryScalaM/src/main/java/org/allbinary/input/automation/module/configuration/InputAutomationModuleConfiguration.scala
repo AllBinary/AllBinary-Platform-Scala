@@ -32,11 +32,11 @@ class InputAutomationModuleConfiguration() {
     private val commonStrings : CommonStrings = CommonStrings.getInstance()
 
     @XmlElement(name = "DYNAMICCOMPONENT_NAME")
-    private var className : String = null
+    private var className : String = scala.compiletime.uninitialized
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var inputAutomationModuleInterface : InputAutomationModuleFactoryInterface = null
+    private var inputAutomationModuleInterface : InputAutomationModuleFactoryInterface = scala.compiletime.uninitialized
 
     def this(abeClientInformation : AbeClientInformationInterface, name : String, className : String) = {
         this()
@@ -120,6 +120,9 @@ class InputAutomationModuleConfiguration() {
         this.setName(this.inputAutomationModuleInterface.getName())
     }
 
+}
+
+object InputAutomationModuleConfiguration {
 }
 
 

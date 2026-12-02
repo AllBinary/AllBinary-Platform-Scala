@@ -26,4 +26,7 @@ class BaseBasicArrayListCache {
 
 }
 
+object BaseBasicArrayListCache {
+}
+
 

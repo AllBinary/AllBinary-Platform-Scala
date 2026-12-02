@@ -6,6 +6,7 @@ import _root_.org.allbinary.graphics.Rectangle
 import _root_.org.allbinary.logic.util.event.AllBinaryEventObject
 
 class BoundsChangeEvent(param_rectangle : Rectangle) extends AllBinaryEventObject(param_rectangle) {
+    import _root_.org.allbinary.bounds.event.BoundsChangeEvent.*
 
     //Constructor
     {
@@ -16,6 +17,10 @@ class BoundsChangeEvent(param_rectangle : Rectangle) extends AllBinaryEventObjec
         return this.getSource().asInstanceOf[Rectangle]
     }
 
+}
+
+object BoundsChangeEvent {
+    export AllBinaryEventObject.{*}
 }
 
 

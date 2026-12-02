@@ -5,12 +5,17 @@ package org.allbinary.android.input.motion.event
 import _root_.org.allbinary.logic.util.event.AllBinaryEventObject
 
 class AnalogControllerConfigurationEvent(param_anyType : Object) extends AllBinaryEventObject(param_anyType) {
+    import _root_.org.allbinary.android.input.motion.event.AnalogControllerConfigurationEvent.*
 
     //Constructor
     {
         val anyType : Object = param_anyType
     }
 
+}
+
+object AnalogControllerConfigurationEvent {
+    export AllBinaryEventObject.{*}
 }
 
 

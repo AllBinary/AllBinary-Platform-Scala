@@ -5,8 +5,9 @@ package org.allbinary.game.ag.layer.hud.basic
 import _root_.org.allbinary.canvas.Processor
 
 class NextUnremoveableProcessor(param_updateMeasurementProcessor : PlayerGameNotificationHud) extends Processor {
+    import _root_.org.allbinary.game.ag.layer.hud.basic.NextUnremoveableProcessor.*
 
-    private var updateMeasurementProcessor : PlayerGameNotificationHud = null
+    private var updateMeasurementProcessor : PlayerGameNotificationHud = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -18,6 +19,10 @@ class NextUnremoveableProcessor(param_updateMeasurementProcessor : PlayerGameNot
         this.updateMeasurementProcessor.setNextUnremoveableProcess()
     }
 
+}
+
+object NextUnremoveableProcessor {
+    export Processor.{*}
 }
 
 

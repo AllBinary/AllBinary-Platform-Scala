@@ -31,10 +31,10 @@ class InputAutomationConfiguration() {
     val logUtil : LogUtil = LogUtil.getInstance()
 
     @XmlElement(name = "INPUT_AUTOMATION_INSTALLATION")
-    private var installed : Boolean = false
+    private var installed : Boolean = scala.compiletime.uninitialized
 
     @XmlElement(name = "INPUT_AUTOMATION_MODULE")
-    private var inputAutomationModuleConfigurationList : List[InputAutomationModuleConfiguration] = null
+    private var inputAutomationModuleConfigurationList : List[InputAutomationModuleConfiguration] = scala.compiletime.uninitialized
 
     /*     //Get create dom node from new module on the existing document     public void add(         InputAutomationModuleConfiguration inputAutomationModuleConfiguration)         throws Exception     {         this.logUtil.putF("Adding: " + inputAutomationModuleConfiguration.getName(), this, "add");          Node newNode = inputAutomationModuleConfiguration.toDomNode(             this.getDocument();         NodeList nodeList = this.getDocument().getElementsByTagName(             InputAutomationModulesData.NAME);                  if(nodeList.getLength() != 0)         {             Node node = nodeList.item(0);             node.appendChild(newNode);         }         else         {             throw new Exception("Unable to add new module");         }     }          public void remove(InputAutomationModuleFactoryInterface inputAutomationModuleInterface)         throws Exception     {         this.logUtil.putF("Removing: " + inputAutomationModuleInterface.getName(), this, "remove");          Document document = this.getDocument();                  Node modulesNode = document.getElementsByTagName(             InputAutomationModulesData.NAME).item(0);                  NodeList nameNodeList =             document.getElementsByTagName(InputAutomationModuleData.NAME);                  this.logUtil.putF("Number Of Module(s) Specified: " + nameNodeList.getLength(), this, "remove");                  for(int index = 0; index < nameNodeList.getLength(); index++)         {             Node node = nameNodeList.item(index);             NodeList nodeList = node.getChildNodes();                          if(nodeList!=null)             {                 Node classNameNode =                     DomSearchHelper.getNode(DynamicObjectData.NAME, nodeList);                                  if(classNameNode!=null)                 {                     String className =                         DomNodeHelper.getTextNodeValue(classNameNode);                                          this.logUtil.putF("Name : " + className, this, "Contructor");                                          InputAutomationModuleFactoryInterface gameAutomationRobotModuleInterface =                         (InputAutomationModuleFactoryInterface) AbeFactory.getInstance().getInstance(className);                                          if(inputAutomationModuleInterface.getName().compareTo(                         gameAutomationRobotModuleInterface.getName()) == 0)                     {                                                  modulesNode.removeChild(node);                     }                 }                 else                 {                     this.logUtil.putF("Class Node Null", this, "Contructor");                 }             }             else             {                 LogUtil.putF(InputAutomationData.NAME + " Name Node Node Children", this,"Contructor");             }         }         this.save();     }     */
     def isInstalled() : Boolean = {
@@ -55,7 +55,7 @@ class InputAutomationConfiguration() {
         var document : Document = DomDocumentHelper.create()
 
         var file : File = new File(FILENAME)
-        FileUtil.getInstance().copy(new AbPath(file.getAbsolutePath(), StringUtil.getInstance().EMPTY_STRING), new AbPath(file.getAbsolutePath() + ".bak.xml", StringUtil.getInstance().EMPTY_STRING))
+        FileUtil.getInstance().copy(new AbPath(file.getAbsolutePath(), StringUtil.getInstance().EMPTY_STRING), new AbPath(String.valueOf(file.getAbsolutePath()) + ".bak.xml", StringUtil.getInstance().EMPTY_STRING))
         var jaxbContext : JAXBContext = JAXBContext.newInstance(classOf[InputAutomationConfiguration])
         var marshaller : Marshaller = jaxbContext.createMarshaller()
         marshaller.setProperty(Marshaller.JAXB_FORMATTED_OUTPUT, true)

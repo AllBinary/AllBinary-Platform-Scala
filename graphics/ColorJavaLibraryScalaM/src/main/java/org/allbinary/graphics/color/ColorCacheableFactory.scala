@@ -13,4 +13,7 @@ class ColorCacheableFactory() extends CacheableInterfaceFactoryInterface {
 
 }
 
+object ColorCacheableFactory {
+}
+
 

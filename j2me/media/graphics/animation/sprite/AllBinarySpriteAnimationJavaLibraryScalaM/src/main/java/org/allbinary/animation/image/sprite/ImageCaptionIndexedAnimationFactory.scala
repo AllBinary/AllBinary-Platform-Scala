@@ -24,29 +24,29 @@ class ImageCaptionIndexedAnimationFactory(param_captionImage : Image, param_spri
 
     private val animationFactorySpriteScaleUtil : AnimationFactorySpriteScaleUtil = AnimationFactorySpriteScaleUtil.getInstance()
 
-    private var captionImage : Image = null
+    private var captionImage : Image = scala.compiletime.uninitialized
 
-    private var spriteMovieImage : Image = null
+    private var spriteMovieImage : Image = scala.compiletime.uninitialized
 
-    private var frameWidth : Int = 0
+    private var frameWidth : Int = scala.compiletime.uninitialized
 
-    private var frameHeight : Int = 0
+    private var frameHeight : Int = scala.compiletime.uninitialized
 
-    private var captionDx : Int = 0
+    private var captionDx : Int = scala.compiletime.uninitialized
 
-    private var captionDy : Int = 0
+    private var captionDy : Int = scala.compiletime.uninitialized
 
-    private var dx : Int = 0
+    private var dx : Int = scala.compiletime.uninitialized
 
-    private var dy : Int = 0
+    private var dy : Int = scala.compiletime.uninitialized
 
-    private var time : Int = 0
+    private var time : Int = scala.compiletime.uninitialized
 
-    private var soundInterface : Sound = null
+    private var soundInterface : Sound = scala.compiletime.uninitialized
 
     var scaleProperties : ScaleProperties = ScaleProperties.instance
 
-    private var animationBehaviorFactory : AnimationBehaviorFactory = null
+    private var animationBehaviorFactory : AnimationBehaviorFactory = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -93,6 +93,9 @@ class ImageCaptionIndexedAnimationFactory(param_captionImage : Image, param_spri
         this.scaleProperties = scaleProperties
     }
 
+}
+
+object ImageCaptionIndexedAnimationFactory {
 }
 
 

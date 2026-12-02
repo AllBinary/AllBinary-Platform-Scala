@@ -44,4 +44,7 @@ class RemoteHighScoresProcessor() extends RemoteHighScoresProcessorInterface {
 
 }
 
+object RemoteHighScoresProcessor {
+}
+
 

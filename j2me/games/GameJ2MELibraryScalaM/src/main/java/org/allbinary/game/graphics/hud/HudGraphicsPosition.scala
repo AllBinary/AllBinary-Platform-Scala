@@ -9,7 +9,7 @@ class HudGraphicsPosition(param_point : GPoint, param_anchor : Int) {
     import _root_.org.allbinary.game.graphics.hud.HudGraphicsPosition.{NULL_HUD_GRAPHICS_POSITION as _, *}
     def NULL_HUD_GRAPHICS_POSITION : HudGraphicsPosition = _root_.org.allbinary.game.graphics.hud.HudGraphicsPosition.NULL_HUD_GRAPHICS_POSITION
 
-    private var anchor : Int = 0
+    private var anchor : Int = scala.compiletime.uninitialized
 
     private var point : GPoint = PointFactory.getInstance().ZERO_ZERO
 

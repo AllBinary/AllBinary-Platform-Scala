@@ -11,44 +11,50 @@ import _root_.org.allbinary.logic.io.OutputTypeData
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoData
 import _root_.taghelpers.transform.info.TransformInfoRequestHelperFactory
 import _root_.tags.ModifyTag
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
-class TransformInfoTag private (super_1 : TransformInfoRequestHelperFactory, constructor_ : Unit) extends ModifyTag(super_1) {
+class TransformInfoTag protected (jsel_ : Unit, jsel : String, jargs : Array[Any]) extends ModifyTag((), if (jsel == "") "TagHelperFactoryInterface|" else if (jsel == "TagHelperFactoryInterface|") "TagHelperFactoryInterface|" else "", if (jsel == "") { Array[Any](new TransformInfoRequestHelperFactory()) } else if (jsel == "TagHelperFactoryInterface|") { val tagHelperFactoryInterface : TagHelperFactoryInterface = jargs(0).asInstanceOf[TagHelperFactoryInterface]; Array[Any](tagHelperFactoryInterface) } else null) {
 
     val logUtil_TransformInfoTag : LogUtil = LogUtil.getInstance()
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var storeName : String = null
+    private var storeName : String = scala.compiletime.uninitialized
 
     //view object that implements the view interface
-    private var objectFile : String = null
+    private var objectFile : String = scala.compiletime.uninitialized
 
-    private var anyType : String = null
+    private var anyType : String = scala.compiletime.uninitialized
 
-    private var objectConfigFile : String = null
+    private var objectConfigFile : String = scala.compiletime.uninitialized
 
     //inserted into database instead of file path   
-    private var objectConfig : String = null
+    private var objectConfig : String = scala.compiletime.uninitialized
 
-    private var templateFile : String = null
-
-    //inserted into database instead of file path
-    private var template : String = null
-
-    private var dataFile : String = null
+    private var templateFile : String = scala.compiletime.uninitialized
 
     //inserted into database instead of file path
-    private var data : String = null
+    private var template : String = scala.compiletime.uninitialized
+
+    private var dataFile : String = scala.compiletime.uninitialized
+
+    //inserted into database instead of file path
+    private var data : String = scala.compiletime.uninitialized
 
     //like jsp, asp, pdf, and so on
-    private var `type` : String = null
+    private var `type` : String = scala.compiletime.uninitialized
 
-    def this(tagHelperFactoryInterface : TagHelperFactoryInterface) = {
-        this(tagHelperFactoryInterface, ())
+    //Constructor
+    {
     }
 
     def this() = {
-        this(new TransformInfoRequestHelperFactory(), ())
+        this((), "", Array[Any]())
+    }
+
+    def this(tagHelperFactoryInterface : TagHelperFactoryInterface) = {
+        this((), "TagHelperFactoryInterface|", Array[Any](tagHelperFactoryInterface))
     }
 
     def setName(value : String) : Unit = {
@@ -104,7 +110,7 @@ class TransformInfoTag private (super_1 : TransformInfoRequestHelperFactory, con
     def setType(value : String) : Unit = {
         this.`type` = value
         this.getPropertiesHashMap().put(OutputTypeData.getInstance().NAME, this.`type`)
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
             this.logUtil_TransformInfoTag.putF("TransformInfoTag type set: " + this.`type`, this, "setType")
         }
     }
@@ -123,12 +129,15 @@ class TransformInfoTag private (super_1 : TransformInfoRequestHelperFactory, con
         } catch {
             case e : Exception => {
                 AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
         }
         throw new IllegalStateException()
     }
 
+}
+
+object TransformInfoTag {
 }
 
 

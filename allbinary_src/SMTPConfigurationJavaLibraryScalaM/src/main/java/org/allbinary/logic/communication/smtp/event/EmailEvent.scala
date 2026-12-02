@@ -8,11 +8,11 @@ import _root_.org.allbinary.logic.string.StringMaker
 
 class EmailEvent(param_emailEventHandler : Object, param_userEmailEventNameData : UserEmailEventNameData, param_emailInfo : EmailInfo, param_attempts : Int) extends EventObject(param_emailEventHandler) {
 
-    private var emailInfo : EmailInfo = null
+    private var emailInfo : EmailInfo = scala.compiletime.uninitialized
 
-    private var userEmailEventNameData : UserEmailEventNameData = null
+    private var userEmailEventNameData : UserEmailEventNameData = scala.compiletime.uninitialized
 
-    private var attempts : Int = 0
+    private var attempts : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -47,6 +47,9 @@ class EmailEvent(param_emailEventHandler : Object, param_userEmailEventNameData 
         return stringBuffer.toString()
     }
 
+}
+
+object EmailEvent {
 }
 
 

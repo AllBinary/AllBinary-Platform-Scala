@@ -13,27 +13,29 @@ import _root_.org.allbinary.logic.visual.transform.template.customizer.bodies.Bo
 import _root_.org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData
 import _root_.org.allbinary.string.CommonSeps
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class TransformTemplateCustomizerUtil private() {
     import _root_.org.allbinary.logic.visual.transform.template.util.TransformTemplateCustomizerUtil.{*}
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var CUSTOMIZER_NAME : String = null
+    private var CUSTOMIZER_NAME : String = scala.compiletime.uninitialized
 
-    private var BODY_VIEWNAMEKEY : String = null
+    private var BODY_VIEWNAMEKEY : String = scala.compiletime.uninitialized
 
-    private var TITLE_VIEWNAMEKEY : String = null
+    private var TITLE_VIEWNAMEKEY : String = scala.compiletime.uninitialized
 
-    private var GLOBALS_NEW : String = null
+    private var GLOBALS_NEW : String = scala.compiletime.uninitialized
 
-    private var GLOBALS_INSERT : String = null
+    private var GLOBALS_INSERT : String = scala.compiletime.uninitialized
 
-    private var GLOBALS_DELETE : String = null
+    private var GLOBALS_DELETE : String = scala.compiletime.uninitialized
 
-    private var GLOBALS_EDIT : String = null
+    private var GLOBALS_EDIT : String = scala.compiletime.uninitialized
 
-    private var GLOBALS_UPDATE : String = null
+    private var GLOBALS_UPDATE : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -72,7 +74,7 @@ class TransformTemplateCustomizerUtil private() {
         //new Replace(hashMap);
         var replace : Replace = null
         var rootViewName : String = replace.all(viewName)
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("RootViewName for ObjectConfig: " + rootViewName, this, "getPageNameHack")
         }
         return rootViewName

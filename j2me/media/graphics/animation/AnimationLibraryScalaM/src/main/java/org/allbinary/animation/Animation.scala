@@ -16,13 +16,13 @@ class Animation() extends AnimationInterface with OpenGLSurfaceChangedInterface 
 
     var basicColor : BasicColor = BasicColorFactory.getInstance().WHITE
 
-    var colorP : Int = 0
+    var colorP : Int = scala.compiletime.uninitialized
 
     var changeBasicColorP : BasicColor = BasicColorFactory.getInstance().NULL_COLOR
 
-    var changeColorP : Int = 0
+    var changeColorP : Int = scala.compiletime.uninitialized
 
-    var alphaP : Int = 0
+    var alphaP : Int = scala.compiletime.uninitialized
 
     def setAlpha(alpha : Int) : Unit = {
         this.alphaP = alpha
@@ -96,6 +96,9 @@ class Animation() extends AnimationInterface with OpenGLSurfaceChangedInterface 
         return 0
     }
 
+}
+
+object Animation {
 }
 
 

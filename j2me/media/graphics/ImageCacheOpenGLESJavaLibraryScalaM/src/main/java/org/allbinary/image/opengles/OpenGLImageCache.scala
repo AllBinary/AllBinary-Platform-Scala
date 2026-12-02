@@ -17,6 +17,7 @@ import _root_.org.allbinary.thread.SynchObject
 
 //ImageCacheOpenGLESJavaLibrary
 class OpenGLImageCache() extends ImageCache {
+    import _root_.org.allbinary.image.opengles.OpenGLImageCache.*
 
     private val imageCache : ImageCache = ImageCacheFactory.getInstance()
 
@@ -113,6 +114,10 @@ class OpenGLImageCache() extends ImageCache {
         }
     }
 
+}
+
+object OpenGLImageCache {
+    export ImageCache.{*}
 }
 
 

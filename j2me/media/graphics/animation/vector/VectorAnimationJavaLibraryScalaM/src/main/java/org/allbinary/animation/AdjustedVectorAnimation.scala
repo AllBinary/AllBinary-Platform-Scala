@@ -7,10 +7,11 @@ import _root_.org.allbinary.graphics.color.BasicColor
 
 /**  *  * @author user  */
 class AdjustedVectorAnimation(param_currentPoints : Array[Array[Array[Int]]], param_basicColor : BasicColor, param_dx : Int, param_dy : Int, param_animationBehavior : AnimationBehavior) extends VectorAnimation(param_currentPoints, param_basicColor, param_animationBehavior) {
+    import _root_.org.allbinary.animation.AdjustedVectorAnimation.*
 
-    private var dx : Int = 0
+    private var dx : Int = scala.compiletime.uninitialized
 
-    private var dy : Int = 0
+    private var dy : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -28,6 +29,10 @@ class AdjustedVectorAnimation(param_currentPoints : Array[Array[Array[Int]]], pa
         super.paintXY(graphics, x + this.dx, y + this.dy)
     }
 
+}
+
+object AdjustedVectorAnimation {
+    export VectorAnimation.{*}
 }
 
 

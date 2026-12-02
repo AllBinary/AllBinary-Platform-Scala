@@ -128,4 +128,7 @@ class MotionRectanglesImageInputOutput() extends ImageIOInterface {
 
 }
 
+object MotionRectanglesImageInputOutput {
+}
+
 

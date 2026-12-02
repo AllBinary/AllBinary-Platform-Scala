@@ -9,9 +9,9 @@ import _root_.org.allbinary.animation.AnimationBehavior
 
 class AllBinaryAdjustedSpriteRotationAnimation(param_sprite : Sprite, param_image : Image, param_dx : Int, param_dy : Int, param_animationBehavior : AnimationBehavior) extends AllBinarySpriteRotationAnimation(param_sprite, param_image, param_animationBehavior) {
 
-    private var dx : Int = 0
+    private var dx : Int = scala.compiletime.uninitialized
 
-    private var dy : Int = 0
+    private var dy : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -29,6 +29,9 @@ class AllBinaryAdjustedSpriteRotationAnimation(param_sprite : Sprite, param_imag
         this.paint(g)
     }
 
+}
+
+object AllBinaryAdjustedSpriteRotationAnimation {
 }
 
 

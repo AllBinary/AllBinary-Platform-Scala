@@ -7,7 +7,7 @@ import _root_.org.allbinary.logic.math.SmallIntegerSingletonFactory
 class Scoreable(param_points : Int) extends ScoreableInterface {
     import _root_.org.allbinary.game.score.Scoreable.{*}
 
-    private var points : Int = 0
+    private var points : Int = scala.compiletime.uninitialized
 
     //Constructor
     {

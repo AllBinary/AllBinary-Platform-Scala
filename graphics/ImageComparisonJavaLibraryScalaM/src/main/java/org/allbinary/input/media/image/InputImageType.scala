@@ -10,9 +10,9 @@ import _root_.org.allbinary.logic.StdUtil
 class InputImageType private(param_name : String, param_index : Int) {
     import _root_.org.allbinary.input.media.image.InputImageType.{*}
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var index : Int = 0
+    private var index : Int = scala.compiletime.uninitialized
 
     //Constructor
     {

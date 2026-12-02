@@ -4,8 +4,9 @@ package org.allbinary.game.input
 
 
 class SelectedRTSLayersPlayerGameInputProcessor(param_selectedRTSLayersPlayerGameInput : SelectedRTSLayersPlayerGameInput) extends GameInputProcessor {
+    import _root_.org.allbinary.game.input.SelectedRTSLayersPlayerGameInputProcessor.*
 
-    var selectedRTSLayersPlayerGameInput : SelectedRTSLayersPlayerGameInput = null
+    var selectedRTSLayersPlayerGameInput : SelectedRTSLayersPlayerGameInput = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -13,6 +14,10 @@ class SelectedRTSLayersPlayerGameInputProcessor(param_selectedRTSLayersPlayerGam
         this.selectedRTSLayersPlayerGameInput = selectedRTSLayersPlayerGameInput
     }
 
+}
+
+object SelectedRTSLayersPlayerGameInputProcessor {
+    export GameInputProcessor.{*}
 }
 
 

@@ -53,15 +53,15 @@ class MusicManager(param_musicServiceClass : Class[?], param_songList : BasicArr
 
     private val ALREADY_ENDED : String = "Last Song already ended: "
 
-    private var songList : BasicArrayList = null
+    private var songList : BasicArrayList = scala.compiletime.uninitialized
 
     private var currentSongSound : Sound = NoSound.getInstance()
 
     private var nextSongSound : Sound = NoSound.getInstance()
 
-    private var reset_MusicManager : Boolean = false
+    private var reset_MusicManager : Boolean = scala.compiletime.uninitialized
 
-    private var noDuration : Boolean = false
+    private var noDuration : Boolean = scala.compiletime.uninitialized
 
     private var stopped : Boolean = true
 
@@ -75,7 +75,7 @@ class MusicManager(param_musicServiceClass : Class[?], param_songList : BasicArr
     //Handle Media ending for Avian
     class MusicManagerPlayerListener(param_musicManager : MusicManager) extends PlayerListener {
 
-        private[MusicManagerPlayerListener] var musicManager : MusicManager = null
+        private[MusicManager] var musicManager : MusicManager = scala.compiletime.uninitialized
 
         //Constructor
         {
@@ -219,6 +219,9 @@ class MusicManager(param_musicServiceClass : Class[?], param_songList : BasicArr
         }
     }
 
+}
+
+object MusicManager {
 }
 
 

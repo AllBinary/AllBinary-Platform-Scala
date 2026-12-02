@@ -20,11 +20,11 @@ class InputAutomationModuleFactoryFactory(param_inputAutomationModuleConfigurati
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var hashMap : HashMap[Object, Object] = null
+    private var hashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
-    private var defaultListModelHelper : DefaultListModelHelper = null
+    private var defaultListModelHelper : DefaultListModelHelper = scala.compiletime.uninitialized
 
-    private var helpSetListenerInterface : HelpSetListener = null
+    private var helpSetListenerInterface : HelpSetListener = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -72,6 +72,9 @@ class InputAutomationModuleFactoryFactory(param_inputAutomationModuleConfigurati
         return inputAutomationModuleFactoryInterface
     }
 
+}
+
+object InputAutomationModuleFactoryFactory {
 }
 
 

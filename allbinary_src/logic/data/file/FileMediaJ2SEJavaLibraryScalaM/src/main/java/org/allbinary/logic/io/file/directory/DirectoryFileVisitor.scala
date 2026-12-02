@@ -8,7 +8,7 @@ import _root_.org.allbinary.logic.util.visitor.VisitorInterface
 
 class DirectoryFileVisitor() extends VisitorInterface with FileFilter {
 
-    def accept(arg0 : _root_.java.io.File) : Boolean = {
+    def accept(arg0 : File) : Boolean = {
         return (this.visit(arg0.asInstanceOf[Object]).asInstanceOf[_root_.java.lang.Boolean]).booleanValue()
     }
 
@@ -28,6 +28,9 @@ class DirectoryFileVisitor() extends VisitorInterface with FileFilter {
         return _root_.java.lang.Boolean.FALSE
     }
 
+}
+
+object DirectoryFileVisitor {
 }
 
 

@@ -24,4 +24,7 @@ class BasicRandomAIFactory extends ArtificialIntelligenceInterfaceFactoryInterfa
 
 }
 
+object BasicRandomAIFactory {
+}
+
 

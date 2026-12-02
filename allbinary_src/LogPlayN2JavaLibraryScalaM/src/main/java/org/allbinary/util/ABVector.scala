@@ -124,4 +124,7 @@ class ABVector[E] extends Vector[E] {
 
 }
 
+object ABVector {
+}
+
 

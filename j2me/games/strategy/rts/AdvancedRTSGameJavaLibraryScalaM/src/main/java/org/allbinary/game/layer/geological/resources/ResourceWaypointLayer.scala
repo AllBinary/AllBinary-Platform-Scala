@@ -12,6 +12,7 @@ import _root_.org.allbinary.graphics.Rectangle
 import _root_.org.allbinary.game.multiplayer.layer.RemoteInfo
 
 class ResourceWaypointLayer(param_remoteInfo : RemoteInfo, param_parentLayer : PathFindingLayerInterface, param_groupInterface : Array[Group], param_rootName : String, param_name : String, param_animationInterfaceFactoryInterface : AnimationInterfaceFactoryInterface, param_proceduralAnimationInterfaceFactoryInterface : ProceduralAnimationInterfaceFactoryInterface, param_rectangle : Rectangle, param_x : Int, param_y : Int) extends WaypointLayer(param_remoteInfo, param_parentLayer, param_groupInterface, param_rootName, param_name, param_animationInterfaceFactoryInterface, param_proceduralAnimationInterfaceFactoryInterface, param_rectangle, param_x, param_y) {
+    import _root_.org.allbinary.game.layer.geological.resources.ResourceWaypointLayer.*
 
     //Constructor
     {
@@ -39,6 +40,10 @@ class ResourceWaypointLayer(param_remoteInfo : RemoteInfo, param_parentLayer : P
         return rtsLayerHudPaintable
     }
 
+}
+
+object ResourceWaypointLayer {
+    export WaypointLayer.{*}
 }
 
 

@@ -43,4 +43,7 @@ class VectorRotationAnimation(param_currentPoints : Array[Array[Array[Int]]], pa
 
 }
 
+object VectorRotationAnimation {
+}
+
 

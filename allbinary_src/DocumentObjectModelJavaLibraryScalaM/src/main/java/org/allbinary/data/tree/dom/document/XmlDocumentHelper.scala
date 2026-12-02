@@ -27,9 +27,9 @@ class XmlDocumentHelper private() {
 
     private val INDENT_NUMBER : String = "indent-number"
 
-    private var indent : Int = 0
+    private var indent : Int = scala.compiletime.uninitialized
 
-    private var ignoreDeclaration : Boolean = false
+    private var ignoreDeclaration : Boolean = scala.compiletime.uninitialized
 
     //Constructor
     {

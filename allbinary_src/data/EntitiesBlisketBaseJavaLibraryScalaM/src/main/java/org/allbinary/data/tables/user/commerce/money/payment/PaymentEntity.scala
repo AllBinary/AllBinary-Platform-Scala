@@ -20,6 +20,8 @@ import _root_.org.allbinary.logic.communication.sql.AbSqlBean
 import _root_.org.allbinary.logic.control.crypt.SuperCrypt
 import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.string.StringUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class PaymentEntity() extends AbSqlBean(new UserDbInitInfo()) with PaymentEntityInterface {
 
@@ -51,12 +53,12 @@ class PaymentEntity() extends AbSqlBean(new UserDbInitInfo()) with PaymentEntity
             updateKeyAndValue.put(EntryData.getInstance().DEFAULT, EntryData.getInstance().DEFAULT)
             whereKeyAndValue.put(PaymentData.ID, index.toString())
             super.updateWhere(whereKeyAndValue, updateKeyAndValue)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_PaymentEntity.putF(this.commonStrings.SUCCESS, this, "setDefault")
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_PaymentEntity.put(this.commonStrings.FAILURE, this, "setDefault", e)
                 }
             }
@@ -85,7 +87,7 @@ class PaymentEntity() extends AbSqlBean(new UserDbInitInfo()) with PaymentEntity
             return paymentVector
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_PaymentEntity.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e)
                 }
                 return null
@@ -103,7 +105,7 @@ class PaymentEntity() extends AbSqlBean(new UserDbInitInfo()) with PaymentEntity
             paymentHashMap = super.getRow(updateKeyAndValue).asInstanceOf[HashMap[Object, Object]]
             if (paymentHashMap != null) {
                 var payment : Payment = new Payment(paymentHashMap)
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_PaymentEntity.putF(this.commonStrings.SUCCESS, this, "getDefault")
                 }
                 return payment.asInstanceOf[PaymentInterface]
@@ -112,7 +114,7 @@ class PaymentEntity() extends AbSqlBean(new UserDbInitInfo()) with PaymentEntity
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_PaymentEntity.put(this.commonStrings.FAILURE, this, "getDefault", e)
                 }
                 return null
@@ -127,12 +129,12 @@ class PaymentEntity() extends AbSqlBean(new UserDbInitInfo()) with PaymentEntity
             whereHashMap.put(UserData.USERNAME, userName)
             whereHashMap.put(PaymentData.ID, index.toString().asInstanceOf[String])
             super.deleteWhere(whereHashMap)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_PaymentEntity.putF(this.commonStrings.SUCCESS, this, "remove")
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_PaymentEntity.put(this.commonStrings.FAILURE, this, "remove", e)
                 }
             }
@@ -156,12 +158,12 @@ class PaymentEntity() extends AbSqlBean(new UserDbInitInfo()) with PaymentEntity
             var time : String = new String(new _root_.java.lang.Long(calendar.getTimeInMillis()).toString())
             vector.add(time)
             super.insert(vector)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_PaymentEntity.putF(this.commonStrings.SUCCESS, this, "add")
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_PaymentEntity.put(this.commonStrings.FAILURE, this, "add", e)
                 }
             }
@@ -193,6 +195,9 @@ class PaymentEntity() extends AbSqlBean(new UserDbInitInfo()) with PaymentEntity
         return super.dropTable()
     }
 
+}
+
+object PaymentEntity {
 }
 
 

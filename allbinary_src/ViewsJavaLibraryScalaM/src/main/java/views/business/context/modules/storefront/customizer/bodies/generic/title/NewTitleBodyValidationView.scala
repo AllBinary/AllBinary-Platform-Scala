@@ -11,15 +11,19 @@ import _root_.org.allbinary.logic.visual.transform.template.customizer.bodies.ti
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.views.business.context.modules.storefront.customizer.CustomizerUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
+import _root_.views.ValidationOnlyTempUtil
 
 class NewTitleBodyValidationView(param_transformInfoInterface : TransformInfoInterface) extends TitleBodyCustomizerView(param_transformInfoInterface) with ValidationComponentInterface {
+    import _root_.views.business.context.modules.storefront.customizer.bodies.generic.title.NewTitleBodyValidationView.*
 
     val logUtil_NewTitleBodyValidationView : LogUtil = LogUtil.getInstance()
 
     //Constructor
     {
         val transformInfoInterface : TransformInfoInterface = param_transformInfoInterface
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil_NewTitleBodyValidationView.putF("View Name: " + transformInfoInterface.getName(), this, "NewTitleBodyValidationView()")
         }
         this.titleBody = new TitleBodyValidation()
@@ -31,7 +35,7 @@ class NewTitleBodyValidationView(param_transformInfoInterface : TransformInfoInt
 
     def isValid() : _root_.java.lang.Boolean = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil_NewTitleBodyValidationView.putF("View Name: " + this.getTransformInfoInterface().getName(), this, this.commonStrings.IS_VALID)
             }
             //if(isValid == Boolean.TRUE)
@@ -44,7 +48,7 @@ class NewTitleBodyValidationView(param_transformInfoInterface : TransformInfoInt
             return _root_.java.lang.Boolean.TRUE
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_NewTitleBodyValidationView.put("Failed to validate", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -60,7 +64,7 @@ class NewTitleBodyValidationView(param_transformInfoInterface : TransformInfoInt
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_NewTitleBodyValidationView.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Getting Validation Info"
@@ -78,7 +82,7 @@ class NewTitleBodyValidationView(param_transformInfoInterface : TransformInfoInt
     }
 
     override def view() : String = {
-        return views.ValidationOnlyTempUtil.getInstance().view(this)
+        return ValidationOnlyTempUtil.getInstance().view(this)
     }
 
     //Needed for polyglot do not remove
@@ -86,6 +90,10 @@ class NewTitleBodyValidationView(param_transformInfoInterface : TransformInfoInt
         return super.getTransformInfoInterface()
     }
 
+}
+
+object NewTitleBodyValidationView {
+    export TitleBodyCustomizerView.{*}
 }
 
 

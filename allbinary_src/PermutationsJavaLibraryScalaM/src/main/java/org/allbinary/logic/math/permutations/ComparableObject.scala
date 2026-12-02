@@ -18,4 +18,7 @@ class ComparableObject extends Comparable[Object] {
 
 }
 
+object ComparableObject {
+}
+
 

@@ -5,11 +5,11 @@ package org.allbinary.media.image.analysis
 
 class ImageColorRangeResults() {
 
-    private var colorRangeInterface : ColorRangeInterface = null
+    private var colorRangeInterface : ColorRangeInterface = scala.compiletime.uninitialized
 
-    private var matchingPixelsChecked : Long = 0L
+    private var matchingPixelsChecked : Long = scala.compiletime.uninitialized
 
-    private var totalPixelsChecked : Long = 0L
+    private var totalPixelsChecked : Long = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -52,6 +52,9 @@ class ImageColorRangeResults() {
         return (this.getMatchingPixelsChecked().toFloat / this.getTotalPixelsChecked())
     }
 
+}
+
+object ImageColorRangeResults {
 }
 
 

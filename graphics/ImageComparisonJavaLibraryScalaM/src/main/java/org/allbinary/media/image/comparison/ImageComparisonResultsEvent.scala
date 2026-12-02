@@ -5,8 +5,9 @@ package org.allbinary.media.image.comparison
 import _root_.org.allbinary.logic.util.event.AllBinaryEventObject
 
 class ImageComparisonResultsEvent(param_anyType : Object, param_imageComparisonInfo : ImageComparisonResult) extends AllBinaryEventObject(param_anyType) {
+    import _root_.org.allbinary.media.image.comparison.ImageComparisonResultsEvent.*
 
-    private var imageComparisonResult : ImageComparisonResult = null
+    private var imageComparisonResult : ImageComparisonResult = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -23,6 +24,10 @@ class ImageComparisonResultsEvent(param_anyType : Object, param_imageComparisonI
         this.imageComparisonResult = imageComparisonResult
     }
 
+}
+
+object ImageComparisonResultsEvent {
+    export AllBinaryEventObject.{*}
 }
 
 

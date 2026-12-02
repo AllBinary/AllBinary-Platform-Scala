@@ -24,4 +24,7 @@ class UrlGlobalsInterface {
 
 }
 
+object UrlGlobalsInterface {
+}
+
 

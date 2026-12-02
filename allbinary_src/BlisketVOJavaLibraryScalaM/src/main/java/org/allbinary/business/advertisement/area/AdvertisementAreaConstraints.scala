@@ -12,9 +12,9 @@ import _root_.org.w3c.dom.Node
 
 class AdvertisementAreaConstraints(param_document : Document) extends AdvertisementAreaConstraintsInterface {
 
-    private var displayInBrowserContraintsInterface : DisplayInBrowserContraintsInterface = null
+    private var displayInBrowserContraintsInterface : DisplayInBrowserContraintsInterface = scala.compiletime.uninitialized
 
-    private var twoDimensionConstraintsInterface : TwoDimensionalConstraintInterface = null
+    private var twoDimensionConstraintsInterface : TwoDimensionalConstraintInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -40,6 +40,9 @@ class AdvertisementAreaConstraints(param_document : Document) extends Advertisem
         return this.twoDimensionConstraintsInterface
     }
 
+}
+
+object AdvertisementAreaConstraints {
 }
 
 

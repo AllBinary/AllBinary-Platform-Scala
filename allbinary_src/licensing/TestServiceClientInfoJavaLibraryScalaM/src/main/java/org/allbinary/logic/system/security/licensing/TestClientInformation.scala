@@ -7,4 +7,7 @@ class TestClientInformation() extends AbeClientInformation("Test App Name", "0.0
 
 }
 
+object TestClientInformation {
+}
+
 

@@ -16,4 +16,7 @@ class PasswordValidator(param_textFieldItem : ABTextFieldItem, param_min : Int, 
 
 }
 
+object PasswordValidator {
+}
+
 

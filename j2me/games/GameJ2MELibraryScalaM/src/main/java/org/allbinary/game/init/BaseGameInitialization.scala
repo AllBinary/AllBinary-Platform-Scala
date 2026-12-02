@@ -26,11 +26,11 @@ class BaseGameInitialization(param_resourceInitializationArray : Array[ResourceI
     def NULL_BASE_GAME_INITIALIZATION : BaseGameInitialization = _root_.org.allbinary.game.init.BaseGameInitialization.NULL_BASE_GAME_INITIALIZATION
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    var resourceInitializationArray : Array[ResourceInitialization] = null
+    var resourceInitializationArray : Array[ResourceInitialization] = scala.compiletime.uninitialized
 
-    private var portion : Int = 0
+    private var portion : Int = scala.compiletime.uninitialized
 
-    private var initialized : Boolean = false
+    private var initialized : Boolean = scala.compiletime.uninitialized
 
     val EARLY_RESOURCES : Int = 0
 
@@ -41,9 +41,9 @@ class BaseGameInitialization(param_resourceInitializationArray : Array[ResourceI
     val GAME_CHANGABLE_RESOURCES : Int = 3
 
     //    
-    private var gameInitialized : Boolean = false
+    private var gameInitialized : Boolean = scala.compiletime.uninitialized
 
-    private var allLoaded : Boolean = false
+    private var allLoaded : Boolean = scala.compiletime.uninitialized
 
     //Constructor
     {

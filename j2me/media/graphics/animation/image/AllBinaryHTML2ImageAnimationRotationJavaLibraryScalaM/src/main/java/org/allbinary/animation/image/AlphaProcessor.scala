@@ -16,6 +16,7 @@ class AlphaProcessor extends AlphaBaseProcessor {
 }
 
 object AlphaProcessor {
+    export AlphaBaseProcessor.{getInstance as _, *}
     private val instanceC : AlphaProcessor = new AlphaProcessor()
 
     /**      * @return the instance      */

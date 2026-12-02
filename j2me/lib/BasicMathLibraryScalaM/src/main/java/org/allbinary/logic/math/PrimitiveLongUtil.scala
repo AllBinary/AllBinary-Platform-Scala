@@ -12,15 +12,15 @@ class PrimitiveLongUtil(param_powerOfTen : Int, param_unused : Object) {
     val logUtil : LogUtil = LogUtil.getInstance()
 
     //private final CommonStrings commonStrings = CommonStrings.getInstance();
-    private var powerOfTen : Int = 0
+    private var powerOfTen : Int = scala.compiletime.uninitialized
 
-    private var maxValue : Int = 0
+    private var maxValue : Int = scala.compiletime.uninitialized
 
-    private var maxDigits : Int = 0
+    private var maxDigits : Int = scala.compiletime.uninitialized
 
-    private var charArray : Array[Char] = null
+    private var charArray : Array[Char] = scala.compiletime.uninitialized
 
-    private var currentTotalDigits : Int = 0
+    private var currentTotalDigits : Int = scala.compiletime.uninitialized
 
     private val primitiveLongSingleton : PrimitiveLongSingleton = PrimitiveLongSingleton.getInstance()
 
@@ -54,7 +54,7 @@ class PrimitiveLongUtil(param_powerOfTen : Int, param_unused : Object) {
                 if ((digit >= 0) && (digit < 10)) {
                     if ((digit == 0) && (index == 0)) {
                     } else {
-                        this.charArray({ val value_N68296 = index; index += 1; value_N68296 }) = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY(digit)
+                        this.charArray({ val value_N68871 = index; index += 1; value_N68871 }) = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY(digit)
                     }
                     lastValue += digit * div
                 }

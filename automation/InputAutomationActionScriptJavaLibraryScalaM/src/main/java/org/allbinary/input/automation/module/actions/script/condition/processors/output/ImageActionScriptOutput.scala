@@ -22,9 +22,9 @@ class ImageActionScriptOutput private (super_1 : String, super_2 : Node, constru
 
     private var display : Boolean = false
 
-    private var imageTypes : ImageTypes = null
+    private var imageTypes : ImageTypes = scala.compiletime.uninitialized
 
-    private var actionScriptOutputJPanel : ImageActionScriptOutputJPanel = null
+    private var actionScriptOutputJPanel : ImageActionScriptOutputJPanel = scala.compiletime.uninitialized
 
     def this(node : Node) = {
         this(_root_.org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutput.NAME, node, ())
@@ -59,7 +59,7 @@ class ImageActionScriptOutput private (super_1 : String, super_2 : Node, constru
     }
 
     def this() = {
-        this(_root_.org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutput.NAME, null, ())
+        this(_root_.org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutput.NAME, null.asInstanceOf[Node], ())
         this.setImageTypes(new ImageTypes())
         this.setAllowsChildren(false)
         this.actionScriptOutputJPanel = new ImageActionScriptOutputJPanel(this)

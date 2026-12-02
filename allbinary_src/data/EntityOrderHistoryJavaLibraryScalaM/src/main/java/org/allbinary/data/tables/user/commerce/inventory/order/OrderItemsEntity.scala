@@ -30,6 +30,8 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.communication.sql.AbSqlBean
 import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.string.StringUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class OrderItemsEntity() extends AbSqlBean(new HistoryDbInitInfo()) with OrderItemsEntityInterface {
 
@@ -111,12 +113,12 @@ class OrderItemsEntity() extends AbSqlBean(new HistoryDbInitInfo()) with OrderIt
                     i += 1
                 }
             }
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_OrderItemsEntity.putF("Command Success Added: " + items.size(), this, INSERT)
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_OrderItemsEntity.put("Command Failed: " + vector.toString(), this, INSERT, e)
                 }
             }
@@ -134,7 +136,7 @@ class OrderItemsEntity() extends AbSqlBean(new HistoryDbInitInfo()) with OrderIt
             super.updateWhere(whereHashMap, updateHashMap)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_OrderItemsEntity.put(this.commonStrings.FAILURE, this, "setStatus", e)
                 }
             }
@@ -159,7 +161,7 @@ class OrderItemsEntity() extends AbSqlBean(new HistoryDbInitInfo()) with OrderIt
             return true
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_OrderItemsEntity.put(this.commonStrings.FAILURE, this, "isEverythingShipped", e)
                 }
                 return false
@@ -204,7 +206,7 @@ class OrderItemsEntity() extends AbSqlBean(new HistoryDbInitInfo()) with OrderIt
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_OrderItemsEntity.put(this.commonStrings.FAILURE, this, "getBasketReview", e)
                 }
                 return null
@@ -325,6 +327,9 @@ class OrderItemsEntity() extends AbSqlBean(new HistoryDbInitInfo()) with OrderIt
         super.insert(values)
     }
 
+}
+
+object OrderItemsEntity {
 }
 
 

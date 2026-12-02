@@ -15,4 +15,7 @@ class MiddleRelativeLayerRelationship(param_layer : AllBinaryLayer) extends Rela
 
 }
 
+object MiddleRelativeLayerRelationship {
+}
+
 

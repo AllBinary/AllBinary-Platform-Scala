@@ -9,6 +9,7 @@ import _root_.org.allbinary.input.motion.button.BasicTouchInputFactory
 import _root_.org.allbinary.input.motion.gesture.TouchMotionGestureFactory
 
 class MotionJ2MEDefaultGameInputMapping() extends PersistentInputMapping(GamePersistanceStrings.getInstance().DEFAULT_INPUT_MAPPING_RECORD_ID) {
+    import _root_.org.allbinary.game.input.MotionJ2MEDefaultGameInputMapping.*
 
     //Constructor
     {
@@ -63,6 +64,10 @@ class MotionJ2MEDefaultGameInputMapping() extends PersistentInputMapping(GamePer
         inputToGameKeyMapping.add(gameKeyFactory.KEY_NUM2, basicTouchInputFactory.SPECIAL_BUTTON_SIX)
     }
 
+}
+
+object MotionJ2MEDefaultGameInputMapping {
+    export PersistentInputMapping.{*}
 }
 
 

@@ -25,4 +25,7 @@ class TopULayerBounds(param_rectangle : Rectangle) extends LayerBounds(param_rec
 
 }
 
+object TopULayerBounds {
+}
+
 

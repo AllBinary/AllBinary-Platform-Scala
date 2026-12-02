@@ -117,4 +117,7 @@ class AndroidOS() extends GenericOperatingSystem {
 
 }
 
+object AndroidOS {
+}
+
 

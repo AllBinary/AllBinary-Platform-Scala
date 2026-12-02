@@ -18,9 +18,9 @@ class PaintableForm(param_title : String, param_items : Array[ABCustomItem], par
 
     var rectangle : Rectangle = RectangleFactory.SINGLETON
 
-    var x : Int = 0
+    var x : Int = scala.compiletime.uninitialized
 
-    var y : Int = 0
+    var y : Int = scala.compiletime.uninitialized
 
     var formType : FormType = FormTypeFactory.getInstance().NULL_FORM_TYPE
 

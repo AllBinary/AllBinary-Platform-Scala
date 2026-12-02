@@ -14,20 +14,22 @@ import _root_.org.allbinary.logic.string.StringValidationUtil
 import _root_.org.allbinary.string.CommonSeps
 import _root_.org.allbinary.string.CommonStrings
 import _root_.tags.HelperTag
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class MultipartRequestParamForwardHelper(param_parentHelperTag : HelperTag, param_page : String, param_command : String, param_paramVector : BasicArrayList, param_pageContext : PageContext) {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var pageContext : PageContext = null
+    private var pageContext : PageContext = scala.compiletime.uninitialized
 
-    private var requestMapInterface : RequestMapInterface = null
+    private var requestMapInterface : RequestMapInterface = scala.compiletime.uninitialized
 
-    private var page : String = null
+    private var page : String = scala.compiletime.uninitialized
 
-    private var command : String = null
+    private var command : String = scala.compiletime.uninitialized
 
-    private var paramVector : BasicArrayList = null
+    private var paramVector : BasicArrayList = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -55,7 +57,7 @@ class MultipartRequestParamForwardHelper(param_parentHelperTag : HelperTag, para
         } catch {
             case e : Exception => {
                 val commonStrings : CommonStrings = CommonStrings.getInstance()
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(commonStrings.EXCEPTION, this, "forward()", e)
                 }
             }
@@ -101,6 +103,9 @@ class MultipartRequestParamForwardHelper(param_parentHelperTag : HelperTag, para
         return false
     }
 
+}
+
+object MultipartRequestParamForwardHelper {
 }
 
 

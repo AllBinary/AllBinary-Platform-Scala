@@ -23,4 +23,7 @@ class LayerManagerLoggingBase {
 
 }
 
+object LayerManagerLoggingBase {
+}
+
 

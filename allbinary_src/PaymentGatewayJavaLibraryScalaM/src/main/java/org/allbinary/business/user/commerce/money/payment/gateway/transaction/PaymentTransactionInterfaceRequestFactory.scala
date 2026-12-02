@@ -27,6 +27,9 @@ import _root_.org.allbinary.logic.string.StringValidationUtil
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.globals.GLOBALS2
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class PaymentTransactionInterfaceRequestFactory private() {
     import _root_.org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterfaceRequestFactory.{*}
@@ -40,9 +43,9 @@ class PaymentTransactionInterfaceRequestFactory private() {
             var httpTransformInfoInterface : TransformInfoHttpInterface = transformInfoInterface.asInstanceOf[TransformInfoHttpInterface]
             var pageContext : PageContext = httpTransformInfoInterface.getPageContext()
             var httpServletRequest : HttpServletRequest = pageContext.getRequest().asInstanceOf[HttpServletRequest]
-            var command : String = httpServletRequest.getParameter(_root_.org.allbinary.globals.GLOBALS2.ADMINCOMMAND)
+            var command : String = httpServletRequest.getParameter(GLOBALS2.ADMINCOMMAND)
             //Only if testing a gateway with a form instead of using OrderHistory
-            if ((command != null) && (command.compareTo(_root_.org.allbinary.globals.GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0)) {
+            if ((command != null) && (command.compareTo(GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0)) {
                 return this.generateFromTestData(transformInfoInterface)
             } else {
                 var propertiesHashMap : HashMap[Object, Object] = httpTransformInfoInterface.getPropertiesHashMap().asInstanceOf[HashMap[Object, Object]]
@@ -56,7 +59,7 @@ class PaymentTransactionInterfaceRequestFactory private() {
                 orderPaymentInfo.setTransactionType(TransactionTypeFactory.getInstance().SALE.toString())
                 orderPaymentInfo.setTenderType(TenderTypeFactory.getInstance().CREDITCARD.toString())
                 orderReview.setPaymentInfo(orderPaymentInfo)
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PAYMENT)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENT)) {
                     this.logUtil.putF(orderReview.getId(), this, "getPaymentTransactionInterface()")
                 }
                 //this.paymentGatewayInterface = new PaymentGateway(hashMap);
@@ -65,7 +68,7 @@ class PaymentTransactionInterfaceRequestFactory private() {
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PAYMENTERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENTERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "getPaymentTransactionInterface()", e)
                 }
                 throw e
@@ -139,7 +142,7 @@ class PaymentTransactionInterfaceRequestFactory private() {
             return paymentTransactionInterface
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PAYMENTERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENTERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "generatePaymentTransactionInterfaceFromTestData()", e)
                 }
                 throw e

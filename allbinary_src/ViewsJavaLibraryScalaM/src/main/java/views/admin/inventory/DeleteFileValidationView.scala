@@ -15,8 +15,9 @@ import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 
 class DeleteFileValidationView(param_transformInfoInterface : TransformInfoInterface) extends InventoryItemView(param_transformInfoInterface, StringUtil.getInstance().EMPTY_STRING) with ValidationComponentInterface {
+    import _root_.views.admin.inventory.DeleteFileValidationView.*
 
-    private var id : String = null
+    private var id : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -24,7 +25,7 @@ class DeleteFileValidationView(param_transformInfoInterface : TransformInfoInter
         this.getFormData()
     }
 
-    override def getFormData() : Unit = {
+    def getFormData() : Unit = {
         var hashMap : HashMap[Object, Object] = new RequestParams(request).toHashMap().asInstanceOf[HashMap[Object, Object]]
         if (hashMap == null) {
             throw new Exception("No Request Params Found")
@@ -81,6 +82,10 @@ class DeleteFileValidationView(param_transformInfoInterface : TransformInfoInter
         return super.getTransformInfoInterface()
     }
 
+}
+
+object DeleteFileValidationView {
+    export InventoryItemView.{*}
 }
 
 

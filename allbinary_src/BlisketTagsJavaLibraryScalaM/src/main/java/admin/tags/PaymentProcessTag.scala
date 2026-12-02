@@ -9,6 +9,9 @@ import _root_.org.allbinary.logic.communication.http.request.AbResponseHandler
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.system.security.licensing.LicensingException
 import _root_.tags.StoreValidationTransformTag
+import _root_.org.allbinary.globals.GLOBALS2
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class PaymentProcessTag() extends StoreValidationTransformTag {
 
@@ -23,13 +26,13 @@ class PaymentProcessTag() extends StoreValidationTransformTag {
             return result
         } catch {
             case e : LicensingException => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().LICENSINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LICENSINGERROR)) {
                     this.logUtil_PaymentProcessTag.put("LicensingException", this, this.commonStrings.PROCESS, e)
                 }
                 throw e
             }
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
                     this.logUtil_PaymentProcessTag.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e)
                 }
                 throw e
@@ -40,9 +43,9 @@ class PaymentProcessTag() extends StoreValidationTransformTag {
 
     override def doStartTag() : Int = {
         try {
-            if (((this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0) || (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.AUTHORIZEORDERANDEVALBODY) == 0)) || (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0)) {
+            if (((this.getCommand().compareTo(GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0) || (this.getCommand().compareTo(GLOBALS2.AUTHORIZEORDERANDEVALBODY) == 0)) || (this.getCommand().compareTo(GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0)) {
                 this.pageContext.getOut().print(this.process() + "<br />")
-                if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0) {
+                if (this.getCommand().compareTo(GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0) {
                     return this.SKIP_BODY
                 } else {
                     return this.EVAL_BODY_INCLUDE
@@ -59,6 +62,9 @@ class PaymentProcessTag() extends StoreValidationTransformTag {
         throw new IllegalStateException()
     }
 
+}
+
+object PaymentProcessTag {
 }
 
 

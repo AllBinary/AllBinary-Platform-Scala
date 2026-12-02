@@ -10,9 +10,10 @@ import _root_.org.allbinary.graphics.color.BasicColor
 
 /**  *  * @author user  */
 class TileLayerItem(param_label : String, param_tiledLayer : AllBinaryTiledLayer, param_layout : Int, param_altText : String, param_backgroundBasicColor : BasicColor, param_foregroundBasicColor : BasicColor) extends ABCustomItem(param_label, param_backgroundBasicColor, param_foregroundBasicColor) with ABCustomItemInterface {
+    import _root_.org.allbinary.game.layer.TileLayerItem.*
 
     //private Screen owner;
-    private var tiledLayer : AllBinaryTiledLayer = null
+    private var tiledLayer : AllBinaryTiledLayer = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -67,6 +68,10 @@ class TileLayerItem(param_label : String, param_tiledLayer : AllBinaryTiledLayer
         return super.getLabel()
     }
 
+}
+
+object TileLayerItem {
+    export ABCustomItem.{*}
 }
 
 

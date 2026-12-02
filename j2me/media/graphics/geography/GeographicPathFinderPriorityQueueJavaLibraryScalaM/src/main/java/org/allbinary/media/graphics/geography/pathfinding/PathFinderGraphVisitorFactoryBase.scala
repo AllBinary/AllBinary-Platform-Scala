@@ -13,4 +13,7 @@ class PathFinderGraphVisitorFactoryBase {
 
 }
 
+object PathFinderGraphVisitorFactoryBase {
+}
+
 

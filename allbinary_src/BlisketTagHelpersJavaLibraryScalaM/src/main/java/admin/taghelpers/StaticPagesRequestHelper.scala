@@ -30,6 +30,8 @@ import _root_.org.allbinary.logic.system.security.licensing.AbeClientInformation
 import _root_.org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoData
 import _root_.views.admin.inventory.listings.ProductListingFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class StaticPagesRequestHelper(param_propertiesHashMap : HashMap[Object, Object], param_pageContext : PageContext) extends AbContext(param_propertiesHashMap, param_pageContext) with TagHelperInterface {
 
@@ -37,13 +39,13 @@ class StaticPagesRequestHelper(param_propertiesHashMap : HashMap[Object, Object]
 
     private val abeClientInformation : AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
 
-    private var request : HttpServletRequest = null
+    private var request : HttpServletRequest = scala.compiletime.uninitialized
 
-    private var storeName : String = null
+    private var storeName : String = scala.compiletime.uninitialized
 
-    private var searchParams : SearchParams = null
+    private var searchParams : SearchParams = scala.compiletime.uninitialized
 
-    private var xslFile : String = null
+    private var xslFile : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -62,7 +64,7 @@ class StaticPagesRequestHelper(param_propertiesHashMap : HashMap[Object, Object]
 
     private def email() : Unit = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
                 this.logUtil_StaticPagesRequestHelper.putF("Generated Static Pages Notification Email", this, "email")
             }
             var storeFrontInterface : StoreFrontInterface = StoreFrontFactory.getInstance(this.storeName)
@@ -79,7 +81,7 @@ class StaticPagesRequestHelper(param_propertiesHashMap : HashMap[Object, Object]
             adminUserEmailEventHandler.receiveEmailInfo(UserEmailEventNameData.STOREGENERATINGSTATICPAGES, adminEmailInfo)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
                     this.logUtil_StaticPagesRequestHelper.put(this.commonStrings.FAILURE, this, "email", e)
                 }
             }
@@ -93,14 +95,14 @@ class StaticPagesRequestHelper(param_propertiesHashMap : HashMap[Object, Object]
             var searchRequest : SearchRequest = new SearchRequest(null, this.searchParams, this.xslFile, contentType, this.getPropertiesHashMap(), this.getPageContext())
             var success : String = ProductListingFactory.getInstance(searchRequest).generateAll(this.storeName)
             this.email()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil_StaticPagesRequestHelper.putF(success, this, "generateStaticPages()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to generate staticpages table"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil_StaticPagesRequestHelper.put(this.commonStrings.EXCEPTION, this, "generateStaticPages()", e)
                 }
                 return error
@@ -116,14 +118,14 @@ class StaticPagesRequestHelper(param_propertiesHashMap : HashMap[Object, Object]
             var toAbPath : AbPath = new AbPath(((URLGLOBALS.getWebappPath() + storeFrontInterface.getName()) + AbPathData.getInstance().SEPARATOR) + storeFrontInterface.getStaticPath(), StringUtil.getInstance().EMPTY_STRING)
             FileUtil.getInstance().copy(fromAbPath, toAbPath)
             var success : String = "Made Public"
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil_StaticPagesRequestHelper.putF(success, this, "makePublic()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to makePublic"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil_StaticPagesRequestHelper.put(this.commonStrings.EXCEPTION, this, "makePublic()", e)
                 }
                 return error
@@ -132,6 +134,9 @@ class StaticPagesRequestHelper(param_propertiesHashMap : HashMap[Object, Object]
         throw new IllegalStateException()
     }
 
+}
+
+object StaticPagesRequestHelper {
 }
 
 

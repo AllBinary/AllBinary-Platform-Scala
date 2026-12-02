@@ -9,13 +9,13 @@ import _root_.org.allbinary.graphics.color.ColorCompositeInterface
 
 class RectangleAdjustedAnimation(param_width : Int, param_height : Int, param_offsetX : Int, param_offsetY : Int, param_basicColor : BasicColor) extends Animation with ColorCompositeInterface {
 
-    private var width : Int = 0
+    private var width : Int = scala.compiletime.uninitialized
 
-    private var height : Int = 0
+    private var height : Int = scala.compiletime.uninitialized
 
-    private var offsetX : Int = 0
+    private var offsetX : Int = scala.compiletime.uninitialized
 
-    private var offsetY : Int = 0
+    private var offsetY : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -69,6 +69,9 @@ class RectangleAdjustedAnimation(param_width : Int, param_height : Int, param_of
         super.setBasicColorP(basicColor)
     }
 
+}
+
+object RectangleAdjustedAnimation {
 }
 
 

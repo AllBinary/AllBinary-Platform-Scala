@@ -26,17 +26,17 @@ class HighScoreUtil(param_highScoresFactoryInterface : HighScoresFactoryInterfac
 
     private val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var highScoresFactoryInterface : HighScoresFactoryInterface = null
+    private var highScoresFactoryInterface : HighScoresFactoryInterface = scala.compiletime.uninitialized
 
-    private var highScoresArray : Array[HighScores] = null
+    private var highScoresArray : Array[HighScores] = scala.compiletime.uninitialized
 
-    private var highScore : HighScore = null
+    private var highScore : HighScore = scala.compiletime.uninitialized
 
-    private var abeClientInformation : AbeClientInformationInterface = null
+    private var abeClientInformation : AbeClientInformationInterface = scala.compiletime.uninitialized
 
-    private var gameInfo : GameInfo = null
+    private var gameInfo : GameInfo = scala.compiletime.uninitialized
 
-    private var highScoresHelper : HighScoresHelperBaseInterface = null
+    private var highScoresHelper : HighScoresHelperBaseInterface = scala.compiletime.uninitialized
 
     private var firstTime : Boolean = true
 

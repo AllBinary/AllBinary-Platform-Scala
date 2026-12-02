@@ -12,4 +12,7 @@ class HighScoresCanvasChangeLevelInputProcessorFactory extends HighScoresCanvasI
 
 }
 
+object HighScoresCanvasChangeLevelInputProcessorFactory {
+}
+
 

@@ -5,7 +5,7 @@ package org.allbinary.game.state
 
 class GameState(param_name : String, param_state : Int) {
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
     //private int state;
     //Constructor
@@ -19,6 +19,9 @@ class GameState(param_name : String, param_state : Int) {
         return this.name
     }
 
+}
+
+object GameState {
 }
 
 

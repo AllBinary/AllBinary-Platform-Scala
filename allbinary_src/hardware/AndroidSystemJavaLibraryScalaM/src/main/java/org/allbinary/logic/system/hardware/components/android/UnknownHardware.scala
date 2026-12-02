@@ -6,7 +6,7 @@ import _root_.org.allbinary.logic.system.hardware.components.interfaces.Hardware
 
 class UnknownHardware(param_data : String) extends HardwareComponentInterface {
 
-    private var data : String = null
+    private var data : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -22,6 +22,9 @@ class UnknownHardware(param_data : String) extends HardwareComponentInterface {
         return this.data
     }
 
+}
+
+object UnknownHardware {
 }
 
 

@@ -9,6 +9,7 @@ import _root_.org.allbinary.string.CommonStrings
 
 /**  *  * @author User  */
 class PooledThread(param_threadPool : ThreadPool) extends Thread(param_threadPool.createName()) {
+    import _root_.org.allbinary.thread.PooledThread.*
 
     private val logUtil : LogUtil = LogUtil.getInstance()
 
@@ -16,7 +17,7 @@ class PooledThread(param_threadPool : ThreadPool) extends Thread(param_threadPoo
 
     private val threadObjectUtil : ThreadObjectUtil = ThreadObjectUtil.getInstance()
 
-    private var threadPool : ThreadPool = null
+    private var threadPool : ThreadPool = scala.compiletime.uninitialized
 
     private val INTERRUPT_EXCEPTION : String = "Exit InterruptedException"
 
@@ -31,7 +32,7 @@ class PooledThread(param_threadPool : ThreadPool) extends Thread(param_threadPoo
         this.threadPool.threadStarted()
 
         {
-            scala.util.boundary { (break_N68957 : scala.util.boundary.Label[Unit]) ?=>
+            scala.util.boundary { (break_N68448 : scala.util.boundary.Label[Unit]) ?=>
                 while (true) {
                     var task2 : Runnable = this.threadObjectUtil.NULL_PRIORITY_RUNNABLE
                     try {
@@ -43,11 +44,11 @@ class PooledThread(param_threadPool : ThreadPool) extends Thread(param_threadPoo
                         case ex : InterruptedException => {
                             val logUtil : LogUtil = LogUtil.getInstance()
                             logUtil.putF(this.INTERRUPT_EXCEPTION, this, this.commonStrings.RUN)
-                            scala.util.boundary.break()(using break_N68957)
+                            scala.util.boundary.break()(using break_N68448)
                         }
                     }
                     if (task2 eq this.threadObjectUtil.NULL_PRIORITY_RUNNABLE) {
-                        scala.util.boundary.break()(using break_N68957)
+                        scala.util.boundary.break()(using break_N68448)
                     }
                     /*                 else                 {                 PreLogUtil.put("Running: ").append(task, this, this.commonStrings.RUN);                 }              */
                     try {
@@ -66,6 +67,14 @@ class PooledThread(param_threadPool : ThreadPool) extends Thread(param_threadPoo
         this.threadPool.threadStopped()
     }
 
+}
+
+object PooledThread {
+    export Thread.{currentThread as _, `yield` as _, sleep as _, activeCount as _, *}
+    def currentThread() : _root_.java.lang.Thread = _root_.java.lang.Thread.currentThread()
+    def `yield`() : Unit = _root_.java.lang.Thread.`yield`()
+    def sleep(p0 : Long) : Unit = _root_.java.lang.Thread.sleep(p0)
+    def activeCount() : Int = _root_.java.lang.Thread.activeCount()
 }
 
 

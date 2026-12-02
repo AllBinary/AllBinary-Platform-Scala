@@ -5,6 +5,8 @@ package org.allbinary.logic.io
 import _root_.java.io.InputStream
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.io.file.AbFile
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 /**  *  * @author user  */
 class CloudStreamUtil {
@@ -16,7 +18,7 @@ class CloudStreamUtil {
         var inputStream : InputStream = AbFileInputStream.createFromAbFile(file)
         var available : Int = inputStream.available()
         if (available > 0) {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("Cloud File Bytes: " + available, this, "processRequest()")
             }
         }
@@ -27,14 +29,14 @@ class CloudStreamUtil {
         var inputStream : InputStream = new AbFileLocalInputStream(file)
         var available : Int = inputStream.available()
         if (available > 0) {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("Local File Bytes: " + available, this, "processRequest()")
             }
         } else {
             inputStream = AbFileInputStream.createFromAbFile(file)
             available = inputStream.available()
             if (available > 0) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil.putF("Cloud File Bytes: " + available, this, "processRequest()")
                 }
             }
@@ -46,7 +48,7 @@ class CloudStreamUtil {
         var inputStream : InputStream = new AbFileLocalInputStream(file)
         var available : Int = inputStream.available()
         if (available > 0) {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("Local File Bytes: " + available, this, "processRequest()")
             }
         }

@@ -18,4 +18,7 @@ class TerrainPatrolAIFactory extends ArtificialIntelligenceInterfaceFactoryInter
 
 }
 
+object TerrainPatrolAIFactory {
+}
+
 

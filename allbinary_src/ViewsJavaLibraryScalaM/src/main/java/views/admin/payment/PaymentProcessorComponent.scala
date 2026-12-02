@@ -9,6 +9,8 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.views.business.context.modules.storefront.HttpStoreComponentView
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class PaymentProcessorComponent(param_transformInfoInterface : TransformInfoInterface) extends HttpStoreComponentView(param_transformInfoInterface) {
 
@@ -34,7 +36,7 @@ class PaymentProcessorComponent(param_transformInfoInterface : TransformInfoInte
             return super.view()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_PaymentProcessorComponent.put(this.commonStrings.EXCEPTION, this, "view()", e)
                 }
                 throw e
@@ -43,6 +45,9 @@ class PaymentProcessorComponent(param_transformInfoInterface : TransformInfoInte
         throw new IllegalStateException()
     }
 
+}
+
+object PaymentProcessorComponent {
 }
 
 

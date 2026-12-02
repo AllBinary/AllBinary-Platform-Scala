@@ -16,4 +16,7 @@ class Collision2DProcessor extends CollisionProcessor {
 
 }
 
+object Collision2DProcessor {
+}
+
 

@@ -28,13 +28,13 @@ class PathFindingInfoFactory private(param_pathFinderGraphVisitorFactoryInterfac
 
     private val MAX_DIRECTIONS : Int = 4
 
-    private var pathFindingInfo : PathFindingInfo = null
+    private var pathFindingInfo : PathFindingInfo = scala.compiletime.uninitialized
 
-    private var basicGeographicMapGraph : BasicGeographicMapGraph = null
+    private var basicGeographicMapGraph : BasicGeographicMapGraph = scala.compiletime.uninitialized
 
-    private var basicGeographicMapPathFinder : BasicGeographicMapPathFinder = null
+    private var basicGeographicMapPathFinder : BasicGeographicMapPathFinder = scala.compiletime.uninitialized
 
-    private var pathFinderGraphVisitorFactoryInterface : PathFinderGraphVisitorFactoryBase = null
+    private var pathFinderGraphVisitorFactoryInterface : PathFinderGraphVisitorFactoryBase = scala.compiletime.uninitialized
 
     //Constructor
     {

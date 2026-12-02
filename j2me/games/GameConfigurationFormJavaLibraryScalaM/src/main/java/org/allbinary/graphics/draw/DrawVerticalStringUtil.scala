@@ -21,9 +21,9 @@ class DrawVerticalStringUtil {
 
     private var anchor : Int = Anchor.TOP_LEFT
 
-    private var charHeight : Int = 0
+    private var charHeight : Int = scala.compiletime.uninitialized
 
-    private var offsetY : Int = 0
+    private var offsetY : Int = scala.compiletime.uninitialized
 
     private var offsetXArray : Array[Int] = NullUtil.getInstance().NULL_INT_ARRAY
 
@@ -122,7 +122,7 @@ class DrawVerticalStringUtil {
                                 }
                             }
                             //PreLogUtil.put("stringLength: ").append(string.length()).append(" offset: ").append(offset).append(" currentLength: ").append(currentLength, graphics, "drawCenterStrings");
-                            this.drawCenterString(graphics, string, offset, currentLength, x, y + ((index + { val value_N70134 = extraLines; extraLines += 1; value_N70134 }) * this.charHeight))
+                            this.drawCenterString(graphics, string, offset, currentLength, x, y + ((index + { val value_N70651 = extraLines; extraLines += 1; value_N70651 }) * this.charHeight))
                             offset = offset + currentLength
                             currentLength = linePortion
                         }

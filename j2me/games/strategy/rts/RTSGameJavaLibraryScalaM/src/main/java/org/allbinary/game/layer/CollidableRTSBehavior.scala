@@ -51,4 +51,7 @@ class CollidableRTSBehavior(param_collidable : Boolean) extends CollidableDestro
 
 }
 
+object CollidableRTSBehavior {
+}
+
 

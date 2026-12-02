@@ -20,6 +20,8 @@ import _root_.org.allbinary.logic.system.security.AbKeys
 import _root_.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.allbinary.logic.visual.transform.info.template.TransformInfoTemplateData
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class BasicTransformer(param_abeClientInformation : AbeClientInformationInterface, param_transformInfoInterface : TransformInfoInterface) extends AbTransformer(param_transformInfoInterface) {
 
@@ -28,7 +30,7 @@ class BasicTransformer(param_abeClientInformation : AbeClientInformationInterfac
     private val streamUtil : StreamUtil = StreamUtil.getInstance()
 
     //private InputStream inputStream;
-    private var abeClientInformation : AbeClientInformationInterface = null
+    private var abeClientInformation : AbeClientInformationInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -48,14 +50,14 @@ class BasicTransformer(param_abeClientInformation : AbeClientInformationInterfac
             outputStream = this.streamUtil.get(inputStream, outputStream, new Array[Byte](16384)).asInstanceOf[ByteArrayOutputStream]
             val abCrypt : AbCrypt = new AbCrypt(KeySpecFactory.DESEDE, AbKeys.getInstance().getKey(this.abeClientInformation, file.getAbsolutePath()))
             val decrypted : Array[Byte] = abCrypt.decrypt(outputStream.toByteArray())
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
                 this.logUtil_BasicTransformer.putF("Decrypted Template: \n" + new String(decrypted), this, "setEncryptedTemplateFileAsInputStream(file)")
             }
             this.setInputStream((new ByteArrayInputStream(decrypted)).asInstanceOf[InputStream])
             this.setURIResolver((new BasicUriResolver(TransformInfoTemplateData.getInstance().ENCRYPTED_EXTENSION)).asInstanceOf[URIResolver])
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
                     var stringBuffer : StringMaker = new StringMaker()
                     stringBuffer.append("Failed to get Encrypted File: ")
                     stringBuffer.append(file.getPath())
@@ -80,14 +82,14 @@ class BasicTransformer(param_abeClientInformation : AbeClientInformationInterfac
             outputStream = this.streamUtil.get(inputStream, outputStream, new Array[Byte](16384)).asInstanceOf[ByteArrayOutputStream]
             val abCrypt : AbCrypt = new AbCrypt(KeySpecFactory.DESEDE, AbKeys.getInstance().getKey(this.abeClientInformation, this.getTransformInfoInterface().getName()))
             val decrypted : Array[Byte] = abCrypt.decrypt(outputStream.toByteArray())
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
                 this.logUtil_BasicTransformer.putF("Decrypted Template: \n" + decrypted.toString(), this, "setEncryptedTemplateAsInputStream()")
             }
             this.setInputStream((new ByteArrayInputStream(decrypted)).asInstanceOf[InputStream])
             this.setURIResolver((new BasicUriResolver(TransformInfoTemplateData.getInstance().ENCRYPTED_EXTENSION)).asInstanceOf[URIResolver])
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
                     this.logUtil_BasicTransformer.put("Failed to set with template: " + this.getTransformInfoInterface().getTemplateFilePath(), this, "setEncryptedTemplateFileAsInputStream()", e)
                 }
                 throw e
@@ -103,7 +105,7 @@ class BasicTransformer(param_abeClientInformation : AbeClientInformationInterfac
         var inputStream : AbFileInputStream = null
         var outputStream : ByteArrayOutputStream = null
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
                 this.logUtil_BasicTransformer.putF(this.getTransformInfoInterface().log(), this, "setTemplateAsInputStream()")
             }
             val transformInfoTemplateData : TransformInfoTemplateData = TransformInfoTemplateData.getInstance()
@@ -111,7 +113,7 @@ class BasicTransformer(param_abeClientInformation : AbeClientInformationInterfac
             if (this.getTransformInfoInterface().getTemplateFilePath() != null) {
                 val extension : String = pathUtil.getExtensionWithAbPath(this.getTransformInfoInterface().getTemplateFilePath())
                 val filePath : String = pathUtil.getWithoutExtensionWithAbPath(this.getTransformInfoInterface().getTemplateFilePath())
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
                     this.logUtil_BasicTransformer.putF(this.getTransformInfoInterface().log(), this, "setTemplateAsInputStream()")
                 }
                 if (extension.compareTo(transformInfoTemplateData.UNCRYPTED_EXTENSION) == 0) {
@@ -121,10 +123,10 @@ class BasicTransformer(param_abeClientInformation : AbeClientInformationInterfac
                     stringBuffer.append(AbPathData.getInstance().EXTENSION_SEP)
                     stringBuffer.append(transformInfoTemplateData.ENCRYPTED_EXTENSION)
                     val encFile : AbFile = AbFile.createAbFile(stringBuffer.toString())
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
                         this.logUtil_BasicTransformer.putF(this.getTransformInfoInterface().log(), this, "setTemplateAsInputStream()")
                     }
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
                         stringBuffer = new StringMaker()
                         //stringBuffer.delete(0, stringBuffer.length());
                         stringBuffer.append("Encrypted Template File isFile=")
@@ -138,17 +140,17 @@ class BasicTransformer(param_abeClientInformation : AbeClientInformationInterfac
                         return
                     } else {
                         val file : AbFile = AbFile.createAbFileFromAbPath(this.getTransformInfoInterface().getTemplateFilePath())
-                        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
                             this.logUtil_BasicTransformer.putF(this.getTransformInfoInterface().log(), this, "setTemplateAsInputStream()")
                         }
-                        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
                             this.logUtil_BasicTransformer.putF("Template File isFile=" + file.isFile(), this, "setTemplateAsInputStream()")
                         }
                         if (file.isFile()) {
                             inputStream = AbFileInputStream.createFromAbFile(file)
                             outputStream = new ByteArrayOutputStream()
                             outputStream = this.streamUtil.get(inputStream, outputStream, new Array[Byte](16384)).asInstanceOf[ByteArrayOutputStream]
-                            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
+                            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
                                 this.logUtil_BasicTransformer.putF("Template: " + outputStream.toString(), this, "getTemplateAsInputStream()")
                             }
                             this.setInputStream((new ByteArrayInputStream(outputStream.toByteArray())).asInstanceOf[InputStream])
@@ -173,7 +175,7 @@ class BasicTransformer(param_abeClientInformation : AbeClientInformationInterfac
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
                     this.logUtil_BasicTransformer.put("Failed to get Template Data", this, "setTemplateAsInputStream()", e)
                 }
                 throw e
@@ -185,6 +187,9 @@ class BasicTransformer(param_abeClientInformation : AbeClientInformationInterfac
         throw new Exception("Error setTemplateAsInputStream()")
     }
 
+}
+
+object BasicTransformer {
 }
 
 

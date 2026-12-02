@@ -23,19 +23,19 @@ class ThreadPool(param_poolName : String, param_numThreads : Int, param_priority
 
     val threadObjectUtil : ThreadObjectUtil = ThreadObjectUtil.getInstance()
 
-    private var poolName : String = null
+    private var poolName : String = scala.compiletime.uninitialized
 
-    private var priority : Int = 0
+    private var priority : Int = scala.compiletime.uninitialized
 
     private var isAlive : Boolean = false
 
     private var taskQueue : BasicArrayList = BasicArrayListUtil.getInstance().getImmutableInstance()
 
-    private var threadID : Int = 0
+    private var threadID : Int = scala.compiletime.uninitialized
 
-    private var numThreads : Int = 0
+    private var numThreads : Int = scala.compiletime.uninitialized
 
-    var runningTask : Boolean = false
+    var runningTask : Boolean = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -84,13 +84,13 @@ class ThreadPool(param_poolName : String, param_numThreads : Int, param_priority
 
                 {
                     var index : Int = 0
-                    scala.util.boundary { (break_N70092 : scala.util.boundary.Label[Unit]) ?=>
+                    scala.util.boundary { (break_N69631 : scala.util.boundary.Label[Unit]) ?=>
                         while (index < size) {
                             runnable = this.taskQueue.get(index).asInstanceOf[PriorityRunnable]
                             //this.logUtil.putF(new StringMaker().append(COMPARE_PRIORITY).append(task.getPriority()).toString(), this, this.threadPoolStrings.ADD_TASK);
                             if (runnable.getPriority() > task.getPriority()) {
                                 lowerPriorityRunnable = runnable
-                                scala.util.boundary.break()(using break_N70092)
+                                scala.util.boundary.break()(using break_N69631)
                             }
                             index += 1
                         }
@@ -197,7 +197,7 @@ class ThreadPool(param_poolName : String, param_numThreads : Int, param_priority
     }
 
     def createName() : String = {
-        return new StringMaker().append(this.poolName).append(ThreadPool.ROOT_NAME).appendint({ val value_N71753 = this.threadID; this.threadID += 1; value_N71753 }).toString()
+        return new StringMaker().append(this.poolName).append(ThreadPool.ROOT_NAME).appendint({ val value_N71292 = this.threadID; this.threadID += 1; value_N71292 }).toString()
     }
 
 }

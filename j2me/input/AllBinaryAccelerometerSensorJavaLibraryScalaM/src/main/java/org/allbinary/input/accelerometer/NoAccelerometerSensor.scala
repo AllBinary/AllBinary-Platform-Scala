@@ -6,6 +6,7 @@ import _root_.org.allbinary.input.gyro.AllBinaryOrientationSensor
 import _root_.org.allbinary.logic.math.Orientation
 
 class NoAccelerometerSensor() extends AllBinaryOrientationSensor {
+    import _root_.org.allbinary.input.accelerometer.NoAccelerometerSensor.*
 
     override def getOrientation() : Orientation = {
         return Orientation.NONE
@@ -14,6 +15,10 @@ class NoAccelerometerSensor() extends AllBinaryOrientationSensor {
     override def onSensorChange() : Unit = {
     }
 
+}
+
+object NoAccelerometerSensor {
+    export AllBinaryOrientationSensor.{*}
 }
 
 

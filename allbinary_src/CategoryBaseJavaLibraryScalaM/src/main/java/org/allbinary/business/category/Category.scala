@@ -18,6 +18,8 @@ import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.string.CommonStrings
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class Category private () extends CategoryInterface {
     import _root_.org.allbinary.business.category.Category.{*}
@@ -26,9 +28,9 @@ class Category private () extends CategoryInterface {
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var categoryHierarchyInterface : CategoryHierarchyInterface = null
+    private var categoryHierarchyInterface : CategoryHierarchyInterface = scala.compiletime.uninitialized
 
-    private var categoryPropertiesInterface : CategoryPropertiesInterface = null
+    private var categoryPropertiesInterface : CategoryPropertiesInterface = scala.compiletime.uninitialized
 
     //BasicArrayList of child Categories
     private val childCategoryVector : BasicArrayList = new BasicArrayListD()
@@ -57,12 +59,40 @@ class Category private () extends CategoryInterface {
     //New Loner Category
     def this(categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface) = {
         this()
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().CATEGORY)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
             this.logUtil.putF(this.commonStrings.CONSTRUCTOR, this, "Category(CategoryPropertiesFactoryInterface)")
         }
         this.categoryPropertiesInterface = categoryPropertiesFactoryInterface.getInstance()
         this.categoryHierarchyInterface = (new CategoryHierarchy(this, this)).asInstanceOf[CategoryHierarchyInterface]
         this.log()
+    }
+
+    def this(jsel_ : Unit, jsel : String, jargs : Array[Any]) = {
+        this()
+        if (jsel == "CategoryPropertiesFactoryInterface|") {
+            val categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface = jargs(0).asInstanceOf[CategoryPropertiesFactoryInterface]
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
+                this.logUtil.putF(this.commonStrings.CONSTRUCTOR, this, "Category(CategoryPropertiesFactoryInterface)")
+            }
+            this.categoryPropertiesInterface = categoryPropertiesFactoryInterface.getInstance()
+            this.categoryHierarchyInterface = (new CategoryHierarchy(this, this)).asInstanceOf[CategoryHierarchyInterface]
+            this.log()
+        }
+        if (jsel == "CategoryPropertiesFactoryInterface|int|") {
+            val categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface = jargs(0).asInstanceOf[CategoryPropertiesFactoryInterface]
+            val level : Int = jargs(1).asInstanceOf[_root_.java.lang.Number].intValue()
+            this.categoryPropertiesInterface = categoryPropertiesFactoryInterface.getInstance()
+            this.categoryHierarchyInterface = (new CategoryHierarchy(this, this, level)).asInstanceOf[CategoryHierarchyInterface]
+            this.log()
+        }
+        if (jsel == "CategoryInterface|CategoryInterface|CategoryPropertiesFactoryInterface|") {
+            val rootCategoryInterface : CategoryInterface = jargs(0).asInstanceOf[CategoryInterface]
+            val parentCategoryInterface : CategoryInterface = jargs(1).asInstanceOf[CategoryInterface]
+            val categoryPropertiesFactoryInterface : CategoryPropertiesFactoryInterface = jargs(2).asInstanceOf[CategoryPropertiesFactoryInterface]
+            this.categoryPropertiesInterface = categoryPropertiesFactoryInterface.getInstance().asInstanceOf[CategoryPropertiesInterface]
+            this.categoryHierarchyInterface = (new CategoryHierarchy(rootCategoryInterface, parentCategoryInterface)).asInstanceOf[CategoryHierarchyInterface]
+            this.log()
+        }
     }
 
     def getKey() : Object = {
@@ -100,7 +130,7 @@ class Category private () extends CategoryInterface {
     def addChild(categoryInterface : CategoryInterface) : Boolean = this.synchronized {
         //remove duplicate if available
         this.removeDuplicateChild(categoryInterface)
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().CATEGORY)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
             this.logUtil.putF("adding", this, "addChild")
         }
         //update relationship
@@ -162,7 +192,7 @@ class Category private () extends CategoryInterface {
 
         {
             var index : Int = 0
-            scala.util.boundary { (break_N77124 : scala.util.boundary.Label[Unit]) ?=>
+            scala.util.boundary { (break_N75167 : scala.util.boundary.Label[Unit]) ?=>
                 while (index < size) {
                     var anyType : Object = this.childCategoryVector.get(index)
                     if (this.PROPERTIES == this.typeVector.get(index)) {
@@ -170,7 +200,7 @@ class Category private () extends CategoryInterface {
                         if (categoryInterface.getProperties().getValue().compareTo(categoryPropertiesInterface.getValue()) == 0) {
                             removalVector.add(categoryPropertiesInterface)
                             bool_return = true
-                            scala.util.boundary.break()(using break_N77124)
+                            scala.util.boundary.break()(using break_N75167)
                         }
                     } else if (this.CATEGORY == this.typeVector.get(index)) {
                         var existingCategoryInterface : CategoryInterface = anyType.asInstanceOf[CategoryInterface]
@@ -178,7 +208,7 @@ class Category private () extends CategoryInterface {
                         if (categoryInterface.getProperties().getValue().compareTo(categoryPropertiesInterface.getValue()) == 0) {
                             removalVector.add(existingCategoryInterface)
                             bool_return = true
-                            scala.util.boundary.break()(using break_N77124)
+                            scala.util.boundary.break()(using break_N75167)
                         }
                     }
                     index += 1
@@ -268,7 +298,7 @@ class Category private () extends CategoryInterface {
     }
 
     def log() : Unit = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().CATEGORY)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
             var stringBuffer : StringMaker = new StringMaker()
             stringBuffer.append("Category Name: ")
             stringBuffer.append(this.categoryPropertiesInterface.getValue())

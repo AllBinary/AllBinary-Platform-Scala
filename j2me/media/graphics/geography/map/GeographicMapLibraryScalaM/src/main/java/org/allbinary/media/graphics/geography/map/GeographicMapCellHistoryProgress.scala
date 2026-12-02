@@ -6,6 +6,7 @@ import _root_.org.allbinary.logic.NullUtil
 
 /**  *  * @author user  */
 class GeographicMapCellHistoryProgress(param_geographicMapCellHistoryArray : Array[GeographicMapCellHistory]) extends GeographicMapCellHistoryProgressBase {
+    import _root_.org.allbinary.media.graphics.geography.map.GeographicMapCellHistoryProgress.*
 
     private var totalVisitedArray : Array[Int] = NullUtil.getInstance().NULL_INT_ARRAY
 
@@ -43,6 +44,10 @@ class GeographicMapCellHistoryProgress(param_geographicMapCellHistoryArray : Arr
         return isProgressing
     }
 
+}
+
+object GeographicMapCellHistoryProgress {
+    export GeographicMapCellHistoryProgressBase.{*}
 }
 
 

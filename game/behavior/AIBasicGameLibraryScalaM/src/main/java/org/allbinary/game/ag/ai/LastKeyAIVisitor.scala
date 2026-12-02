@@ -9,6 +9,7 @@ import _root_.org.allbinary.logic.util.visitor.Visitor
 import _root_.org.allbinary.string.CommonStrings
 
 class LastKeyAIVisitor() extends Visitor {
+    import _root_.org.allbinary.game.ag.ai.LastKeyAIVisitor.*
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
@@ -30,6 +31,10 @@ class LastKeyAIVisitor() extends Visitor {
         return this.TRUE
     }
 
+}
+
+object LastKeyAIVisitor {
+    export Visitor.{*}
 }
 
 

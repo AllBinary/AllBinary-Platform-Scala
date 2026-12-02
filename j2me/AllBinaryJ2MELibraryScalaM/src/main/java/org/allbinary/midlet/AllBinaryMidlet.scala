@@ -45,7 +45,7 @@ class AllBinaryMidlet() extends MIDlet with CommandListener {
 
     private var hashtable : ABHashtable[Object, Object] = StdUtil.getInstance().createHashtable()
 
-    private var midletDestroyed : Boolean = false
+    private var midletDestroyed : Boolean = scala.compiletime.uninitialized
 
     //Constructor
     {

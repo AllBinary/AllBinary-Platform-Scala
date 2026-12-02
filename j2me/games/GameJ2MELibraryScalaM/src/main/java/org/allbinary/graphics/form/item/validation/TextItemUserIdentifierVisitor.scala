@@ -10,6 +10,7 @@ import _root_.org.allbinary.logic.util.visitor.Visitor
 import _root_.org.allbinary.string.CommonStrings
 
 class TextItemUserIdentifierVisitor() extends Visitor {
+    import _root_.org.allbinary.graphics.form.item.validation.TextItemUserIdentifierVisitor.*
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
@@ -44,6 +45,10 @@ class TextItemUserIdentifierVisitor() extends Visitor {
         return ((value > 64) && (value < 91)) || ((value > 96) && (value < 123))
     }
 
+}
+
+object TextItemUserIdentifierVisitor {
+    export Visitor.{*}
 }
 
 

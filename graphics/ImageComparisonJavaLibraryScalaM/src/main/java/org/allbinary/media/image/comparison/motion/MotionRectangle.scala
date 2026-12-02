@@ -9,9 +9,9 @@ import _root_.org.allbinary.util.BasicArrayListD
 
 class MotionRectangle(param_rectangle : Rectangle) extends Cloneable {
 
-    private var rectangle : Rectangle = null
+    private var rectangle : Rectangle = scala.compiletime.uninitialized
 
-    private var pixelDeltaVector : BasicArrayList = null
+    private var pixelDeltaVector : BasicArrayList = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -42,6 +42,9 @@ class MotionRectangle(param_rectangle : Rectangle) extends Cloneable {
         return motionRectangle
     }
 
+}
+
+object MotionRectangle {
 }
 
 

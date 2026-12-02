@@ -15,9 +15,9 @@ class CellPositionFactory private() {
 
     private var cellPositionArray : Array[Array[CellPosition]] = Array.ofDim[CellPosition](0, 0)
 
-    private var columns : Int = 0
+    private var columns : Int = scala.compiletime.uninitialized
 
-    private var rows : Int = 0
+    private var rows : Int = scala.compiletime.uninitialized
 
     def init(columns : Int, rows : Int) : Unit = {
         val commonStrings : CommonStrings = CommonStrings.getInstance()

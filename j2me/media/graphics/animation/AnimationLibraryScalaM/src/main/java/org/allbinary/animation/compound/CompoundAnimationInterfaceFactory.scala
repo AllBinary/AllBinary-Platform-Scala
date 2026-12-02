@@ -11,9 +11,9 @@ import _root_.org.allbinary.media.ScaleProperties
 
 class CompoundAnimationInterfaceFactory(param_basicAnimationInterfaceFactoryInterfaceArray : Array[AnimationInterfaceFactoryInterface], param_animationBehaviorFactory : AnimationBehaviorFactory) extends AnimationInterfaceFactoryInterface {
 
-    var basicAnimationInterfaceFactoryInterfaceArrayP : Array[AnimationInterfaceFactoryInterface] = null
+    var basicAnimationInterfaceFactoryInterfaceArrayP : Array[AnimationInterfaceFactoryInterface] = scala.compiletime.uninitialized
 
-    var animationBehaviorFactory : AnimationBehaviorFactory = null
+    var animationBehaviorFactory : AnimationBehaviorFactory = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -61,6 +61,9 @@ class CompoundAnimationInterfaceFactory(param_basicAnimationInterfaceFactoryInte
         }
     }
 
+}
+
+object CompoundAnimationInterfaceFactory {
 }
 
 

@@ -16,9 +16,9 @@ class LayerPlacer(param_layerInterfaceVisitor : LayerInterfaceVisitor, param_dim
 
     private val enumerationUtil : EnumerationUtil = EnumerationUtil.getInstance()
 
-    var layerInterfaceVisitor : LayerInterfaceVisitor = null
+    var layerInterfaceVisitor : LayerInterfaceVisitor = scala.compiletime.uninitialized
 
-    private var dimension : GPoint = null
+    private var dimension : GPoint = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -89,6 +89,9 @@ class LayerPlacer(param_layerInterfaceVisitor : LayerInterfaceVisitor, param_dim
         throw new IllegalStateException()
     }
 
+}
+
+object LayerPlacer {
 }
 
 

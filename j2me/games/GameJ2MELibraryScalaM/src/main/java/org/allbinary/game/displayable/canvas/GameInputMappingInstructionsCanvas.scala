@@ -25,7 +25,7 @@ class GameInputMappingInstructionsCanvas(param_commandListener : CommandListener
 
     private val instructions : Array[String] = Array[String]("Add Input Mapping:", "1. Select the desired action by generating a currently defined input for a given action.", "(Example: Press the '1' key to select the Fire action)", "2. Make the newly desired input for the selected action.", "(Example: Press 'f' to add it to the selected action)", "Note: If the input is already mapped to another action then it will not be added. You", "will need to deleted from the other action before adding it to another.", "Warning: Not all keys map for a given platform and show as Unknown.", StringUtil.getInstance().EMPTY_STRING, "Remove Input Mapping:", "1. Select the desired action by generating a currently defined input for a given action.", "(Example: Press the key '1' to select the Fire action)", "2. Select a mapped input for the selected action.", "(Example: Press the key '1' to select the '1' key input for the selected Fire action)", "3. Press the Delete Key.")
 
-    private var colorFillPaintable : ColorFillBasePaintable = null
+    private var colorFillPaintable : ColorFillBasePaintable = scala.compiletime.uninitialized
 
     private var anchor : Int = Anchor.TOP_LEFT
 
@@ -59,6 +59,7 @@ class GameInputMappingInstructionsCanvas(param_commandListener : CommandListener
 }
 
 object GameInputMappingInstructionsCanvas {
+    export GameCommandCanvas.{*}
     val DISPLAY : Command = new Command("Help", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1)
 
     val CLOSE : Command = new Command("Close", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1)

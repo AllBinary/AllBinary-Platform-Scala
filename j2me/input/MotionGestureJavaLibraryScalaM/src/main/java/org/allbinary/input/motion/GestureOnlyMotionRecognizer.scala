@@ -10,13 +10,13 @@ import _root_.org.allbinary.input.motion.gesture.MotionGestureRecognizer
 class GestureOnlyMotionRecognizer() extends MotionRecognizer {
     import _root_.org.allbinary.input.motion.GestureOnlyMotionRecognizer.{*}
 
-    private var motionGestureRecognizer : MotionGestureRecognizer = null
+    private var motionGestureRecognizer : MotionGestureRecognizer = scala.compiletime.uninitialized
 
-    private var id : Int = 0
+    private var id : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
-        this.id = { val value_N66906 = GestureOnlyMotionRecognizer.index; GestureOnlyMotionRecognizer.index += 1; value_N66906 }
+        this.id = { val value_N67160 = GestureOnlyMotionRecognizer.index; GestureOnlyMotionRecognizer.index += 1; value_N67160 }
         this.motionGestureRecognizer = new MotionGestureRecognizer(this.id)
     }
 

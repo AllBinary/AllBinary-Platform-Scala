@@ -15,6 +15,7 @@ import _root_.org.allbinary.platform.graphics.PlatformBitmapBaseFactory
 import _root_.org.allbinary.platform.opengles.PlatformTextureBaseFactory
 
 class OpenGLESGL10Image(param_image : Image, param_bitmapFactory : PlatformBitmapBaseFactory, param_textureFactory : PlatformTextureBaseFactory) extends OpenGLESImage(param_image, param_bitmapFactory, param_textureFactory) {
+    import _root_.org.allbinary.image.opengles.OpenGLESGL10Image.*
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
     private val textureVertexFloatBuffer : FloatBuffer = ByteBuffer.allocateDirect((4 * 4) * 2).order(ByteOrder.nativeOrder()).asFloatBuffer()
@@ -182,6 +183,10 @@ class OpenGLESGL10Image(param_image : Image, param_bitmapFactory : PlatformBitma
         this.openGLESImageDraw.draw(gl, x, y, z)
     }
 
+}
+
+object OpenGLESGL10Image {
+    export OpenGLESImage.{*}
 }
 
 

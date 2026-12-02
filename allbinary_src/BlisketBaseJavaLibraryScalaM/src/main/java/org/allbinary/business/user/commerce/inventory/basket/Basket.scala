@@ -109,4 +109,7 @@ class Basket() extends BasketInterface with Serializable {
 
 }
 
+object Basket {
+}
+
 

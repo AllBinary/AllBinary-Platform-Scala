@@ -22,7 +22,7 @@ class BasicPersitance(param_recordId : String) {
 
     private val platformRecordIdUtil : PlatformRecordIdUtil = PlatformRecordIdUtil.getInstance()
 
-    private var recordId : String = null
+    private var recordId : String = scala.compiletime.uninitialized
 
     val valueList : BasicArrayList = new BasicArrayListD()
 
@@ -88,6 +88,9 @@ class BasicPersitance(param_recordId : String) {
         this.idList.clear()
     }
 
+}
+
+object BasicPersitance {
 }
 
 

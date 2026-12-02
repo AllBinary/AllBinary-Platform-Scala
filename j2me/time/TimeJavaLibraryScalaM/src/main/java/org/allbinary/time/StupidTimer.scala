@@ -34,7 +34,7 @@ class StupidTimer {
         var index : Int = 0
 
         {
-            scala.util.boundary { (break_N68786 : scala.util.boundary.Label[Unit]) ?=>
+            scala.util.boundary { (break_N68531 : scala.util.boundary.Label[Unit]) ?=>
                 while (this.visitBool(visitorInterface)) {
                     if ((index % 10) == 0) {
                         PreLogUtil.put(new StringMaker().append(WAITING_FOR).appendint(index).toString(), this, this.commonStrings.VISIT)
@@ -45,7 +45,7 @@ class StupidTimer {
                     }
                     if (timeDelayHelper.isTimeTNT()) {
                         tookTooLong = true
-                        scala.util.boundary.break()(using break_N68786)
+                        scala.util.boundary.break()(using break_N68531)
                     }
                 }
             }
@@ -63,6 +63,9 @@ class StupidTimer {
         }
     }
 
+}
+
+object StupidTimer {
 }
 
 

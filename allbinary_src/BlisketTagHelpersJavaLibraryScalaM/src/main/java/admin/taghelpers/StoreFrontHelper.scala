@@ -14,11 +14,11 @@ import _root_.org.allbinary.string.CommonSeps
 
 class StoreFrontHelper(param_hashMap : HashMap[Object, Object], param_pageContext : PageContext) extends TagHelper {
 
-    private var storeFrontInterface : StoreFrontInterface = null
+    private var storeFrontInterface : StoreFrontInterface = scala.compiletime.uninitialized
 
-    private var currentLocation : String = null
+    private var currentLocation : String = scala.compiletime.uninitialized
 
-    private var currentHomeLocation : String = null
+    private var currentHomeLocation : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -45,6 +45,9 @@ class StoreFrontHelper(param_hashMap : HashMap[Object, Object], param_pageContex
         return this.currentHomeLocation
     }
 
+}
+
+object StoreFrontHelper {
 }
 
 

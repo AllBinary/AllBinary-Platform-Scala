@@ -45,4 +45,7 @@ class BaseCircularPool {
 
 }
 
+object BaseCircularPool {
+}
+
 

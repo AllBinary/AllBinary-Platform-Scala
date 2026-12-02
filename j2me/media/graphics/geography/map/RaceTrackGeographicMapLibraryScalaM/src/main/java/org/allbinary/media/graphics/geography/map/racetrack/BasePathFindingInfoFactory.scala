@@ -21,18 +21,30 @@ class BasePathFindingInfoFactory {
 
     def init(geographicMapInterface : BasicGeographicMap, pathFindingInfo : PathFindingInfo, mapArray : Array[Array[Int]]) : Unit = {
         //this.logUtil.putF("Map Info: \n").append(ArrayUtil.toString(mapArray), this, this.commonStrings.INIT);
-        class RaceTrackGeographicMapCellPositionFactoryInitVisitor(param_pathFindingInfoFactory : BasePathFindingInfoFactory) extends GeographicMapCellPositionFactoryInitVisitorInterface {
+        class RaceTrackGeographicMapCellPositionFactoryInitVisitor(param_pathFindingInfoFactory : BasePathFindingInfoFactory, param_geographicMapInterface : BasicGeographicMap, param_pathFindingInfo : PathFindingInfo, param_mapArray : Array[Array[Int]]) extends GeographicMapCellPositionFactoryInitVisitorInterface {
 
-            private[RaceTrackGeographicMapCellPositionFactoryInitVisitor] var startLineId : Int = 0
+            private[BasePathFindingInfoFactory] var startLineId : Int = scala.compiletime.uninitialized
 
-            private[RaceTrackGeographicMapCellPositionFactoryInitVisitor] var finishLineId : Int = 0
+            private[BasePathFindingInfoFactory] var finishLineId : Int = scala.compiletime.uninitialized
 
-            private[RaceTrackGeographicMapCellPositionFactoryInitVisitor] var pathFindingInfoFactory : BasePathFindingInfoFactory = null
+            private[BasePathFindingInfoFactory] var pathFindingInfoFactory : BasePathFindingInfoFactory = scala.compiletime.uninitialized
+
+            private[BasePathFindingInfoFactory] var geographicMapInterface : BasicGeographicMap = scala.compiletime.uninitialized
+
+            private[BasePathFindingInfoFactory] var pathFindingInfo : PathFindingInfo = scala.compiletime.uninitialized
+
+            private[BasePathFindingInfoFactory] var mapArray : Array[Array[Int]] = scala.compiletime.uninitialized
 
             //Constructor
             {
                 val pathFindingInfoFactory : BasePathFindingInfoFactory = param_pathFindingInfoFactory
+                val geographicMapInterface : BasicGeographicMap = param_geographicMapInterface
+                val pathFindingInfo : PathFindingInfo = param_pathFindingInfo
+                val mapArray : Array[Array[Int]] = param_mapArray
                 this.pathFindingInfoFactory = pathFindingInfoFactory
+                this.geographicMapInterface = geographicMapInterface
+                this.pathFindingInfo = pathFindingInfo
+                this.mapArray = mapArray
                 val raceTrackGeographicMapCellTypeFactory : GeographicMapCellTypeFactory = geographicMapInterface.getGeographicMapCellTypeFactory()
                 this.startLineId = raceTrackGeographicMapCellTypeFactory.getStartType()
                 this.finishLineId = raceTrackGeographicMapCellTypeFactory.getEndType()
@@ -43,19 +55,19 @@ class BasePathFindingInfoFactory {
                 val column : Int = cellPosition.getColumn()
                 try {
                     //this.cellTypeIdToGeographicMapCellType[allBinaryTiledLayer.getCell(col, row)];
-                    val cellTypeId : Int = mapArray(row)(column)
-                    val geographicCellType : Int = geographicMapInterface.getCellTypeFromMapCellTypeInt(cellTypeId)
+                    val cellTypeId : Int = this.mapArray(row)(column)
+                    val geographicCellType : Int = this.geographicMapInterface.getCellTypeFromMapCellTypeInt(cellTypeId)
                     if (geographicCellType == this.startLineId) {
-                        this.pathFindingInfoFactory.addStartPathFindingNode(pathFindingInfo, cellPosition)
+                        this.pathFindingInfoFactory.addStartPathFindingNode(this.pathFindingInfo, cellPosition)
                     }
                     if (geographicCellType == this.finishLineId) {
                         if (geographicCellType == this.startLineId) {
-                            this.pathFindingInfoFactory.addEndPathFindingNode(pathFindingInfo, geographicMapInterface.getGeographicMapCellPositionFactoryInterface().getInstance(geographicMapInterface, cellPosition.getColumn(), cellPosition.getRow(), tiledLayer.getColumns(), tiledLayer.getRows(), tiledLayer.getCellWidth(), tiledLayer.getCellHeight()))
+                            this.pathFindingInfoFactory.addEndPathFindingNode(this.pathFindingInfo, this.geographicMapInterface.getGeographicMapCellPositionFactoryInterface().getInstance(this.geographicMapInterface, cellPosition.getColumn(), cellPosition.getRow(), tiledLayer.getColumns(), tiledLayer.getRows(), tiledLayer.getCellWidth(), tiledLayer.getCellHeight()))
                         } else {
-                            this.pathFindingInfoFactory.addEndPathFindingNode(pathFindingInfo, cellPosition)
+                            this.pathFindingInfoFactory.addEndPathFindingNode(this.pathFindingInfo, cellPosition)
                         }
                     }
-                    val raceTrackGeographicMapCellTypeFactory : GeographicMapCellTypeFactory = geographicMapInterface.getGeographicMapCellTypeFactory()
+                    val raceTrackGeographicMapCellTypeFactory : GeographicMapCellTypeFactory = this.geographicMapInterface.getGeographicMapCellTypeFactory()
                     val geographicMapCellTypeFactory : GeographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance()
                     // PathFinder/PathFactory results
                     if (raceTrackGeographicMapCellTypeFactory.isPath(geographicMapCellTypeFactory.get(geographicCellType))) {
@@ -65,7 +77,7 @@ class BasePathFindingInfoFactory {
                 } catch {
                     case e : Exception => {
                         val commonSeps : CommonSeps = CommonSeps.getInstance()
-                        this.pathFindingInfoFactory.logUtil.put(new StringMaker().append(commonSeps.BRACKET_OPEN).appendint(row).append(commonSeps.BRACKET_CLOSE).append(commonSeps.BRACKET_OPEN).appendint(column).append("] in [").appendint(mapArray.length).append(commonSeps.BRACKET_CLOSE).append(commonSeps.BRACKET_OPEN).appendint(mapArray(0).length).append(commonSeps.BRACKET_CLOSE).toString(), this, "visit", e)
+                        this.pathFindingInfoFactory.logUtil.put(new StringMaker().append(commonSeps.BRACKET_OPEN).appendint(row).append(commonSeps.BRACKET_CLOSE).append(commonSeps.BRACKET_OPEN).appendint(column).append("] in [").appendint(this.mapArray.length).append(commonSeps.BRACKET_CLOSE).append(commonSeps.BRACKET_OPEN).appendint(this.mapArray(0).length).append(commonSeps.BRACKET_CLOSE).toString(), this, "visit", e)
                         throw e
                     }
                 }
@@ -73,7 +85,7 @@ class BasePathFindingInfoFactory {
 
         }
 
-        geographicMapInterface.getGeographicMapCellPositionFactory().visit(new RaceTrackGeographicMapCellPositionFactoryInitVisitor(this))
+        geographicMapInterface.getGeographicMapCellPositionFactory().visit(new RaceTrackGeographicMapCellPositionFactoryInitVisitor(this, geographicMapInterface, pathFindingInfo, mapArray))
     }
 
     private def addStartPathFindingNode(pathFindingInfo : PathFindingInfo, startGeographicMapCellPosition : GeographicMapCellPosition) : Unit = {
@@ -90,6 +102,9 @@ class BasePathFindingInfoFactory {
         throw new RuntimeException()
     }
 
+}
+
+object BasePathFindingInfoFactory {
 }
 
 

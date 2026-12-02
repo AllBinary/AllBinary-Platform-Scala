@@ -12,7 +12,7 @@ import _root_.org.allbinary.logic.math.PrimitiveIntUtil
 
 class ImageAnimation(param_image : Image, param_animationBehavior : AnimationBehavior) extends IndexedAnimation(param_animationBehavior) {
 
-    private var image : Image = null
+    private var image : Image = scala.compiletime.uninitialized
 
     private var anchor : Int = Anchor.TOP_LEFT
 
@@ -69,6 +69,9 @@ class ImageAnimation(param_image : Image, param_animationBehavior : AnimationBeh
         DisposalUtil.getInstance().disposeImage(this.image)
     }
 
+}
+
+object ImageAnimation {
 }
 
 

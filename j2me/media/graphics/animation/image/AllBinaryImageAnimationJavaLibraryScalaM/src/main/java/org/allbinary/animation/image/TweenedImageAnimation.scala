@@ -14,15 +14,15 @@ import _root_.org.allbinary.util.CircularIndexUtil
 class TweenedImageAnimation(param_image : Image, param_dx : Int, param_dy : Int, param_totalFrames : Int, param_animationBehavior : AnimationBehavior) extends IndexedAnimation(param_animationBehavior) {
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    private var image : Image = null
+    private var image : Image = scala.compiletime.uninitialized
 
-    private var dx : Int = 0
+    private var dx : Int = scala.compiletime.uninitialized
 
-    private var dy : Int = 0
+    private var dy : Int = scala.compiletime.uninitialized
 
-    private var totalFrames : Int = 0
+    private var totalFrames : Int = scala.compiletime.uninitialized
 
-    var circularIndexUtil : CircularIndexUtil = null
+    var circularIndexUtil : CircularIndexUtil = scala.compiletime.uninitialized
 
     private var anchor : Int = Anchor.TOP_LEFT
 
@@ -86,6 +86,9 @@ class TweenedImageAnimation(param_image : Image, param_dx : Int, param_dy : Int,
         DisposalUtil.getInstance().disposeImage(this.image)
     }
 
+}
+
+object TweenedImageAnimation {
 }
 
 

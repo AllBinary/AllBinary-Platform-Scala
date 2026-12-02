@@ -23,6 +23,7 @@ class AppRendererShaderUpdaterFactory extends ShaderUpdater {
 }
 
 object AppRendererShaderUpdaterFactory {
+    export ShaderUpdater.{getInstance as _, *}
     private val instanceC : AppRendererShaderUpdaterFactory = new AppRendererShaderUpdaterFactory()
 
     /**      * @return the instance      */

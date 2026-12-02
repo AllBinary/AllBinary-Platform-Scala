@@ -15,6 +15,8 @@ import _root_.org.allbinary.logic.io.CloudStreamUtil
 import _root_.org.allbinary.logic.io.StreamUtil
 import _root_.org.allbinary.logic.io.file.AbFile
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 /**  *  * @author user  */
 class CloudImageServlet extends HttpServlet {
@@ -37,7 +39,7 @@ class CloudImageServlet extends HttpServlet {
             response.getOutputStream().write(byteArray)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "processRequest()", e)
                 }
             }
@@ -49,18 +51,21 @@ class CloudImageServlet extends HttpServlet {
         }
     }
 
-    override def doGet(request : HttpServletRequest, response : HttpServletResponse) : Unit = {
+    def doGet(request : HttpServletRequest, response : HttpServletResponse) : Unit = {
         this.processRequest(request, response)
     }
 
-    override def doPost(request : HttpServletRequest, response : HttpServletResponse) : Unit = {
+    def doPost(request : HttpServletRequest, response : HttpServletResponse) : Unit = {
         this.processRequest(request, response)
     }
 
-    override def getServletInfo() : String = {
+    def getServletInfo() : String = {
         return "Serves Up Cloud Image"
     }
 
+}
+
+object CloudImageServlet {
 }
 
 

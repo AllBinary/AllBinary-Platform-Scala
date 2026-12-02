@@ -21,15 +21,15 @@ class AllBinaryJ2SEImageRotationAnimation(param_originalImage : Image, param_ima
     private val imageModifierUtil : ImageModifierUtil = ImageModifierUtil.getInstanceOrCreate()
 
     //private final float increment;
-    private var realOriginalImage : Image = null
+    private var realOriginalImage : Image = scala.compiletime.uninitialized
 
     private val originalImageArray : Array[Image] = new Array[Image](1)
 
     private val twoImages : Array[Image] = new Array[Image](2)
 
-    private var imageToShow : Image = null
+    private var imageToShow : Image = scala.compiletime.uninitialized
 
-    private var bufferedImageIndex : Int = 0
+    private var bufferedImageIndex : Int = scala.compiletime.uninitialized
 
     private var lastScaleX : Float = 1.0f
 
@@ -39,9 +39,9 @@ class AllBinaryJ2SEImageRotationAnimation(param_originalImage : Image, param_ima
 
     private var scaleY : Float = 1.0f
 
-    private var maxScaleX : Float = 0.0f
+    private var maxScaleX : Float = scala.compiletime.uninitialized
 
-    private var maxScaleY : Float = 0.0f
+    private var maxScaleY : Float = scala.compiletime.uninitialized
 
     private var alphaProcessor : ModifierBaseProcessor = ModifierBaseProcessor.getInstance()
 
@@ -212,6 +212,9 @@ class AllBinaryJ2SEImageRotationAnimation(param_originalImage : Image, param_ima
         disposalUtil.disposeImage(this.imageToShow)
     }
 
+}
+
+object AllBinaryJ2SEImageRotationAnimation {
 }
 
 

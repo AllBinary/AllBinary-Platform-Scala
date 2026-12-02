@@ -11,8 +11,9 @@ import _root_.org.allbinary.layer.AllBinaryLayerManager
 import _root_.org.allbinary.logic.math.BasicDecimal
 
 class UpDownVectorAI(param_ownerLayerInterface : AllBinaryLayer, param_gameInput : GameInput) extends BasicAI(param_ownerLayerInterface, param_gameInput) {
+    import _root_.org.allbinary.game.ag.ai.UpDownVectorAI.*
 
-    private var velocityInterface : BasicVelocityProperties = null
+    private var velocityInterface : BasicVelocityProperties = scala.compiletime.uninitialized
 
     private var index : Int = 0
 
@@ -44,6 +45,10 @@ class UpDownVectorAI(param_ownerLayerInterface : AllBinaryLayer, param_gameInput
         }
     }
 
+}
+
+object UpDownVectorAI {
+    export BasicAI.{*}
 }
 
 

@@ -12,7 +12,7 @@ class GameCanvasPauseRunnable(param_allBinaryGameCanvas : AllBinaryGameCanvas) e
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var allBinaryGameCanvas : AllBinaryGameCanvas = null
+    private var allBinaryGameCanvas : AllBinaryGameCanvas = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -39,6 +39,9 @@ class GameCanvasPauseRunnable(param_allBinaryGameCanvas : AllBinaryGameCanvas) e
         }
     }
 
+}
+
+object GameCanvasPauseRunnable {
 }
 
 

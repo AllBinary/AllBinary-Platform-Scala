@@ -9,21 +9,21 @@ import _root_.org.allbinary.graphics.opengles.NullOpenGLProcessorFactory
 /**  *  * @author User  */
 class ShaderComposite(param_requiresOpenGLVersion : String, param_shaderArray : Array[Shader], param_compositeShaderUpdater : CompositeShaderUpdater, param_shaderInitializer : ShaderInitializer, param_modelViewProjection : ModelViewProjection, param_colorOpenGLProcessor : OpenGLProcessor, param_vertexOpenGLProcessor : OpenGLProcessor, param_disableProgramShaderOpenGLProcessor : OpenGLProcessor) {
 
-    var disableProgramShaderOpenGLProcessor : OpenGLProcessor = null
+    var disableProgramShaderOpenGLProcessor : OpenGLProcessor = scala.compiletime.uninitialized
 
-    var requiresOpenGLVersion : String = null
+    var requiresOpenGLVersion : String = scala.compiletime.uninitialized
 
-    var shaderArray : Array[Shader] = null
+    var shaderArray : Array[Shader] = scala.compiletime.uninitialized
 
-    var shaderInitializer : ShaderInitializer = null
+    var shaderInitializer : ShaderInitializer = scala.compiletime.uninitialized
 
-    var compositeShaderUpdater : CompositeShaderUpdater = null
+    var compositeShaderUpdater : CompositeShaderUpdater = scala.compiletime.uninitialized
 
-    var modelViewProjection : ModelViewProjection = null
+    var modelViewProjection : ModelViewProjection = scala.compiletime.uninitialized
 
-    var colorOpenGLProcessor : OpenGLProcessor = null
+    var colorOpenGLProcessor : OpenGLProcessor = scala.compiletime.uninitialized
 
-    var vertexOpenGLProcessor : OpenGLProcessor = null
+    var vertexOpenGLProcessor : OpenGLProcessor = scala.compiletime.uninitialized
 
     var useProgramShaderOpenGLProcessor : OpenGLProcessor = NullOpenGLProcessorFactory.getInstance()
 
@@ -53,7 +53,7 @@ class ShaderComposite(param_requiresOpenGLVersion : String, param_shaderArray : 
 
     var uniformTextureUnitOpenGLProcessor : OpenGLObject3dProcessor = NullOpenGLTextureProcessor.getInstance()
 
-    var programHandle : Int = 0
+    var programHandle : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -79,6 +79,9 @@ class ShaderComposite(param_requiresOpenGLVersion : String, param_shaderArray : 
         this.programHandle = this.shaderInitializer.init(gl, this.shaderArray, this.compositeShaderUpdater.attributeArray)
     }
 
+}
+
+object ShaderComposite {
 }
 
 

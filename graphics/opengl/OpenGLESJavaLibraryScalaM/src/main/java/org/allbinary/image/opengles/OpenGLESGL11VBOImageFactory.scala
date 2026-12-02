@@ -7,6 +7,7 @@ import _root_.org.allbinary.platform.graphics.PlatformBitmapBaseFactory
 import _root_.org.allbinary.platform.opengles.PlatformTextureBaseFactory
 
 class OpenGLESGL11VBOImageFactory extends OpenGLImageFactory {
+    import _root_.org.allbinary.image.opengles.OpenGLESGL11VBOImageFactory.*
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
     override def getInstance(image : Image, bitmapFactory : PlatformBitmapBaseFactory, textureFactory : PlatformTextureBaseFactory) : Image = {
@@ -14,6 +15,10 @@ class OpenGLESGL11VBOImageFactory extends OpenGLImageFactory {
         return new OpenGLESGL10Image(image, bitmapFactory, textureFactory)
     }
 
+}
+
+object OpenGLESGL11VBOImageFactory {
+    export OpenGLImageFactory.{*}
 }
 
 

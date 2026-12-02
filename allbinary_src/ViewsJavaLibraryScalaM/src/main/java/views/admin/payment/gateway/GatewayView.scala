@@ -9,6 +9,8 @@ import _root_.org.allbinary.data.tables.user.commerce.money.payment.gateway.Paym
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.string.StringValidationUtil
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class GatewayView(param_transformInfoInterface : TransformInfoInterface) extends PaymentGatewayViewAbstract(param_transformInfoInterface) {
 
@@ -32,7 +34,7 @@ class GatewayView(param_transformInfoInterface : TransformInfoInterface) extends
             return new PaymentGatewayComponent(this.getTransformInfoInterface(), paymentGatewayInterface).view()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_GatewayView.put(this.commonStrings.EXCEPTION, this, "edit()", e)
                 }
                 throw e
@@ -41,6 +43,9 @@ class GatewayView(param_transformInfoInterface : TransformInfoInterface) extends
         throw new IllegalStateException()
     }
 
+}
+
+object GatewayView {
 }
 
 

@@ -16,11 +16,11 @@ class BasicTopViewGeographicMapCellType(param_name : String, param_types : Basic
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    var name : String = null
+    var name : String = scala.compiletime.uninitialized
 
-    var cost : Int = 0
+    var cost : Int = scala.compiletime.uninitialized
 
-    private var types : Array[Int] = null
+    private var types : Array[Int] = scala.compiletime.uninitialized
 
     //    }
     //Constructor

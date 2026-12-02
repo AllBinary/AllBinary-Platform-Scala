@@ -8,9 +8,9 @@ import _root_.org.allbinary.graphics.color.ColorCompositeInterface
 
 class RectangleFilledAdjustedAnimation(param_width : Int, param_height : Int, param_offsetX : Int, param_offsetY : Int, param_basicColor : BasicColor) extends RectangleFilledAnimation(param_width, param_height, param_basicColor) with ColorCompositeInterface {
 
-    private var offsetX : Int = 0
+    private var offsetX : Int = scala.compiletime.uninitialized
 
-    private var offsetY : Int = 0
+    private var offsetY : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -52,6 +52,9 @@ class RectangleFilledAdjustedAnimation(param_width : Int, param_height : Int, pa
         super.setBasicColorP(basicColor)
     }
 
+}
+
+object RectangleFilledAdjustedAnimation {
 }
 
 

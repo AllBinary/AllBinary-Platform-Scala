@@ -5,11 +5,11 @@ package org.allbinary.media.image
 
 class ImageUnifierProperties() {
 
-    private var rows : Integer = null
+    private var rows : Integer = scala.compiletime.uninitialized
 
-    private var columns : Integer = null
+    private var columns : Integer = scala.compiletime.uninitialized
 
-    private var imageUnifierCell : ImageUnifierCell = null
+    private var imageUnifierCell : ImageUnifierCell = scala.compiletime.uninitialized
 
     def getWidth() : Int = {
         return this.getColumns().intValue() * this.getImageUnifierCell().getWidth().intValue()
@@ -43,6 +43,9 @@ class ImageUnifierProperties() {
         this.imageUnifierCell = imageUnifierCell
     }
 
+}
+
+object ImageUnifierProperties {
 }
 
 

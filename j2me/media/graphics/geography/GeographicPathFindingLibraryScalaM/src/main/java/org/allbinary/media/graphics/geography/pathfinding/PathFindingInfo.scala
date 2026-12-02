@@ -11,11 +11,11 @@ class PathFindingInfo(param_pathFindingNodeCostInfoFactoryInterface : PathFindin
 
     private var pathFinder : GeographicPathFinderBase = GeographicPathFinderBase.NULL_GEOGRAPHIC_PATH_FINDER_BASE
 
-    private var startPathFindingNodeList : BasicArrayList = null
+    private var startPathFindingNodeList : BasicArrayList = scala.compiletime.uninitialized
 
-    private var endPathFindingNodeList : BasicArrayList = null
+    private var endPathFindingNodeList : BasicArrayList = scala.compiletime.uninitialized
 
-    private var pathFindingNodeCostInfoFactoryInterface : PathFindingNodeCostInfoFactoryBase = null
+    private var pathFindingNodeCostInfoFactoryInterface : PathFindingNodeCostInfoFactoryBase = scala.compiletime.uninitialized
 
     //Constructor
     {

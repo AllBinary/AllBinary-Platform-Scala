@@ -23,11 +23,11 @@ class TestInputForMotionRectanglesResultsWorker() extends MotionRectanglesResult
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var index : Long = 0L
+    private var index : Long = scala.compiletime.uninitialized
 
-    private var running : Boolean = false
+    private var running : Boolean = scala.compiletime.uninitialized
 
-    private var motionRectanglesVector : BasicArrayList = null
+    private var motionRectanglesVector : BasicArrayList = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -116,6 +116,9 @@ class TestInputForMotionRectanglesResultsWorker() extends MotionRectanglesResult
         }
     }
 
+}
+
+object TestInputForMotionRectanglesResultsWorker {
 }
 
 

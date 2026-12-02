@@ -14,21 +14,21 @@ class AllMotionRecognizer() extends MotionRecognizer {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var motionGestureRecognizer : MotionGestureRecognizer = null
+    private var motionGestureRecognizer : MotionGestureRecognizer = scala.compiletime.uninitialized
 
     private var touchButtonProcessing : Boolean = false
 
-    private var touchButtonRecognizer : TouchButtonRecognizer = null
+    private var touchButtonRecognizer : TouchButtonRecognizer = scala.compiletime.uninitialized
 
-    private var id : Int = 0
+    private var id : Int = scala.compiletime.uninitialized
 
-    private var lastX : Int = 0
+    private var lastX : Int = scala.compiletime.uninitialized
 
-    private var lastY : Int = 0
+    private var lastY : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
-        this.id = { val value_N68271 = AllMotionRecognizer.index; AllMotionRecognizer.index += 1; value_N68271 }
+        this.id = { val value_N68789 = AllMotionRecognizer.index; AllMotionRecognizer.index += 1; value_N68789 }
         this.motionGestureRecognizer = new MotionGestureRecognizer(this.id)
         this.touchButtonRecognizer = new TouchButtonRecognizer()
     }

@@ -8,7 +8,7 @@ import _root_.org.allbinary.util.BasicArrayListD
 class CountedPickedUpLayerInterfaceFactoryPool private() {
     import _root_.org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactoryPool.{*}
 
-    private var list : BasicArrayList = null
+    private var list : BasicArrayList = scala.compiletime.uninitialized
 
     //Constructor
     {

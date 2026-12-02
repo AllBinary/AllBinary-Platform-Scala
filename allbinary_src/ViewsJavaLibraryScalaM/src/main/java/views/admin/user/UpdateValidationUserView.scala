@@ -12,12 +12,15 @@ import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.views.business.context.HttpContextView
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
+import _root_.views.ValidationOnlyTempUtil
 
 class UpdateValidationUserView(param_transformInfoInterface : TransformInfoInterface) extends HttpContextView(param_transformInfoInterface) with ValidationComponentInterface {
 
     val logUtil_UpdateValidationUserView : LogUtil = LogUtil.getInstance()
 
-    private var user : UserInterface = null
+    private var user : UserInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -28,7 +31,7 @@ class UpdateValidationUserView(param_transformInfoInterface : TransformInfoInter
     def isValid() : _root_.java.lang.Boolean = {
         try {
             if (UserEntityFactory.getInstance().getUser(this.user.getUserName()) == null) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_UpdateValidationUserView.putF("User does not exist", this, this.commonStrings.IS_VALID)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -39,7 +42,7 @@ class UpdateValidationUserView(param_transformInfoInterface : TransformInfoInter
             return _root_.java.lang.Boolean.TRUE
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_UpdateValidationUserView.put("Failed to validate", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -52,7 +55,7 @@ class UpdateValidationUserView(param_transformInfoInterface : TransformInfoInter
         try {
             var stringBuffer : StringMaker = new StringMaker()
             if (UserEntityFactory.getInstance().getUser(this.user.getUserName()) == null) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_UpdateValidationUserView.putF("User does not exist", this, "validationInfo()")
                 }
                 stringBuffer.append("Unable to update user that does not exist.<br />")
@@ -63,7 +66,7 @@ class UpdateValidationUserView(param_transformInfoInterface : TransformInfoInter
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_UpdateValidationUserView.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Getting Validation Info"
@@ -81,7 +84,7 @@ class UpdateValidationUserView(param_transformInfoInterface : TransformInfoInter
     }
 
     override def view() : String = {
-        return views.ValidationOnlyTempUtil.getInstance().view(this)
+        return ValidationOnlyTempUtil.getInstance().view(this)
     }
 
     //Needed for polyglot do not remove
@@ -89,6 +92,9 @@ class UpdateValidationUserView(param_transformInfoInterface : TransformInfoInter
         return super.getTransformInfoInterface()
     }
 
+}
+
+object UpdateValidationUserView {
 }
 
 

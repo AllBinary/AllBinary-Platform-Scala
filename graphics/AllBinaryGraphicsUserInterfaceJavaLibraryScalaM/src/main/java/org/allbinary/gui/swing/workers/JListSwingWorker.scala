@@ -6,9 +6,9 @@ import _root_.javax.swing.*
 
 class JListSwingWorker(param_jList : JList[Object], param_listModel : ListModel[Object]) extends SwingWorker[Object, Object] {
 
-    private var jList : JList[Object] = null
+    private var jList : JList[Object] = scala.compiletime.uninitialized
 
-    private var listModel : ListModel[Object] = null
+    private var listModel : ListModel[Object] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -42,6 +42,9 @@ class JListSwingWorker(param_jList : JList[Object], param_listModel : ListModel[
         this.listModel = listModel
     }
 
+}
+
+object JListSwingWorker {
 }
 
 

@@ -23,4 +23,7 @@ class HighScoresBase() extends HighScoresFactoryInterface {
 
 }
 
+object HighScoresBase {
+}
+
 

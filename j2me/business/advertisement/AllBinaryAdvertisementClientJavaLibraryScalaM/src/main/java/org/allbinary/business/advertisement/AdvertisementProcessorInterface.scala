@@ -16,4 +16,7 @@ class AdvertisementProcessorInterface {
 
 }
 
+object AdvertisementProcessorInterface {
+}
+
 

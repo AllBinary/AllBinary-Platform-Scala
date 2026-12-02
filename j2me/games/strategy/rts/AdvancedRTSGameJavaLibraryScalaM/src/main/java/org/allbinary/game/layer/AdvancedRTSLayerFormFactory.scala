@@ -13,7 +13,7 @@ class AdvancedRTSLayerFormFactory(param_label : String, param_itemArrayFactoryIn
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var scrollSelectionForm : ScrollSelectionForm = null
+    private var scrollSelectionForm : ScrollSelectionForm = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -37,6 +37,9 @@ class AdvancedRTSLayerFormFactory(param_label : String, param_itemArrayFactoryIn
         return this.scrollSelectionForm
     }
 
+}
+
+object AdvancedRTSLayerFormFactory {
 }
 
 

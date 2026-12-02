@@ -12,50 +12,64 @@ import _root_.org.allbinary.logic.string.StringValidationUtil
 import _root_.org.allbinary.string.CommonLabels
 import _root_.org.allbinary.string.CommonPhoneStrings
 import _root_.org.allbinary.string.CommonStrings
+import _root_.java.awt.Dimension
+import _root_.java.awt.Insets
+import _root_.java.awt.event.ActionEvent
+import _root_.java.awt.event.ActionListener
+import _root_.javax.swing.BorderFactory
+import _root_.javax.swing.GroupLayout
+import _root_.javax.swing.JButton
+import _root_.javax.swing.JCheckBox
+import _root_.javax.swing.JComboBox
+import _root_.javax.swing.JDialog
+import _root_.javax.swing.JLabel
+import _root_.javax.swing.JPanel
+import _root_.javax.swing.JTextField
+import _root_.javax.swing.LayoutStyle
 
 /**  *  * @author  USER  */
-class MouseActionScriptInputJPanel(param_mouseActionScriptInputInterface : MouseActionScriptInputInterface) extends _root_.javax.swing.JPanel {
+class MouseActionScriptInputJPanel(param_mouseActionScriptInputInterface : MouseActionScriptInputInterface) extends JPanel {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
     private val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var mouseActionScriptInputInterface : MouseActionScriptInputInterface = null
+    private var mouseActionScriptInputInterface : MouseActionScriptInputInterface = scala.compiletime.uninitialized
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private var button1JCheckBox : _root_.javax.swing.JCheckBox = null
+    private var button1JCheckBox : JCheckBox = scala.compiletime.uninitialized
 
-    private var button2JCheckBox : _root_.javax.swing.JCheckBox = null
+    private var button2JCheckBox : JCheckBox = scala.compiletime.uninitialized
 
-    private var inputAutomationTypeJComboBox : _root_.javax.swing.JComboBox[Object] = null
+    private var inputAutomationTypeJComboBox : JComboBox[Object] = scala.compiletime.uninitialized
 
-    private var inputTypeJLabel : _root_.javax.swing.JLabel = null
+    private var inputTypeJLabel : JLabel = scala.compiletime.uninitialized
 
-    private var jLabel1 : _root_.javax.swing.JLabel = null
+    private var jLabel1 : JLabel = scala.compiletime.uninitialized
 
-    private var jLabel2 : _root_.javax.swing.JLabel = null
+    private var jLabel2 : JLabel = scala.compiletime.uninitialized
 
-    private var jLabel3 : _root_.javax.swing.JLabel = null
+    private var jLabel3 : JLabel = scala.compiletime.uninitialized
 
-    private var jLabel4 : _root_.javax.swing.JLabel = null
+    private var jLabel4 : JLabel = scala.compiletime.uninitialized
 
-    private var jLabel5 : _root_.javax.swing.JLabel = null
+    private var jLabel5 : JLabel = scala.compiletime.uninitialized
 
-    private var jLabel6 : _root_.javax.swing.JLabel = null
+    private var jLabel6 : JLabel = scala.compiletime.uninitialized
 
-    private var mouseActionJButton : _root_.javax.swing.JButton = null
+    private var mouseActionJButton : JButton = scala.compiletime.uninitialized
 
-    private var mouseActionJDialog : _root_.javax.swing.JDialog = null
+    private var mouseActionJDialog : JDialog = scala.compiletime.uninitialized
 
-    private var mouseDelayJTextField : _root_.javax.swing.JTextField = null
+    private var mouseDelayJTextField : JTextField = scala.compiletime.uninitialized
 
-    private var mouseXJTextField : _root_.javax.swing.JTextField = null
+    private var mouseXJTextField : JTextField = scala.compiletime.uninitialized
 
-    private var mouseYJTextField : _root_.javax.swing.JTextField = null
+    private var mouseYJTextField : JTextField = scala.compiletime.uninitialized
 
-    private var okJButton : _root_.javax.swing.JButton = null
+    private var okJButton : JButton = scala.compiletime.uninitialized
 
-    private var titleJLabel : _root_.javax.swing.JLabel = null
+    private var titleJLabel : JLabel = scala.compiletime.uninitialized
 
     /** Creates new form ColorAtActionJPanel */
     //Constructor
@@ -64,7 +78,7 @@ class MouseActionScriptInputJPanel(param_mouseActionScriptInputInterface : Mouse
         this.logUtil.putF(CommonLabels.getInstance().START + mouseActionScriptInputInterface, this, this.commonStrings.CONSTRUCTOR)
         this.initComponents()
         this.mouseActionScriptInputInterface = mouseActionScriptInputInterface
-        val defaultComboBoxModel : DefaultComboBoxModel[Object] = new DefaultComboBoxModel[Object]()
+        val defaultComboBoxModel : DefaultComboBoxModel[Object] = new DefaultComboBoxModel()
         defaultComboBoxModel.addElement(TempInputRobotNames.LOW_NAME)
         defaultComboBoxModel.addElement(TempInputRobotNames.SYS_NAME)
         defaultComboBoxModel.addElement(InputRobot.NAME)
@@ -137,38 +151,38 @@ class MouseActionScriptInputJPanel(param_mouseActionScriptInputInterface : Mouse
         this.mouseActionScriptInputInterface.log()
     }
 
-    def getMouseActionJDialog() : _root_.javax.swing.JDialog = {
+    def getMouseActionJDialog() : JDialog = {
         return this.mouseActionJDialog
     }
 
-    def setMouseActionJDialog(mouseActionJDialog : _root_.javax.swing.JDialog) : Unit = {
+    def setMouseActionJDialog(mouseActionJDialog : JDialog) : Unit = {
         this.mouseActionJDialog = mouseActionJDialog
     }
 
     // <editor-fold defaultstate="collapsed" desc=" Generated Code ">//GEN-BEGIN:initComponents
     private def initComponents() : Unit = {
-        this.mouseActionJDialog = new _root_.javax.swing.JDialog()
-        this.titleJLabel = new _root_.javax.swing.JLabel()
-        this.okJButton = new _root_.javax.swing.JButton()
-        this.jLabel2 = new _root_.javax.swing.JLabel()
-        this.jLabel3 = new _root_.javax.swing.JLabel()
-        this.button1JCheckBox = new _root_.javax.swing.JCheckBox()
-        this.button2JCheckBox = new _root_.javax.swing.JCheckBox()
-        this.jLabel4 = new _root_.javax.swing.JLabel()
-        this.mouseXJTextField = new _root_.javax.swing.JTextField()
-        this.jLabel5 = new _root_.javax.swing.JLabel()
-        this.mouseYJTextField = new _root_.javax.swing.JTextField()
-        this.inputTypeJLabel = new _root_.javax.swing.JLabel()
-        this.inputAutomationTypeJComboBox = new _root_.javax.swing.JComboBox[Object]()
-        this.jLabel6 = new _root_.javax.swing.JLabel()
-        this.mouseDelayJTextField = new _root_.javax.swing.JTextField()
-        this.mouseActionJButton = new _root_.javax.swing.JButton()
-        this.jLabel1 = new _root_.javax.swing.JLabel()
-        this.mouseActionJDialog.setMinimumSize(new _root_.java.awt.Dimension(275, 185))
+        this.mouseActionJDialog = new JDialog()
+        this.titleJLabel = new JLabel()
+        this.okJButton = new JButton()
+        this.jLabel2 = new JLabel()
+        this.jLabel3 = new JLabel()
+        this.button1JCheckBox = new JCheckBox()
+        this.button2JCheckBox = new JCheckBox()
+        this.jLabel4 = new JLabel()
+        this.mouseXJTextField = new JTextField()
+        this.jLabel5 = new JLabel()
+        this.mouseYJTextField = new JTextField()
+        this.inputTypeJLabel = new JLabel()
+        this.inputAutomationTypeJComboBox = new JComboBox()
+        this.jLabel6 = new JLabel()
+        this.mouseDelayJTextField = new JTextField()
+        this.mouseActionJButton = new JButton()
+        this.jLabel1 = new JLabel()
+        this.mouseActionJDialog.setMinimumSize(new Dimension(275, 185))
         this.titleJLabel.setText("Mouse Input Options")
         this.okJButton.setText("OK")
-        this.okJButton.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.okJButton.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     okJButtonActionPerformed(evt)
                 }
 
@@ -176,13 +190,13 @@ class MouseActionScriptInputJPanel(param_mouseActionScriptInputInterface : Mouse
         this.jLabel2.setText("Buttons:")
         this.jLabel3.setText("Move To:")
         this.button1JCheckBox.setText(CommonPhoneStrings.getInstance().ONE)
-        this.button1JCheckBox.setBorder(_root_.javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0))
-        this.button1JCheckBox.setMargin(new _root_.java.awt.Insets(0, 0, 0, 0))
+        this.button1JCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
+        this.button1JCheckBox.setMargin(new Insets(0, 0, 0, 0))
         this.button2JCheckBox.setText(CommonPhoneStrings.getInstance().TWO)
-        this.button2JCheckBox.setBorder(_root_.javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0))
-        this.button2JCheckBox.setMargin(new _root_.java.awt.Insets(0, 0, 0, 0))
-        this.button2JCheckBox.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.button2JCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0))
+        this.button2JCheckBox.setMargin(new Insets(0, 0, 0, 0))
+        this.button2JCheckBox.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     button2JCheckBoxActionPerformed(evt)
                 }
 
@@ -194,31 +208,31 @@ class MouseActionScriptInputJPanel(param_mouseActionScriptInputInterface : Mouse
         this.inputTypeJLabel.setText("Input Type:")
         this.jLabel6.setText("Delay:")
         this.mouseDelayJTextField.setText("100")
-        var mouseActionJDialogLayout : _root_.javax.swing.GroupLayout = new _root_.javax.swing.GroupLayout(this.mouseActionJDialog.getContentPane())
+        var mouseActionJDialogLayout : GroupLayout = new GroupLayout(this.mouseActionJDialog.getContentPane())
         this.mouseActionJDialog.getContentPane().setLayout(mouseActionJDialogLayout)
-        mouseActionJDialogLayout.setHorizontalGroup(mouseActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(mouseActionJDialogLayout.createSequentialGroup().addContainerGap().addGroup(mouseActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addComponent(inputTypeJLabel).addGroup(_root_.javax.swing.GroupLayout.Alignment.TRAILING, mouseActionJDialogLayout.createSequentialGroup().addGroup(mouseActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(_root_.javax.swing.GroupLayout.Alignment.TRAILING, mouseActionJDialogLayout.createSequentialGroup().addComponent(jLabel2).addGap(25, 25, 25)).addGroup(mouseActionJDialogLayout.createSequentialGroup().addGroup(mouseActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addComponent(jLabel3).addComponent(jLabel6)).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED))).addGroup(mouseActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addComponent(mouseDelayJTextField, _root_.javax.swing.GroupLayout.Alignment.TRAILING, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 154, _root_.java.lang.Short.MAX_VALUE).addGroup(mouseActionJDialogLayout.createSequentialGroup().addComponent(titleJLabel).addGap(45, 45, 45)).addGroup(_root_.javax.swing.GroupLayout.Alignment.TRAILING, mouseActionJDialogLayout.createSequentialGroup().addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(inputAutomationTypeJComboBox, 0, 154, _root_.java.lang.Short.MAX_VALUE)).addGroup(mouseActionJDialogLayout.createSequentialGroup().addComponent(button1JCheckBox).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(button2JCheckBox)).addGroup(mouseActionJDialogLayout.createSequentialGroup().addGroup(mouseActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.TRAILING).addGroup(mouseActionJDialogLayout.createSequentialGroup().addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(okJButton)).addGroup(mouseActionJDialogLayout.createSequentialGroup().addComponent(jLabel4).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED, 5, _root_.java.lang.Short.MAX_VALUE).addComponent(mouseXJTextField, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, 59, _root_.javax.swing.GroupLayout.PREFERRED_SIZE))).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(jLabel5).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(mouseYJTextField, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 62, _root_.java.lang.Short.MAX_VALUE))))).addContainerGap()))
-        mouseActionJDialogLayout.setVerticalGroup(mouseActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(mouseActionJDialogLayout.createSequentialGroup().addComponent(titleJLabel).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(mouseActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.BASELINE).addComponent(inputTypeJLabel).addComponent(inputAutomationTypeJComboBox, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE)).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(mouseActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addComponent(jLabel2, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, 15, _root_.javax.swing.GroupLayout.PREFERRED_SIZE).addGroup(mouseActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.BASELINE).addComponent(button1JCheckBox).addComponent(button2JCheckBox))).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(mouseActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.BASELINE).addComponent(jLabel6).addComponent(mouseDelayJTextField, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE)).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(mouseActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.BASELINE).addComponent(jLabel3).addComponent(jLabel4).addComponent(jLabel5).addComponent(mouseYJTextField, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE).addComponent(mouseXJTextField, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE)).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.java.lang.Short.MAX_VALUE).addComponent(okJButton).addContainerGap()))
-        setMinimumSize(new _root_.java.awt.Dimension(100, 0))
+        mouseActionJDialogLayout.setHorizontalGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(mouseActionJDialogLayout.createSequentialGroup().addContainerGap().addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(inputTypeJLabel).addGroup(GroupLayout.Alignment.TRAILING, mouseActionJDialogLayout.createSequentialGroup().addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(GroupLayout.Alignment.TRAILING, mouseActionJDialogLayout.createSequentialGroup().addComponent(jLabel2).addGap(25, 25, 25)).addGroup(mouseActionJDialogLayout.createSequentialGroup().addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(jLabel3).addComponent(jLabel6)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED))).addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(mouseDelayJTextField, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 154, _root_.java.lang.Short.MAX_VALUE).addGroup(mouseActionJDialogLayout.createSequentialGroup().addComponent(titleJLabel).addGap(45, 45, 45)).addGroup(GroupLayout.Alignment.TRAILING, mouseActionJDialogLayout.createSequentialGroup().addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(inputAutomationTypeJComboBox, 0, 154, _root_.java.lang.Short.MAX_VALUE)).addGroup(mouseActionJDialogLayout.createSequentialGroup().addComponent(button1JCheckBox).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(button2JCheckBox)).addGroup(mouseActionJDialogLayout.createSequentialGroup().addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.TRAILING).addGroup(mouseActionJDialogLayout.createSequentialGroup().addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(okJButton)).addGroup(mouseActionJDialogLayout.createSequentialGroup().addComponent(jLabel4).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 5, _root_.java.lang.Short.MAX_VALUE).addComponent(mouseXJTextField, GroupLayout.PREFERRED_SIZE, 59, GroupLayout.PREFERRED_SIZE))).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(jLabel5).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(mouseYJTextField, GroupLayout.DEFAULT_SIZE, 62, _root_.java.lang.Short.MAX_VALUE))))).addContainerGap()))
+        mouseActionJDialogLayout.setVerticalGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(mouseActionJDialogLayout.createSequentialGroup().addComponent(titleJLabel).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(inputTypeJLabel).addComponent(inputAutomationTypeJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(jLabel2, GroupLayout.PREFERRED_SIZE, 15, GroupLayout.PREFERRED_SIZE).addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(button1JCheckBox).addComponent(button2JCheckBox))).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(jLabel6).addComponent(mouseDelayJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(mouseActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(jLabel3).addComponent(jLabel4).addComponent(jLabel5).addComponent(mouseYJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addComponent(mouseXJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, GroupLayout.DEFAULT_SIZE, _root_.java.lang.Short.MAX_VALUE).addComponent(okJButton).addContainerGap()))
+        setMinimumSize(new Dimension(100, 0))
         this.mouseActionJButton.setText("Edit")
-        this.mouseActionJButton.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.mouseActionJButton.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     mouseActionJButtonActionPerformed(evt)
                 }
 
             })
         this.jLabel1.setText("Mouse:")
-        var layout : _root_.javax.swing.GroupLayout = new _root_.javax.swing.GroupLayout(this)
+        var layout : GroupLayout = new GroupLayout(this)
         this.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(jLabel1).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED, 36, _root_.java.lang.Short.MAX_VALUE).addComponent(mouseActionJButton)))
-        layout.setVerticalGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.BASELINE).addComponent(jLabel1).addComponent(mouseActionJButton)))
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(jLabel1).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 36, _root_.java.lang.Short.MAX_VALUE).addComponent(mouseActionJButton)))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(jLabel1).addComponent(mouseActionJButton)))
     }
 
     // </editor-fold>//GEN-END:initComponents
-    private def button2JCheckBoxActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def button2JCheckBoxActionPerformed(evt : ActionEvent) : Unit = {
     }
 
     //GEN-LAST:event_button2JCheckBoxActionPerformed
-    private def okJButtonActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def okJButtonActionPerformed(evt : ActionEvent) : Unit = {
         // TODO add your handling code here:
         try {
             this.update()
@@ -231,11 +245,14 @@ class MouseActionScriptInputJPanel(param_mouseActionScriptInputInterface : Mouse
     }
 
     //GEN-LAST:event_okJButtonActionPerformed
-    private def mouseActionJButtonActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def mouseActionJButtonActionPerformed(evt : ActionEvent) : Unit = {
         // TODO add your handling code here:
         this.getMouseActionJDialog().setVisible(true)
     }
 
+}
+
+object MouseActionScriptInputJPanel {
 }
 
 

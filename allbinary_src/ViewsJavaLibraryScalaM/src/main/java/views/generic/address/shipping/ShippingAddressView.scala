@@ -13,14 +13,16 @@ import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.views.business.context.modules.storefront.HttpStoreComponentView
 import _root_.views.generic.address.StatesView
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class ShippingAddressView(param_transformInfoInterface : TransformInfoInterface) extends HttpStoreComponentView(param_transformInfoInterface) with DomNodeInterface {
 
     val logUtil_ShippingAddressView : LogUtil = LogUtil.getInstance()
 
-    private var request : HttpServletRequest = null
+    private var request : HttpServletRequest = scala.compiletime.uninitialized
 
-    var streetAddress : StreetAddress = null
+    var streetAddress : StreetAddress = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -40,7 +42,7 @@ class ShippingAddressView(param_transformInfoInterface : TransformInfoInterface)
             return formNode
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
                     this.logUtil_ShippingAddressView.put(this.commonStrings.FAILURE, this, "toXmlNode", e)
                 }
                 throw e
@@ -60,7 +62,7 @@ class ShippingAddressView(param_transformInfoInterface : TransformInfoInterface)
             return super.view()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil_ShippingAddressView.put(this.commonStrings.EXCEPTION, this, "view()", e)
                 }
                 throw e
@@ -69,6 +71,9 @@ class ShippingAddressView(param_transformInfoInterface : TransformInfoInterface)
         throw new IllegalStateException()
     }
 
+}
+
+object ShippingAddressView {
 }
 
 

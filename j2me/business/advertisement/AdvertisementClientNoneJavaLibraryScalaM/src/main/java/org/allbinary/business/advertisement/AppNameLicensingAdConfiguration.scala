@@ -7,4 +7,7 @@ class AppNameLicensingAdConfiguration() extends AdConfiguration(Array[Object](St
 
 }
 
+object AppNameLicensingAdConfiguration {
+}
+
 

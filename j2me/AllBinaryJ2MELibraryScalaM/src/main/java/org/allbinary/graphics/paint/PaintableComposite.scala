@@ -7,7 +7,7 @@ import _root_.javax.microedition.lcdui.Graphics
 /**  *  * @author user  */
 class PaintableComposite(param_paintableArray : Array[PaintableInterface]) extends Paintable {
 
-    private var paintableArray : Array[PaintableInterface] = null
+    private var paintableArray : Array[PaintableInterface] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -37,6 +37,9 @@ class PaintableComposite(param_paintableArray : Array[PaintableInterface]) exten
         }
     }
 
+}
+
+object PaintableComposite {
 }
 
 

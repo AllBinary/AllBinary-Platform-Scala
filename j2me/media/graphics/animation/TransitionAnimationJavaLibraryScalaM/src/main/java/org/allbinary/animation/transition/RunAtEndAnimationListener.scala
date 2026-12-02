@@ -5,7 +5,7 @@ package org.allbinary.animation.transition
 
 class RunAtEndAnimationListener(param_runnable : Runnable) extends AnimationListenerInterface {
 
-    var runnable : Runnable = null
+    var runnable : Runnable = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -22,6 +22,9 @@ class RunAtEndAnimationListener(param_runnable : Runnable) extends AnimationList
     override def onPlatformAnimationRepeat() : Unit = {
     }
 
+}
+
+object RunAtEndAnimationListener {
 }
 
 

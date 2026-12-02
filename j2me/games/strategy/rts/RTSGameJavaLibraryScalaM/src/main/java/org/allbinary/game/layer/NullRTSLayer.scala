@@ -85,6 +85,7 @@ class NullRTSLayer extends NullPathFindingLayer with RTSPlayerLayerInterface {
 }
 
 object NullRTSLayer {
+    export NullPathFindingLayer.{*}
     val NULL_RTS_LAYER : NullRTSLayer = new NullRTSLayer()
 
 }

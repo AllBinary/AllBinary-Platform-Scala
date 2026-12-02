@@ -13,12 +13,14 @@ import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class DeleteValidationUserView(param_transformInfoInterface : TransformInfoInterface) extends UserView(param_transformInfoInterface) with ValidationComponentInterface {
 
     val logUtil_DeleteValidationUserView : LogUtil = LogUtil.getInstance()
 
-    private var userName : String = null
+    private var userName : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -26,7 +28,7 @@ class DeleteValidationUserView(param_transformInfoInterface : TransformInfoInter
         var httpServletRequest : HttpServletRequest = this.getPageContext().getRequest().asInstanceOf[HttpServletRequest]
         var hashMap : HashMap[Object, Object] = new RequestParams(httpServletRequest).toHashMap().asInstanceOf[HashMap[Object, Object]]
         this.userName = new UserName(hashMap).get()
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil_DeleteValidationUserView.putF("User Name: " + this.userName, this, this.commonStrings.CONSTRUCTOR)
         }
     }
@@ -44,7 +46,7 @@ class DeleteValidationUserView(param_transformInfoInterface : TransformInfoInter
             return _root_.java.lang.Boolean.TRUE
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_DeleteValidationUserView.put("Failed to validate form", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -67,7 +69,7 @@ class DeleteValidationUserView(param_transformInfoInterface : TransformInfoInter
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_DeleteValidationUserView.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Validating Form"
@@ -89,6 +91,9 @@ class DeleteValidationUserView(param_transformInfoInterface : TransformInfoInter
         return super.getTransformInfoInterface()
     }
 
+}
+
+object DeleteValidationUserView {
 }
 
 

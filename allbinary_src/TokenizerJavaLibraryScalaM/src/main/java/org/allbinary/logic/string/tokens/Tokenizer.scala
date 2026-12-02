@@ -11,7 +11,7 @@ import _root_.org.allbinary.util.BasicArrayListD
 
 class Tokenizer(param_sep : String) {
 
-    private var sep : String = null
+    private var sep : String = scala.compiletime.uninitialized
 
     private var endSep : String = StringUtil.getInstance().EMPTY_STRING
 
@@ -38,7 +38,7 @@ class Tokenizer(param_sep : String) {
         var size : Int = string.length()
 
         {
-            scala.util.boundary { (break_N70310 : scala.util.boundary.Label[Unit]) ?=>
+            scala.util.boundary { (break_N69004 : scala.util.boundary.Label[Unit]) ?=>
                 while (index < size) {
                     index = string.indexOf(this.sep, index)
                     if (index != -1) {
@@ -51,7 +51,7 @@ class Tokenizer(param_sep : String) {
                         }
                     } else {
                         //The end of the string was found
-                        scala.util.boundary.break()(using break_N70310)
+                        scala.util.boundary.break()(using break_N69004)
                     }
                 }
             }
@@ -65,7 +65,7 @@ class Tokenizer(param_sep : String) {
         var end : Int = 0
 
         {
-            scala.util.boundary { (break_N70854 : scala.util.boundary.Label[Unit]) ?=>
+            scala.util.boundary { (break_N69548 : scala.util.boundary.Label[Unit]) ?=>
                 while (index < string.length()) {
                     end = string.indexOf(this.sep, index)
                     // found next token
@@ -74,7 +74,7 @@ class Tokenizer(param_sep : String) {
                         index = end + this.sep.length()
                     } else {
                         tokenVector.add(string.substring(index, string.length()))
-                        scala.util.boundary.break()(using break_N70854)
+                        scala.util.boundary.break()(using break_N69548)
                     }
                 }
             }
@@ -104,6 +104,9 @@ class Tokenizer(param_sep : String) {
         return tokenHashtable
     }
 
+}
+
+object Tokenizer {
 }
 
 

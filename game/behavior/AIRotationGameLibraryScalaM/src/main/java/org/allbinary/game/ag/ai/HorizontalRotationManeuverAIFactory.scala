@@ -16,4 +16,7 @@ class HorizontalRotationManeuverAIFactory extends ArtificialIntelligenceInterfac
 
 }
 
+object HorizontalRotationManeuverAIFactory {
+}
+
 

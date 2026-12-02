@@ -5,12 +5,17 @@ package org.allbinary.view.event
 import _root_.org.allbinary.logic.util.event.AllBinaryEventObject
 
 class ViewPositionEvent(param_anyType : Object) extends AllBinaryEventObject(param_anyType) {
+    import _root_.org.allbinary.view.event.ViewPositionEvent.*
 
     //Constructor
     {
         val anyType : Object = param_anyType
     }
 
+}
+
+object ViewPositionEvent {
+    export AllBinaryEventObject.{*}
 }
 
 

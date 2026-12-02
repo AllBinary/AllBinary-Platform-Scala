@@ -21,11 +21,11 @@ class MouseActionScriptInput private (super_1 : String, super_2 : Node, construc
 
     val logUtil_MouseActionScriptInput : LogUtil = LogUtil.getInstance()
 
-    private var point : Point = null
+    private var point : Point = scala.compiletime.uninitialized
 
-    private var buttons : Int = 0
+    private var buttons : Int = scala.compiletime.uninitialized
 
-    private var mouseActionScriptInputJPanel : MouseActionScriptInputJPanel = null
+    private var mouseActionScriptInputJPanel : MouseActionScriptInputJPanel = scala.compiletime.uninitialized
 
     def this(node : Node) = {
         this(_root_.org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInput.NAME, node, ())
@@ -65,7 +65,7 @@ class MouseActionScriptInput private (super_1 : String, super_2 : Node, construc
     }
 
     def this() = {
-        this(_root_.org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInput.NAME, null, ())
+        this(_root_.org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInput.NAME, null.asInstanceOf[Node], ())
         this.point = new Point()
         this.setAllowsChildren(false)
         this.mouseActionScriptInputJPanel = new MouseActionScriptInputJPanel(this)

@@ -124,4 +124,7 @@ class AllBinaryLayerManager() extends LayerManager(LayerManagerNoDebug.getInstan
 
 }
 
+object AllBinaryLayerManager {
+}
+
 

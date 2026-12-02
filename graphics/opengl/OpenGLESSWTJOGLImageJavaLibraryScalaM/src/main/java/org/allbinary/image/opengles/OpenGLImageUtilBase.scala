@@ -28,4 +28,7 @@ class OpenGLImageUtilBase {
 
 }
 
+object OpenGLImageUtilBase {
+}
+
 

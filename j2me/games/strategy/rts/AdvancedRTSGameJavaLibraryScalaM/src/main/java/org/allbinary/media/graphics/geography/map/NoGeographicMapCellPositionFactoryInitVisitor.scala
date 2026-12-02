@@ -12,4 +12,7 @@ class NoGeographicMapCellPositionFactoryInitVisitor extends GeographicMapCellPos
 
 }
 
+object NoGeographicMapCellPositionFactoryInitVisitor {
+}
+
 

@@ -14,13 +14,15 @@ import _root_.org.allbinary.logic.control.crypt.SuperCrypt
 import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.logic.string.StringValidationUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class Password(param_password : String) {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
     //private static String className = "Password";
-    private var password : String = null
+    private var password : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -40,11 +42,11 @@ class Password(param_password : String) {
         val commonStrings : CommonStrings = CommonStrings.getInstance()
         try {
             var valid : _root_.java.lang.Boolean = _root_.java.lang.Boolean.TRUE
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VALIDATION)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VALIDATION)) {
                 this.logUtil.putF("Password: " + this.password, this, commonStrings.IS_VALID)
             }
             if (!StringValidationUtil.getInstance().isValidRequired(this.password, 6, UserData.MAXLEN)) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VALIDATION)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VALIDATION)) {
                     this.logUtil.putF("Password is invalid", this, commonStrings.IS_VALID)
                 }
                 valid = _root_.java.lang.Boolean.FALSE
@@ -52,7 +54,7 @@ class Password(param_password : String) {
             return valid
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VALIDATIONERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VALIDATIONERROR)) {
                     this.logUtil.put("Failed to validate form", "Password", commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -89,6 +91,9 @@ class Password(param_password : String) {
         return values
     }
 
+}
+
+object Password {
 }
 
 

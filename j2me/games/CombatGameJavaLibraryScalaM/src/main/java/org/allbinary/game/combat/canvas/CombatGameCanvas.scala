@@ -89,6 +89,7 @@ class CombatGameCanvas(param_cmdListener : CommandListener, param_gameLayerManag
 }
 
 object CombatGameCanvas {
+    export AllBinaryGameCanvas.{*}
     var basicLayerProcessor : Array[BasicLayerProcessor] = new Array[BasicLayerProcessor](0)
 
 }

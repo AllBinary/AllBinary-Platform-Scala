@@ -1,8 +1,12 @@
 /* Generated Code Do Not Modify */
 package javax.microedition.khronos.opengles
 
+import _root_.java.nio.Buffer
+import _root_.java.nio.FloatBuffer
+import _root_.java.nio.IntBuffer
+import _root_.java.nio.ShortBuffer
 
-trait GL11Ext extends _root_.javax.microedition.khronos.opengles.GL {
+trait GL11Ext extends GL {
     import _root_.javax.microedition.khronos.opengles.GL11Ext.{*}
 
     def glTexParameterfv(target : Int, pname : Int, param : Array[Float], offset : Int) : Unit
@@ -13,25 +17,25 @@ trait GL11Ext extends _root_.javax.microedition.khronos.opengles.GL {
 
     def glDrawTexfvOES(coords : Array[Float], offset : Int) : Unit
 
-    def glDrawTexfvOES(coords : _root_.java.nio.FloatBuffer) : Unit
+    def glDrawTexfvOES(coords : FloatBuffer) : Unit
 
     def glDrawTexiOES(x : Int, y : Int, z : Int, width : Int, height : Int) : Unit
 
     def glDrawTexivOES(coords : Array[Int], offset : Int) : Unit
 
-    def glDrawTexivOES(coords : _root_.java.nio.IntBuffer) : Unit
+    def glDrawTexivOES(coords : IntBuffer) : Unit
 
     def glDrawTexsOES(x : Short, y : Short, z : Short, width : Short, height : Short) : Unit
 
     def glDrawTexsvOES(coords : Array[Short], offset : Int) : Unit
 
-    def glDrawTexsvOES(coords : _root_.java.nio.ShortBuffer) : Unit
+    def glDrawTexsvOES(coords : ShortBuffer) : Unit
 
     def glDrawTexxOES(x : Int, y : Int, z : Int, width : Int, height : Int) : Unit
 
     def glDrawTexxvOES(coords : Array[Int], offset : Int) : Unit
 
-    def glDrawTexxvOES(coords : _root_.java.nio.IntBuffer) : Unit
+    def glDrawTexxvOES(coords : IntBuffer) : Unit
 
     def glEnable(cap : Int) : Unit
 
@@ -39,11 +43,11 @@ trait GL11Ext extends _root_.javax.microedition.khronos.opengles.GL {
 
     def glLoadPaletteFromModelViewMatrixOES() : Unit
 
-    def glMatrixIndexPointerOES(size : Int, `type` : Int, stride : Int, pointer : _root_.java.nio.Buffer) : Unit
+    def glMatrixIndexPointerOES(size : Int, `type` : Int, stride : Int, pointer : Buffer) : Unit
 
     def glMatrixIndexPointerOES(size : Int, `type` : Int, stride : Int, offset : Int) : Unit
 
-    def glWeightPointerOES(size : Int, `type` : Int, stride : Int, pointer : _root_.java.nio.Buffer) : Unit
+    def glWeightPointerOES(size : Int, `type` : Int, stride : Int, pointer : Buffer) : Unit
 
     def glWeightPointerOES(size : Int, `type` : Int, stride : Int, offset : Int) : Unit
 

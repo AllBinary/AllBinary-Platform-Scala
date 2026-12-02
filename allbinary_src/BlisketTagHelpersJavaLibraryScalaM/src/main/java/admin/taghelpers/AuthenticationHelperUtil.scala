@@ -13,6 +13,8 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.io.path.AbPath
 import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.string.CommonLabels
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class AuthenticationHelperUtil {
     import _root_.admin.taghelpers.AuthenticationHelperUtil.{*}
@@ -20,7 +22,7 @@ class AuthenticationHelperUtil {
     val logUtil : LogUtil = LogUtil.getInstance()
 
     final def isAuthorized(authenticationHelper : AuthenticationHelper, filePath : String) : Boolean = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
             this.logUtil.putF(CommonLabels.getInstance().START + filePath, this, "isAuthorized()")
         }
         var endIndex : Int = HttpRequestUtil.getInstance().getLastSeparatorIndex(filePath)
@@ -30,12 +32,12 @@ class AuthenticationHelperUtil {
         var userRole : UserRole = authenticationHelper.getRole()
         var basicUserRole : BasicUserRole = userRole.getBasicUserRole()
         if (userRoles.contains(basicUserRole)) {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("Authorized", this, "isAuthorized()")
             }
             return true
         } else {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("Not Authorized: " + basicUserRole.toString(), this, "isAuthorized()")
             }
             return false

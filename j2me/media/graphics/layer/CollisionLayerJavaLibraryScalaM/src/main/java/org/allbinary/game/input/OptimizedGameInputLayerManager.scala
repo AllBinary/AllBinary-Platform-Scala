@@ -10,4 +10,7 @@ class OptimizedGameInputLayerManager() extends LayerManager(LayerManagerNoDebug.
 
 }
 
+object OptimizedGameInputLayerManager {
+}
+
 

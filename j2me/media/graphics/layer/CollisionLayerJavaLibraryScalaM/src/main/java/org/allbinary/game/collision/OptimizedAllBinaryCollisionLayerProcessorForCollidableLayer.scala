@@ -53,4 +53,7 @@ class OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer() extends Laye
 
 }
 
+object OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer {
+}
+
 

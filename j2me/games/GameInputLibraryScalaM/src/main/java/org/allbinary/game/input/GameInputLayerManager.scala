@@ -10,4 +10,7 @@ class GameInputLayerManager() extends LayerManager(LayerManagerNoDebug.getInstan
 
 }
 
+object GameInputLayerManager {
+}
+
 

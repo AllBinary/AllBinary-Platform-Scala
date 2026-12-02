@@ -12,7 +12,7 @@ import _root_.java.nio.channels.FileChannel
 class AbFileInputStream(param_fileInputStream : FileInputStream) extends InputStream {
 
     /*     public AbFileInputStream(String name) throws FileNotFoundException {         super(name);     }      public AbFileInputStream(AbFile file) throws FileNotFoundException {         super(AbFileNativeUtil.get(file));     }          protected AbFileInputStream(File file) throws FileNotFoundException {         super(file);     }     */
-    private var fileInputStream : FileInputStream = null
+    private var fileInputStream : FileInputStream = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -62,6 +62,9 @@ class AbFileInputStream(param_fileInputStream : FileInputStream) extends InputSt
         return this.fileInputStream.skip(n)
     }
 
+}
+
+object AbFileInputStream {
 }
 
 

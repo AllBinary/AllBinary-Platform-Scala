@@ -5,6 +5,9 @@ package org.allbinary.logic.communication.log
 import _root_.java.awt.*
 import _root_.javax.swing.*
 import _root_.org.allbinary.string.CommonStrings
+import _root_.javax.swing.JLabel
+import _root_.javax.swing.JScrollPane
+import _root_.javax.swing.JTextArea
 
 class GuiLog private() {
     import _root_.org.allbinary.logic.communication.log.GuiLog.{*}
@@ -24,11 +27,11 @@ class GuiLog private() {
         if (size > 255) {
             var y : Int = 550
             error.setSize(x, y)
-            error.getContentPane().add(new _root_.javax.swing.JScrollPane(new _root_.javax.swing.JTextArea(msg)))
+            error.getContentPane().add(new JScrollPane(new JTextArea(msg)))
         } else if (size > 0) {
             var y : Int = 50
             error.setSize(x, y)
-            error.getContentPane().add(new _root_.javax.swing.JScrollPane(new _root_.javax.swing.JLabel(msg)))
+            error.getContentPane().add(new JScrollPane(new JLabel(msg)))
         }
         error.show()
     }

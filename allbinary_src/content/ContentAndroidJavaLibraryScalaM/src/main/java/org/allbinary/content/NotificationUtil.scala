@@ -20,7 +20,7 @@ class NotificationUtil private() {
 
     private var notificationManager : NotificationManager = ResourceUtil.getInstance().getContext().getSystemService(Context.NOTIFICATION_SERVICE).asInstanceOf[NotificationManager]
 
-    private var notificationBuilder : NotificationBuilder = null
+    private var notificationBuilder : NotificationBuilder = scala.compiletime.uninitialized
 
     //Constructor
     {

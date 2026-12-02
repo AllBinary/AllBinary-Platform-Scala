@@ -11,9 +11,9 @@ import _root_.org.allbinary.logic.string.StringMaker
 class AllBinaryJ2METiledLayer(param_dataId : Integer, param_tiledLayer : TiledLayer, param_mapTwoDArray : Array[Array[Int]], param_debugColor : Int) extends AllBinaryTiledLayer(param_dataId, param_tiledLayer.getWidth(), param_tiledLayer.getHeight(), param_tiledLayer.getCellWidth(), param_tiledLayer.getCellHeight()) {
 
     //private final StringMaker stringMaker = new StringMaker();
-    var tiledLayerP : TiledLayer = null
+    var tiledLayerP : TiledLayer = scala.compiletime.uninitialized
 
-    var debugColor : Int = 0
+    var debugColor : Int = scala.compiletime.uninitialized
 
     val font2 : Font = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, 4)
 
@@ -61,13 +61,13 @@ class AllBinaryJ2METiledLayer(param_dataId : Integer, param_tiledLayer : TiledLa
                 {
                     var columnIndex : Int = firstColumn
                     while (columnIndex < totalColumns) {
-                        scala.util.boundary { (continue_N68261 : scala.util.boundary.Label[Unit]) ?=>
+                        scala.util.boundary { (continue_N69751 : scala.util.boundary.Label[Unit]) ?=>
                             tile = this.tiledLayerP.getCell(columnIndex, rowIndex)
                             if (tile < 0) {
                                 tile = this.tiledLayerP.getAnimatedTile(tile)
                             }
                             if (tile == 0) {
-                                scala.util.boundary.break()(using continue_N68261)
+                                scala.util.boundary.break()(using continue_N69751)
                             }
                             tile -= 1
                             stringMaker.delete(0, stringMaker.length())
@@ -131,6 +131,9 @@ class AllBinaryJ2METiledLayer(param_dataId : Integer, param_tiledLayer : TiledLa
         return this.tiledLayerP.getAnimatedTile(animationTileIndex)
     }
 
+}
+
+object AllBinaryJ2METiledLayer {
 }
 
 

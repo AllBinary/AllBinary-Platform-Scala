@@ -19,8 +19,11 @@ class UpdateMyFontProperties {
 
     var sepWidthArray : Array[Array[Int]] = NullUtil.getInstance().NULL_INT_ARRAY_ARRAY
 
-    var charHeight : Int = 0
+    var charHeight : Int = scala.compiletime.uninitialized
 
+}
+
+object UpdateMyFontProperties {
 }
 
 

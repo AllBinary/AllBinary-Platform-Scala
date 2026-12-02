@@ -81,7 +81,7 @@ class BasicGeographicMapUtil {
             var index : Int = size + startIndex
             while ({ index -= 1; index } >= startIndex) {
                 geographicMapInterface = geographicMapInterfaceArray(index)
-                tiledLayerArray({ val value_N69754 = count; count += 1; value_N69754 }) = geographicMapInterface.getAllBinaryTiledLayer()
+                tiledLayerArray({ val value_N70363 = count; count += 1; value_N70363 }) = geographicMapInterface.getAllBinaryTiledLayer()
             }
         }
         return tiledLayerArray

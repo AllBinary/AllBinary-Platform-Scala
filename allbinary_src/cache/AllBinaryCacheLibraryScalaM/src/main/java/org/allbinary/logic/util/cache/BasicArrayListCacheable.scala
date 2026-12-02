@@ -13,4 +13,7 @@ class BasicArrayListCacheable extends BasicArrayListD with CacheableInterface {
 
 }
 
+object BasicArrayListCacheable {
+}
+
 

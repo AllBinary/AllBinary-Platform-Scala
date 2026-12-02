@@ -5,21 +5,23 @@ package org.allbinary.logic.communication.smtp.configuration.user.event
 import _root_.java.util.HashMap
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.string.StringUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class UserEmailEventConfiguration() extends UserEmailEventConfigurationInterface {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
     //associated with this email event configuration
-    private var eventListenerClassPath : String = null
+    private var eventListenerClassPath : String = scala.compiletime.uninitialized
 
     //Constructor
     {
         this.setName(StringUtil.getInstance().EMPTY_STRING)
         this.setEventListenerClassPath(StringUtil.getInstance().EMPTY_STRING)
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             this.logUtil.putF("New", this, " Constructor")
         }
     }
@@ -28,7 +30,7 @@ class UserEmailEventConfiguration() extends UserEmailEventConfigurationInterface
         this()
         this.setName(hashMap.get(UserEmailEventConfigurationData.NAME).asInstanceOf[String])
         this.setEventListenerClassPath(hashMap.get(UserEmailEventConfigurationData.LISTENER_CLASSPATH).asInstanceOf[String])
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             this.logUtil.putF("Log: " + this.log(), this, " Constructor")
         }
     }
@@ -53,6 +55,9 @@ class UserEmailEventConfiguration() extends UserEmailEventConfigurationInterface
         return ((("\nUser Email Event Log Info:" + "\nName: ") + this.getName()) + "\nEventListenerClassPath: ") + this.getEventListenerClassPath()
     }
 
+}
+
+object UserEmailEventConfiguration {
 }
 
 

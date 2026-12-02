@@ -23,4 +23,7 @@ class AbFileUpload(param_fileItemFactory : FileItemFactory) extends FileUpload(p
 
 }
 
+object AbFileUpload {
+}
+
 

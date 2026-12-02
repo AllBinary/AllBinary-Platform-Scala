@@ -7,11 +7,11 @@ import _root_.org.allbinary.string.CommonLabels
 
 class BufferedImageInfo(param_width : Int, param_height : Int, param_type : Int) {
 
-    private var width : Int = 0
+    private var width : Int = scala.compiletime.uninitialized
 
-    private var height : Int = 0
+    private var height : Int = scala.compiletime.uninitialized
 
-    private var `type` : Int = 0
+    private var `type` : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -60,6 +60,9 @@ class BufferedImageInfo(param_width : Int, param_height : Int, param_type : Int)
         return stringBuffer.toString()
     }
 
+}
+
+object BufferedImageInfo {
 }
 
 

@@ -8,12 +8,17 @@ import _root_.org.allbinary.logic.util.event.EventListenerInterface
 import _root_.org.allbinary.logic.util.event.handler.BasicEventHandler
 
 class WaypointEventHandler() extends BasicEventHandler {
+    import _root_.org.allbinary.game.layer.waypoint.event.WaypointEventHandler.*
 
     override def process(eventObject : AllBinaryEventObject, eventListenerInterface : EventListenerInterface) : Unit = {
         val waypointEventListenerInterface : WaypointEventListenerInterface = (eventListenerInterface.asInstanceOf[WaypointEventListenerInterface])
         waypointEventListenerInterface.onWaypointEvent(eventObject.asInstanceOf[RTSLayerEvent])
     }
 
+}
+
+object WaypointEventHandler {
+    export BasicEventHandler.{*}
 }
 
 

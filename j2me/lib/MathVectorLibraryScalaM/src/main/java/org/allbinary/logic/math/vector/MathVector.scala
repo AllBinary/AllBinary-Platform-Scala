@@ -6,11 +6,11 @@ import _root_.org.allbinary.logic.math.BasicDecimal
 
 class MathVector(param_magnitudeBasicDecimal : BasicDecimal, param_direction : Int) extends MathVectorInterface {
 
-    private var magnitudeBasicDecimal : BasicDecimal = null
+    private var magnitudeBasicDecimal : BasicDecimal = scala.compiletime.uninitialized
 
-    private var direction : Int = 0
+    private var direction : Int = scala.compiletime.uninitialized
 
-    var resultBasicDecimal : BasicDecimal = null
+    var resultBasicDecimal : BasicDecimal = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -33,6 +33,9 @@ class MathVector(param_magnitudeBasicDecimal : BasicDecimal, param_direction : I
         return this.resultBasicDecimal
     }
 
+}
+
+object MathVector {
 }
 
 

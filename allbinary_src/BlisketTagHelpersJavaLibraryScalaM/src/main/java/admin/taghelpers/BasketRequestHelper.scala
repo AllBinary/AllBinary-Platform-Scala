@@ -15,6 +15,8 @@ import _root_.org.allbinary.business.user.commerce.inventory.item.BasicItemData
 import _root_.org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory
 import _root_.org.allbinary.logic.communication.http.request.session.WeblisketSession
 import _root_.org.allbinary.logic.communication.log.LogUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class BasketRequestHelper(param_propertiesHashMap : HashMap[Object, Object], param_pageContext : PageContext) extends TagHelper {
 
@@ -22,19 +24,19 @@ class BasketRequestHelper(param_propertiesHashMap : HashMap[Object, Object], par
 
     val basicItemData : BasicItemData = BasicItemData.getInstance()
 
-    private var weblisketSession : WeblisketSession = null
+    private var weblisketSession : WeblisketSession = scala.compiletime.uninitialized
 
-    private var storeFrontInterface : StoreFrontInterface = null
+    private var storeFrontInterface : StoreFrontInterface = scala.compiletime.uninitialized
 
-    private var propertiesHashMap : HashMap[Object, Object] = null
+    private var propertiesHashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
-    private var pageContext : PageContext = null
+    private var pageContext : PageContext = scala.compiletime.uninitialized
 
-    private var request : HttpServletRequest = null
+    private var request : HttpServletRequest = scala.compiletime.uninitialized
 
-    private var id : String = null
+    private var id : String = scala.compiletime.uninitialized
 
-    private var num : String = null
+    private var num : String = scala.compiletime.uninitialized
 
     private val MAX : Int = 200
 
@@ -69,13 +71,13 @@ class BasketRequestHelper(param_propertiesHashMap : HashMap[Object, Object], par
                 }
                 basket.addItem(this.id, num)
             }
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF("Successfully added item to Basket", this, "addItemToBasket()")
             }
             return _root_.java.lang.Boolean.TRUE
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "addItemToBasket()", e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -90,13 +92,13 @@ class BasketRequestHelper(param_propertiesHashMap : HashMap[Object, Object], par
                 var basket : BasketInterface = this.weblisketSession.getOrder().getBasket()
                 basket.removeItem(this.id)
             }
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF("Successfully removed item from Basket", this, "removeItemFromBasket()")
             }
             return _root_.java.lang.Boolean.TRUE
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "removeItemFromBasket()", e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -113,13 +115,13 @@ class BasketRequestHelper(param_propertiesHashMap : HashMap[Object, Object], par
                 basket.adjustItem(this.id, this.num)
             }
             /*          while(index < this.MAX)          {                          String nextId = basicItemData.ID + new Integer(index).toString();             String nextNum = basicItemData.ITEMTOTALINBASKET + new Integer(index).toString();             this.id = this.request.getParameter(nextId);             this.num = this.request.getParameter(nextNum);             index++;          }          */
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF("Successfull Adjusted Basket", this, "adjustBasket()")
             }
             return _root_.java.lang.Boolean.TRUE
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "adjustBasket()", e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -128,6 +130,9 @@ class BasketRequestHelper(param_propertiesHashMap : HashMap[Object, Object], par
         throw new IllegalStateException()
     }
 
+}
+
+object BasketRequestHelper {
 }
 
 

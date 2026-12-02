@@ -193,4 +193,7 @@ class CommandCurrentSelectionForm(param_title : String, param_items : Array[ABCu
 
 }
 
+object CommandCurrentSelectionForm {
+}
+
 

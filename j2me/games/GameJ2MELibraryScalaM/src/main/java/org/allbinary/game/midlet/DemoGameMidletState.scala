@@ -7,4 +7,7 @@ class DemoGameMidletState() {
 
 }
 
+object DemoGameMidletState {
+}
+
 

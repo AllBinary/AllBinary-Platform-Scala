@@ -15,28 +15,43 @@ import _root_.org.allbinary.logic.visual.transform.info.objectConfig.TransformIn
 import _root_.org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData
 import _root_.org.allbinary.logic.visual.transform.template.util.TransformTemplateCustomizerUtil
 import _root_.org.w3c.dom.Document
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
-class NoTemplateTransformInfoObjectConfig private (super_1 : TransformInfoInterface, super_2 : String, super_3 : String, constructor_ : Unit) extends TransformInfoObjectConfig(super_1, super_2, super_3) {
+class NoTemplateTransformInfoObjectConfig protected (jsel_ : Unit, jsel : String, jargs : Array[Any]) extends TransformInfoObjectConfig((), if (jsel == "TransformInfoInterface|") "TransformInfoInterface|" else if (jsel == "TransformInfoInterface|Document|") "TransformInfoInterface|Document|" else if (jsel == "TransformInfoInterface|String|String|") "TransformInfoInterface|String|String|" else "", if (jsel == "TransformInfoInterface|") { val transformInfoInterface : TransformInfoInterface = jargs(0).asInstanceOf[TransformInfoInterface]; Array[Any](transformInfoInterface) } else if (jsel == "TransformInfoInterface|Document|") { val transformInfoInterface : TransformInfoInterface = jargs(0).asInstanceOf[TransformInfoInterface]; val document : Document = jargs(1).asInstanceOf[Document]; Array[Any](transformInfoInterface, document) } else if (jsel == "TransformInfoInterface|String|String|") { val transformInfoInterface : TransformInfoInterface = jargs(0).asInstanceOf[TransformInfoInterface]; val name : String = jargs(1).asInstanceOf[String]; val `type` : String = jargs(2).asInstanceOf[String]; Array[Any](transformInfoInterface, name, type) } else null) {
 
     val logUtil_NoTemplateTransformInfoObjectConfig : LogUtil = LogUtil.getInstance()
 
-    def this(transformInfoInterface : TransformInfoInterface, name : String, `type` : String) = {
-        this(transformInfoInterface, name, type, ())
-        this.setDocument(this.generate(this.toXmlDoc()))
-    }
-
-    def this(transformInfoInterface : TransformInfoInterface, document : Document) = {
-        this(transformInfoInterface, document, null, ())
-        this.setDocument(this.generate(this.toXmlDoc()))
+    //Constructor
+    {
+        if (jsel == "TransformInfoInterface|Document|") {
+            val transformInfoInterface : TransformInfoInterface = jargs(0).asInstanceOf[TransformInfoInterface]
+            val document : Document = jargs(1).asInstanceOf[Document]
+            this.setDocument(this.generate(this.toXmlDoc()))
+        }
+        if (jsel == "TransformInfoInterface|String|String|") {
+            val transformInfoInterface : TransformInfoInterface = jargs(0).asInstanceOf[TransformInfoInterface]
+            val name : String = jargs(1).asInstanceOf[String]
+            val `type` : String = jargs(2).asInstanceOf[String]
+            this.setDocument(this.generate(this.toXmlDoc()))
+        }
     }
 
     def this(transformInfoInterface : TransformInfoInterface) = {
-        this(transformInfoInterface, null, null, ())
+        this((), "TransformInfoInterface|", Array[Any](transformInfoInterface))
+    }
+
+    def this(transformInfoInterface : TransformInfoInterface, document : Document) = {
+        this((), "TransformInfoInterface|Document|", Array[Any](transformInfoInterface, document))
+    }
+
+    def this(transformInfoInterface : TransformInfoInterface, name : String, `type` : String) = {
+        this((), "TransformInfoInterface|String|String|", Array[Any](transformInfoInterface, name, `type`))
     }
 
     def generate(objectConfigDocument : Document) : Document = {
         var docString : String = XmlDocumentHelper.toString(objectConfigDocument)
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil_NoTemplateTransformInfoObjectConfig.putF("Initial ObjectConfig: " + docString, this, "generate()")
         }
         var storeName : String = this.getTransformInfoInterface().getStoreName()
@@ -50,12 +65,15 @@ class NoTemplateTransformInfoObjectConfig private (super_1 : TransformInfoInterf
         hashMap.put(VARKEY + TransformInfoData.getInstance().PARTIAL, pageName)
         var replace : Replace = new Replace(hashMap)
         var newObjectConfigDocument : Document = DomDocumentHelper.create(replace.all(docString))
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil_NoTemplateTransformInfoObjectConfig.putF("Final ObjectConfig: " + XmlDocumentHelper.toString(newObjectConfigDocument), this, "generate()")
         }
         return newObjectConfigDocument
     }
 
+}
+
+object NoTemplateTransformInfoObjectConfig {
 }
 
 

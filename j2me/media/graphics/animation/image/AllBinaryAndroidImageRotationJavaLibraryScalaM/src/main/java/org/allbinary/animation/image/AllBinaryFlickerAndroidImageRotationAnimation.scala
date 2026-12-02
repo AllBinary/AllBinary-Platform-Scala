@@ -20,13 +20,13 @@ class AllBinaryFlickerAndroidImageRotationAnimation(param_originalImage : Image,
     private val matrix : Matrix = new Matrix()
 
     //private final int height;
-    private var halfWidth : Int = 0
+    private var halfWidth : Int = scala.compiletime.uninitialized
 
-    private var halfHeight : Int = 0
+    private var halfHeight : Int = scala.compiletime.uninitialized
 
-    private var increment : Short = 0
+    private var increment : Short = scala.compiletime.uninitialized
 
-    private var originalImage : Image = null
+    private var originalImage : Image = scala.compiletime.uninitialized
 
     //protected
     //Constructor
@@ -105,6 +105,9 @@ class AllBinaryFlickerAndroidImageRotationAnimation(param_originalImage : Image,
         this.updateImage()
     }
 
+}
+
+object AllBinaryFlickerAndroidImageRotationAnimation {
 }
 
 

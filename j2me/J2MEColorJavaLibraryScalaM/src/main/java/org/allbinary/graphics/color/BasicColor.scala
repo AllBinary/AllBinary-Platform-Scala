@@ -12,29 +12,29 @@ import _root_.jsinterop.annotations.JsProperty
 class BasicColor(param_alphaValue : Int, param_value : Int, param_name : String) {
 
     // this.id = index++;
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var value : Int = 0
+    private var value : Int = scala.compiletime.uninitialized
 
-    private var redComponent : Float = 0.0f
+    private var redComponent : Float = scala.compiletime.uninitialized
 
-    private var greenComponent : Float = 0.0f
+    private var greenComponent : Float = scala.compiletime.uninitialized
 
-    private var blueComponent : Float = 0.0f
+    private var blueComponent : Float = scala.compiletime.uninitialized
 
-    private var alphaComponent : Float = 0.0f
-
-    @JsProperty
-    var red : Short = 0
+    private var alphaComponent : Float = scala.compiletime.uninitialized
 
     @JsProperty
-    var green : Short = 0
+    var red : Short = scala.compiletime.uninitialized
 
     @JsProperty
-    var blue : Short = 0
+    var green : Short = scala.compiletime.uninitialized
 
     @JsProperty
-    var alpha : Short = 0
+    var blue : Short = scala.compiletime.uninitialized
+
+    @JsProperty
+    var alpha : Short = scala.compiletime.uninitialized
 
     /*      * BasicColor.init(true, true);      *       * public static void setAlpha(boolean alpha) { BasicColor.alpha = alpha; }      *       * public static void init(boolean alpha, boolean ffOpaque) {      * BasicColor.setAlpha(alpha); BasicColor.ffOpaque = ffOpaque; }      */
     //Constructor
@@ -123,6 +123,9 @@ class BasicColor(param_alphaValue : Int, param_value : Int, param_name : String)
         return this.alphaComponent
     }
 
+}
+
+object BasicColor {
 }
 
 

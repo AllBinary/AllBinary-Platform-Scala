@@ -16,7 +16,7 @@ class InputAutomationModuleServiceFactory() extends ServiceFactory {
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var inputAutomationModuleInterfaceArray : Array[InputAutomationModuleFactoryInterface] = null
+    private var inputAutomationModuleInterfaceArray : Array[InputAutomationModuleFactoryInterface] = scala.compiletime.uninitialized
 
     def getService(bundle : Bundle, registration : ServiceRegistration) : Object = {
         this.logUtil.putF(this.commonStrings.START, this, "getService")
@@ -34,6 +34,9 @@ class InputAutomationModuleServiceFactory() extends ServiceFactory {
         this.inputAutomationModuleInterfaceArray = inputAutomationModuleInterfaceArray
     }
 
+}
+
+object InputAutomationModuleServiceFactory {
 }
 
 

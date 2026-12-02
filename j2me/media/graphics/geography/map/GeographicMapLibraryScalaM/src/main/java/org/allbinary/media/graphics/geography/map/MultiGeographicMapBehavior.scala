@@ -22,4 +22,7 @@ class MultiGeographicMapBehavior {
 
 }
 
+object MultiGeographicMapBehavior {
+}
+
 

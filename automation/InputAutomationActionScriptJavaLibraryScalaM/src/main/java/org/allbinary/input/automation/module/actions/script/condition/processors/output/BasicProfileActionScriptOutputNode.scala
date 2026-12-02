@@ -20,4 +20,7 @@ class BasicProfileActionScriptOutputNode() {
 
 }
 
+object BasicProfileActionScriptOutputNode {
+}
+
 

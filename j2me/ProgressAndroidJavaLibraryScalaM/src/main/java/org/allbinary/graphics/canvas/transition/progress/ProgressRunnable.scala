@@ -9,9 +9,9 @@ import _root_.org.allbinary.thread.ARunnable
 
 class ProgressRunnable(param_midletActivity : Activity, param_progressCanvas : ProgressCanvas) extends ARunnable {
 
-    var midletActivity : SimpleProgressActivityInterface = null
+    var midletActivity : SimpleProgressActivityInterface = scala.compiletime.uninitialized
 
-    var progressCanvas : ProgressCanvas = null
+    var progressCanvas : ProgressCanvas = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -25,6 +25,9 @@ class ProgressRunnable(param_midletActivity : Activity, param_progressCanvas : P
     override def run() : Unit = {
     }
 
+}
+
+object ProgressRunnable {
 }
 
 

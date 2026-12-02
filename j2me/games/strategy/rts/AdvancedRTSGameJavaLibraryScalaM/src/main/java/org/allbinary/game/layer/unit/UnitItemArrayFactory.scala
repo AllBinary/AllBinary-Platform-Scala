@@ -28,7 +28,7 @@ class UnitItemArrayFactory(param_resources : Array[BasicGameResources]) extends 
 
     private var basicColor : BasicColor = BasicColorFactory.getInstance().WHITE
 
-    private var resources : Array[BasicGameResources] = null
+    private var resources : Array[BasicGameResources] = scala.compiletime.uninitialized
 
     //Constructor
     {

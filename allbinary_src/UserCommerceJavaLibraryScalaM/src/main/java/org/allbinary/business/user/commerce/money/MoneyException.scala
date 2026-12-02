@@ -7,4 +7,7 @@ class MoneyException() extends Exception {
 
 }
 
+object MoneyException {
+}
+
 

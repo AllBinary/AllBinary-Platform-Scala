@@ -59,6 +59,7 @@ class PressGameKeyEventHandler private() extends BasicEventHandler {
 }
 
 object PressGameKeyEventHandler {
+    export BasicEventHandler.{*}
     private val instance : PressGameKeyEventHandler = new PressGameKeyEventHandler()
 
     def getInstance() : PressGameKeyEventHandler = {

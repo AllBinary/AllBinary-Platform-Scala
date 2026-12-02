@@ -33,4 +33,7 @@ class IncludeFileExtensionsBooleanFileVisitor(param_filterStringBasicArrayList :
 
 }
 
+object IncludeFileExtensionsBooleanFileVisitor {
+}
+
 

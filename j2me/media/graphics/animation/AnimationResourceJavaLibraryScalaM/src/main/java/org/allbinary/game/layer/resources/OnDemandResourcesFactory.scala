@@ -15,4 +15,7 @@ class OnDemandResourcesFactory {
 
 }
 
+object OnDemandResourcesFactory {
+}
+
 

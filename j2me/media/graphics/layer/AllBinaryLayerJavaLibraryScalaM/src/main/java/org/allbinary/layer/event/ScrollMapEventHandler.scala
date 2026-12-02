@@ -17,6 +17,7 @@ class ScrollMapEventHandler private() extends BasicEventHandler {
 }
 
 object ScrollMapEventHandler {
+    export BasicEventHandler.{*}
     private var SINGLETON : ScrollMapEventHandler = new ScrollMapEventHandler()
 
     def getInstance() : ScrollMapEventHandler = {

@@ -11,15 +11,15 @@ import _root_.org.allbinary.util.BasicArrayList
 //1.4.2
 class BasePathFinderGraphVisitor(param_geographicMapInterface : BasicGeographicMap, param_edgeMinimum : Int, param_minPathWeight : Int, param_maxPathWeight : Int) extends PathFinderGraphVisitorBase {
 
-    var geographicMapInterface : BasicGeographicMap = null
+    var geographicMapInterface : BasicGeographicMap = scala.compiletime.uninitialized
 
-    var edgeMinimum : Int = 0
+    var edgeMinimum : Int = scala.compiletime.uninitialized
 
     //10
-    var minPathWeight : Int = 0
+    var minPathWeight : Int = scala.compiletime.uninitialized
 
     //8
-    var maxPathWeight : Int = 0
+    var maxPathWeight : Int = scala.compiletime.uninitialized
 
     //100000
     //Constructor
@@ -59,6 +59,9 @@ class BasePathFinderGraphVisitor(param_geographicMapInterface : BasicGeographicM
         return StringUtil.getInstance().EMPTY_STRING
     }
 
+}
+
+object BasePathFinderGraphVisitor {
 }
 
 

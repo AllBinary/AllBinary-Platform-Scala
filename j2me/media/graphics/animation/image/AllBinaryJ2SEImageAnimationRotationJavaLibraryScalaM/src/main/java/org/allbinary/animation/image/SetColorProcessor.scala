@@ -17,6 +17,7 @@ class SetColorProcessor extends ModifierBaseProcessor {
 }
 
 object SetColorProcessor {
+    export ModifierBaseProcessor.{getInstance as _, *}
     private val instanceC : SetColorProcessor = new SetColorProcessor()
 
     /**      * @return the instance      */

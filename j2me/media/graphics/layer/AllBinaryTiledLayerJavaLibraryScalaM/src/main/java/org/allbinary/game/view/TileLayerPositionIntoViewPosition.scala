@@ -9,6 +9,7 @@ import _root_.org.allbinary.view.ViewPosition
 
 /**  *  * @author user  */
 class TileLayerPositionIntoViewPosition() extends ViewPosition(0, 0, 0) {
+    import _root_.org.allbinary.game.view.TileLayerPositionIntoViewPosition.*
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
     private var tiledLayer : Layer = NullLayer.getInstance()
@@ -29,6 +30,10 @@ class TileLayerPositionIntoViewPosition() extends ViewPosition(0, 0, 0) {
         this.tiledLayer = tiledLayer
     }
 
+}
+
+object TileLayerPositionIntoViewPosition {
+    export ViewPosition.{*}
 }
 
 

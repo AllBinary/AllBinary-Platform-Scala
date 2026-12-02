@@ -10,7 +10,7 @@ import _root_.org.allbinary.string.CommonPhoneStrings
 
 class Money() {
 
-    private var units : _root_.java.lang.Long = null
+    private var units : _root_.java.lang.Long = scala.compiletime.uninitialized
 
     private val DEFAULT_CURRENCY : String = "USD"
 
@@ -115,6 +115,9 @@ class Money() {
         return new String(convertUnitsTo(this.DEFAULT_CURRENCY))
     }
 
+}
+
+object Money {
 }
 
 

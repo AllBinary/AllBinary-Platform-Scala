@@ -8,14 +8,15 @@ import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.logic.util.event.AllBinaryEventObject
 
 class GameNotificationEvent(param_anyType : Object, param_string : String, param_seconds : Integer, param_basicColor : BasicColor, param_permanent : _root_.java.lang.Boolean) extends AllBinaryEventObject(param_anyType) {
+    import _root_.org.allbinary.game.layer.hud.event.GameNotificationEvent.*
 
     private var string : String = StringUtil.getInstance().EMPTY_STRING
 
-    private var seconds : Integer = null
+    private var seconds : Integer = scala.compiletime.uninitialized
 
     private var basicColor : BasicColor = BasicColorFactory.getInstance().BLACK
 
-    private var removeable : _root_.java.lang.Boolean = null
+    private var removeable : _root_.java.lang.Boolean = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -54,6 +55,10 @@ class GameNotificationEvent(param_anyType : Object, param_string : String, param
         this.basicColor = basicColor
     }
 
+}
+
+object GameNotificationEvent {
+    export AllBinaryEventObject.{*}
 }
 
 

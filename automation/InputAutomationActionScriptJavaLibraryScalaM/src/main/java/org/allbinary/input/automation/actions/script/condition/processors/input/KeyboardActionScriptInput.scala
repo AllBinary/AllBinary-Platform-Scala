@@ -26,13 +26,13 @@ class KeyboardActionScriptInput private (super_1 : String, super_2 : Node, const
 
     private var keyArray : Array[Integer] = Array[Integer](KeySingletonFactory.getInstance(KeyEvent.VK_0))
 
-    private var keyboardActionScriptInputJPanel : KeyboardActionScriptInputJPanel = null
+    private var keyboardActionScriptInputJPanel : KeyboardActionScriptInputJPanel = scala.compiletime.uninitialized
 
-    private var press : Boolean = false
+    private var press : Boolean = scala.compiletime.uninitialized
 
-    private var release : Boolean = false
+    private var release : Boolean = scala.compiletime.uninitialized
 
-    private var delayBetweenKeys : Int = 0
+    private var delayBetweenKeys : Int = scala.compiletime.uninitialized
 
     def this(node : Node) = {
         this(_root_.org.allbinary.input.automation.actions.script.condition.processors.input.KeyboardActionScriptInput.NAME, node, ())
@@ -76,7 +76,7 @@ class KeyboardActionScriptInput private (super_1 : String, super_2 : Node, const
     }
 
     def this() = {
-        this(_root_.org.allbinary.input.automation.actions.script.condition.processors.input.KeyboardActionScriptInput.NAME, null, ())
+        this(_root_.org.allbinary.input.automation.actions.script.condition.processors.input.KeyboardActionScriptInput.NAME, null.asInstanceOf[Node], ())
         if (!this.isPress() && !this.isRelease()) {
             this.setNormal()
         }
@@ -150,7 +150,7 @@ class KeyboardActionScriptInput private (super_1 : String, super_2 : Node, const
 
         {
             while (index < text.length()) {
-                scala.util.boundary { (continue_N82678 : scala.util.boundary.Label[Unit]) ?=>
+                scala.util.boundary { (continue_N79975 : scala.util.boundary.Label[Unit]) ?=>
                     var aChar : Char = text.charAt(index)
                     if (aChar == '&') {
                         if (text.charAt(index + 1) == '#') {
@@ -160,11 +160,11 @@ class KeyboardActionScriptInput private (super_1 : String, super_2 : Node, const
                                 this.logUtil_KeyboardActionScriptInput.putF((CommonLabels.getInstance().NEXT + " Char String: ") + nextCharString, this, "integerArrayValue")
                                 vector.add(Integer.valueOf(nextCharString.substring(index, nextCharString.length())))
                                 index = (index + nextCharString.length()) + 3
-                                scala.util.boundary.break()(using continue_N82678)
+                                scala.util.boundary.break()(using continue_N79975)
                             }
                         }
                     }
-                    vector.add(KeySingletonFactory.getHashtable().get(String.valueOf(aChar)))
+                    vector.add(KeySingletonFactory.getHashtable().get(String.valueOf(Character.valueOf(aChar))))
                     index += 1
                 }
             }

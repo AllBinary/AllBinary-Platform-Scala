@@ -74,9 +74,9 @@ class AndroidMediaPlayerWrapperListener(param_androidMediaPlayerWrapper : Androi
 
     class AndroidMediaPlayerOnBufferingUpdateListener(param_androidMediaPlayerWrapperListener : AndroidMediaPlayerWrapperListener) extends MediaPlayerOnBufferingUpdateListener {
 
-        private[AndroidMediaPlayerOnBufferingUpdateListener] val ON_BUFFERING_UPDATE : String = "onBufferingUpdate()"
+        private[AndroidMediaPlayerWrapperListener] val ON_BUFFERING_UPDATE : String = "onBufferingUpdate()"
 
-        private[AndroidMediaPlayerOnBufferingUpdateListener] var androidMediaPlayerWrapperListener : AndroidMediaPlayerWrapperListener = null
+        private[AndroidMediaPlayerWrapperListener] var androidMediaPlayerWrapperListener : AndroidMediaPlayerWrapperListener = scala.compiletime.uninitialized
 
         //Constructor
         {
@@ -94,9 +94,9 @@ class AndroidMediaPlayerWrapperListener(param_androidMediaPlayerWrapper : Androi
 
     class AndroidMediaPlayerOnPreparedListener(param_androidMediaPlayerWrapperListener : AndroidMediaPlayerWrapperListener) extends MediaPlayerOnPreparedListener {
 
-        private[AndroidMediaPlayerOnPreparedListener] val ON_PREPARE : String = "onPrepare()"
+        private[AndroidMediaPlayerWrapperListener] val ON_PREPARE : String = "onPrepare()"
 
-        private[AndroidMediaPlayerOnPreparedListener] var androidMediaPlayerWrapperListener : AndroidMediaPlayerWrapperListener = null
+        private[AndroidMediaPlayerWrapperListener] var androidMediaPlayerWrapperListener : AndroidMediaPlayerWrapperListener = scala.compiletime.uninitialized
 
         //Constructor
         {
@@ -115,9 +115,9 @@ class AndroidMediaPlayerWrapperListener(param_androidMediaPlayerWrapper : Androi
 
     class AndroidMediaPlayerOnErrorListener(param_androidMediaPlayerWrapperListener : AndroidMediaPlayerWrapperListener) extends MediaPlayerOnErrorListener {
 
-        private[AndroidMediaPlayerOnErrorListener] val ON_ERROR : String = "onError()"
+        private[AndroidMediaPlayerWrapperListener] val ON_ERROR : String = "onError()"
 
-        private[AndroidMediaPlayerOnErrorListener] var androidMediaPlayerWrapperListener : AndroidMediaPlayerWrapperListener = null
+        private[AndroidMediaPlayerWrapperListener] var androidMediaPlayerWrapperListener : AndroidMediaPlayerWrapperListener = scala.compiletime.uninitialized
 
         //Constructor
         {
@@ -136,9 +136,9 @@ class AndroidMediaPlayerWrapperListener(param_androidMediaPlayerWrapper : Androi
 
     class AndroidMediaPlayerOnCompletionListener(param_androidMediaPlayerWrapperListener : AndroidMediaPlayerWrapperListener) extends MediaPlayerOnCompletionListener {
 
-        private[AndroidMediaPlayerOnCompletionListener] val ON_COMPLETE : String = "onComplete()"
+        private[AndroidMediaPlayerWrapperListener] val ON_COMPLETE : String = "onComplete()"
 
-        private[AndroidMediaPlayerOnCompletionListener] var androidMediaPlayerWrapperListener : AndroidMediaPlayerWrapperListener = null
+        private[AndroidMediaPlayerWrapperListener] var androidMediaPlayerWrapperListener : AndroidMediaPlayerWrapperListener = scala.compiletime.uninitialized
 
         //Constructor
         {
@@ -155,6 +155,9 @@ class AndroidMediaPlayerWrapperListener(param_androidMediaPlayerWrapper : Androi
 
     }
 
+}
+
+object AndroidMediaPlayerWrapperListener {
 }
 
 

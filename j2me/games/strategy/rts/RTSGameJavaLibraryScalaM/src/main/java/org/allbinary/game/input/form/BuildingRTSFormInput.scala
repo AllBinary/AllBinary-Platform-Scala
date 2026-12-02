@@ -40,25 +40,25 @@ import _root_.org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeog
 /**  *  * @author user  */
 class BuildingRTSFormInput(param_groupInterface : Array[Group], param_isUnitProducer : Boolean) extends RTSFormInput(param_groupInterface) {
 
-    private var isUnitProducer : Boolean = false
+    private var isUnitProducer : Boolean = scala.compiletime.uninitialized
 
-    private var buildOnPathGameNotificationEvent : GameNotificationEvent = null
+    private var buildOnPathGameNotificationEvent : GameNotificationEvent = scala.compiletime.uninitialized
 
-    private var spotTakenGameNotificationEvent : GameNotificationEvent = null
+    private var spotTakenGameNotificationEvent : GameNotificationEvent = scala.compiletime.uninitialized
 
-    private var selectBuildSpotGameNotificationEvent : GameNotificationEvent = null
+    private var selectBuildSpotGameNotificationEvent : GameNotificationEvent = scala.compiletime.uninitialized
 
-    private var roadCollisionGameNotificationEvent : GameNotificationEvent = null
+    private var roadCollisionGameNotificationEvent : GameNotificationEvent = scala.compiletime.uninitialized
 
-    private var noMoneyGameNotificationEvent : GameNotificationEvent = null
+    private var noMoneyGameNotificationEvent : GameNotificationEvent = scala.compiletime.uninitialized
 
-    private var buildingCollisionGameNotificationEvent : GameNotificationEvent = null
+    private var buildingCollisionGameNotificationEvent : GameNotificationEvent = scala.compiletime.uninitialized
 
-    private var structureToCloseCollisionGameNotificationEvent : GameNotificationEvent = null
+    private var structureToCloseCollisionGameNotificationEvent : GameNotificationEvent = scala.compiletime.uninitialized
 
-    private var buildingGameNotificationEvent : GameNotificationEvent = null
+    private var buildingGameNotificationEvent : GameNotificationEvent = scala.compiletime.uninitialized
 
-    private var mapEdgeGameNotificationEvent : GameNotificationEvent = null
+    private var mapEdgeGameNotificationEvent : GameNotificationEvent = scala.compiletime.uninitialized
 
     private val dropCellPositionHistory : DropCellPositionHistory = DropCellPositionHistory.getInstance()
 
@@ -139,11 +139,11 @@ class BuildingRTSFormInput(param_groupInterface : Array[Group], param_isUnitProd
                     if (this.newUnconstructedRTSLayerInterfaceArray(itemIndex) eq CollidableDestroyableDamageableLayer.getNullInstance()) {
                         this.newUnconstructedRTSLayerInterfaceArray(itemIndex) = this.getInstance(layerManager, item, geographicMapCellPosition)
                     } else {
-                        val rtsLayer : RTSLayer = this.newUnconstructedRTSLayerInterfaceArray(itemIndex).asInstanceOf[RTSLayer]
+                        val positionedLayer : RTSLayer = this.newUnconstructedRTSLayerInterfaceArray(itemIndex).asInstanceOf[RTSLayer]
                         //update area and position
                         val cellPoint : GPoint = geographicMapCellPosition.getPoint()
-                        rtsLayer.setPosition(cellPoint.getX(), cellPoint.getY(), cellPoint.getZ())
-                        rtsLayer.geographicMapCellPositionAreaBase.update(geographicMapInterface)
+                        positionedLayer.setPosition(cellPoint.getX(), cellPoint.getY(), cellPoint.getZ())
+                        positionedLayer.geographicMapCellPositionAreaBase.update(geographicMapInterface)
                     }
                     val rtsLayer : RTSLayer = this.newUnconstructedRTSLayerInterfaceArray(itemIndex).asInstanceOf[RTSLayer]
                     this.attemptBuild(rtsPlayerLayerInterface, layerManager, rtsLayer, itemIndex)
@@ -290,6 +290,9 @@ class BuildingRTSFormInput(param_groupInterface : Array[Group], param_isUnitProd
         throw new IllegalStateException()
     }
 
+}
+
+object BuildingRTSFormInput {
 }
 
 

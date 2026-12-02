@@ -8,17 +8,17 @@ import _root_.org.allbinary.string.CommonSeps
 
 class ColorRange() extends ColorRangeInterface {
 
-    private var minRed : Int = 0
+    private var minRed : Int = scala.compiletime.uninitialized
 
-    private var maxRed : Int = 0
+    private var maxRed : Int = scala.compiletime.uninitialized
 
-    private var minGreen : Int = 0
+    private var minGreen : Int = scala.compiletime.uninitialized
 
-    private var maxGreen : Int = 0
+    private var maxGreen : Int = scala.compiletime.uninitialized
 
-    private var minBlue : Int = 0
+    private var minBlue : Int = scala.compiletime.uninitialized
 
-    private var maxBlue : Int = 0
+    private var maxBlue : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -109,6 +109,9 @@ class ColorRange() extends ColorRangeInterface {
         return stringBuffer.toString()
     }
 
+}
+
+object ColorRange {
 }
 
 

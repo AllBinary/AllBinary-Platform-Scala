@@ -16,73 +16,73 @@ import _root_.org.allbinary.logic.string.StringUtil
 class PaymentGateway(param_hashMap : HashMap[Object, Object]) extends PaymentGatewayInterface {
 
     //private String gatewayId;
-    private var storeName : String = null
+    private var storeName : String = scala.compiletime.uninitialized
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var enable : String = null
+    private var enable : String = scala.compiletime.uninitialized
 
-    private var paymentMethod : String = null
+    private var paymentMethod : String = scala.compiletime.uninitialized
 
-    private var mode : String = null
+    private var mode : String = scala.compiletime.uninitialized
 
-    private var testProtocol : String = null
+    private var testProtocol : String = scala.compiletime.uninitialized
 
-    private var testServer : String = null
+    private var testServer : String = scala.compiletime.uninitialized
 
-    private var testPort : String = null
+    private var testPort : String = scala.compiletime.uninitialized
 
-    private var testPath : String = null
+    private var testPath : String = scala.compiletime.uninitialized
 
-    private var serverProtocol : String = null
+    private var serverProtocol : String = scala.compiletime.uninitialized
 
-    private var server : String = null
+    private var server : String = scala.compiletime.uninitialized
 
-    private var serverPort : String = null
+    private var serverPort : String = scala.compiletime.uninitialized
 
-    private var serverPath : String = null
+    private var serverPath : String = scala.compiletime.uninitialized
 
-    private var timeout : String = null
+    private var timeout : String = scala.compiletime.uninitialized
 
-    private var userName : String = null
+    private var userName : String = scala.compiletime.uninitialized
 
-    private var password : String = null
+    private var password : String = scala.compiletime.uninitialized
 
-    private var proxyProtocol : String = null
+    private var proxyProtocol : String = scala.compiletime.uninitialized
 
-    private var proxyServer : String = null
+    private var proxyServer : String = scala.compiletime.uninitialized
 
-    private var proxyPort : String = null
+    private var proxyPort : String = scala.compiletime.uninitialized
 
-    private var proxyPath : String = null
+    private var proxyPath : String = scala.compiletime.uninitialized
 
-    private var proxyUserName : String = null
+    private var proxyUserName : String = scala.compiletime.uninitialized
 
-    private var proxyPassword : String = null
+    private var proxyPassword : String = scala.compiletime.uninitialized
 
-    private var proxyTimeout : String = null
+    private var proxyTimeout : String = scala.compiletime.uninitialized
 
-    private var special1 : String = null
+    private var special1 : String = scala.compiletime.uninitialized
 
-    private var special2 : String = null
+    private var special2 : String = scala.compiletime.uninitialized
 
-    private var special3 : String = null
+    private var special3 : String = scala.compiletime.uninitialized
 
-    private var special4 : String = null
+    private var special4 : String = scala.compiletime.uninitialized
 
-    private var special5 : String = null
+    private var special5 : String = scala.compiletime.uninitialized
 
-    private var special6 : String = null
+    private var special6 : String = scala.compiletime.uninitialized
 
-    private var special7 : String = null
+    private var special7 : String = scala.compiletime.uninitialized
 
-    private var special8 : String = null
+    private var special8 : String = scala.compiletime.uninitialized
 
-    private var special9 : String = null
+    private var special9 : String = scala.compiletime.uninitialized
 
-    private var lastModified : String = null
+    private var lastModified : String = scala.compiletime.uninitialized
 
-    private var timeEntered : String = null
+    private var timeEntered : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -485,7 +485,7 @@ class PaymentGateway(param_hashMap : HashMap[Object, Object]) extends PaymentGat
     }
 
     def toHashMap() : HashMap[Object, Object] = {
-        return this.toHashMap(true)
+        return this.toHashMap(true).asInstanceOf[HashMap[Object, Object]]
     }
 
     def toHashMap(isEncrypted : Boolean) : HashMap[Object, Object] = {
@@ -612,6 +612,9 @@ class PaymentGateway(param_hashMap : HashMap[Object, Object]) extends PaymentGat
         return (new PaymentGatewayPrimaryKey(this.getStoreName(), this.getName())).asInstanceOf[Object]
     }
 
+}
+
+object PaymentGateway {
 }
 
 

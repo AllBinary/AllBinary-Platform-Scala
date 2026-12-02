@@ -7,10 +7,11 @@ import _root_.org.allbinary.graphics.GPoint
 import _root_.org.allbinary.graphics.PointFactory
 
 class GeographicMapCellPosition(param_column : Int, param_row : Int, param_columns : Int, param_rows : Int, param_width : Int, param_height : Int) extends CellPosition(param_column, param_row, param_columns, param_rows) {
+    import _root_.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition.*
 
-    private var point : GPoint = null
+    private var point : GPoint = scala.compiletime.uninitialized
 
-    private var midPoint : GPoint = null
+    private var midPoint : GPoint = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -42,6 +43,10 @@ class GeographicMapCellPosition(param_column : Int, param_row : Int, param_colum
         this.midPoint = midPoint
     }
 
+}
+
+object GeographicMapCellPosition {
+    export CellPosition.{*}
 }
 
 

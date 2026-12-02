@@ -18,4 +18,7 @@ class SpecialDownGameInputInterfaceProcessor(param_collidableDestroyableDamageab
 
 }
 
+object SpecialDownGameInputInterfaceProcessor {
+}
+
 

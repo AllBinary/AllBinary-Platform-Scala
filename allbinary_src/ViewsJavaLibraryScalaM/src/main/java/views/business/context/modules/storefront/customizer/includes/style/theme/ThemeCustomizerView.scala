@@ -7,12 +7,14 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.control.validate.ValidationInterface
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.views.business.context.modules.storefront.HttpStoreComponentView
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class ThemeCustomizerView(param_transformInfoInterface : TransformInfoInterface) extends HttpStoreComponentView(param_transformInfoInterface) {
 
     val logUtil_ThemeCustomizerView : LogUtil = LogUtil.getInstance()
 
-    var validationInterface : ValidationInterface = null
+    var validationInterface : ValidationInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -30,7 +32,7 @@ class ThemeCustomizerView(param_transformInfoInterface : TransformInfoInterface)
         } catch {
             case e : Exception => {
                 //String error = "Failed to view Theme Template";
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil_ThemeCustomizerView.put(commonStrings.EXCEPTION, this, "view()", e)
                 }
                 throw e
@@ -39,6 +41,9 @@ class ThemeCustomizerView(param_transformInfoInterface : TransformInfoInterface)
         throw new IllegalStateException()
     }
 
+}
+
+object ThemeCustomizerView {
 }
 
 

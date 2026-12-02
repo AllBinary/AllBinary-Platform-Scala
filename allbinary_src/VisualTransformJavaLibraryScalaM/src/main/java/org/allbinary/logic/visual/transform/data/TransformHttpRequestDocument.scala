@@ -14,6 +14,8 @@ import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.string.CommonStrings
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class TransformHttpRequestDocument private () extends TransformDocumentInterface {
     import _root_.org.allbinary.logic.visual.transform.data.TransformHttpRequestDocument.{*}
@@ -22,9 +24,9 @@ class TransformHttpRequestDocument private () extends TransformDocumentInterface
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var baseNode : Node = null
+    private var baseNode : Node = scala.compiletime.uninitialized
 
-    private var document : Document = null
+    private var document : Document = scala.compiletime.uninitialized
 
     def this(pageContext : PageContext, weblisketSession : WeblisketSession) = {
         this()
@@ -38,12 +40,12 @@ class TransformHttpRequestDocument private () extends TransformDocumentInterface
             languageTypeNode.appendChild(localTypeNode)
             contentTypeNode.appendChild(languageTypeNode)
             this.document.appendChild(contentTypeNode)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.putF(this.log(), this, this.commonStrings.CONSTRUCTOR)
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
                 }
                 throw e
@@ -65,10 +67,60 @@ class TransformHttpRequestDocument private () extends TransformDocumentInterface
             this.document.appendChild(contentTypeNode)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
                 }
                 throw e
+            }
+        }
+    }
+
+    def this(jsel_ : Unit, jsel : String, jargs : Array[Any]) = {
+        this()
+        if (jsel == "PageContext|WeblisketSession|") {
+            val pageContext : PageContext = jargs(0).asInstanceOf[PageContext]
+            val weblisketSession : WeblisketSession = jargs(1).asInstanceOf[WeblisketSession]
+            try {
+                var contentType : String = AcceptableResponseGenerator.getInstance().get(pageContext.getRequest().asInstanceOf[HttpServletRequest])
+                this.document = DomDocumentHelper.create()
+                var contentTypeNode : Node = this.document.createElement(contentType)
+                var languageTypeNode : Node = this.document.createElement(language)
+                var localTypeNode : Node = this.document.createElement(local)
+                this.baseNode = localTypeNode
+                languageTypeNode.appendChild(localTypeNode)
+                contentTypeNode.appendChild(languageTypeNode)
+                this.document.appendChild(contentTypeNode)
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                    this.logUtil.putF(this.log(), this, this.commonStrings.CONSTRUCTOR)
+                }
+            } catch {
+                case e : Exception => {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                        this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
+                    }
+                    throw e
+                }
+            }
+        }
+        if (jsel == "SearchRequest|") {
+            val searchRequest : SearchRequest = jargs(0).asInstanceOf[SearchRequest]
+            try {
+                var contentType : String = searchRequest.getContentType()
+                this.document = DomDocumentHelper.create()
+                var contentTypeNode : Node = this.document.createElement(contentType)
+                var languageTypeNode : Node = this.document.createElement(language)
+                var localTypeNode : Node = this.document.createElement(local)
+                this.baseNode = localTypeNode
+                languageTypeNode.appendChild(localTypeNode)
+                contentTypeNode.appendChild(languageTypeNode)
+                this.document.appendChild(contentTypeNode)
+            } catch {
+                case e : Exception => {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                        this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
+                    }
+                    throw e
+                }
             }
         }
     }

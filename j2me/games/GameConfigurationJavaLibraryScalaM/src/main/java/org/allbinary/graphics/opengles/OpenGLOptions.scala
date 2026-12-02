@@ -30,4 +30,7 @@ class OpenGLOptions {
 
 }
 
+object OpenGLOptions {
+}
+
 

@@ -6,7 +6,7 @@ import _root_.org.allbinary.input.automation.module.InputAutomationModuleFactory
 
 class InputAutomationModuleService(param_inputAutomationModuleInterfaceArray : Array[InputAutomationModuleFactoryInterface]) extends InputAutomationModuleServiceInterface {
 
-    private var inputAutomationModuleInterfaceArray : Array[InputAutomationModuleFactoryInterface] = null
+    private var inputAutomationModuleInterfaceArray : Array[InputAutomationModuleFactoryInterface] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -22,6 +22,9 @@ class InputAutomationModuleService(param_inputAutomationModuleInterfaceArray : A
         this.inputAutomationModuleInterfaceArray = inputAutomationModuleInterfaceArray
     }
 
+}
+
+object InputAutomationModuleService {
 }
 
 

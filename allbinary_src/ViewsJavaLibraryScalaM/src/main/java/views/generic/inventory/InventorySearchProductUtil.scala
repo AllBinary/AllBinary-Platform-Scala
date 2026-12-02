@@ -17,6 +17,8 @@ import _root_.org.allbinary.logic.visual.transform.data.TransformStoreDocumentFa
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoHttpSearch
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 /**  *  * @author user  */
 class InventorySearchProductUtil {
@@ -43,7 +45,7 @@ class InventorySearchProductUtil {
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGINGERROR)) {
                     this.logUtil.put(this.commonStrings.FAILURE, this, "getProduct", e)
                 }
                 throw new Exception("Failed to getProduct")

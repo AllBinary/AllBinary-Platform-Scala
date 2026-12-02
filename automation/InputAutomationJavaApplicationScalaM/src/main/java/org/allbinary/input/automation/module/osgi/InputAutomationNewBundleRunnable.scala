@@ -33,11 +33,11 @@ class InputAutomationNewBundleRunnable(param_inputAutomationBundleActivator : In
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var inputAutomationBundleActivator : InputAutomationBundleActivator = null
+    private var inputAutomationBundleActivator : InputAutomationBundleActivator = scala.compiletime.uninitialized
 
-    private var running : Boolean = false
+    private var running : Boolean = scala.compiletime.uninitialized
 
-    private var fileBasicArrayList : BasicArrayList = null
+    private var fileBasicArrayList : BasicArrayList = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -194,13 +194,13 @@ class InputAutomationNewBundleRunnable(param_inputAutomationBundleActivator : In
             var timeHelper : TimeDelayHelper = new TimeDelayHelper(1000)
 
             {
-                scala.util.boundary { (break_N78628 : scala.util.boundary.Label[Unit]) ?=>
+                scala.util.boundary { (break_N77484 : scala.util.boundary.Label[Unit]) ?=>
                     while (this.isRunning()) {
                         timeHelper.setStartTimeTNT()
                         this.logUtil.putF(CommonLabels.getInstance().ELAPSED + timeHelper.getElapsedTNT(), this, this.commonStrings.RUN)
                         this.updateModules()
                         //Thread.sleep(10000);
-                        scala.util.boundary.break()(using break_N78628)
+                        scala.util.boundary.break()(using break_N77484)
                     }
                 }
             }

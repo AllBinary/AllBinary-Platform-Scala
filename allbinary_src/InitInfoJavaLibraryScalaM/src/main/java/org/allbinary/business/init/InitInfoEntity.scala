@@ -23,7 +23,7 @@ class InitInfoEntity() extends InitSql(new UserDbInitInfo()) {
     //private final String tableName  = "licenseServerInitdata";
     private val tableName : String = "initdata"
 
-    private var tableData : String = null
+    private var tableData : String = scala.compiletime.uninitialized
 
     private val NOT_IN_DB : String = "Not In DB"
 
@@ -141,6 +141,9 @@ class InitInfoEntity() extends InitSql(new UserDbInitInfo()) {
         throw new IllegalStateException()
     }
 
+}
+
+object InitInfoEntity {
 }
 
 

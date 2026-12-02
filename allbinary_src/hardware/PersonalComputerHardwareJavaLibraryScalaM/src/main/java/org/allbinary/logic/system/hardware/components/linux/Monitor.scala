@@ -7,7 +7,7 @@ import _root_.org.allbinary.logic.system.hardware.components.interfaces.MonitorI
 
 class Monitor(param_data : String) extends HardwareComponentInterface with MonitorInterface {
 
-    private var data : String = null
+    private var data : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -23,6 +23,9 @@ class Monitor(param_data : String) extends HardwareComponentInterface with Monit
         return this.data
     }
 
+}
+
+object Monitor {
 }
 
 

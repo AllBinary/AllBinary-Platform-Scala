@@ -33,4 +33,7 @@ class StoreFrontAdvertisementsStatistics(param_storeFrontInterface : StoreFrontI
 
 }
 
+object StoreFrontAdvertisementsStatistics {
+}
+
 

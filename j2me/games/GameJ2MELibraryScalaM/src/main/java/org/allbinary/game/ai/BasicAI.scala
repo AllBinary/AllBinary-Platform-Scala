@@ -26,9 +26,9 @@ class BasicAI(param_ownerLayerInterface : AllBinaryLayer, param_gameInput : Game
 
     val gameKeyEventFactory : GameKeyEventFactory = GameKeyEventFactory.getInstance()
 
-    private var ownerLayerInterface : AllBinaryLayer = null
+    private var ownerLayerInterface : AllBinaryLayer = scala.compiletime.uninitialized
 
-    private var gameInput : GameInput = null
+    private var gameInput : GameInput = scala.compiletime.uninitialized
 
     private var lastKey : Int = -1
 
@@ -88,6 +88,7 @@ class BasicAI(param_ownerLayerInterface : AllBinaryLayer, param_gameInput : Game
 }
 
 object BasicAI {
+    export ArtificialIntelligence.{*}
     val AI_VISITOR : Integer = SmallIntegerSingletonFactory.getInstance().getAt(2)
 
     val ID : Integer = SmallIntegerSingletonFactory.getInstance().getAt(1)

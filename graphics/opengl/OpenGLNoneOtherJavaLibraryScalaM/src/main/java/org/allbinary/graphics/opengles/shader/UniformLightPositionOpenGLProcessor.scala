@@ -18,4 +18,7 @@ class UniformLightPositionOpenGLProcessor(param_shaderComposite : ShaderComposit
 
 }
 
+object UniformLightPositionOpenGLProcessor {
+}
+
 

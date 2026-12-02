@@ -37,4 +37,7 @@ class CollidableCharacterBehavior(param_collidable : Boolean) extends Collidable
 
 }
 
+object CollidableCharacterBehavior {
+}
+
 

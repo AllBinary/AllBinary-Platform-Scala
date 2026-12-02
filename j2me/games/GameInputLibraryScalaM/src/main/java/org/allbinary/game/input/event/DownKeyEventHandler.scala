@@ -58,6 +58,7 @@ class DownKeyEventHandler private() extends DownKeyEventHandlerBase {
 }
 
 object DownKeyEventHandler {
+    export DownKeyEventHandlerBase.{*}
     private val instance : DownKeyEventHandler = new DownKeyEventHandler()
 
     private val instanceArray : Array[DownKeyEventHandlerBase] = Array[DownKeyEventHandlerBase](new DownKeyEventHandlerBase(), new DownKeyEventHandlerBase(), new DownKeyEventHandlerBase(), new DownKeyEventHandlerBase(), new DownKeyEventHandlerBase(), new DownKeyEventHandlerBase())

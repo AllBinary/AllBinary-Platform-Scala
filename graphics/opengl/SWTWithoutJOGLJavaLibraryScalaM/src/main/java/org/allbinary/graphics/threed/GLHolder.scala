@@ -19,4 +19,7 @@ class GLHolder() {
 
 }
 
+object GLHolder {
+}
+
 

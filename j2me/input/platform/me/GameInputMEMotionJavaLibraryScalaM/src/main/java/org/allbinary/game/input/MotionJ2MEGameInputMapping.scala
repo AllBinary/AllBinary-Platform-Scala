@@ -13,4 +13,7 @@ class MotionJ2MEGameInputMapping extends J2MEGameInputMapping {
 
 }
 
+object MotionJ2MEGameInputMapping {
+}
+
 

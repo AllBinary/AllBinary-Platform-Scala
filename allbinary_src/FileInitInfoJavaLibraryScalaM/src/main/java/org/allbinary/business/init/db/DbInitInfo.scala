@@ -35,7 +35,7 @@ class DbInitInfo(param_initFileName : String, param_read : Boolean) extends DbCo
     //private final String PACKAGE = "/allbinary/ecommerce/init/db/";
     private val PACKAGE : String = FREEBLISKET_PATH_GLOBALS.getInstance().DBINITPATH
 
-    private var initFileName : String = null
+    private var initFileName : String = scala.compiletime.uninitialized
 
     private var hasRead : Boolean = false
 
@@ -194,6 +194,9 @@ class DbInitInfo(param_initFileName : String, param_read : Boolean) extends DbCo
         return super.getPort()
     }
 
+}
+
+object DbInitInfo {
 }
 
 

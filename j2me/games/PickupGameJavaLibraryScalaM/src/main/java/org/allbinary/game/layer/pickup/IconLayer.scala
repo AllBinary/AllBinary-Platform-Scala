@@ -15,7 +15,7 @@ class IconLayer(param_animationInterface : Animation, param_width : Int, param_h
     import _root_.org.allbinary.game.layer.pickup.IconLayer.{NULL_ICON_LAYER as _, *}
     def NULL_ICON_LAYER : IconLayer = _root_.org.allbinary.game.layer.pickup.IconLayer.NULL_ICON_LAYER
 
-    private var animationInterface : Animation = null
+    private var animationInterface : Animation = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -40,6 +40,7 @@ class IconLayer(param_animationInterface : Animation, param_width : Int, param_h
 }
 
 object IconLayer {
+    export AllBinaryLayer.{*}
     val NULL_ICON_LAYER : IconLayer = new IconLayer(NullAnimationFactory.getFactoryInstance().getInstance(0), 0, 0)
 
 }

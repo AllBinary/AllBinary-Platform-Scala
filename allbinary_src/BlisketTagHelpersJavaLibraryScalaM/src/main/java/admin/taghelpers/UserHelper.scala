@@ -21,20 +21,22 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.communication.sql.AbSqlTableUtil
 import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.string.StringValidationUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class UserHelper(param_hashMap : HashMap[Object, Object], param_pageContext : PageContext) extends Table {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var hashMap : HashMap[Object, Object] = null
+    private var hashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
-    private var pageContext : PageContext = null
+    private var pageContext : PageContext = scala.compiletime.uninitialized
 
-    private var request : HttpServletRequest = null
+    private var request : HttpServletRequest = scala.compiletime.uninitialized
 
-    private var path : String = null
+    private var path : String = scala.compiletime.uninitialized
 
-    private var portion : Portion = null
+    private var portion : Portion = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -59,14 +61,14 @@ class UserHelper(param_hashMap : HashMap[Object, Object], param_pageContext : Pa
             stringBuffer.append(userName.get())
             stringBuffer.append(" from to the user table")
             var success : String = stringBuffer.toString()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "delete()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = ("Failed to remove user with " + UserData.USERNAME) + " from User table"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "delete()", e)
                 }
                 return error
@@ -86,14 +88,14 @@ class UserHelper(param_hashMap : HashMap[Object, Object], param_pageContext : Pa
             var values : BasicArrayList = userInterface.toVector()
             UserEntityFactory.getInstance().insert(values)
             var success : String = "New User Successfully added to the Users Table"
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "add()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to add User"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "add()", e)
                 }
                 return error
@@ -108,14 +110,14 @@ class UserHelper(param_hashMap : HashMap[Object, Object], param_pageContext : Pa
             var values : HashMap[Object, Object] = user.toHashMap().asInstanceOf[HashMap[Object, Object]]
             UserEntityFactory.getInstance().update(user.getUserName(), values)
             var success : String = "New User Successfully added to the Users Table"
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "update()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to add User"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "update()", e)
                 }
                 return error
@@ -127,14 +129,14 @@ class UserHelper(param_hashMap : HashMap[Object, Object], param_pageContext : Pa
     override def drop() : String = {
         try {
             var success : String = UserEntityFactory.getInstance().dropTable()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                 this.logUtil.putF(success, this, this.commonStrings.DROP)
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to drop user table"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.DROP, e)
                 }
                 return error
@@ -146,14 +148,14 @@ class UserHelper(param_hashMap : HashMap[Object, Object], param_pageContext : Pa
     override def create() : String = {
         try {
             var success : String = UserEntityFactory.getInstance().createTable()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                 this.logUtil.putF(success, this, "create()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to create user table"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "create()", e)
                 }
                 return error
@@ -166,14 +168,14 @@ class UserHelper(param_hashMap : HashMap[Object, Object], param_pageContext : Pa
         try {
             val success : String = "Restore Successful"
             val result : String = AbSqlTableUtil.getInstance().restoreTable(UserEntityFactory.getInstance(), this.portion)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "restore()")
             }
             return result
         } catch {
             case e : Exception => {
                 var error : String = "Failed to restore backup"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "restore()", e)
                 }
                 return error
@@ -186,14 +188,14 @@ class UserHelper(param_hashMap : HashMap[Object, Object], param_pageContext : Pa
         try {
             val success : String = "Restore Successful"
             val result : String = AbSqlTableUtil.getInstance().backupTable(UserEntityFactory.getInstance())
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                 this.logUtil.putF(success, this, "backup()")
             }
             return result
         } catch {
             case e : Exception => {
                 var error : String = "Failed to make backup"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "backup()", e)
                 }
                 return error
@@ -202,6 +204,9 @@ class UserHelper(param_hashMap : HashMap[Object, Object], param_pageContext : Pa
         throw new IllegalStateException()
     }
 
+}
+
+object UserHelper {
 }
 
 

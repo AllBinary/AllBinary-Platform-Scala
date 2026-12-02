@@ -13,6 +13,9 @@ import _root_.org.allbinary.logic.io.StreamUtil
 import _root_.org.allbinary.logic.io.path.AbPathData
 import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.logic.system.security.AbCryptUtil
+import _root_.org.allbinary.globals.URLGLOBALS
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class AbeClassLoader(param_parent : ClassLoader, param_key : String) extends ClassLoader(param_parent) {
     import _root_.org.allbinary.logic.system.loader.AbeClassLoader.{*}
@@ -26,7 +29,7 @@ class AbeClassLoader(param_parent : ClassLoader, param_key : String) extends Cla
 
     private val ENCRYPTED_EXTENSION : String = AbPathData.getInstance().EXTENSION_SEP + "abc"
 
-    private var key : String = null
+    private var key : String = scala.compiletime.uninitialized
 
     //private ClassLoader parent;
     //Constructor
@@ -35,7 +38,7 @@ class AbeClassLoader(param_parent : ClassLoader, param_key : String) extends Cla
         val key : String = param_key
         this.key = key
         //super();
-        AbeClassLoader.PATH = String.valueOf(_root_.org.allbinary.globals.URLGLOBALS.getWebappPath()) + "WEB-INF/classes/"
+        AbeClassLoader.PATH = URLGLOBALS.getWebappPath() + "WEB-INF/classes/"
     }
 
     /*    public AbeClassLoader(String key)    {       super(null);            //super();       this.key = key;            AbeClassLoader.PATH = allbinary.globals.URLGLOBALS.getWebappPath() + "WEB-INF/classes/";            if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().LOADER))       {          this.logUtil.putF("Path: " + AbeClassLoader.PATH, this,"AbeClassLoader(key)");       }    }     */
@@ -43,12 +46,12 @@ class AbeClassLoader(param_parent : ClassLoader, param_key : String) extends Cla
         return AbeClassLoader.classes.get(name).asInstanceOf[Class[?]]
     }
 
-    override def loadClass(name : String) : Class[?] = this.synchronized {
-        return this.loadClass(name, false)
+    def loadClass(name : String) : Class[?] = this.synchronized {
+        return this.loadClass(name, false).asInstanceOf[Class[?]]
     }
 
     /*     public synchronized void loadClassesFromJar(JarFile jarFile)          throws Exception     {         return jarClass;     }          public synchronized Class loadClass(InputStream inputStream,         String className, boolean resolve) throws Exception     {         byte[] data = this.getByteArrayOutputStream(inputStream).toByteArray();                  Class jarClass = defineClass(className, data, 0, data.length);                  //if (resolve)         resolveClass(jarClass);                  return jarClass;     }     */
-    override def loadClass(name : String, resolve : Boolean) : Class[?] = this.synchronized {
+    def loadClass(name : String, resolve : Boolean) : Class[?] = this.synchronized {
         var loadedWith : String = "findLoadedClass1"
         var logBuffer : LogBuffer = new LogBuffer()
         try {
@@ -92,7 +95,7 @@ class AbeClassLoader(param_parent : ClassLoader, param_key : String) extends Cla
             return myClass
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().LOADERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR)) {
                     logBuffer.logAll()
                     this.logUtil.put((("Failure loading: " + name) + "\nwith: ") + loadedWith, this, this.LOAD_CLASS, e)
                 }
@@ -114,20 +117,20 @@ class AbeClassLoader(param_parent : ClassLoader, param_key : String) extends Cla
             return decrypted
         } catch {
             case e : IOException => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().LOADERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR)) {
                     this.logUtil.put((("(Before LogBuffer Output) Failure loading Encrypted: " + name) + " File: ") + cname, "AbeClassLoader", "loadClassBytes", e)
                 }
                 StreamUtil.getInstance().close(in)
             }
             case e : Exception => {
                 val loadedWith : String = "loadClassBytes"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().LOADERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR)) {
                     this.logUtil.put((((("(Before LogBuffer Output) Failed to Loaded Class: " + name) + " File: ") + cname) + "\nwith: ") + loadedWith, this, "loadClassBytes", e)
                 }
             }
             case e : NoClassDefFoundError => {
                 val loadedWith : String = "loadClassBytes"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().LOADERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR)) {
                     this.logUtil.putF((((("(Before LogBuffer Output) NoClassDefFoundError Failed Loaded Class: " + name) + " File: ") + cname) + "\nwith: ") + loadedWith, this, "loadClassBytes")
                 }
             }
@@ -152,17 +155,17 @@ class AbeClassLoader(param_parent : ClassLoader, param_key : String) extends Cla
                     }
                 } catch {
                     case e : ClassNotFoundException => {
-                        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().LOADER)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADER)) {
                             this.logUtil.putF((("Failed Loaded Class: " + name) + " with: ") + loadedWith, this, this.LOAD_CLASS)
                         }
                     }
                     case e : Exception => {
-                        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().LOADER)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADER)) {
                             this.logUtil.putF((("Failed Loaded Class: " + name) + " with: ") + loadedWith, this, this.LOAD_CLASS)
                         }
                     }
                     case e : NoClassDefFoundError => {
-                        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().LOADER)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADER)) {
                             this.logUtil.putF((("Failed Loaded Class: " + name) + " with: ") + loadedWith, this, this.LOAD_CLASS)
                         }
                     }
@@ -181,7 +184,7 @@ class AbeClassLoader(param_parent : ClassLoader, param_key : String) extends Cla
                 }
                 AbeClassLoader.classes.put(name, myClass)
             } else {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().LOADER)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADER)) {
                     this.logUtil.putF((("Already Loaded: " + name) + " with: ") + loadedWith, this, this.LOAD_CLASS)
                 }
             }
@@ -190,7 +193,7 @@ class AbeClassLoader(param_parent : ClassLoader, param_key : String) extends Cla
             return myClass
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().LOADERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().LOADERERROR)) {
                     this.logUtil.put("Failure loading: " + name, "AbeClassLoader", this.LOAD_CLASS, e)
                 }
                 return null

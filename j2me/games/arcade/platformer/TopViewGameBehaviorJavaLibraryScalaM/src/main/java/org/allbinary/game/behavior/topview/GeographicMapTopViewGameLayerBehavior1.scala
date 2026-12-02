@@ -22,9 +22,9 @@ class GeographicMapTopViewGameLayerBehavior1(param_maxGravityActionIndex : Int, 
 
     private val geographicMapBehavior : MultiGeographicMapBehavior = new MultiGeographicMapBehavior()
 
-    private var autoStepBlocks : Boolean = false
+    private var autoStepBlocks : Boolean = scala.compiletime.uninitialized
 
-    private var offsetY : Int = 0
+    private var offsetY : Int = scala.compiletime.uninitialized
 
     //public GeographicMapCellPosition blockGeographicMapCellPosition;
     private var previousGeographicMapCellPosition : GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
@@ -163,6 +163,9 @@ class GeographicMapTopViewGameLayerBehavior1(param_maxGravityActionIndex : Int, 
         }
     }
 
+}
+
+object GeographicMapTopViewGameLayerBehavior1 {
 }
 
 

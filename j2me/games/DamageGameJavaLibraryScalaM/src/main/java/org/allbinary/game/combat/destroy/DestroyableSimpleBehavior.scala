@@ -5,8 +5,9 @@ package org.allbinary.game.combat.destroy
 import _root_.org.allbinary.game.layer.CollidableCompositeLayer
 
 class DestroyableSimpleBehavior(param_ownerLayer : CollidableCompositeLayer) extends DestroyableBaseBehavior {
+    import _root_.org.allbinary.game.combat.destroy.DestroyableSimpleBehavior.*
 
-    var ownerLayer : CollidableCompositeLayer = null
+    var ownerLayer : CollidableCompositeLayer = scala.compiletime.uninitialized
 
     private var destroyed : Boolean = false
 
@@ -27,6 +28,10 @@ class DestroyableSimpleBehavior(param_ownerLayer : CollidableCompositeLayer) ext
         }
     }
 
+}
+
+object DestroyableSimpleBehavior {
+    export DestroyableBaseBehavior.{*}
 }
 
 

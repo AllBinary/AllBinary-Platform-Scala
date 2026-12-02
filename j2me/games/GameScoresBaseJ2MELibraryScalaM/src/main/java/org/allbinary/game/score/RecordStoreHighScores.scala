@@ -44,11 +44,11 @@ class RecordStoreHighScores private(param_abeClientInformation : AbeClientInform
 
     private val MAXHIGHSCORES : Int = 100
 
-    private var gameInfo : GameInfo = null
+    private var gameInfo : GameInfo = scala.compiletime.uninitialized
 
-    private var abeClientInformation : AbeClientInformationInterface = null
+    private var abeClientInformation : AbeClientInformationInterface = scala.compiletime.uninitialized
 
-    private var recordComparatorInterface : RecordComparator = null
+    private var recordComparatorInterface : RecordComparator = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -192,13 +192,13 @@ class RecordStoreHighScores private(param_abeClientInformation : AbeClientInform
 
                             {
                                 var index : Int = 0
-                                scala.util.boundary { (break_N77887 : scala.util.boundary.Label[Unit]) ?=>
+                                scala.util.boundary { (break_N78180 : scala.util.boundary.Label[Unit]) ?=>
                                     while (index < size) {
                                         val highScore : HighScore = list.objectArray(index).asInstanceOf[HighScore]
                                         // Found a spot then insert at that point
                                         if (this.recordComparatorInterface.compare(newHighScore.getAsBytes(), highScore.getAsBytes()) == RecordComparator.PRECEDES) {
                                             lastIndex = index
-                                            scala.util.boundary.break()(using break_N77887)
+                                            scala.util.boundary.break()(using break_N78180)
                                         }
                                         index += 1
                                     }

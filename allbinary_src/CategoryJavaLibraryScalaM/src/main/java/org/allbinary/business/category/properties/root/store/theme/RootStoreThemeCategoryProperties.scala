@@ -17,23 +17,27 @@ import _root_.org.allbinary.logic.visual.transform.info.TransformInfoHttpStoreIn
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.w3c.dom.Node
 
-class RootStoreThemeCategoryProperties private (super_1 : TransformInfoInterface, super_2 : AbPath, constructor_ : Unit) extends RootStoreCategoryProperties(super_1, super_2) {
+class RootStoreThemeCategoryProperties protected (jsel_ : Unit, jsel : String, jargs : Array[Any]) extends RootStoreCategoryProperties((), if (jsel == "TransformInfoInterface|") "TransformInfoInterface|" else if (jsel == "TransformInfoInterface|AbPath|") "TransformInfoInterface|AbPath|" else if (jsel == "TransformInfoInterface|Node|") "TransformInfoInterface|Node|" else if (jsel == "TransformInfoInterface|HashMap|") "TransformInfoInterface|HashMap|" else "", if (jsel == "TransformInfoInterface|") { val transformInfoInterface : TransformInfoInterface = jargs(0).asInstanceOf[TransformInfoInterface]; Array[Any](transformInfoInterface) } else if (jsel == "TransformInfoInterface|AbPath|") { val transformInfoInterface : TransformInfoInterface = jargs(0).asInstanceOf[TransformInfoInterface]; val abPath : AbPath = jargs(1).asInstanceOf[AbPath]; Array[Any](transformInfoInterface, abPath) } else if (jsel == "TransformInfoInterface|Node|") { val transformInfoInterface : TransformInfoInterface = jargs(0).asInstanceOf[TransformInfoInterface]; val node : Node = jargs(1).asInstanceOf[Node]; Array[Any](transformInfoInterface, node) } else if (jsel == "TransformInfoInterface|HashMap|") { val transformInfoInterface : TransformInfoInterface = jargs(0).asInstanceOf[TransformInfoInterface]; val categoryPropertiesHashMap : HashMap[Object, Object] = jargs(1).asInstanceOf[HashMap[Object, Object]]; Array[Any](transformInfoInterface, categoryPropertiesHashMap) } else null) {
 
-    def this(transformInfoInterface : TransformInfoInterface, abPath : AbPath) = {
-        this(transformInfoInterface, abPath, ())
-    }
-
-    def this(transformInfoInterface : TransformInfoInterface, node : Node) = {
-        this(transformInfoInterface, node, ())
-    }
-
-    def this(transformInfoInterface : TransformInfoInterface, categoryPropertiesHashMap : HashMap[Object, Object]) = {
-        this(transformInfoInterface, categoryPropertiesHashMap, ())
+    //Constructor
+    {
     }
 
     //implements RootCategoryPropertiesInterface, CategoryPropertiesInterface
     def this(transformInfoInterface : TransformInfoInterface) = {
-        this(transformInfoInterface, null, ())
+        this((), "TransformInfoInterface|", Array[Any](transformInfoInterface))
+    }
+
+    def this(transformInfoInterface : TransformInfoInterface, abPath : AbPath) = {
+        this((), "TransformInfoInterface|AbPath|", Array[Any](transformInfoInterface, abPath))
+    }
+
+    def this(transformInfoInterface : TransformInfoInterface, node : Node) = {
+        this((), "TransformInfoInterface|Node|", Array[Any](transformInfoInterface, node))
+    }
+
+    def this(transformInfoInterface : TransformInfoInterface, categoryPropertiesHashMap : HashMap[Object, Object]) = {
+        this((), "TransformInfoInterface|HashMap|", Array[Any](transformInfoInterface, categoryPropertiesHashMap))
     }
 
     override def initPath() : Unit = {
@@ -48,10 +52,13 @@ class RootStoreThemeCategoryProperties private (super_1 : TransformInfoInterface
         var abPath : AbPath = new AbPath(stringBuffer.toString(), StringUtil.getInstance().EMPTY_STRING)
         //storeFrontInterface.getCurrentHostNamePath() + 
         var httpServletRequest : HttpServletRequest = transformInfoHttpStoreInterface.getPageContext().getRequest().asInstanceOf[HttpServletRequest]
-        this.webAppAbPath = new AbPath(httpServletRequest.getContextPath() + abPath.toString(), StringUtil.getInstance().EMPTY_STRING)
+        this.webAppAbPath = new AbPath(String.valueOf(httpServletRequest.getContextPath()) + abPath.toString(), StringUtil.getInstance().EMPTY_STRING)
         this.setRootFilePath(new AbPath(URLGLOBALS.getMainPath() + abPath.toString(), StringUtil.getInstance().EMPTY_STRING))
     }
 
+}
+
+object RootStoreThemeCategoryProperties {
 }
 
 

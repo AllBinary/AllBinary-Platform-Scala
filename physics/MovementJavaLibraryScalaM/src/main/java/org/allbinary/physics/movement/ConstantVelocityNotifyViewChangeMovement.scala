@@ -12,9 +12,9 @@ import _root_.org.allbinary.math.AngleFactory
 /**  *  * @author user  */
 class ConstantVelocityNotifyViewChangeMovement() extends Movement {
 
-    var basicVelocityProperties : BasicVelocityProperties = null
+    var basicVelocityProperties : BasicVelocityProperties = scala.compiletime.uninitialized
 
-    private var speedBasicDecimal : BasicDecimal = null
+    private var speedBasicDecimal : BasicDecimal = scala.compiletime.uninitialized
 
     private val axisMathVectorUtil : AxisMathVectorUtil = AxisMathVectorUtil.getInstance()
 
@@ -52,6 +52,9 @@ class ConstantVelocityNotifyViewChangeMovement() extends Movement {
         this.basicVelocityProperties.zero()
     }
 
+}
+
+object ConstantVelocityNotifyViewChangeMovement {
 }
 
 

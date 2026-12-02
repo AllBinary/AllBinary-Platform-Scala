@@ -25,4 +25,7 @@ class ArtificialIntelligenceLayerProcessor() extends LayerProcessor(new Artifici
 
 }
 
+object ArtificialIntelligenceLayerProcessor {
+}
+
 

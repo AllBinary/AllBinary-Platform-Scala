@@ -10,11 +10,11 @@ import _root_.org.allbinary.logic.string.StringUtil
 /*  *Nothing more than a parent category reference to a category on the fs.    *i.e. unloaded category.  */
 class CategoryHierarchy private () extends CategoryHierarchyInterface {
 
-    private var rootCategoryInterface : CategoryInterface = null
+    private var rootCategoryInterface : CategoryInterface = scala.compiletime.uninitialized
 
-    private var parentCategoryInterface : CategoryInterface = null
+    private var parentCategoryInterface : CategoryInterface = scala.compiletime.uninitialized
 
-    private var level : Int = 0
+    private var level : Int = scala.compiletime.uninitialized
 
     def this(rootCategoryInterface : CategoryInterface, parentCategoryInterface : CategoryInterface, level : Int) = {
         this()
@@ -66,6 +66,9 @@ class CategoryHierarchy private () extends CategoryHierarchyInterface {
         return this.parentCategoryInterface
     }
 
+}
+
+object CategoryHierarchy {
 }
 
 

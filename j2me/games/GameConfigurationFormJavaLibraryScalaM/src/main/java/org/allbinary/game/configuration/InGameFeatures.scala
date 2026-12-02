@@ -64,4 +64,7 @@ class InGameFeatures extends Init {
 
 }
 
+object InGameFeatures {
+}
+
 

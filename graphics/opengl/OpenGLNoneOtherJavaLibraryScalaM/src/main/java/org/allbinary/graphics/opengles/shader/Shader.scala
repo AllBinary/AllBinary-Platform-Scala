@@ -15,8 +15,11 @@ class Shader {
 
     var shaderAsString : String = StringUtil.getInstance().EMPTY_STRING
 
-    var shaderHandle : Int = 0
+    var shaderHandle : Int = scala.compiletime.uninitialized
 
+}
+
+object Shader {
 }
 
 

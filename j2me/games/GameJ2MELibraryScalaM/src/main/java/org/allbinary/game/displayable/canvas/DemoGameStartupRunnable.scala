@@ -12,7 +12,7 @@ class DemoGameStartupRunnable(param_demoCanvas : DemoCanvas) extends ABRunnable 
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var demoCanvas : DemoCanvas = null
+    private var demoCanvas : DemoCanvas = scala.compiletime.uninitialized
 
     //Constructor
     {

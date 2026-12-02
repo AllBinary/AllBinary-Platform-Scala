@@ -8,6 +8,8 @@ import _root_.org.allbinary.logic.communication.http.request.session.WeblisketSe
 import _root_.org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class AbContext(param_propertiesHashMap : HashMap[Object, Object], param_pageContext : PageContext) {
 
@@ -15,15 +17,15 @@ class AbContext(param_propertiesHashMap : HashMap[Object, Object], param_pageCon
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var propertiesHashMap : HashMap[Object, Object] = null
+    private var propertiesHashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
-    private var pageContext : PageContext = null
+    private var pageContext : PageContext = scala.compiletime.uninitialized
 
     //Constructor
     {
         val propertiesHashMap : HashMap[Object, Object] = param_propertiesHashMap
         val pageContext : PageContext = param_pageContext
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("Properties HashMap: " + propertiesHashMap.toString(), this, this.commonStrings.CONSTRUCTOR)
         }
         this.propertiesHashMap = propertiesHashMap
@@ -42,6 +44,9 @@ class AbContext(param_propertiesHashMap : HashMap[Object, Object], param_pageCon
         return this.propertiesHashMap
     }
 
+}
+
+object AbContext {
 }
 
 

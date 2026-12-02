@@ -46,4 +46,7 @@ class InputAutomationRobotOSGIServiceVisitor() extends OSGIServiceVisitorInterfa
 
 }
 
+object InputAutomationRobotOSGIServiceVisitor {
+}
+
 

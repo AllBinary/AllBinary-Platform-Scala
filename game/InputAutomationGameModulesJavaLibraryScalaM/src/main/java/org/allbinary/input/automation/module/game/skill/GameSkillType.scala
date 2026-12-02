@@ -8,7 +8,7 @@ class GameSkillType private(param_name : String) {
 
     private val SPELL_GAME_SKILL_TYPE : String = "SpellGameSkillType: "
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
     //Constructor
     {

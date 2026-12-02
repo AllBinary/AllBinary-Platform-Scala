@@ -34,4 +34,7 @@ class TopUBoundBounceAIFactory extends ArtificialIntelligenceInterfaceFactoryInt
 
 }
 
+object TopUBoundBounceAIFactory {
+}
+
 

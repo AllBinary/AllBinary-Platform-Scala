@@ -20,37 +20,37 @@ class GameConfigurationCentral private() {
     val logUtil : LogUtil = LogUtil.getInstance()
 
     //private static String[] ORIENTATIONS = {"Vertical", CommonPhoneStrings.getInstance().UP, CommonPhoneStrings.getInstance().DOWN, CommonPhoneStrings.getInstance().LEFT, CommonPhoneStrings.getInstance().RIGHT};
-    var SCALE : GameConfiguration = null
+    var SCALE : GameConfiguration = scala.compiletime.uninitialized
 
-    var ORIENTATION : GameConfiguration = null
+    var ORIENTATION : GameConfiguration = scala.compiletime.uninitialized
 
-    var SENSOR_UPDATE_RATE : GameConfiguration = null
+    var SENSOR_UPDATE_RATE : GameConfiguration = scala.compiletime.uninitialized
 
-    var VIBRATION : GameConfiguration = null
+    var VIBRATION : GameConfiguration = scala.compiletime.uninitialized
 
-    var CHALLENGE_LEVEL : GameConfiguration = null
+    var CHALLENGE_LEVEL : GameConfiguration = scala.compiletime.uninitialized
 
-    var COLLIDE_DAMAGE : GameConfiguration = null
+    var COLLIDE_DAMAGE : GameConfiguration = scala.compiletime.uninitialized
 
-    var DURABILITY_CHALLENGE_LEVEL : GameConfiguration = null
+    var DURABILITY_CHALLENGE_LEVEL : GameConfiguration = scala.compiletime.uninitialized
 
-    var SPEED_CHALLENGE_LEVEL : GameConfiguration = null
+    var SPEED_CHALLENGE_LEVEL : GameConfiguration = scala.compiletime.uninitialized
 
-    var ATTACK_CHALLENGE_LEVEL : GameConfiguration = null
+    var ATTACK_CHALLENGE_LEVEL : GameConfiguration = scala.compiletime.uninitialized
 
-    var CONTROL_LEVEL : GameConfiguration = null
+    var CONTROL_LEVEL : GameConfiguration = scala.compiletime.uninitialized
 
-    var PLAYER_INPUT_WAIT : GameConfiguration = null
+    var PLAYER_INPUT_WAIT : GameConfiguration = scala.compiletime.uninitialized
 
     // enemy activity level
-    var SPEED : GameConfiguration = null
+    var SPEED : GameConfiguration = scala.compiletime.uninitialized
 
     // GameConfiguration(SmallIntegerSingletonFactory.getInstance(0));
-    var SOUND_VOLUME : GameConfiguration = null
+    var SOUND_VOLUME : GameConfiguration = scala.compiletime.uninitialized
 
-    var MAX_GAME_OBJECTS : GameConfiguration = null
+    var MAX_GAME_OBJECTS : GameConfiguration = scala.compiletime.uninitialized
 
-    var MAX_LAYERS : GameConfiguration = null
+    var MAX_LAYERS : GameConfiguration = scala.compiletime.uninitialized
 
     //angle increment                    30 12 10 9  6  4  2   1  
     private var gameControlFidelity : Int = 36

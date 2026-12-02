@@ -10,6 +10,8 @@ import _root_.org.allbinary.logic.system.security.licensing.AbeClientInformation
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoDomNode
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class TransformsGeneratorUtil private() {
     import _root_.org.allbinary.logic.visual.transform.generator.TransformsGeneratorUtil.{*}
@@ -17,12 +19,12 @@ class TransformsGeneratorUtil private() {
     val logUtil : LogUtil = LogUtil.getInstance()
 
     def generateComponentsFromObjectConfig(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface, group : String) : String = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("Started Group: " + group, this, "generateComponentsFromObjectConfig(2)")
         }
         var transformInfoObjectConfigInterface : TransformInfoObjectConfigInterface = transformInfoInterface.getObjectConfigInterface()
         var result : String = this.generateComponentsFromObjectConfig(abeClientInformation, transformInfoObjectConfigInterface, transformInfoInterface, group)
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("End Group: " + group, this, "generateComponentsFromObjectConfig(2)")
         }
         return result
@@ -30,11 +32,11 @@ class TransformsGeneratorUtil private() {
 
     //I.E. the Template replaces it's body component tag with the template form each TransformInfoInterface from the TransformInfoObjectConfigInterface
     def generateComponentsFromObjectConfig(abeClientInformation : AbeClientInformationInterface, transformInfoObjectConfigInterface : TransformInfoObjectConfigInterface, transformInfoInterface : TransformInfoInterface, group : String) : String = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("Started Group: " + group, this, "generateComponentsFromObjectConfig()")
         }
         var transformInfoObjectConfigComponentVector : BasicArrayList = transformInfoObjectConfigInterface.getTransformsGroup(group)
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             var stringBuffer : StringMaker = new StringMaker()
             stringBuffer.append("Processing ")
             stringBuffer.appendint(transformInfoObjectConfigComponentVector.size())
@@ -55,7 +57,7 @@ class TransformsGeneratorUtil private() {
                 index += 1
             }
         }
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("Done Group: " + group, this, "generateComponentsFromObjectConfig()")
         }
         var stringBuffer : StringMaker = new StringMaker()

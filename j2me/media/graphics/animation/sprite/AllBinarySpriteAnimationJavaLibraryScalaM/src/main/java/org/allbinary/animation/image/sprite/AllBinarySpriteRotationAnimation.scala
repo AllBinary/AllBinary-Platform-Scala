@@ -60,4 +60,7 @@ class AllBinarySpriteRotationAnimation(param_sprite : Sprite, param_image : Imag
 
 }
 
+object AllBinarySpriteRotationAnimation {
+}
+
 

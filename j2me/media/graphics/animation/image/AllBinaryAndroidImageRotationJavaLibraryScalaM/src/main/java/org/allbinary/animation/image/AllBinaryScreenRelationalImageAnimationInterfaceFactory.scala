@@ -13,6 +13,7 @@ import _root_.org.allbinary.media.image.ImageScaleUtil
 import _root_.org.microemu.android.device.AndroidImageInterface
 
 class AllBinaryScreenRelationalImageAnimationInterfaceFactory(param_image : Image, param_animationBehaviorFactory : AnimationBehaviorFactory) extends BaseImageAnimationFactory(param_image, PrimitiveIntUtil.getArrayInstance(), 0, 0, 0, 0, param_animationBehaviorFactory) {
+    import _root_.org.allbinary.animation.image.AllBinaryScreenRelationalImageAnimationInterfaceFactory.*
 
     private var lastImage : Image = NullImage.NULL_IMAGE
 
@@ -33,6 +34,10 @@ class AllBinaryScreenRelationalImageAnimationInterfaceFactory(param_image : Imag
         return new ImageAnimation(this.lastImage, this.animationBehaviorFactory.getOrCreateInstance())
     }
 
+}
+
+object AllBinaryScreenRelationalImageAnimationInterfaceFactory {
+    export BaseImageAnimationFactory.{*}
 }
 
 

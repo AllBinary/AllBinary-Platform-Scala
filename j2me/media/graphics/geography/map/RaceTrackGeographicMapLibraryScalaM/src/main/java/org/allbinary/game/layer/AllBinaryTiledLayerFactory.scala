@@ -31,4 +31,7 @@ class AllBinaryTiledLayerFactory extends AllBinaryTiledLayerFactoryInterface {
 
 }
 
+object AllBinaryTiledLayerFactory {
+}
+
 

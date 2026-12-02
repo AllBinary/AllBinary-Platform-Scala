@@ -56,6 +56,7 @@ class CompleteMotionGestureInputEventHandler private() extends BasicEventHandler
 }
 
 object CompleteMotionGestureInputEventHandler {
+    export BasicEventHandler.{*}
     private val SINGLETON : CompleteMotionGestureInputEventHandler = new CompleteMotionGestureInputEventHandler()
 
     def getInstance() : CompleteMotionGestureInputEventHandler = {

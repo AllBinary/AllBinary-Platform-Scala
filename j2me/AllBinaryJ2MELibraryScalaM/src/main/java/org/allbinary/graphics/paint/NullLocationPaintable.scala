@@ -9,6 +9,7 @@ class NullLocationPaintable extends LocationPaintable {
 }
 
 object NullLocationPaintable {
+    export LocationPaintable.{getInstance as _, *}
     private val instanceC : NullLocationPaintable = new NullLocationPaintable()
 
     def getInstance() : NullLocationPaintable = {

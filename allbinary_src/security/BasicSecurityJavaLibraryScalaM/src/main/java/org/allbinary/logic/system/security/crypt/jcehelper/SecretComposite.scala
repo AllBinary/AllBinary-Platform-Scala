@@ -8,14 +8,15 @@ import _root_.org.allbinary.logic.java.byteutil.ByteUtil
 
 /**  *  * @author User  */
 class SecretComposite(param_secretKey : SecretKey, param_cipher : Cipher, param_key : Array[Byte]) extends BaseSecretComposite {
+    import _root_.org.allbinary.logic.system.security.crypt.jcehelper.SecretComposite.*
 
     private val byteUtil : ByteUtil = ByteUtil.getInstance()
 
-    private var cipher : Cipher = null
+    private var cipher : Cipher = scala.compiletime.uninitialized
 
-    private var secretKey : SecretKey = null
+    private var secretKey : SecretKey = scala.compiletime.uninitialized
 
-    private var key : Array[Byte] = null
+    private var key : Array[Byte] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -55,6 +56,10 @@ class SecretComposite(param_secretKey : SecretKey, param_cipher : Cipher, param_
         return array
     }
 
+}
+
+object SecretComposite {
+    export BaseSecretComposite.{*}
 }
 
 

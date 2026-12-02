@@ -4,8 +4,9 @@ package org.allbinary.graphics.form
 
 
 class LockableFormPaintableFactory(param_lockedIndex : Int) extends ItemPaintableFactory {
+    import _root_.org.allbinary.graphics.form.LockableFormPaintableFactory.*
 
-    private var lockedIndex : Int = 0
+    private var lockedIndex : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -17,6 +18,10 @@ class LockableFormPaintableFactory(param_lockedIndex : Int) extends ItemPaintabl
         return new LockablePaintable(this.lockedIndex)
     }
 
+}
+
+object LockableFormPaintableFactory {
+    export ItemPaintableFactory.{*}
 }
 
 

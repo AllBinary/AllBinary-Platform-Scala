@@ -15,4 +15,7 @@ class TransformInfoObjectConfigGenerator extends TransformInfoObjectConfigGenera
 
 }
 
+object TransformInfoObjectConfigGenerator {
+}
+
 

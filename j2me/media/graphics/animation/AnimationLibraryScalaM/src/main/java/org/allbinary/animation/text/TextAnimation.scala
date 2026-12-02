@@ -87,7 +87,7 @@ class TextAnimation(param_text : String, param_animationBehavior : AnimationBeha
             var endIndex : Int = 0
 
             {
-                scala.util.boundary { (break_N70294 : scala.util.boundary.Label[Unit]) ?=>
+                scala.util.boundary { (break_N70757 : scala.util.boundary.Label[Unit]) ?=>
                     while (index >= 0) {
                         startIndex = index
                         index = text.indexOf('\n', startIndex)
@@ -98,7 +98,7 @@ class TextAnimation(param_text : String, param_animationBehavior : AnimationBeha
                         //this.logUtil.putF(new StringMaker().append("startIndex: ").append(startIndex).append(" endIndex: ").append(endIndex).toString(), this, this.commonStrings.PROCESS);
                         list.add(text.substring(startIndex, endIndex))
                         if (index < 0) {
-                            scala.util.boundary.break()(using break_N70294)
+                            scala.util.boundary.break()(using break_N70757)
                         }
                         index += 1
                     }
@@ -131,6 +131,9 @@ class TextAnimation(param_text : String, param_animationBehavior : AnimationBeha
         return this.fontHeight
     }
 
+}
+
+object TextAnimation {
 }
 
 

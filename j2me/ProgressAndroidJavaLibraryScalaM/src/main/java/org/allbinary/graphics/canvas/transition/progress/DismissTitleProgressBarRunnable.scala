@@ -32,4 +32,7 @@ class DismissTitleProgressBarRunnable(param_midletActivity : Activity, param_pro
 
 }
 
+object DismissTitleProgressBarRunnable {
+}
+
 

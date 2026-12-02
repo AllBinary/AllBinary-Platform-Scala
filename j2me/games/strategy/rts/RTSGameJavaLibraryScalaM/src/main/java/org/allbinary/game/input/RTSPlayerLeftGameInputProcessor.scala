@@ -18,4 +18,7 @@ class RTSPlayerLeftGameInputProcessor(param_rtsPlayerGameInput : RTSPlayerGameIn
 
 }
 
+object RTSPlayerLeftGameInputProcessor {
+}
+
 

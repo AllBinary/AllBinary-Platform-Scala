@@ -9,7 +9,7 @@ import _root_.org.allbinary.logic.util.visitor.Visitor
 
 class ABTextFieldItem(param_canvas : Canvas, param_visitor : Visitor, param_label : String, param_value : String, param_maxSize : Int, param_layout : Int, param_altText : String, param_font : Font, param_backgroundBasicColor : BasicColor, param_foregroundBasicColor : BasicColor) extends ABTextItem(param_label, param_layout, param_altText, param_backgroundBasicColor, param_foregroundBasicColor) {
 
-    private var font : Font = null
+    private var font : Font = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -53,6 +53,9 @@ class ABTextFieldItem(param_canvas : Canvas, param_visitor : Visitor, param_labe
     def setForegroundBasicColorP(basicColor : BasicColor) : Unit = {
     }
 
+}
+
+object ABTextFieldItem {
 }
 
 

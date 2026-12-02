@@ -7,7 +7,7 @@ import _root_.org.allbinary.input.motion.button.TouchButtonRecognizer
 /**  *   * @author user  */
 class OnlyTouchButtonRecognizer() extends MotionRecognizer {
 
-    private var touchButtonRecognizer : TouchButtonRecognizer = null
+    private var touchButtonRecognizer : TouchButtonRecognizer = scala.compiletime.uninitialized
 
     private var touchButtonProcessing : Boolean = false
 
@@ -40,6 +40,9 @@ class OnlyTouchButtonRecognizer() extends MotionRecognizer {
         }
     }
 
+}
+
+object OnlyTouchButtonRecognizer {
 }
 
 

@@ -4,6 +4,8 @@ package org.allbinary.data.tables.context.module.storefronts
 
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class StoreFrontsEntityFactory private() {
     import _root_.org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntityFactory.{*}
@@ -13,11 +15,11 @@ class StoreFrontsEntityFactory private() {
     def getStoreFrontsEntityInstance() : StoreFrontsEntity = {
         try {
             //return (StoreFrontsEntityInterface) InterfaceCastProxy.newInstance(object);
-            return new _root_.org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntity()
+            return new StoreFrontsEntity()
         } catch {
             case e : Exception => {
                 val commonStrings : CommonStrings = CommonStrings.getInstance()
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                     this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
                 }
                 return null

@@ -18,11 +18,11 @@ class NoDecimalTrigTable private() {
 
     private val mathUtil : MathUtil = MathUtil.getInstance()
 
-    private var noDecimalSin : Array[Long] = null
+    private var noDecimalSin : Array[Long] = scala.compiletime.uninitialized
 
-    private var noDecimalCos : Array[Long] = null
+    private var noDecimalCos : Array[Long] = scala.compiletime.uninitialized
 
-    private var noDecimalTan : Array[Long] = null
+    private var noDecimalTan : Array[Long] = scala.compiletime.uninitialized
 
     @JsProperty
     var SCALE : Int = 10000

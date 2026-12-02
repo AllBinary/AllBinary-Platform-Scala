@@ -7,9 +7,9 @@ import _root_.java.io.File
 
 class ImageProcessorInput(param_files : Array[File], param_bufferedImageArray : Array[BufferedImage]) {
 
-    private var bufferedImageArray : Array[BufferedImage] = null
+    private var bufferedImageArray : Array[BufferedImage] = scala.compiletime.uninitialized
 
-    private var files : Array[File] = null
+    private var files : Array[File] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -27,6 +27,9 @@ class ImageProcessorInput(param_files : Array[File], param_bufferedImageArray : 
         return this.files
     }
 
+}
+
+object ImageProcessorInput {
 }
 
 

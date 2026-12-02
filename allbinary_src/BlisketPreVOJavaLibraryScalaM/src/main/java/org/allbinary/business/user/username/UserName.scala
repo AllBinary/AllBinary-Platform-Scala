@@ -9,6 +9,8 @@ import _root_.org.allbinary.logic.java.bool.BooleanFactory
 import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.logic.string.StringValidationUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class UserName private() {
     import _root_.org.allbinary.business.user.username.UserName.{*}
@@ -16,7 +18,7 @@ class UserName private() {
     val logUtil : LogUtil = LogUtil.getInstance()
 
     //private String className = "UserName";
-    private var userName : String = null
+    private var userName : String = scala.compiletime.uninitialized
 
     def this(hashMap : HashMap[Object, Object]) = {
         this()
@@ -29,7 +31,7 @@ class UserName private() {
             return this.isValid(this.userName)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put("Failed to validate form", this, "isUserNameValid()", e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -47,11 +49,11 @@ class UserName private() {
         try {
             val booleanFactory : BooleanFactory = BooleanFactory.getInstance()
             var valid : _root_.java.lang.Boolean = booleanFactory.TRUE
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VALIDATION)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VALIDATION)) {
                 this.logUtil.putF("UserName: " + aUserName, this, commonStrings.IS_VALID)
             }
             if (!StringValidationUtil.getInstance().isValidRequired(aUserName, 5, UserData.MAXLEN)) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VALIDATION)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VALIDATION)) {
                     this.logUtil.putF("UserName is invalid", this, commonStrings.IS_VALID)
                 }
                 valid = booleanFactory.FALSE
@@ -59,7 +61,7 @@ class UserName private() {
             return valid
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put("Failed to validate form", this, commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE

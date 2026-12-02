@@ -4,20 +4,22 @@ package org.allbinary.logic.communication.smtp.info
 
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class EmailInfo private () {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var basicEmailInfo : BasicEmailInfo = null
+    private var basicEmailInfo : BasicEmailInfo = scala.compiletime.uninitialized
 
-    private var htmlAttachment : String = null
+    private var htmlAttachment : String = scala.compiletime.uninitialized
 
-    private var contentBase : String = null
+    private var contentBase : String = scala.compiletime.uninitialized
 
     def this(basicEmailInfo : BasicEmailInfo, htmlAttachment : String, contentBase : String) = {
         this()
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             val commonStrings : CommonStrings = CommonStrings.getInstance()
             this.logUtil.putF(commonStrings.START, this, commonStrings.CONSTRUCTOR)
         }
@@ -26,7 +28,7 @@ class EmailInfo private () {
 
     def this(basicEmailInfo : BasicEmailInfo) = {
         this()
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             val commonStrings : CommonStrings = CommonStrings.getInstance()
             this.logUtil.putF(commonStrings.START, this, commonStrings.CONSTRUCTOR)
         }
@@ -55,6 +57,9 @@ class EmailInfo private () {
         return "Email Info: \n " + this.getBasicEmailInfo().toString()
     }
 
+}
+
+object EmailInfo {
 }
 
 

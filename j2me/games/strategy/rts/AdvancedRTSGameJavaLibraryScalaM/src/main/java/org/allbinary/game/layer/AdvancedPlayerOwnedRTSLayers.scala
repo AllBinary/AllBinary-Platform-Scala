@@ -156,4 +156,7 @@ class AdvancedPlayerOwnedRTSLayers extends PlayerOwnedRTSLayers {
 
 }
 
+object AdvancedPlayerOwnedRTSLayers {
+}
+
 

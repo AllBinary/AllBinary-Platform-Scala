@@ -33,16 +33,16 @@ class AngleFactory() {
     val NOT_ANGLE : NamedAngle = new NamedAngle(this.NEGATIVE_ONE, CommonStrings.getInstance().EMPTY)
 
     @JsProperty
-    var DOWN : NamedAngle = null
+    var DOWN : NamedAngle = scala.compiletime.uninitialized
 
     @JsProperty
-    var UP : NamedAngle = null
+    var UP : NamedAngle = scala.compiletime.uninitialized
 
     @JsProperty
-    var LEFT : NamedAngle = null
+    var LEFT : NamedAngle = scala.compiletime.uninitialized
 
     @JsProperty
-    var RIGHT : NamedAngle = null
+    var RIGHT : NamedAngle = scala.compiletime.uninitialized
 
     private val frameUtil : FrameUtil = FrameUtil.getInstance()
 

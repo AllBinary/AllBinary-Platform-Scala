@@ -10,7 +10,7 @@ import _root_.org.allbinary.logic.StdUtil
 
 class ContextConfigurationTableMapping(param_contextConfigurationInterface : ContextConfigurationInterface) extends TableMappingInterface {
 
-    private var contextConfigurationInterface : ContextConfigurationInterface = null
+    private var contextConfigurationInterface : ContextConfigurationInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -32,6 +32,9 @@ class ContextConfigurationTableMapping(param_contextConfigurationInterface : Con
         return vector
     }
 
+}
+
+object ContextConfigurationTableMapping {
 }
 
 

@@ -7,7 +7,7 @@ import _root_.org.allbinary.logic.StdUtil
 
 class HtmlTag() {
 
-    var otherAttributes : HashMap[Object, Object] = null
+    var otherAttributes : HashMap[Object, Object] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -18,6 +18,9 @@ class HtmlTag() {
         this.otherAttributes.put(key, value)
     }
 
+}
+
+object HtmlTag {
 }
 
 

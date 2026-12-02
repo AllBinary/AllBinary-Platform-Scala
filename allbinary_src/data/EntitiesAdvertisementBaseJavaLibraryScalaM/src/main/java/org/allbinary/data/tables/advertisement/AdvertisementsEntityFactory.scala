@@ -4,6 +4,8 @@ package org.allbinary.data.tables.advertisement
 
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class AdvertisementsEntityFactory private() {
     import _root_.org.allbinary.data.tables.advertisement.AdvertisementsEntityFactory.{*}
@@ -20,7 +22,7 @@ object AdvertisementsEntityFactory {
             return (new AdvertisementsEntity()).asInstanceOf[AdvertisementsEntityInterface]
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                     val commonStrings : CommonStrings = CommonStrings.getInstance()
                     logUtil.put(commonStrings.EXCEPTION, "AdvertisementEntityFactory", commonStrings.GET_INSTANCE, e)
                 }

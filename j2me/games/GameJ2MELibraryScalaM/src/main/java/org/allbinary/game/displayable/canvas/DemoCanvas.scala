@@ -104,7 +104,6 @@ import _root_.org.allbinary.util.BasicArrayListD
 
 class DemoCanvas(param_abeClientInformation : AbeClientInformationInterface, param_commandListener : CommandListener, param_highScoresFactoryInterface : HighScoresFactoryInterface, param_paintable : Paintable, param_overlayPaintable : InitUpdatePaintable, param_gameInitializationInterfaceFactoryInterface : BasicBuildGameInitializerFactory, param_isContinue : Boolean) extends RunnableCanvas(param_commandListener, CurrentDisplayableFactory.getInstance().DEFAULT_CHILD_NAME_LIST, true) with GameCanvasRunnableInterface with MenuListener with DisplayChangeEventListener with DemoPaintableInterface {
     import _root_.org.allbinary.game.displayable.canvas.DemoCanvas.{TYPE as _, *}
-    def TYPE : Int = _root_.org.allbinary.game.displayable.canvas.DemoCanvas.TYPE
 
     val basicColorFactory : BasicColorFactory = BasicColorFactory.getInstance()
 
@@ -146,26 +145,26 @@ class DemoCanvas(param_abeClientInformation : AbeClientInformationInterface, par
 
     private var basicColor : BasicColor = this.basicColorFactory.RED
 
-    var abeClientInformation : AbeClientInformationInterface = null
+    var abeClientInformation : AbeClientInformationInterface = scala.compiletime.uninitialized
 
-    private var highScoresFactoryInterface : HighScoresFactoryInterface = null
+    private var highScoresFactoryInterface : HighScoresFactoryInterface = scala.compiletime.uninitialized
 
     //Menu
     private var menuInputProcessor : BasicMenuInputProcessor = NoMenuInputProcessor.getInstance()
 
     private var menuForm : ScrollSelectionForm = ScrollSelectionForm.getNullScrollSelectionForm()
 
-    private var gameInitializationInterfaceFactoryInterface : BasicBuildGameInitializerFactory = null
+    private var gameInitializationInterfaceFactoryInterface : BasicBuildGameInitializerFactory = scala.compiletime.uninitialized
 
-    private var initialized : Boolean = false
+    private var initialized : Boolean = scala.compiletime.uninitialized
 
-    private var demoGameRunnable : DemoGameStartupRunnable = null
+    private var demoGameRunnable : DemoGameStartupRunnable = scala.compiletime.uninitialized
 
     private var defaultPaintableInterface : Paintable = NullPaintable.getInstance()
 
     private var paintableInterface : PaintableInterface = NullPaintable.getInstance()
 
-    private var overlayPaintable : InitUpdatePaintable = null
+    private var overlayPaintable : InitUpdatePaintable = scala.compiletime.uninitialized
 
     private val progressPaintable : PaintableInterface = ProgressCanvasFactory.getLazyInstance()
 

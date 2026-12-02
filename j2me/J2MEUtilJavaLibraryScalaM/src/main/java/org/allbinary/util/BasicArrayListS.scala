@@ -10,6 +10,7 @@ import _root_.jsinterop.annotations.JsConstructor
 /**  *  * @author User  */
 @JsType
 class BasicArrayListS(param_size : Int) extends BasicArrayList(NullUtil.getInstance().NULL_OBJECT_ARRAY) {
+    import _root_.org.allbinary.util.BasicArrayListS.*
 
     //Constructor
     {
@@ -21,6 +22,10 @@ class BasicArrayListS(param_size : Int) extends BasicArrayList(NullUtil.getInsta
         this.objectArray = new Array[Object](size)
     }
 
+}
+
+object BasicArrayListS {
+    export BasicArrayList.{*}
 }
 
 

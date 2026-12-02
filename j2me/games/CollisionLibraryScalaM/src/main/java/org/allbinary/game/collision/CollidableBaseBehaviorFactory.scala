@@ -12,4 +12,7 @@ class CollidableBaseBehaviorFactory extends CollidableBaseBehaviorFactoryInterfa
 
 }
 
+object CollidableBaseBehaviorFactory {
+}
+
 

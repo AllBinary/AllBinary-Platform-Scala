@@ -25,4 +25,7 @@ class CompoundIndexedAnimationInterfaceFactory(param_basicAnimationInterfaceFact
 
 }
 
+object CompoundIndexedAnimationInterfaceFactory {
+}
+
 

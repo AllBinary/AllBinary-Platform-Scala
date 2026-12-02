@@ -12,7 +12,7 @@ class LicensingException private (super_1 : String, constructor_ : Unit) extends
     }
 
     def this() = {
-        this(null, ())
+        this(null.asInstanceOf[String], ())
     }
 
 }

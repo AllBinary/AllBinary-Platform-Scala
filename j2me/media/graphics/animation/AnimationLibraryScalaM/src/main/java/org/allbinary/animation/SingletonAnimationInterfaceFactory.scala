@@ -6,7 +6,7 @@ import _root_.org.allbinary.media.ScaleProperties
 
 class SingletonAnimationInterfaceFactory(param_animationInterface : Animation) extends AnimationInterfaceFactoryInterface with ProceduralAnimationInterfaceFactoryInterface {
 
-    private var animationInterface : Animation = null
+    private var animationInterface : Animation = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -25,6 +25,9 @@ class SingletonAnimationInterfaceFactory(param_animationInterface : Animation) e
     override def setInitialScale(scaleProperties : ScaleProperties) : Unit = {
     }
 
+}
+
+object SingletonAnimationInterfaceFactory {
 }
 
 

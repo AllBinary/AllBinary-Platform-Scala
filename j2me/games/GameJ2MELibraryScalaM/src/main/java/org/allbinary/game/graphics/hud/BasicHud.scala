@@ -38,29 +38,29 @@ class BasicHud(param_location : Int, param_direction : Int, param_bufferZone : I
 
     var myFontProcessor : MyFontProcessor = this.updateMyFontProcessor
 
-    private var location : Int = 0
+    private var location : Int = scala.compiletime.uninitialized
 
-    private var direction : Int = 0
+    private var direction : Int = scala.compiletime.uninitialized
 
-    private var bufferZone : Int = 0
+    private var bufferZone : Int = scala.compiletime.uninitialized
 
-    private var bufferZoneY : Int = 0
+    private var bufferZoneY : Int = scala.compiletime.uninitialized
 
     private var hudGraphicsPosition : HudGraphicsPosition = HudGraphicsPosition.NULL_HUD_GRAPHICS_POSITION
 
-    private var x : Int = 0
+    private var x : Int = scala.compiletime.uninitialized
 
-    private var y : Int = 0
+    private var y : Int = scala.compiletime.uninitialized
 
     private var basicColor : BasicColor = BasicColorFactory.getInstance().BLACK
 
-    private var color : Int = 0
+    private var color : Int = scala.compiletime.uninitialized
 
-    var updateMaxWidth : Int = 0
+    var updateMaxWidth : Int = scala.compiletime.uninitialized
 
-    var updateMaxHeight : Int = 0
+    var updateMaxHeight : Int = scala.compiletime.uninitialized
 
-    var offsetY : Int = 0
+    var offsetY : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -250,6 +250,9 @@ class BasicHud(param_location : Int, param_direction : Int, param_bufferZone : I
         graphics.drawString(string, this.x, y, this.hudGraphicsPosition.getAnchor())
     }
 
+}
+
+object BasicHud {
 }
 
 

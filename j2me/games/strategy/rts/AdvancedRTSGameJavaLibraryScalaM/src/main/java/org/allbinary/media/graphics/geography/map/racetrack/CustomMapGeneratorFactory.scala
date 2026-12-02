@@ -5,11 +5,16 @@ package org.allbinary.media.graphics.geography.map.racetrack
 
 /**  *  * @author User  */
 class CustomMapGeneratorFactory extends CustomMapGeneratorBaseFactory {
+    import _root_.org.allbinary.media.graphics.geography.map.racetrack.CustomMapGeneratorFactory.*
 
     override def create(raceTrackGeographicMap : RaceTrackGeographicMap) : CustomMapGeneratorBase = {
         return new CustomMapGenerator(raceTrackGeographicMap)
     }
 
+}
+
+object CustomMapGeneratorFactory {
+    export CustomMapGeneratorBaseFactory.{*}
 }
 
 

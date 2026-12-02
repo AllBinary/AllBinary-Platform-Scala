@@ -11,4 +11,7 @@ class Tracking() {
 
 }
 
+object Tracking {
+}
+
 

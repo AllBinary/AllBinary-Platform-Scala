@@ -13,7 +13,7 @@ import _root_.org.w3c.dom.Node
 class GenericProfileDataWorkerType(param_name : String) extends GenericProfileDataWorkerTypeInterface {
     import _root_.org.allbinary.input.automation.module.generic.configuration.profile.GenericProfileDataWorkerType.{*}
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
     //Constructor
     {

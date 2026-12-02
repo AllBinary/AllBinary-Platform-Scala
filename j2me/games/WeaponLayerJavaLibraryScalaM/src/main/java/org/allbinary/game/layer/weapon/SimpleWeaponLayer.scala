@@ -30,6 +30,7 @@ class SimpleWeaponLayer(param_name : String, param_remoteInfo : RemoteInfo, para
 }
 
 object SimpleWeaponLayer {
+    export WeaponLayer.{*}
     def createDestroyed() : Animation = {
         return FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().getProcedural(ExplosionResources.getInstance().THIRD_EXPLOSION_RESOURCE).getInstanceAnimation(NullIndexedAnimationFactory.getFactoryInstance().getInstance(0))
     }

@@ -10,16 +10,16 @@ import _root_.org.w3c.dom.Document
 
 class AdvertisementArea(param_hashMap : HashMap[Object, Object]) extends AdvertisementAreaInterface {
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var storeName : String = null
+    private var storeName : String = scala.compiletime.uninitialized
 
-    private var description : String = null
+    private var description : String = scala.compiletime.uninitialized
 
-    private var advertisementAreaConstraintsInterface : AdvertisementAreaConstraintsInterface = null
+    private var advertisementAreaConstraintsInterface : AdvertisementAreaConstraintsInterface = scala.compiletime.uninitialized
 
     //Ad campaign associated with the ad area
-    private var campaign : String = null
+    private var campaign : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -73,6 +73,9 @@ class AdvertisementArea(param_hashMap : HashMap[Object, Object]) extends Adverti
         this.campaign = campaign
     }
 
+}
+
+object AdvertisementArea {
 }
 
 

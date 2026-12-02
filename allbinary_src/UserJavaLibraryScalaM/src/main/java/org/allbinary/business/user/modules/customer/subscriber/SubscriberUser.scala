@@ -7,19 +7,28 @@ import _root_.org.allbinary.business.user.modules.User
 import _root_.org.allbinary.business.user.subscription.Subscription
 import _root_.org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface
 
-class SubscriberUser private (super_1 : HashMap[Object, Object], constructor_ : Unit) extends User(super_1) {
+class SubscriberUser protected (jsel_ : Unit, jsel : String, jargs : Array[Any]) extends User((), if (jsel == "") "" else if (jsel == "HashMap|") "HashMap|" else "", if (jsel == "") { Array[Any]() } else if (jsel == "HashMap|") { val userHashMap : HashMap[Object, Object] = jargs(0).asInstanceOf[HashMap[Object, Object]]; Array[Any](userHashMap) } else null) {
 
     //Store Subscriber Info in another table or order
-    private var subscription : Subscription = null
+    private var subscription : Subscription = scala.compiletime.uninitialized
 
-    def this(userHashMap : HashMap[Object, Object]) = {
-        this(userHashMap, ())
-        this.subscription = new Subscription()
+    //Constructor
+    {
+        if (jsel == "") {
+            this.subscription = new Subscription()
+        }
+        if (jsel == "HashMap|") {
+            val userHashMap : HashMap[Object, Object] = jargs(0).asInstanceOf[HashMap[Object, Object]]
+            this.subscription = new Subscription()
+        }
     }
 
     def this() = {
-        this(null, ())
-        this.subscription = new Subscription()
+        this((), "", Array[Any]())
+    }
+
+    def this(userHashMap : HashMap[Object, Object]) = {
+        this((), "HashMap|", Array[Any](userHashMap))
     }
 
     override def validateSession(weblisketSession : WeblisketSessionInterface) : Unit = {
@@ -35,6 +44,9 @@ class SubscriberUser private (super_1 : HashMap[Object, Object], constructor_ : 
         return this.subscription.isSubscribed()
     }
 
+}
+
+object SubscriberUser {
 }
 
 

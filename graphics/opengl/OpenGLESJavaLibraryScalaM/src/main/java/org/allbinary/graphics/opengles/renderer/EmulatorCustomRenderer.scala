@@ -43,4 +43,7 @@ class EmulatorCustomRenderer {
 
 }
 
+object EmulatorCustomRenderer {
+}
+
 

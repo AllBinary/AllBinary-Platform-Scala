@@ -9,28 +9,37 @@ import _root_.org.allbinary.input.automation.actions.script.condition.ProfileAct
 import _root_.org.allbinary.input.automation.actions.script.condition.TimeIntervalActionScriptCondition
 import _root_.org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScriptJPanel
 import _root_.org.allbinary.logic.communication.log.LogUtil
+import _root_.java.awt.Dimension
+import _root_.java.awt.event.ActionEvent
+import _root_.java.awt.event.ActionListener
+import _root_.javax.swing.GroupLayout
+import _root_.javax.swing.JButton
+import _root_.javax.swing.JLabel
+import _root_.javax.swing.JPanel
+import _root_.javax.swing.JScrollPane
+import _root_.javax.swing.LayoutStyle
 
 /**  *  * @author  USER  */
-class GenericProfileActionJPanel() extends _root_.javax.swing.JPanel {
+class GenericProfileActionJPanel() extends JPanel {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var genericProfileAction : GenericProfileAction = null
+    private var genericProfileAction : GenericProfileAction = scala.compiletime.uninitialized
 
-    private var genericProfileActionScriptJPanel : GenericProfileActionScriptJPanel = null
+    private var genericProfileActionScriptJPanel : GenericProfileActionScriptJPanel = scala.compiletime.uninitialized
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private var blankProfileActionScriptJPanel : _root_.javax.swing.JPanel = null
+    private var blankProfileActionScriptJPanel : JPanel = scala.compiletime.uninitialized
 
-    private var genericProfileActionScriptJScrollPane : _root_.javax.swing.JScrollPane = null
+    private var genericProfileActionScriptJScrollPane : JScrollPane = scala.compiletime.uninitialized
 
-    private var ifJLabel : _root_.javax.swing.JLabel = null
+    private var ifJLabel : JLabel = scala.compiletime.uninitialized
 
-    private var newAlwaysJButton : _root_.javax.swing.JButton = null
+    private var newAlwaysJButton : JButton = scala.compiletime.uninitialized
 
-    private var newColorAtJButton : _root_.javax.swing.JButton = null
+    private var newColorAtJButton : JButton = scala.compiletime.uninitialized
 
-    private var newTimeIntervalJButton : _root_.javax.swing.JButton = null
+    private var newTimeIntervalJButton : JButton = scala.compiletime.uninitialized
 
     /** Creates new form GenericProfileActionJPanel */
     //Constructor
@@ -45,9 +54,9 @@ class GenericProfileActionJPanel() extends _root_.javax.swing.JPanel {
         this.setGenericProfileActionScriptJPanel(genericProfileActionScriptJPanel)
         this.getGenericProfileActionScriptJPanel().setGenericProfileActionScript(this.getGenericProfileAction().getGenericProfileActionScript())
         this.getGenericProfileActionScriptJPanel().updateJTree()
-        var layout : _root_.javax.swing.GroupLayout = this.blankProfileActionScriptJPanel.getLayout().asInstanceOf[_root_.javax.swing.GroupLayout]
-        layout.setHorizontalGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 395, _root_.java.lang.Short.MAX_VALUE).addComponent(this.getGenericProfileActionScriptJPanel(), _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE))
-        layout.setVerticalGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 256, _root_.java.lang.Short.MAX_VALUE).addComponent(this.getGenericProfileActionScriptJPanel(), _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE))
+        var layout : GroupLayout = this.blankProfileActionScriptJPanel.getLayout().asInstanceOf[GroupLayout]
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 395, _root_.java.lang.Short.MAX_VALUE).addComponent(this.getGenericProfileActionScriptJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 256, _root_.java.lang.Short.MAX_VALUE).addComponent(this.getGenericProfileActionScriptJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
         this.logUtil.putF("Updated UI", this, "updateUI")
     }
 
@@ -69,51 +78,51 @@ class GenericProfileActionJPanel() extends _root_.javax.swing.JPanel {
 
     // <editor-fold defaultstate="collapsed" desc=" Generated Code ">//GEN-BEGIN:initComponents
     private def initComponents() : Unit = {
-        this.genericProfileActionScriptJScrollPane = new _root_.javax.swing.JScrollPane()
-        this.blankProfileActionScriptJPanel = new _root_.javax.swing.JPanel()
-        this.ifJLabel = new _root_.javax.swing.JLabel()
-        this.newColorAtJButton = new _root_.javax.swing.JButton()
-        this.newTimeIntervalJButton = new _root_.javax.swing.JButton()
-        this.newAlwaysJButton = new _root_.javax.swing.JButton()
-        setMinimumSize(new _root_.java.awt.Dimension(440, 275))
-        setPreferredSize(new _root_.java.awt.Dimension(440, 275))
-        this.genericProfileActionScriptJScrollPane.setPreferredSize(new _root_.java.awt.Dimension(474, 270))
-        this.blankProfileActionScriptJPanel.setMinimumSize(new _root_.java.awt.Dimension(400, 200))
-        var blankProfileActionScriptJPanelLayout : _root_.javax.swing.GroupLayout = new _root_.javax.swing.GroupLayout(this.blankProfileActionScriptJPanel)
+        this.genericProfileActionScriptJScrollPane = new JScrollPane()
+        this.blankProfileActionScriptJPanel = new JPanel()
+        this.ifJLabel = new JLabel()
+        this.newColorAtJButton = new JButton()
+        this.newTimeIntervalJButton = new JButton()
+        this.newAlwaysJButton = new JButton()
+        setMinimumSize(new Dimension(440, 275))
+        setPreferredSize(new Dimension(440, 275))
+        this.genericProfileActionScriptJScrollPane.setPreferredSize(new Dimension(474, 270))
+        this.blankProfileActionScriptJPanel.setMinimumSize(new Dimension(400, 200))
+        var blankProfileActionScriptJPanelLayout : GroupLayout = new GroupLayout(this.blankProfileActionScriptJPanel)
         this.blankProfileActionScriptJPanel.setLayout(blankProfileActionScriptJPanelLayout)
-        blankProfileActionScriptJPanelLayout.setHorizontalGroup(blankProfileActionScriptJPanelLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 9996, _root_.java.lang.Short.MAX_VALUE))
-        blankProfileActionScriptJPanelLayout.setVerticalGroup(blankProfileActionScriptJPanelLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 9967, _root_.java.lang.Short.MAX_VALUE))
+        blankProfileActionScriptJPanelLayout.setHorizontalGroup(blankProfileActionScriptJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 9996, _root_.java.lang.Short.MAX_VALUE))
+        blankProfileActionScriptJPanelLayout.setVerticalGroup(blankProfileActionScriptJPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 9967, _root_.java.lang.Short.MAX_VALUE))
         this.genericProfileActionScriptJScrollPane.setViewportView(this.blankProfileActionScriptJPanel)
         this.ifJLabel.setText("Conditions:")
         this.newColorAtJButton.setText("Color Range At")
-        this.newColorAtJButton.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.newColorAtJButton.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     newColorAtJButtonActionPerformed(evt)
                 }
 
             })
         this.newTimeIntervalJButton.setText("Time Interval")
-        this.newTimeIntervalJButton.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.newTimeIntervalJButton.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     newTimeIntervalJButtonActionPerformed(evt)
                 }
 
             })
         this.newAlwaysJButton.setText("Always On/Off")
-        this.newAlwaysJButton.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.newAlwaysJButton.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     newAlwaysJButtonActionPerformed(evt)
                 }
 
             })
-        var layout : _root_.javax.swing.GroupLayout = new _root_.javax.swing.GroupLayout(this)
+        var layout : GroupLayout = new GroupLayout(this)
         this.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(ifJLabel).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(newColorAtJButton).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(newTimeIntervalJButton).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(newAlwaysJButton).addContainerGap(61, _root_.java.lang.Short.MAX_VALUE)).addComponent(genericProfileActionScriptJScrollPane, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 440, _root_.java.lang.Short.MAX_VALUE))
-        layout.setVerticalGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.BASELINE).addComponent(ifJLabel, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, 14, _root_.javax.swing.GroupLayout.PREFERRED_SIZE).addComponent(newColorAtJButton).addComponent(newTimeIntervalJButton).addComponent(newAlwaysJButton)).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(genericProfileActionScriptJScrollPane, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 246, _root_.java.lang.Short.MAX_VALUE)))
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(ifJLabel).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(newColorAtJButton).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(newTimeIntervalJButton).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(newAlwaysJButton).addContainerGap(61, _root_.java.lang.Short.MAX_VALUE)).addComponent(genericProfileActionScriptJScrollPane, GroupLayout.DEFAULT_SIZE, 440, _root_.java.lang.Short.MAX_VALUE))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(ifJLabel, GroupLayout.PREFERRED_SIZE, 14, GroupLayout.PREFERRED_SIZE).addComponent(newColorAtJButton).addComponent(newTimeIntervalJButton).addComponent(newAlwaysJButton)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(genericProfileActionScriptJScrollPane, GroupLayout.DEFAULT_SIZE, 246, _root_.java.lang.Short.MAX_VALUE)))
     }
 
     // </editor-fold>//GEN-END:initComponents
-    private def newTimeIntervalJButtonActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def newTimeIntervalJButtonActionPerformed(evt : ActionEvent) : Unit = {
         //GEN-HEADEREND:event_newTimeIntervalJButtonActionPerformed
         this.logUtil.putF("New Time Interval Action Condition", this, "newTimeIntervalJButtonActionPerformed")
         this.getGenericProfileAction().getGenericProfileActionScript().addCondition((new TimeIntervalActionScriptCondition()).asInstanceOf[ProfileActionScriptConditionInterface])
@@ -121,7 +130,7 @@ class GenericProfileActionJPanel() extends _root_.javax.swing.JPanel {
     }
 
     //GEN-LAST:event_newTimeIntervalJButtonActionPerformed
-    private def newAlwaysJButtonActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def newAlwaysJButtonActionPerformed(evt : ActionEvent) : Unit = {
         //GEN-HEADEREND:event_newAlwaysJButtonActionPerformed
         this.logUtil.putF("New EveryTime Action Condition", this, "newEveryTimeJButtonActionPerformed")
         this.getGenericProfileAction().getGenericProfileActionScript().addCondition((new AlwaysActionScriptCondition()).asInstanceOf[ProfileActionScriptConditionInterface])
@@ -129,13 +138,16 @@ class GenericProfileActionJPanel() extends _root_.javax.swing.JPanel {
     }
 
     //GEN-LAST:event_newAlwaysJButtonActionPerformed
-    private def newColorAtJButtonActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def newColorAtJButtonActionPerformed(evt : ActionEvent) : Unit = {
         //GEN-HEADEREND:event_newColorAtJButtonActionPerformed
         this.logUtil.putF("New Color At Action Condition", this, "newColorAtJButtonActionPerformed")
         this.getGenericProfileAction().getGenericProfileActionScript().addCondition((new ColorAtActionScriptCondition()).asInstanceOf[ProfileActionScriptConditionInterface])
         this.updateProfileActionUI()
     }
 
+}
+
+object GenericProfileActionJPanel {
 }
 
 

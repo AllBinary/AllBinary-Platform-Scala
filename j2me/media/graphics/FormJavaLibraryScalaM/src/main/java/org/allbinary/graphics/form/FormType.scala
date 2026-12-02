@@ -5,7 +5,7 @@ package org.allbinary.graphics.form
 
 class FormType(param_name : String) {
 
-    var name : String = null
+    var name : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -17,6 +17,9 @@ class FormType(param_name : String) {
         return this.name
     }
 
+}
+
+object FormType {
 }
 
 

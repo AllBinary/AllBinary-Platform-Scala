@@ -96,6 +96,7 @@ class LayerManagerEventHandler private() extends BasicEventHandler {
 }
 
 object LayerManagerEventHandler {
+    export BasicEventHandler.{*}
     private var instance : LayerManagerEventHandler = new LayerManagerEventHandler()
 
     def getInstance() : LayerManagerEventHandler = {

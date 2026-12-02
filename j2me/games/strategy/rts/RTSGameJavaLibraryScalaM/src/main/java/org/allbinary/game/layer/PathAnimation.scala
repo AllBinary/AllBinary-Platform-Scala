@@ -20,9 +20,9 @@ class PathAnimation(param_pathFindingLayer : PathFindingLayerInterface, param_li
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var linePathAnimation : LinePathAnimation = null
+    private var linePathAnimation : LinePathAnimation = scala.compiletime.uninitialized
 
-    private var pathFindingLayer : PathFindingLayerInterface = null
+    private var pathFindingLayer : PathFindingLayerInterface = scala.compiletime.uninitialized
 
     var allBinaryGameLayerManagerP : AllBinaryGameLayerManager = AllBinaryGameLayerManager.getNullInstance()
 
@@ -98,6 +98,9 @@ class PathAnimation(param_pathFindingLayer : PathFindingLayerInterface, param_li
         }
     }
 
+}
+
+object PathAnimation {
 }
 
 

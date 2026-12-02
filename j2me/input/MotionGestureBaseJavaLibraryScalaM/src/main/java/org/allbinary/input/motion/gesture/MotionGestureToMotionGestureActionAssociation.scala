@@ -8,9 +8,9 @@ import _root_.org.allbinary.util.BasicArrayList
 class MotionGestureToMotionGestureActionAssociation(param_list : BasicArrayList, param_commandAction : CompleteMotionGestureInputEvent) {
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    private var list : BasicArrayList = null
+    private var list : BasicArrayList = scala.compiletime.uninitialized
 
-    private var motionGestureAction : CompleteMotionGestureInputEvent = null
+    private var motionGestureAction : CompleteMotionGestureInputEvent = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -56,6 +56,9 @@ class MotionGestureToMotionGestureActionAssociation(param_list : BasicArrayList,
         return true
     }
 
+}
+
+object MotionGestureToMotionGestureActionAssociation {
 }
 
 

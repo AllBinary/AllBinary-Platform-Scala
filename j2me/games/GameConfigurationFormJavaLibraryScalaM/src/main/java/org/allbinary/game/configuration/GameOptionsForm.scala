@@ -28,6 +28,7 @@ import _root_.org.allbinary.logic.StdUtil
 import _root_.org.allbinary.util.ABHashtable
 
 class GameOptionsForm(param_commandListener : CommandListener, param_title : String, param_backgrounBasicColor : BasicColor, param_foregroundBasicColor : BasicColor) extends CommandForm(param_commandListener, param_title, param_backgrounBasicColor, param_foregroundBasicColor) {
+    import _root_.org.allbinary.game.configuration.GameOptionsForm.*
 
     /*     public static GameOptionsForm getInstance()     {         return SINGLETON;     }     */
     private val meUtil : MIDPUtil = MIDPUtil.getInstance()
@@ -158,6 +159,10 @@ class GameOptionsForm(param_commandListener : CommandListener, param_title : Str
         }
     }
 
+}
+
+object GameOptionsForm {
+    export CommandForm.{*}
 }
 
 

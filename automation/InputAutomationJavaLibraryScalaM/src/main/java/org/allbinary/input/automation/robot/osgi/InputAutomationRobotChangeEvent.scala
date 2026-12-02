@@ -5,7 +5,7 @@ package org.allbinary.input.automation.robot.osgi
 
 class InputAutomationRobotChangeEvent(param_inputAutomationRobotInterfaceWrapper : InputAutomationRobotInterfaceWrapper) {
 
-    private var inputAutomationRobotInterfaceWrapper : InputAutomationRobotInterfaceWrapper = null
+    private var inputAutomationRobotInterfaceWrapper : InputAutomationRobotInterfaceWrapper = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -21,6 +21,9 @@ class InputAutomationRobotChangeEvent(param_inputAutomationRobotInterfaceWrapper
         this.inputAutomationRobotInterfaceWrapper = inputAutomationRobotInterfaceWrapper
     }
 
+}
+
+object InputAutomationRobotChangeEvent {
 }
 
 

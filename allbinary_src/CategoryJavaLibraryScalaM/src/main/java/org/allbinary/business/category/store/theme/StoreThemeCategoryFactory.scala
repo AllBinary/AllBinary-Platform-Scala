@@ -15,6 +15,8 @@ import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.allbinary.string.CommonStrings
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class StoreThemeCategoryFactory(param_transformInfoInterface : TransformInfoInterface) extends CategoryFactoryInterface {
 
@@ -22,12 +24,12 @@ class StoreThemeCategoryFactory(param_transformInfoInterface : TransformInfoInte
 
     private val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var transformInfoInterface : TransformInfoInterface = null
+    private var transformInfoInterface : TransformInfoInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
         val transformInfoInterface : TransformInfoInterface = param_transformInfoInterface
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().CATEGORY)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
             this.logUtil.putF(this.commonStrings.START, this, "StoreCategoryFactory(TransformInfoInterface transformInfoInterface)")
         }
         this.transformInfoInterface = transformInfoInterface
@@ -40,7 +42,7 @@ class StoreThemeCategoryFactory(param_transformInfoInterface : TransformInfoInte
             return (new StoreThemeCategory(this.transformInfoInterface, categoryPropertiesFactoryInterface, 0)).asInstanceOf[CategoryInterface]
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "getRootInstance()", e)
                 }
                 return null
@@ -57,7 +59,7 @@ class StoreThemeCategoryFactory(param_transformInfoInterface : TransformInfoInte
             return (new StoreThemeCategory(this.transformInfoInterface, categoryPropertiesFactoryInterface, level)).asInstanceOf[CategoryInterface]
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "getRootInstance(String)", e)
                 }
                 return null
@@ -74,7 +76,7 @@ class StoreThemeCategoryFactory(param_transformInfoInterface : TransformInfoInte
             return (new StoreThemeCategory(this.transformInfoInterface, node, categoryPropertiesFactoryInterface, level)).asInstanceOf[CategoryInterface]
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "getRootInstance(node)", e)
                 }
                 return null
@@ -90,7 +92,7 @@ class StoreThemeCategoryFactory(param_transformInfoInterface : TransformInfoInte
             return (new StoreThemeCategory(this.transformInfoInterface, categoryPropertiesFactoryInterface, level)).asInstanceOf[CategoryInterface]
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "getInstance(String, int)", e)
                 }
                 return null
@@ -106,7 +108,7 @@ class StoreThemeCategoryFactory(param_transformInfoInterface : TransformInfoInte
             return (new StoreThemeCategory(this.transformInfoInterface, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface)).asInstanceOf[CategoryInterface]
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                     this.logUtil.put(commonStrings.EXCEPTION, this, "getInstance(CategoryInterface, CategoryInterface , String, int)", e)
                 }
                 return null
@@ -121,7 +123,7 @@ class StoreThemeCategoryFactory(param_transformInfoInterface : TransformInfoInte
             return (new StoreThemeCategory(this.transformInfoInterface, categoryPropertiesFactoryInterface, level)).asInstanceOf[CategoryInterface]
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "getInstance(Node, int)", e)
                 }
                 return null
@@ -136,7 +138,7 @@ class StoreThemeCategoryFactory(param_transformInfoInterface : TransformInfoInte
             return (new StoreThemeCategory(this.transformInfoInterface, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface)).asInstanceOf[CategoryInterface]
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                     this.logUtil.put(commonStrings.EXCEPTION, this, "getInstance(CategoryInterface, CategoryInterface, Node, int)", e)
                 }
                 return null
@@ -152,7 +154,7 @@ class StoreThemeCategoryFactory(param_transformInfoInterface : TransformInfoInte
             return (new StoreThemeCategory(this.transformInfoInterface, categoryPropertiesFactoryInterface, level)).asInstanceOf[CategoryInterface]
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "getInstance(HashMap)", e)
                 }
                 return null
@@ -168,7 +170,7 @@ class StoreThemeCategoryFactory(param_transformInfoInterface : TransformInfoInte
             return (new StoreThemeCategory(this.transformInfoInterface, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface)).asInstanceOf[CategoryInterface]
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                     this.logUtil.put(commonStrings.EXCEPTION, this, "getInstance(CategoryInterface, CategoryInterface, HashMap)", e)
                 }
                 return null
@@ -177,6 +179,9 @@ class StoreThemeCategoryFactory(param_transformInfoInterface : TransformInfoInte
         throw new IllegalStateException()
     }
 
+}
+
+object StoreThemeCategoryFactory {
 }
 
 

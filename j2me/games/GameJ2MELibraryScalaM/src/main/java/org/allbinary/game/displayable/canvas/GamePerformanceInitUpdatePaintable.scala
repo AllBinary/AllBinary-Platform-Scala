@@ -24,7 +24,7 @@ class GamePerformanceInitUpdatePaintable extends InitUpdatePaintable with Update
     //private String[] baseRefreshHelperStringArray = StringUtil.getArrayInstance();
     private var baseRefreshHelperCharArray : Array[Array[Char]] = Array.ofDim[Char](0, 0)
 
-    private var defaultStringWidth : Int = 0
+    private var defaultStringWidth : Int = scala.compiletime.uninitialized
 
     private val RED : Int = BasicColorFactory.getInstance().RED.intValue()
 
@@ -65,6 +65,9 @@ class GamePerformanceInitUpdatePaintable extends InitUpdatePaintable with Update
         }
     }
 
+}
+
+object GamePerformanceInitUpdatePaintable {
 }
 
 

@@ -17,7 +17,7 @@ class ImageArrayAnimation(param_imageArray : Array[Image], param_animationBehavi
     private var imageArray : Array[Image] = NullImage.NULL_IMAGE_ARRAY
 
     // private int totalAngle;
-    private var totalFrames : Int = 0
+    private var totalFrames : Int = scala.compiletime.uninitialized
 
     var circularIndexUtil : CircularIndexUtil = CircularIndexUtil.NULL_CIRCULAR_INDEX_UTIL
 
@@ -80,6 +80,9 @@ class ImageArrayAnimation(param_imageArray : Array[Image], param_animationBehavi
         graphics.drawImage(this.imageArray(this.circularIndexUtil.getIndex()), x, y, this.anchor)
     }
 
+}
+
+object ImageArrayAnimation {
 }
 
 

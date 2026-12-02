@@ -16,7 +16,7 @@ import _root_.org.w3c.dom.NodeList
 
 class UserConfigurationView private () extends DomNodeInterface {
 
-    private var userConfigurationInterface : UserConfigurationInterface = null
+    private var userConfigurationInterface : UserConfigurationInterface = scala.compiletime.uninitialized
 
     def this(node : Node) = {
         this()
@@ -56,6 +56,9 @@ class UserConfigurationView private () extends DomNodeInterface {
         return node
     }
 
+}
+
+object UserConfigurationView {
 }
 
 

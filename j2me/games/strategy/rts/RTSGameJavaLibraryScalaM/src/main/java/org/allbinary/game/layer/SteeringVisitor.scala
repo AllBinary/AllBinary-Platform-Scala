@@ -7,6 +7,7 @@ import _root_.org.allbinary.util.BasicArrayListD
 import _root_.org.allbinary.logic.util.visitor.Visitor
 
 class SteeringVisitor extends Visitor {
+    import _root_.org.allbinary.game.layer.SteeringVisitor.*
 
     private val list : BasicArrayList = new BasicArrayListD()
 
@@ -14,6 +15,10 @@ class SteeringVisitor extends Visitor {
         return this.list
     }
 
+}
+
+object SteeringVisitor {
+    export Visitor.{*}
 }
 
 

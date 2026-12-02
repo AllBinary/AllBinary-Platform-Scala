@@ -7,11 +7,11 @@ class Life(param_lives : Short, param_maxlives : Short) extends LifeInterface {
     import _root_.org.allbinary.game.ag.life.Life.{NO_LIFE as _, *}
     def NO_LIFE : Life = _root_.org.allbinary.game.ag.life.Life.NO_LIFE
 
-    private var lives : Short = 0
+    private var lives : Short = scala.compiletime.uninitialized
 
-    private var startLives : Short = 0
+    private var startLives : Short = scala.compiletime.uninitialized
 
-    private var maxlives : Short = 0
+    private var maxlives : Short = scala.compiletime.uninitialized
 
     //Constructor
     {

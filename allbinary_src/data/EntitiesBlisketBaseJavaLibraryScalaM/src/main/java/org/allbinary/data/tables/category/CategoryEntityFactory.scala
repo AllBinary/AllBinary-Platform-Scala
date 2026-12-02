@@ -4,6 +4,8 @@ package org.allbinary.data.tables.category
 
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class CategoryEntityFactory private() {
     import _root_.org.allbinary.data.tables.category.CategoryEntityFactory.{*}
@@ -13,11 +15,11 @@ class CategoryEntityFactory private() {
     def getCategoryEntityInstance() : CategoryEntity = {
         try {
             //(CategoryEntityInterface)
-            return new _root_.org.allbinary.data.tables.category.CategoryEntity()
+            return new CategoryEntity()
         } catch {
             case e : Exception => {
                 val commonStrings : CommonStrings = CommonStrings.getInstance()
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                     this.logUtil.put(commonStrings.EXCEPTION, this, "getCategoryEntityInstance()", e)
                 }
                 return null

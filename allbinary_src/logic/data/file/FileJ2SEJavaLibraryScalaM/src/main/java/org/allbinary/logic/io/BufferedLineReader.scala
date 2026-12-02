@@ -9,7 +9,7 @@ import _root_.org.allbinary.logic.io.file.AbFileNativeUtil
 
 class BufferedLineReader(param_file : AbFile) {
 
-    private var tmpIn : BufferedReader = null
+    private var tmpIn : BufferedReader = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -38,6 +38,9 @@ class BufferedLineReader(param_file : AbFile) {
         return 0
     }
 
+}
+
+object BufferedLineReader {
 }
 
 

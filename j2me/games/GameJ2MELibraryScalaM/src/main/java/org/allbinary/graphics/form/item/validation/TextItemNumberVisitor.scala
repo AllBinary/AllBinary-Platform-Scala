@@ -10,6 +10,7 @@ import _root_.org.allbinary.logic.util.visitor.Visitor
 import _root_.org.allbinary.string.CommonStrings
 
 class TextItemNumberVisitor() extends Visitor {
+    import _root_.org.allbinary.graphics.form.item.validation.TextItemNumberVisitor.*
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
@@ -36,6 +37,10 @@ class TextItemNumberVisitor() extends Visitor {
         throw new IllegalStateException()
     }
 
+}
+
+object TextItemNumberVisitor {
+    export Visitor.{*}
 }
 
 

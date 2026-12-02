@@ -8,9 +8,9 @@ import _root_.org.allbinary.logic.util.cache.CacheableInterface
 
 class BufferedImageCacheable(param_key : BufferedImageInfo) extends CacheableInterface {
 
-    private var key : BufferedImageInfo = null
+    private var key : BufferedImageInfo = scala.compiletime.uninitialized
 
-    private var bufferedImage : BufferedImage = null
+    private var bufferedImage : BufferedImage = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -39,6 +39,9 @@ class BufferedImageCacheable(param_key : BufferedImageInfo) extends CacheableInt
         return stringBuffer.toString()
     }
 
+}
+
+object BufferedImageCacheable {
 }
 
 

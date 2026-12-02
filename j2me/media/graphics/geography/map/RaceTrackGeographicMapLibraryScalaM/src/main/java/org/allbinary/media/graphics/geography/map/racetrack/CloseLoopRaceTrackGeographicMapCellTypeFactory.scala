@@ -16,6 +16,7 @@ class CloseLoopRaceTrackGeographicMapCellTypeFactory private() extends RaceTrack
 }
 
 object CloseLoopRaceTrackGeographicMapCellTypeFactory {
+    export RaceTrackGeographicMapCellTypeFactory.{instanceC as _, getInstance as _, *}
     private val instanceC : CloseLoopRaceTrackGeographicMapCellTypeFactory = new CloseLoopRaceTrackGeographicMapCellTypeFactory()
 
     /**      * @return the instance      */

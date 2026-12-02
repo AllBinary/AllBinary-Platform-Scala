@@ -6,7 +6,7 @@ package org.allbinary.game.collision
 /**  *  * @author Berthelot, Travis  * @version 1.0  */
 class CollisionType(param_name : String) {
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -18,6 +18,9 @@ class CollisionType(param_name : String) {
         return this.name
     }
 
+}
+
+object CollisionType {
 }
 
 

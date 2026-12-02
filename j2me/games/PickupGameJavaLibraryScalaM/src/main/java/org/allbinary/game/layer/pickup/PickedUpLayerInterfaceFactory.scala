@@ -6,12 +6,13 @@ import _root_.org.allbinary.animation.Animation
 import _root_.org.allbinary.layer.AllBinaryLayer
 
 class PickedUpLayerInterfaceFactory(param_pickeUpLayerType : PickedUpLayerType, param_iconLayer : IconLayer, param_animationInterface : Animation) extends PickedUpLayerInterfaceFactoryBase {
+    import _root_.org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactory.*
 
-    private var pickedUpLayerType : PickedUpLayerType = null
+    private var pickedUpLayerType : PickedUpLayerType = scala.compiletime.uninitialized
 
-    private var iconLayer : IconLayer = null
+    private var iconLayer : IconLayer = scala.compiletime.uninitialized
 
-    private var animationInterface : Animation = null
+    private var animationInterface : Animation = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -35,6 +36,10 @@ class PickedUpLayerInterfaceFactory(param_pickeUpLayerType : PickedUpLayerType, 
         return this.pickedUpLayerType
     }
 
+}
+
+object PickedUpLayerInterfaceFactory {
+    export PickedUpLayerInterfaceFactoryBase.{*}
 }
 
 

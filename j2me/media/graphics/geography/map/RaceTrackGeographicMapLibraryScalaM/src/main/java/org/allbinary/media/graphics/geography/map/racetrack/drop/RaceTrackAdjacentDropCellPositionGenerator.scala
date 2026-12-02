@@ -58,13 +58,13 @@ class RaceTrackAdjacentDropCellPositionGenerator private() extends RaceTrackDrop
 
         {
             var index : Int = this.surroundingCellPositions.length
-            scala.util.boundary { (break_N75160 : scala.util.boundary.Label[Unit]) ?=>
+            scala.util.boundary { (break_N74782 : scala.util.boundary.Label[Unit]) ?=>
                 while ({ index -= 1; index } >= 0) {
                     geographicMapCellPosition = this.surroundingCellPositions(index)
                     raceTrackGeographicMapCellType = this.raceTrackGeographicMap.getCellTypeAt(geographicMapCellPosition).asInstanceOf[RaceTrackGeographicMapCellType]
                     if (!raceTrackGeographicMapCellTypeFactory.isPath(raceTrackGeographicMapCellType)) {
                         nonRoadGeographicMapCellPosition = geographicMapCellPosition
-                        scala.util.boundary.break()(using break_N75160)
+                        scala.util.boundary.break()(using break_N74782)
                     }
                 }
             }

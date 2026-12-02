@@ -16,26 +16,26 @@ import _root_.org.allbinary.time.TimeDelayHelper
 /**  *   * @author user  */
 class CaptionIndexedAnimation(param_animationInterface : Animation, param_movieIndexedAnimationInterface : IndexedAnimation, param_player : Player, param_captionDx : Int, param_captionDy : Int, param_dx : Int, param_dy : Int, param_time : Int, param_animationBehavior : AnimationBehavior) extends IndexedAnimation(param_animationBehavior) {
 
-    private var animationInterface : Animation = null
+    private var animationInterface : Animation = scala.compiletime.uninitialized
 
     // private PaintableInterface paintableInterface;
-    private var movieIndexedAnimationInterface : IndexedAnimation = null
+    private var movieIndexedAnimationInterface : IndexedAnimation = scala.compiletime.uninitialized
 
-    private var captionDx : Int = 0
+    private var captionDx : Int = scala.compiletime.uninitialized
 
-    private var captionDy : Int = 0
+    private var captionDy : Int = scala.compiletime.uninitialized
 
-    private var dx : Int = 0
+    private var dx : Int = scala.compiletime.uninitialized
 
-    private var dy : Int = 0
+    private var dy : Int = scala.compiletime.uninitialized
 
-    private var time : Int = 0
+    private var time : Int = scala.compiletime.uninitialized
 
-    private var END_EVENT : AllBinaryEventObject = null
+    private var END_EVENT : AllBinaryEventObject = scala.compiletime.uninitialized
 
-    private var timeDelayHelper : TimeDelayHelper = null
+    private var timeDelayHelper : TimeDelayHelper = scala.compiletime.uninitialized
 
-    private var player : Player = null
+    private var player : Player = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -113,6 +113,9 @@ class CaptionIndexedAnimation(param_animationInterface : Animation, param_movieI
         this.movieIndexedAnimationInterface.paintThreedXYZ(graphics, (x + this.captionDx) + this.dx, (y + this.captionDy) + this.dy, z)
     }
 
+}
+
+object CaptionIndexedAnimation {
 }
 
 

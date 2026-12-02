@@ -11,7 +11,7 @@ import _root_.jsinterop.annotations.JsConstructor
 class NamedAngle(param_angle : Short, param_name : String) extends Angle(param_angle) {
 
     @JsProperty
-    var name : String = null
+    var name : String = scala.compiletime.uninitialized
 
     //protected
     //Constructor
@@ -21,6 +21,9 @@ class NamedAngle(param_angle : Short, param_name : String) extends Angle(param_a
         this.name = name
     }
 
+}
+
+object NamedAngle {
 }
 
 

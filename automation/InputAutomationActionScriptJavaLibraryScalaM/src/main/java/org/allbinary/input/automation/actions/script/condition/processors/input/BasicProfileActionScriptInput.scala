@@ -23,9 +23,9 @@ class BasicProfileActionScriptInput private (super_1 : String, super_2 : Node, c
 
     val logUtil_BasicProfileActionScriptInput : LogUtil = LogUtil.getInstance()
 
-    private var inputRobotInterface : InputRobotInterface = null
+    private var inputRobotInterface : InputRobotInterface = scala.compiletime.uninitialized
 
-    private var time : Int = 0
+    private var time : Int = scala.compiletime.uninitialized
 
     def this(label : String, node : Node) = {
         this(label, node, ())
@@ -43,7 +43,7 @@ class BasicProfileActionScriptInput private (super_1 : String, super_2 : Node, c
     }
 
     def this(label : String) = {
-        this(label, null, ())
+        this(label, null.asInstanceOf[Node], ())
         this.logUtil_BasicProfileActionScriptInput.putF(this.commonStrings.START + label, this, this.commonStrings.CONSTRUCTOR)
         val inputRobotFactory : InputRobotFactory = InputRobotFactory.getInstance()
         val hashtable : ABHashtable[Object, Object] = inputRobotFactory.get().asInstanceOf[ABHashtable[Object, Object]]
@@ -97,6 +97,9 @@ class BasicProfileActionScriptInput private (super_1 : String, super_2 : Node, c
         return stringBuffer.toString()
     }
 
+}
+
+object BasicProfileActionScriptInput {
 }
 
 

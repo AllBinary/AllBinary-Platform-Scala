@@ -6,11 +6,12 @@ import _root_.org.allbinary.string.CommonStrings
 import _root_.org.allbinary.media.graphics.geography.map.GeographicMapCellType
 
 class RaceTrackGeographicMapCellType(param_name : String, param_type : Int, param_travelCost : Int, param_reset : Int) extends GeographicMapCellType(param_type, param_reset) {
+    import _root_.org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType.*
 
     /*    public long northTravelCostBetweenArray[][] = {       //MAX        { max, max, max, max, max, max, max, max },       { 0, max, max, max, max, max, max, max },       { 0, max, max, max, max, max, max, max },       { 0, 0, 0, max, max, max, 0, 0 },       { 0, 0, 0, max, max, max, 0, 0 },       { 0, max, max, max, max, max, max, max },       { 0, 0, 0, max, max, max, 0, 0 },       { 0, 0, 0, max, max, max, max, max }    };     public long southTravelCostBetweenArray[][] = {       { max, max, max, max, max, max, max, max },       { 0, max, max, 0, 0, max, 0, 0 },       { 0, max, max, 0, 0, max, 0, 0 },       { 0, max, max, max, max, max, max, max },       { 0, max, max, max, max, max, max, max },       { 0, max, max, max, max, max, max, max },       { 0, max, max, 0, 0, max, 0, 0 },       { 0, max, max, 0, 0, max, max, max }    };     public long eastTravelCostBetweenArray[][] = {       { max, max, max, max, max, max, max, max },       { 0, max, max, max, max, max, max, max },       { 0, 0, max, 0, max, 0, max, max },       { 0, max, max, max, max, max, max, max },       { 0, 0, max, 0, max, 0, max, max },       { 0, 0, max, 0, max, max, max, max },       { 0, max, max, max, max, max, max, max },       { 0, max, max, max, max, max, max, max }    };     public long westTravelCostBetweenArray[][] = {       { max, max, max, max, max, max, max, max },       { 0, max, 0, max, 0, 0, max, max },       { 0, max, max, max, max, max, max, max },       { 0, max, 0, max, 0, 0, max, max },       { 0, max, max, max, max, max, max, max },       { 0, max, 0, max, 0, max, max, max },       { 0, max, max, max, max, max, max, max },       { 0, max, max, max, max, max, max, max }    };       */
-    var name : String = null
+    var name : String = scala.compiletime.uninitialized
 
-    private var travelCost : Int = 0
+    private var travelCost : Int = scala.compiletime.uninitialized
 
     //   }
     //Constructor
@@ -28,6 +29,10 @@ class RaceTrackGeographicMapCellType(param_name : String, param_type : Int, para
         return this.travelCost
     }
 
+}
+
+object RaceTrackGeographicMapCellType {
+    export GeographicMapCellType.{*}
 }
 
 

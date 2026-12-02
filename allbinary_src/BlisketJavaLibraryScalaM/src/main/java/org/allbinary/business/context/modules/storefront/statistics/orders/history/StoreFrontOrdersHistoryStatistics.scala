@@ -15,15 +15,15 @@ import _root_.org.allbinary.logic.StdUtil
 //import org.allbinary.business.context.modules.storefront.statistics.orders.history.*;
 class StoreFrontOrdersHistoryStatistics(param_storeFrontInterface : StoreFrontInterface) extends StoreFrontOrdersHistoryStatisticsInterface {
 
-    private var numberOfOrdersLong : _root_.java.lang.Long = null
+    private var numberOfOrdersLong : _root_.java.lang.Long = scala.compiletime.uninitialized
 
-    private var subTotalMoney : Money = null
+    private var subTotalMoney : Money = scala.compiletime.uninitialized
 
-    private var shippingCostMoney : Money = null
+    private var shippingCostMoney : Money = scala.compiletime.uninitialized
 
-    private var taxesMoney : Money = null
+    private var taxesMoney : Money = scala.compiletime.uninitialized
 
-    private var totalMoney : Money = null
+    private var totalMoney : Money = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -93,6 +93,9 @@ class StoreFrontOrdersHistoryStatistics(param_storeFrontInterface : StoreFrontIn
         return null
     }
 
+}
+
+object StoreFrontOrdersHistoryStatistics {
 }
 
 

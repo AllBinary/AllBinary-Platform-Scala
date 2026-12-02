@@ -6,15 +6,15 @@ import _root_.java.io.Serializable
 
 class BasicUserRole(param_aRole : String, param_aDisplayValue : String, param_a_int_RoleId : Int, param_aSessionTimeout : Long, param_aSessionInactivityTimeout : Long) extends Serializable {
 
-    private var m_int_RoleId : Int = 0
+    private var m_int_RoleId : Int = scala.compiletime.uninitialized
 
-    private var role : String = null
+    private var role : String = scala.compiletime.uninitialized
 
-    private var displayValue : String = null
+    private var displayValue : String = scala.compiletime.uninitialized
 
-    private var sessionTimeout : Long = 0L
+    private var sessionTimeout : Long = scala.compiletime.uninitialized
 
-    private var sessionInactivityTimeout : Long = 0L
+    private var sessionInactivityTimeout : Long = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -62,6 +62,9 @@ class BasicUserRole(param_aRole : String, param_aDisplayValue : String, param_a_
         return this.getRole()
     }
 
+}
+
+object BasicUserRole {
 }
 
 

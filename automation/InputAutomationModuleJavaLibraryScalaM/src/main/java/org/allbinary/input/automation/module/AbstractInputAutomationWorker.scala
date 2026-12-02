@@ -17,19 +17,19 @@ class AbstractInputAutomationWorker(param_inputAutomationActionInterface : Input
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var index : Long = 0L
+    private var index : Long = scala.compiletime.uninitialized
 
-    private var running : Boolean = false
+    private var running : Boolean = scala.compiletime.uninitialized
 
-    private var inputAutomationActionInterface : InputAutomationActionInterface = null
+    private var inputAutomationActionInterface : InputAutomationActionInterface = scala.compiletime.uninitialized
 
-    private var captureWorkerInterface : CaptureWorkerInterface = null
+    private var captureWorkerInterface : CaptureWorkerInterface = scala.compiletime.uninitialized
 
-    private var imageComparisonWorker : ImageComparisonWorker = null
+    private var imageComparisonWorker : ImageComparisonWorker = scala.compiletime.uninitialized
 
-    private var motionRectanglesWorker : MotionRectanglesWorker = null
+    private var motionRectanglesWorker : MotionRectanglesWorker = scala.compiletime.uninitialized
 
-    private var captureThread : Thread = null
+    private var captureThread : Thread = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -138,6 +138,9 @@ class AbstractInputAutomationWorker(param_inputAutomationActionInterface : Input
         this.motionRectanglesWorker = motionRectanglesWorker
     }
 
+}
+
+object AbstractInputAutomationWorker {
 }
 
 

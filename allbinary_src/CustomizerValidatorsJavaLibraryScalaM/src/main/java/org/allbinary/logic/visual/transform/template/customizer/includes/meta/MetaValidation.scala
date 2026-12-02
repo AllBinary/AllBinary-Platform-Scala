@@ -15,18 +15,20 @@ import _root_.org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetaData
 import _root_.org.allbinary.string.CommonStrings
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class MetaValidation private () extends Validation with DomNodeInterface {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var label : String = null
+    private var label : String = scala.compiletime.uninitialized
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var httpEquiv : String = null
+    private var httpEquiv : String = scala.compiletime.uninitialized
 
-    private var content : String = null
+    private var content : String = scala.compiletime.uninitialized
 
     //new
     def this(htmlMetaAttributeData : HtmlMetaAttributeData, label : String, attributeValue : String, contentValue : String) = {
@@ -54,7 +56,7 @@ class MetaValidation private () extends Validation with DomNodeInterface {
             return valid
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put("Failed to validate form", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -70,7 +72,7 @@ class MetaValidation private () extends Validation with DomNodeInterface {
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Validating Form"
@@ -102,6 +104,9 @@ class MetaValidation private () extends Validation with DomNodeInterface {
         return node
     }
 
+}
+
+object MetaValidation {
 }
 
 

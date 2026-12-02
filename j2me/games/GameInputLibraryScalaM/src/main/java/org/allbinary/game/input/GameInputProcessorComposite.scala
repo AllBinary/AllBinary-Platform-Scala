@@ -9,9 +9,9 @@ import _root_.org.allbinary.util.BasicArrayListD
 
 class GameInputProcessorComposite(param_name : String, param_gameInputProcessorInterface : GameInputProcessorInterface) extends PlayerGameInput(new BasicArrayListD(), new BasicArrayListD(), -1) {
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var gameInputProcessorInterface : GameInputProcessorInterface = null
+    private var gameInputProcessorInterface : GameInputProcessorInterface = scala.compiletime.uninitialized
 
     private val NAME_LABEL : String = " GameInputProcessorInterface: "
 
@@ -38,6 +38,9 @@ class GameInputProcessorComposite(param_name : String, param_gameInputProcessorI
         return new StringMaker().append(super.toString()).append(this.NAME_LABEL).append(this.name).toString()
     }
 
+}
+
+object GameInputProcessorComposite {
 }
 
 

@@ -20,18 +20,20 @@ import _root_.org.allbinary.logic.visual.transform.template.customizer.widgets.t
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.org.w3c.dom.NodeList
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class TitleBodyValidation() extends Validation with DomNodeInterface {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var body : String = null
+    private var body : String = scala.compiletime.uninitialized
 
-    private var titleValidation : TitleNotRequiredValidation = null
+    private var titleValidation : TitleNotRequiredValidation = scala.compiletime.uninitialized
 
     //Constructor
     {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
         }
         val stringUtil : StringUtil = StringUtil.getInstance()
@@ -41,7 +43,7 @@ class TitleBodyValidation() extends Validation with DomNodeInterface {
 
     def this(document : Document) = {
         this()
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF(this.commonStrings.CONSTRUCTOR, this, "Constructor(document)")
         }
         var nodeList : NodeList = document.getElementsByTagName(BodyData.getInstance().NAME)
@@ -55,7 +57,7 @@ class TitleBodyValidation() extends Validation with DomNodeInterface {
                 var titleNode : Node = DomSearchHelper.getNode(TitleData.getInstance().NAME, aBodyNode.getChildNodes())
                 this.titleValidation = new TitleNotRequiredValidation(titleNode)
                 if (index > 1) {
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                         this.logUtil.putF("To Many Body Nodes", this, this.commonStrings.CONSTRUCTOR)
                     }
                 }
@@ -66,7 +68,7 @@ class TitleBodyValidation() extends Validation with DomNodeInterface {
 
     def this(hashMap : HashMap[Object, Object]) = {
         this()
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF(this.commonStrings.START, this, "Constructor(hashmap)")
         }
         this.getFormData(hashMap)
@@ -80,7 +82,7 @@ class TitleBodyValidation() extends Validation with DomNodeInterface {
     override def isValid() : _root_.java.lang.Boolean = {
         try {
             var isValid : _root_.java.lang.Boolean = _root_.java.lang.Boolean.TRUE
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("TitleBodyValidation", this, this.commonStrings.IS_VALID)
             }
             if (!StringValidationUtil.getInstance().isValidNotRequired(this.body, BodyData.getInstance().MIN, AbSqlData.MAXBLOB)) {
@@ -89,13 +91,13 @@ class TitleBodyValidation() extends Validation with DomNodeInterface {
             if (!this.titleValidation.isValid().booleanValue()) {
                 isValid = _root_.java.lang.Boolean.FALSE
             }
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("TitleBodyValidation: " + isValid, this, this.commonStrings.IS_VALID)
             }
             return isValid
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put("Failed to validate form", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -119,7 +121,7 @@ class TitleBodyValidation() extends Validation with DomNodeInterface {
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Validating Form"
@@ -137,7 +139,7 @@ class TitleBodyValidation() extends Validation with DomNodeInterface {
     }
 
     def toXmlNode(document : Document) : Node = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("Title Body: " + this.body, this, "toXmlNode(document)")
         }
         var node : Node = ModDomHelper.createNameValueNodes(document, BodyData.getInstance().NAME, this.body)
@@ -145,6 +147,9 @@ class TitleBodyValidation() extends Validation with DomNodeInterface {
         return node
     }
 
+}
+
+object TitleBodyValidation {
 }
 
 

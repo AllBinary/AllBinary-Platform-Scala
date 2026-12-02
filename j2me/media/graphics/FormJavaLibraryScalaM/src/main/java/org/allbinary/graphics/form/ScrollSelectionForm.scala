@@ -23,11 +23,11 @@ class ScrollSelectionForm(param_title : String, param_items : Array[ABCustomItem
 
     private val rectangleCollisionUtil : RectangleCollisionUtil = RectangleCollisionUtil.getInstance()
 
-    var border : Int = 0
+    var border : Int = scala.compiletime.uninitialized
 
-    var halfBorder : Int = 0
+    var halfBorder : Int = scala.compiletime.uninitialized
 
-    private var buttonBasicColor : BasicColor = null
+    private var buttonBasicColor : BasicColor = scala.compiletime.uninitialized
 
     var scrollSelectionFormFormTypeItemIndexPaintable : ItemIndexPaintable = ItemIndexPaintable.getInstance()
 
@@ -35,7 +35,7 @@ class ScrollSelectionForm(param_title : String, param_items : Array[ABCustomItem
 
     var paintable : ItemPaintable = ItemPaintableFactory.getInstance()
 
-    private var adjustedExtraBorder : Int = 0
+    private var adjustedExtraBorder : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -156,7 +156,7 @@ class ScrollSelectionForm(param_title : String, param_items : Array[ABCustomItem
 
         {
             var index : Int = start
-            scala.util.boundary { (break_N74647 : scala.util.boundary.Label[Unit]) ?=>
+            scala.util.boundary { (break_N77930 : scala.util.boundary.Label[Unit]) ?=>
                 while (index < size) {
                     item = this.get(index)
                     width = item.getMinimumWidth()
@@ -178,12 +178,12 @@ class ScrollSelectionForm(param_title : String, param_items : Array[ABCustomItem
                         dx = (dx + width) + this.border
                         // dx = dx + width;
                         if (dx > this.rectangle.getMaxX()) {
-                            scala.util.boundary.break()(using break_N74647)
+                            scala.util.boundary.break()(using break_N77930)
                         }
                     } else if (this.formType eq formTypeFactory.VERTICAL_CENTER_FORM) {
                         dy = (dy + height) + this.border
                         if (dy > this.rectangle.getMaxY()) {
-                            scala.util.boundary.break()(using break_N74647)
+                            scala.util.boundary.break()(using break_N77930)
                         }
                     } else if (this.formType eq formTypeFactory.NULL_FORM_TYPE) {
                     } else {
@@ -284,6 +284,7 @@ class ScrollSelectionForm(param_title : String, param_items : Array[ABCustomItem
 }
 
 object ScrollSelectionForm {
+    export PaintableForm.{*}
     private def createForm(title : String, items : Array[ABCustomItem], formPaintableFactory : ItemPaintableFactory, border : Int, backgroundBasicColor : BasicColor, foregroundBasicColor : BasicColor) : PaintableForm = {
         try {
             if (formPaintableFactory eq ItemPaintableFactory.getInstance()) {

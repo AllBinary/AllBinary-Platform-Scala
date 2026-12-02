@@ -33,6 +33,8 @@ import _root_.org.allbinary.string.CommonStrings
 import _root_.org.allbinary.util.BasicArrayList
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 /**  *  * @author user  */
 class InventorySearchUtil {
@@ -52,7 +54,7 @@ class InventorySearchUtil {
         var storeFrontInterface : StoreFrontInterface = searchRequest.getStoreFront()
         var inventorySearchUtil : InventoryColumnUtil = InventoryColumnUtil.getInstance()
         var column : BasicArrayList = inventorySearchUtil.getColumnWhereLike(inventoryEntityInterface, storeFrontInterface.getCategoryPath(), basicItemData.ID)
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
             this.logUtil.putF("Number Of Items Found: " + column.size(), this, "search")
         }
         var subStoreVector : BasicArrayList = storeFrontInterface.getSubStores()
@@ -67,7 +69,7 @@ class InventorySearchUtil {
                 index += 1
             }
         }
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
             this.logUtil.putF("Number Of Items Found Including SubStores: " + column.size(), this, "search")
         }
         return column
@@ -77,7 +79,7 @@ class InventorySearchUtil {
         inventoryNode.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), SearchData.TOTAL_NUMBER_PAGES, this.commonPhoneStrings.ZERO))
         inventoryNode.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface.getDoc(), SearchData.TOTAL_NUMBER_ITEMS, this.commonPhoneStrings.ZERO))
         var success : String = XmlDocumentHelper.toString(viewDocumentInterface.getDoc())
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING)) {
             this.logUtil.putF("No Results Xml: " + success, this, "search")
         }
         return success
@@ -125,7 +127,7 @@ class InventorySearchUtil {
 
                 {
                     var index : Int = 0
-                    scala.util.boundary { (break_N80087 : scala.util.boundary.Label[Unit]) ?=>
+                    scala.util.boundary { (break_N80726 : scala.util.boundary.Label[Unit]) ?=>
                         while (index < size) {
                             var product : String = new String(column.get(index).asInstanceOf[String])
                             var itemInterface : ItemInterface = inventoryEntityInterface.getItem(product)
@@ -164,7 +166,7 @@ class InventorySearchUtil {
                                 }
                                 numberOfResults += 1
                                 if (lastPage >= (MAXPAGES - 1)) {
-                                    scala.util.boundary.break()(using break_N80087)
+                                    scala.util.boundary.break()(using break_N80726)
                                 }
                             }
                             index += 1
@@ -233,7 +235,7 @@ class InventorySearchUtil {
         } catch {
             case breakException: scala.util.boundary.Break[?] => throw breakException
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGINGERROR)) {
                     this.logUtil.put(this.commonStrings.FAILURE, this, "search", e)
                 }
                 return null

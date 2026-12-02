@@ -5,7 +5,7 @@ package org.allbinary.logic.system.security.licensing
 
 class LicenseType(param_name : String) {
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -21,6 +21,9 @@ class LicenseType(param_name : String) {
         return this.name
     }
 
+}
+
+object LicenseType {
 }
 
 

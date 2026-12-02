@@ -48,4 +48,7 @@ class AbeClientInformation(param_name : String, param_version : String, param_sp
 
 }
 
+object AbeClientInformation {
+}
+
 

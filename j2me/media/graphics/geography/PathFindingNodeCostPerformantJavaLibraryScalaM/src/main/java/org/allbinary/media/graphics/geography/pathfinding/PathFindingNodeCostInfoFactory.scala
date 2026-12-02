@@ -8,6 +8,7 @@ import _root_.org.allbinary.media.graphics.geography.map.GeographicMapCellType
 import _root_.org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType
 
 class PathFindingNodeCostInfoFactory(param_max : Int) extends PathFindingNodeCostInfoFactoryBase {
+    import _root_.org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactory.*
 
     //Constructor
     {
@@ -26,6 +27,10 @@ class PathFindingNodeCostInfoFactory(param_max : Int) extends PathFindingNodeCos
         return raceTrackGeographicMapCellType.getTravelCost().toLong + raceTrackGeographicMapCellType2.getTravelCost()
     }
 
+}
+
+object PathFindingNodeCostInfoFactory {
+    export PathFindingNodeCostInfoFactoryBase.{*}
 }
 
 

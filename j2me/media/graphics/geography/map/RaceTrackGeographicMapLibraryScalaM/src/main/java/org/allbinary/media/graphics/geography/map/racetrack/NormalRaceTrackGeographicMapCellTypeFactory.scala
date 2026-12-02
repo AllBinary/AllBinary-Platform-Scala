@@ -16,6 +16,7 @@ class NormalRaceTrackGeographicMapCellTypeFactory private() extends RaceTrackGeo
 }
 
 object NormalRaceTrackGeographicMapCellTypeFactory {
+    export RaceTrackGeographicMapCellTypeFactory.{instanceC as _, getInstance as _, *}
     private val instanceC : NormalRaceTrackGeographicMapCellTypeFactory = new NormalRaceTrackGeographicMapCellTypeFactory()
 
     /**      * @return the instance      */

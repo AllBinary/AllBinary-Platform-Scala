@@ -10,9 +10,9 @@ import _root_.jsinterop.annotations.JsConstructor
 @JsType
 class BasicColorArrayIndexer(param_basicColorArray : Array[BasicColor]) {
 
-    private var basicColorArray : Array[BasicColor] = null
+    private var basicColorArray : Array[BasicColor] = scala.compiletime.uninitialized
 
-    private var circularIndexUtil : CircularIndexUtil = null
+    private var circularIndexUtil : CircularIndexUtil = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -36,6 +36,9 @@ class BasicColorArrayIndexer(param_basicColorArray : Array[BasicColor]) {
         return this.basicColorArray
     }
 
+}
+
+object BasicColorArrayIndexer {
 }
 
 

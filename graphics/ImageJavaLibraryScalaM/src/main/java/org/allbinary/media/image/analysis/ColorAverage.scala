@@ -7,11 +7,11 @@ import _root_.org.allbinary.string.CommonSeps
 
 class ColorAverage() {
 
-    private var avgRed : Float = 0.0f
+    private var avgRed : Float = scala.compiletime.uninitialized
 
-    private var avgGreen : Float = 0.0f
+    private var avgGreen : Float = scala.compiletime.uninitialized
 
-    private var avgBlue : Float = 0.0f
+    private var avgBlue : Float = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -58,6 +58,9 @@ class ColorAverage() {
         this.avgBlue = avgBlue
     }
 
+}
+
+object ColorAverage {
 }
 
 

@@ -21,7 +21,7 @@ class GameKeyCompleteMotionGestureInputEvent(param_name : String, param_motionGe
 
     private var gameKeyEvent : GameKeyEvent = GameKeyEvent.NONE
 
-    private var inputToGameKeyMapping : InputToGameKeyMapping = null
+    private var inputToGameKeyMapping : InputToGameKeyMapping = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -65,6 +65,9 @@ class GameKeyCompleteMotionGestureInputEvent(param_name : String, param_motionGe
         return this.gameKey
     }
 
+}
+
+object GameKeyCompleteMotionGestureInputEvent {
 }
 
 

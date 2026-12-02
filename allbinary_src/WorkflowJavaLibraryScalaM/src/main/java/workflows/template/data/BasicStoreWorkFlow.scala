@@ -15,10 +15,13 @@ class BasicStoreWorkFlow(param_propertiesHashMap : HashMap[Object, Object], para
         val pageContext : PageContext = param_pageContext
     }
 
-    override def getStoreName() : String = {
+    def getStoreName() : String = {
         return this.getPropertiesHashMap().get(StoreFrontData.getInstance().NAME).asInstanceOf[String]
     }
 
+}
+
+object BasicStoreWorkFlow {
 }
 
 

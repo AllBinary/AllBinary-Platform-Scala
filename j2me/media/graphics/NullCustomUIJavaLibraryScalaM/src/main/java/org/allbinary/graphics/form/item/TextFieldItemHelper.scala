@@ -6,4 +6,7 @@ class TextFieldItemHelper {
 
 }
 
+object TextFieldItemHelper {
+}
+
 

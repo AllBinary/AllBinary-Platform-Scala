@@ -7,11 +7,11 @@ import _root_.org.allbinary.game.state.GameState
 
 class AdConfiguration(param_advertIdArray : Array[Object]) {
 
-    var INNERACTIVE : String = null
+    var INNERACTIVE : String = scala.compiletime.uninitialized
 
-    var LEADBOLT : String = null
+    var LEADBOLT : String = scala.compiletime.uninitialized
 
-    var ADMOB : String = null
+    var ADMOB : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -43,6 +43,9 @@ class AdConfiguration(param_advertIdArray : Array[Object]) {
         return true
     }
 
+}
+
+object AdConfiguration {
 }
 
 

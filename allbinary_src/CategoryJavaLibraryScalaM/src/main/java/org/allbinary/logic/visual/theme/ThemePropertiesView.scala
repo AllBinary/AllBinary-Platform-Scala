@@ -9,7 +9,7 @@ import _root_.org.w3c.dom.Node
 
 class ThemePropertiesView(param_themeInterface : ThemeInterface) extends DomNodeInterface {
 
-    private var themeInterface : ThemeInterface = null
+    private var themeInterface : ThemeInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -22,6 +22,9 @@ class ThemePropertiesView(param_themeInterface : ThemeInterface) extends DomNode
         return node
     }
 
+}
+
+object ThemePropertiesView {
 }
 
 

@@ -7,6 +7,7 @@ import _root_.org.allbinary.globals.URLGLOBALS
 import _root_.org.allbinary.logic.string.StringMaker
 
 class PaymentIdGenerator() extends UniqueIdGenerator {
+    import _root_.org.allbinary.data.generator.PaymentIdGenerator.*
 
     private val IDFILE : String = "paymentId"
 
@@ -20,6 +21,10 @@ class PaymentIdGenerator() extends UniqueIdGenerator {
         super.setFile(stringBuffer.toString(), this.IDFILE)
     }
 
+}
+
+object PaymentIdGenerator {
+    export UniqueIdGenerator.{*}
 }
 
 

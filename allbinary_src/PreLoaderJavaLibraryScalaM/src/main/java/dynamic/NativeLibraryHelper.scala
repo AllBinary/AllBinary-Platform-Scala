@@ -5,7 +5,7 @@ package dynamic
 
 class NativeLibraryHelper(param_library : String) {
 
-    private var library : String = null
+    private var library : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -18,6 +18,9 @@ class NativeLibraryHelper(param_library : String) {
         System.loadLibrary(this.library)
     }
 
+}
+
+object NativeLibraryHelper {
 }
 
 

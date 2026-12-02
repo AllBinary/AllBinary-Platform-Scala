@@ -13,7 +13,7 @@ class IdGeneratorEntityFactory private() {
 object IdGeneratorEntityFactory {
     def getInstance() : IdGeneratorEntityInterface = {
         try {
-            return (new _root_.org.allbinary.data.tables.generator.IdGeneratorEntity()).asInstanceOf[IdGeneratorEntityInterface]
+            return (new IdGeneratorEntity()).asInstanceOf[IdGeneratorEntityInterface]
         } catch {
             case e : Exception => {
                 val logUtil : LogUtil = LogUtil.getInstance()

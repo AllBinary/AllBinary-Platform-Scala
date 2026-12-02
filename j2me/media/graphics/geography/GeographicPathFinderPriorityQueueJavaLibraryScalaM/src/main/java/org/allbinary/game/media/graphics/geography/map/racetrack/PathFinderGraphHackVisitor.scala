@@ -6,7 +6,7 @@ import _root_.org.allbinary.util.BasicArrayList
 import _root_.org.allbinary.media.graphics.geography.map.BasicGeographicMap
 
 //1.4.2
-class PathFinderGraphHackVisitor(param_geographicMapInterface : BasicGeographicMap, param_edgeMinimum : Int, param_minPathWeight : Int, param_maxPathWeight : Int) extends BasePathFinderGraphVisitor[Object, Object](param_geographicMapInterface, param_edgeMinimum, param_minPathWeight, param_maxPathWeight) {
+class PathFinderGraphHackVisitor(param_geographicMapInterface : BasicGeographicMap, param_edgeMinimum : Int, param_minPathWeight : Int, param_maxPathWeight : Int) extends BasePathFinderGraphVisitor(param_geographicMapInterface, param_edgeMinimum, param_minPathWeight, param_maxPathWeight) {
 
     //RaceTrackGeographicMap raceTrackGeographicMap
     //Constructor
@@ -43,6 +43,9 @@ class PathFinderGraphHackVisitor(param_geographicMapInterface : BasicGeographicM
         return false
     }
 
+}
+
+object PathFinderGraphHackVisitor {
 }
 
 

@@ -9,6 +9,8 @@ import _root_.org.allbinary.logic.visual.transform.data.TransformStoreDocumentFa
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.allbinary.string.CommonStrings
 import _root_.views.HttpComponentView
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class HttpStoreComponentView(param_transformInfoInterface : TransformInfoInterface) extends HttpComponentView(param_transformInfoInterface) {
 
@@ -19,7 +21,7 @@ class HttpStoreComponentView(param_transformInfoInterface : TransformInfoInterfa
     //Constructor
     {
         val transformInfoInterface : TransformInfoInterface = param_transformInfoInterface
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil_HttpStoreComponentView.putF("View Name: " + transformInfoInterface.getName(), this, this.commonStrings_HttpStoreComponentView.CONSTRUCTOR)
         }
         this.setTransformDocumentInterface(TransformStoreDocumentFactory.getInstance(this.getPageContext(), this.getWeblisketSession()))
@@ -27,7 +29,7 @@ class HttpStoreComponentView(param_transformInfoInterface : TransformInfoInterfa
 
     override def view() : String = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil_HttpStoreComponentView.putF(this.commonStrings_HttpStoreComponentView.START, this, "view")
             }
             this.toXmlDoc()
@@ -36,7 +38,7 @@ class HttpStoreComponentView(param_transformInfoInterface : TransformInfoInterfa
             return result
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_HttpStoreComponentView.put(this.commonStrings_HttpStoreComponentView.EXCEPTION, this, "view", e)
                 }
                 throw e
@@ -45,6 +47,9 @@ class HttpStoreComponentView(param_transformInfoInterface : TransformInfoInterfa
         throw new IllegalStateException()
     }
 
+}
+
+object HttpStoreComponentView {
 }
 
 

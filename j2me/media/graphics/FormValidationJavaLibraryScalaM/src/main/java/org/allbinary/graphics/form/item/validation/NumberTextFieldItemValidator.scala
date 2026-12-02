@@ -11,15 +11,16 @@ import _root_.org.allbinary.util.BasicArrayList
 import _root_.org.allbinary.util.BasicArrayListD
 
 class NumberTextFieldItemValidator(param_textFieldItem : ABTextFieldItem, param_maxChars : Int, param_min : Int, param_max : Int) extends ValidatorBase {
+    import _root_.org.allbinary.graphics.form.item.validation.NumberTextFieldItemValidator.*
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    private var textFieldItem : ABTextFieldItem = null
+    private var textFieldItem : ABTextFieldItem = scala.compiletime.uninitialized
 
-    private var min : Int = 0
+    private var min : Int = scala.compiletime.uninitialized
 
-    private var max : Int = 0
+    private var max : Int = scala.compiletime.uninitialized
 
-    private var maxChars : Int = 0
+    private var maxChars : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -102,6 +103,10 @@ class NumberTextFieldItemValidator(param_textFieldItem : ABTextFieldItem, param_
         return list
     }
 
+}
+
+object NumberTextFieldItemValidator {
+    export ValidatorBase.{*}
 }
 
 

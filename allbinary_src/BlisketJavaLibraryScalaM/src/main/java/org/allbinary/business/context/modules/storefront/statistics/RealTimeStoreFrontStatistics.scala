@@ -14,13 +14,13 @@ import _root_.org.allbinary.business.context.modules.storefront.statistics.users
 
 class RealTimeStoreFrontStatistics(param_storeFrontInterface : StoreFrontInterface) extends StoreFrontStatisticsInterface {
 
-    private var storeFrontAdvertisementsStatisticsInterface : StoreFrontAdvertisementsStatisticsInterface = null
+    private var storeFrontAdvertisementsStatisticsInterface : StoreFrontAdvertisementsStatisticsInterface = scala.compiletime.uninitialized
 
-    private var storeFrontUsersStatisticsInterface : StoreFrontUsersStatisticsInterface = null
+    private var storeFrontUsersStatisticsInterface : StoreFrontUsersStatisticsInterface = scala.compiletime.uninitialized
 
-    private var storeFrontInventoryStatisticsInterface : StoreFrontInventoryStatisticsInterface = null
+    private var storeFrontInventoryStatisticsInterface : StoreFrontInventoryStatisticsInterface = scala.compiletime.uninitialized
 
-    private var storeFrontOrderHistoryStatisticsInterface : StoreFrontOrdersHistoryStatisticsInterface = null
+    private var storeFrontOrderHistoryStatisticsInterface : StoreFrontOrdersHistoryStatisticsInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -47,6 +47,9 @@ class RealTimeStoreFrontStatistics(param_storeFrontInterface : StoreFrontInterfa
         return this.storeFrontOrderHistoryStatisticsInterface
     }
 
+}
+
+object RealTimeStoreFrontStatistics {
 }
 
 

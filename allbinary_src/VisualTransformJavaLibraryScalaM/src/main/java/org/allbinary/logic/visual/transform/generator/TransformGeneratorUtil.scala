@@ -11,6 +11,8 @@ import _root_.org.allbinary.logic.visual.transform.info.TransformInfoDomNode
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.allbinary.logic.visual.transform.info.objectConfig.generator.StoreFileGenerator
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class TransformGeneratorUtil private() {
     import _root_.org.allbinary.logic.visual.transform.generator.TransformGeneratorUtil.{*}
@@ -19,7 +21,7 @@ class TransformGeneratorUtil private() {
 
     def generate(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface, ownerTransformInfoInterface : TransformInfoInterface) : Unit = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("Generating View: " + transformInfoInterface.getName(), this, "generate()")
             }
             var componentInterface : TransformInterface = TransformFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface.getName(), ownerTransformInfoInterface)
@@ -34,7 +36,7 @@ class TransformGeneratorUtil private() {
             new StoreFileGenerator(componentInterface.getTransformInfoInterface()).process(result)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put("Failed to generate a view", this, "generate()", e)
                 }
                 throw e

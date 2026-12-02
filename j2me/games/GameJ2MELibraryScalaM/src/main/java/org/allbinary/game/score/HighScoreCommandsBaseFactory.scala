@@ -10,7 +10,7 @@ class HighScoreCommandsBaseFactory(param_HIGH_SCORE_COMMANDS : Array[Command]) {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    var HIGH_SCORE_COMMANDS : Array[Command] = null
+    var HIGH_SCORE_COMMANDS : Array[Command] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -47,6 +47,9 @@ class HighScoreCommandsBaseFactory(param_HIGH_SCORE_COMMANDS : Array[Command]) {
         throw new Exception("No Such Command")
     }
 
+}
+
+object HighScoreCommandsBaseFactory {
 }
 
 

@@ -27,17 +27,17 @@ class RTSLayerCostAnimation(param_image : Image, param_layerInterfaceFactoryInte
 
     private val DOLLAR : String = "$"
 
-    private var image : Image = null
+    private var image : Image = scala.compiletime.uninitialized
 
-    private var layerInterfaceFactoryInterface : CostLayerInterfaceFactoryInterface = null
+    private var layerInterfaceFactoryInterface : CostLayerInterfaceFactoryInterface = scala.compiletime.uninitialized
 
     private var myFontProcessor : MyFontProcessor = new UpdateMyFontProcessor(this)
 
     private var costString : Array[Char] = NullUtil.getInstance().NULL_CHAR_ARRAY
 
-    private var len : Int = 0
+    private var len : Int = scala.compiletime.uninitialized
 
-    private var adjustedCostX : Int = 0
+    private var adjustedCostX : Int = scala.compiletime.uninitialized
 
     private var fontHeight : Int = 0
 
@@ -88,6 +88,9 @@ class RTSLayerCostAnimation(param_image : Image, param_layerInterfaceFactoryInte
         graphics.drawChars(this.costString, 0, this.len, x + this.adjustedCostX, y + adjustedCostY, 0)
     }
 
+}
+
+object RTSLayerCostAnimation {
 }
 
 

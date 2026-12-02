@@ -2,14 +2,20 @@
 /* Generated Code Do Not Modify */
 package org.allbinary.input.automation.actions.script.condition.processors.input
 
+import _root_.javax.swing.DefaultComboBoxModel
+import _root_.javax.swing.GroupLayout
+import _root_.javax.swing.JComboBox
+import _root_.javax.swing.JLabel
+import _root_.javax.swing.JPanel
+import _root_.javax.swing.LayoutStyle
 
 /**  *  * @author  USER  */
-class InputAutomationTypeJPanel() extends _root_.javax.swing.JPanel {
+class InputAutomationTypeJPanel() extends JPanel {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private var inputAutomationTypeJComboBox : _root_.javax.swing.JComboBox[Object] = null
+    private var inputAutomationTypeJComboBox : JComboBox[Object] = scala.compiletime.uninitialized
 
-    private var jLabel1 : _root_.javax.swing.JLabel = null
+    private var jLabel1 : JLabel = scala.compiletime.uninitialized
 
     /** Creates new form InputAutomationTypeJPanel */
     //Constructor
@@ -17,26 +23,29 @@ class InputAutomationTypeJPanel() extends _root_.javax.swing.JPanel {
         this.initComponents()
     }
 
-    def getInputAutomationTypeJComboBox() : _root_.javax.swing.JComboBox[Object] = {
+    def getInputAutomationTypeJComboBox() : JComboBox[Object] = {
         return this.inputAutomationTypeJComboBox
     }
 
-    def setInputAutomationTypeJComboBox(inputAutomationTypeJComboBox : _root_.javax.swing.JComboBox[Object]) : Unit = {
+    def setInputAutomationTypeJComboBox(inputAutomationTypeJComboBox : JComboBox[Object]) : Unit = {
         this.inputAutomationTypeJComboBox = inputAutomationTypeJComboBox
     }
 
     // <editor-fold defaultstate="collapsed" desc=" Generated Code ">//GEN-BEGIN:initComponents
     private def initComponents() : Unit = {
-        this.inputAutomationTypeJComboBox = new _root_.javax.swing.JComboBox[Object]()
-        this.jLabel1 = new _root_.javax.swing.JLabel()
-        this.inputAutomationTypeJComboBox.setModel(new _root_.javax.swing.DefaultComboBoxModel[Object](Array[String]("DirectX", "DirectX 8", "Low Level", "Java Robot").asInstanceOf[Array[Object]]))
+        this.inputAutomationTypeJComboBox = new JComboBox()
+        this.jLabel1 = new JLabel()
+        this.inputAutomationTypeJComboBox.setModel(new DefaultComboBoxModel[Object](Array[String]("DirectX", "DirectX 8", "Low Level", "Java Robot").asInstanceOf[Array[Object]]))
         this.jLabel1.setText("Input Type:")
-        var layout : _root_.javax.swing.GroupLayout = new _root_.javax.swing.GroupLayout(this)
+        var layout : GroupLayout = new GroupLayout(this)
         this.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(jLabel1).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(inputAutomationTypeJComboBox, 0, 98, _root_.java.lang.Short.MAX_VALUE)))
-        layout.setVerticalGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.BASELINE).addComponent(jLabel1).addComponent(inputAutomationTypeJComboBox, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE)))
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(jLabel1).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(inputAutomationTypeJComboBox, 0, 98, _root_.java.lang.Short.MAX_VALUE)))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(jLabel1).addComponent(inputAutomationTypeJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)))
     }
 
+}
+
+object InputAutomationTypeJPanel {
 }
 
 

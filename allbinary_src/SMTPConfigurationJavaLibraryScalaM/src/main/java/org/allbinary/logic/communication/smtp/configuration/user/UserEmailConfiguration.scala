@@ -7,6 +7,8 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfiguration
 import _root_.org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfigurationInterface
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class UserEmailConfiguration() extends UserEmailConfigurationInterface {
 
@@ -14,11 +16,11 @@ class UserEmailConfiguration() extends UserEmailConfigurationInterface {
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var userEmailEventsConfigurationInterface : UserEmailEventsConfigurationInterface = null
+    private var userEmailEventsConfigurationInterface : UserEmailEventsConfigurationInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             this.logUtil.putF(this.commonStrings.CONSTRUCTOR, this, this.commonStrings.CONSTRUCTOR)
         }
         this.setUserEmailEventsConfigurationInterface(new UserEmailEventsConfiguration())
@@ -26,7 +28,7 @@ class UserEmailConfiguration() extends UserEmailConfigurationInterface {
 
     def this(hashMap : HashMap[Object, Object]) = {
         this()
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             this.logUtil.putF(this.commonStrings.CONSTRUCTOR, this, this.commonStrings.CONSTRUCTOR)
         }
         this.setUserEmailEventsConfigurationInterface(new UserEmailEventsConfiguration(hashMap))
@@ -40,6 +42,9 @@ class UserEmailConfiguration() extends UserEmailConfigurationInterface {
         this.userEmailEventsConfigurationInterface = userEmailEventsConfigurationInterface
     }
 
+}
+
+object UserEmailConfiguration {
 }
 
 

@@ -18,6 +18,7 @@ class TrackingEventHandler private() extends BasicEventHandler {
 }
 
 object TrackingEventHandler {
+    export BasicEventHandler.{*}
     //protected final LogUtil logUtil = LogUtil.getInstance();
     private val instance : TrackingEventHandler = new TrackingEventHandler()
 

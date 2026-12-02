@@ -15,6 +15,8 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.math.RectangleCollisionPointUtil
 import _root_.org.allbinary.string.CommonStrings
 import _root_.org.w3c.dom.Node
+import _root_.java.awt.event.KeyEvent
+import _root_.java.awt.event.MouseEvent
 
 /**  *  * @author user  */
 class SelectionTool(param_canvasJPanel : CanvasJPanel) extends GraphicItemInterface {
@@ -24,11 +26,11 @@ class SelectionTool(param_canvasJPanel : CanvasJPanel) extends GraphicItemInterf
 
     private val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var canvasJPanel : CanvasJPanel = null
+    private var canvasJPanel : CanvasJPanel = scala.compiletime.uninitialized
 
     private var active : Boolean = true
 
-    private var controlIdDown : Boolean = false
+    private var controlIdDown : Boolean = scala.compiletime.uninitialized
 
     private val rectColor : Color = new Color(BasicColorFactory.getInstance().RED.intValue())
 
@@ -164,49 +166,49 @@ class SelectionTool(param_canvasJPanel : CanvasJPanel) extends GraphicItemInterf
     }
 
     //is used and not by the tool itself
-    def mouseClicked(mouseEvent : _root_.java.awt.event.MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Unit = {
+    def mouseClicked(mouseEvent : MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Unit = {
     }
 
-    def mouseMoved(mouseEvent : _root_.java.awt.event.MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Unit = {
+    def mouseMoved(mouseEvent : MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Unit = {
     }
 
-    def mouseEntered(mouseEvent : _root_.java.awt.event.MouseEvent) : Unit = {
+    def mouseEntered(mouseEvent : MouseEvent) : Unit = {
     }
 
-    def mouseExited(mouseEvent : _root_.java.awt.event.MouseEvent) : Unit = {
+    def mouseExited(mouseEvent : MouseEvent) : Unit = {
     }
 
-    def mousePressed(mouseEvent : _root_.java.awt.event.MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Unit = {
+    def mousePressed(mouseEvent : MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Unit = {
         this.logUtil.putF(this.commonStrings.START, this, MouseStrings.getInstance().MOUSE_PRESSED)
         this.startPoint = PointFactory.getInstance().createXY(mouseEvent.getX(), mouseEvent.getY())
         this.endPoint = this.startPoint
     }
 
-    def mouseReleased(mouseEvent : _root_.java.awt.event.MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Unit = {
+    def mouseReleased(mouseEvent : MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Unit = {
         this.logUtil.putF(this.commonStrings.START, this, MouseStrings.getInstance().MOUSE_RELEASED)
         this.endPoint = PointFactory.getInstance().createXY(mouseEvent.getX(), mouseEvent.getY())
         this.active = false
         this.makeSelection()
     }
 
-    def mouseDragged(mouseEvent : _root_.java.awt.event.MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Unit = {
+    def mouseDragged(mouseEvent : MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Unit = {
         //this.logUtil.putF(this.commonStrings.START, this, MouseStrings.getInstance().MOUSE_DRAGGED);
         this.endPoint = PointFactory.getInstance().createXY(mouseEvent.getX(), mouseEvent.getY())
     }
 
-    def keyPressed(keyEvent : _root_.java.awt.event.KeyEvent) : Unit = {
-        if (keyEvent.getKeyCode() == _root_.java.awt.event.KeyEvent.VK_CONTROL) {
+    def keyPressed(keyEvent : KeyEvent) : Unit = {
+        if (keyEvent.getKeyCode() == KeyEvent.VK_CONTROL) {
             this.controlIdDown = true
         }
     }
 
-    def keyReleased(keyEvent : _root_.java.awt.event.KeyEvent) : Unit = {
-        if (keyEvent.getKeyCode() == _root_.java.awt.event.KeyEvent.VK_CONTROL) {
+    def keyReleased(keyEvent : KeyEvent) : Unit = {
+        if (keyEvent.getKeyCode() == KeyEvent.VK_CONTROL) {
             this.controlIdDown = false
         }
     }
 
-    def keyTyped(keyEvent : _root_.java.awt.event.KeyEvent) : Unit = {
+    def keyTyped(keyEvent : KeyEvent) : Unit = {
     }
 
     def duplicate() : GraphicItemInterface = {

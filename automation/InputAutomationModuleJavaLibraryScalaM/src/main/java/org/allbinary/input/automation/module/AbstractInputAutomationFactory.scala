@@ -9,11 +9,11 @@ import _root_.org.allbinary.logic.java.help.JavaHelpUtil
 
 class AbstractInputAutomationFactory private () extends InputAutomationModuleFactoryInterface {
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var jPanel : JPanel = null
+    private var jPanel : JPanel = scala.compiletime.uninitialized
 
-    private var helpSet : HelpSet = null
+    private var helpSet : HelpSet = scala.compiletime.uninitialized
 
     def this(name : String, jPanel : JPanel, helpSet : HelpSet) = {
         this()
@@ -42,6 +42,9 @@ class AbstractInputAutomationFactory private () extends InputAutomationModuleFac
         return this.helpSet
     }
 
+}
+
+object AbstractInputAutomationFactory {
 }
 
 

@@ -19,7 +19,7 @@ class PickupLayer(param_name : String, param_remoteInfo : RemoteInfo, param_tota
 
     private var pickedUpLayerInterfaceFactoryInterface : PickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY
 
-    private var destroyed : Boolean = false
+    private var destroyed : Boolean = scala.compiletime.uninitialized
 
     private var animationInterface : Animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
 
@@ -95,6 +95,9 @@ class PickupLayer(param_name : String, param_remoteInfo : RemoteInfo, param_tota
         openGLSurfaceChangedInterface.set(gl)
     }
 
+}
+
+object PickupLayer {
 }
 
 

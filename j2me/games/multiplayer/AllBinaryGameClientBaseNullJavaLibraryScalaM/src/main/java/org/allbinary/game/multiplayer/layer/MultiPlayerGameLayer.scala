@@ -8,6 +8,7 @@ import _root_.org.allbinary.graphics.Rectangle
 import _root_.org.allbinary.view.ViewPositionBase
 
 class MultiPlayerGameLayer(param_remoteInfo : RemoteInfo, param_groupInterface : Array[Group], param_name : String, param_layerInfo : Rectangle, param_viewPosition : ViewPositionBase) extends CollidableDestroyableDamageableLayer(param_groupInterface, param_name, param_layerInfo, param_viewPosition) with MultiPlayerGameLayerInterface {
+    import _root_.org.allbinary.game.multiplayer.layer.MultiPlayerGameLayer.*
 
     //Constructor
     {
@@ -32,6 +33,10 @@ class MultiPlayerGameLayer(param_remoteInfo : RemoteInfo, param_groupInterface :
         return 0
     }
 
+}
+
+object MultiPlayerGameLayer {
+    export CollidableDestroyableDamageableLayer.{*}
 }
 
 

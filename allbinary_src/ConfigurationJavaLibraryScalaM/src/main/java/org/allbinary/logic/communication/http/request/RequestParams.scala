@@ -22,7 +22,7 @@ class RequestParams() {
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var map : Map[Object, Object] = null
+    private var map : Map[Object, Object] = scala.compiletime.uninitialized
 
     private val KEY : String = "Key: "
 
@@ -43,6 +43,20 @@ class RequestParams() {
         this()
         this.map = pageContext.getRequest().getParameterMap().asInstanceOf[Map[Object, Object]]
         this.logUtil.putF("Request Params Size: " + this.getMap().keySet().size(), this, this.commonStrings.CONSTRUCTOR)
+    }
+
+    def this(jsel_ : Unit, jsel : String, jargs : Array[Any]) = {
+        this()
+        if (jsel == "HttpServletRequest|") {
+            val request : HttpServletRequest = jargs(0).asInstanceOf[HttpServletRequest]
+            this.map = request.getParameterMap().asInstanceOf[Map[Object, Object]]
+            this.logUtil.putF("RequestParams Size: " + this.getMap().keySet().size(), this, this.commonStrings.CONSTRUCTOR)
+        }
+        if (jsel == "PageContext|") {
+            val pageContext : PageContext = jargs(0).asInstanceOf[PageContext]
+            this.map = pageContext.getRequest().getParameterMap().asInstanceOf[Map[Object, Object]]
+            this.logUtil.putF("Request Params Size: " + this.getMap().keySet().size(), this, this.commonStrings.CONSTRUCTOR)
+        }
     }
 
     def setMap(map : Map[Object, Object]) : Unit = {
@@ -114,6 +128,9 @@ class RequestParams() {
         return hashMap
     }
 
+}
+
+object RequestParams {
 }
 
 

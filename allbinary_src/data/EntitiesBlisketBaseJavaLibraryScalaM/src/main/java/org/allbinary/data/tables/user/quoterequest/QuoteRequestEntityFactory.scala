@@ -4,6 +4,8 @@ package org.allbinary.data.tables.user.quoterequest
 
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class QuoteRequestEntityFactory private() {
     import _root_.org.allbinary.data.tables.user.quoterequest.QuoteRequestEntityFactory.{*}
@@ -13,11 +15,11 @@ class QuoteRequestEntityFactory private() {
     def getQuoteRequestEntityInstance() : QuoteRequestEntity = {
         try {
             //return (QuoteRequestEntityInterface) InterfaceCastProxy.newInstance(object);
-            return new _root_.org.allbinary.data.tables.user.quoterequest.QuoteRequestEntity()
+            return new QuoteRequestEntity()
         } catch {
             case e : Exception => {
                 val commonStrings : CommonStrings = CommonStrings.getInstance()
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                     this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
                 }
                 return null

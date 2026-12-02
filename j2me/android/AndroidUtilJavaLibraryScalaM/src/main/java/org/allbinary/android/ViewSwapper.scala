@@ -9,9 +9,9 @@ class ViewSwapper(param_activity : Activity, param_rootViewId : Int) {
     import _root_.org.allbinary.android.ViewSwapper.{NULL_VIEW_ARRAY as _, *}
     def NULL_VIEW_ARRAY : Array[View] = _root_.org.allbinary.android.ViewSwapper.NULL_VIEW_ARRAY
 
-    private var rootViewId : Int = 0
+    private var rootViewId : Int = scala.compiletime.uninitialized
 
-    private var activity : Activity = null
+    private var activity : Activity = scala.compiletime.uninitialized
 
     private var currentMainViewId : Int = -1
 

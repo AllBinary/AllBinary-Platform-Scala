@@ -44,7 +44,7 @@ class UniqueTokens() {
 
     def getWhithoutDashesAndSkipNumberOnlyTokens(stringVector : BasicArrayList) : HashSet[Object] = {
         try {
-            var hashSet : HashSet[Object] = new HashSet[Object]()
+            var hashSet : HashSet[Object] = new HashSet()
             var index : Int = 0
             var commonSeps : CommonSeps = CommonSeps.getInstance()
 
@@ -119,6 +119,9 @@ class UniqueTokens() {
         return false
     }
 
+}
+
+object UniqueTokens {
 }
 
 

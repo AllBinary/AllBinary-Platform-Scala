@@ -4,6 +4,7 @@ package admin.tags
 
 import _root_.javax.servlet.jsp.tagext.Tag
 import _root_.org.allbinary.logic.string.StringMaker
+import _root_.tags.HelperTag
 
 /**  *  * @author user  */
 class ParentInventoryTagHelper {
@@ -12,7 +13,7 @@ class ParentInventoryTagHelper {
     def isValid(tagClass : Object, parentTag : Tag) : Unit = {
         if (parentTag == null) {
             throw new Exception("Must have parent tag.")
-        } else if (!(parentTag.isInstanceOf[_root_.tags.HelperTag])) {
+        } else if (!(parentTag.isInstanceOf[HelperTag])) {
             var stringBuffer : StringMaker = new StringMaker()
             //tagClass
             stringBuffer.append("Must have at least a ")

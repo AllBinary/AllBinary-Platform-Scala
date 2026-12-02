@@ -12,16 +12,17 @@ import _root_.org.allbinary.util.EnumerationUtil
 
 /**  *  * @author User  */
 class BasicPlatormGeographicMapCellTypeFactory(param_tileTypeToTileIdsMap : ABHashtable[Object, Object], param_maxTileId : Int) extends GeographicMapCellTypeFactory {
+    import _root_.org.allbinary.media.graphics.geography.map.platform.BasicPlatormGeographicMapCellTypeFactory.*
 
     private val enumerationUtil : EnumerationUtil = EnumerationUtil.getInstance()
 
-    var BLOCK_CELL_TYPE : BasicPlatormGeographicMapCellType = null
+    var BLOCK_CELL_TYPE : BasicPlatormGeographicMapCellType = scala.compiletime.uninitialized
 
-    var JUMP_THRU_CELL_TYPE : BasicPlatormGeographicMapCellType = null
+    var JUMP_THRU_CELL_TYPE : BasicPlatormGeographicMapCellType = scala.compiletime.uninitialized
 
-    var LADDER_CELL_TYPE : BasicPlatormGeographicMapCellType = null
+    var LADDER_CELL_TYPE : BasicPlatormGeographicMapCellType = scala.compiletime.uninitialized
 
-    private var maxTileId : Int = 0
+    private var maxTileId : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -90,6 +91,10 @@ class BasicPlatormGeographicMapCellTypeFactory(param_tileTypeToTileIdsMap : ABHa
         return false
     }
 
+}
+
+object BasicPlatormGeographicMapCellTypeFactory {
+    export GeographicMapCellTypeFactory.{*}
 }
 
 

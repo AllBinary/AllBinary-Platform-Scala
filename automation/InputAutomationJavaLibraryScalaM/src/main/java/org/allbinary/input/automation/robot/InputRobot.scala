@@ -16,7 +16,7 @@ class InputRobot(param_graphicsDevice : GraphicsDevice) extends InputRobotInterf
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var robot : Robot = null
+    private var robot : Robot = scala.compiletime.uninitialized
 
     //Constructor
     {

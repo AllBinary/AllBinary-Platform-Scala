@@ -17,6 +17,7 @@ class TechEventHandler private() extends BasicEventHandler {
 }
 
 object TechEventHandler {
+    export BasicEventHandler.{*}
     private val eventHandler : TechEventHandler = new TechEventHandler()
 
     def getInstance() : TechEventHandler = {

@@ -18,6 +18,8 @@ import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.views.business.context.modules.storefront.HttpStoreComponentView
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class InventoryView(param_transformInfoInterface : TransformInfoInterface) extends HttpStoreComponentView(param_transformInfoInterface) with DomNodeInterface {
 
@@ -30,7 +32,7 @@ class InventoryView(param_transformInfoInterface : TransformInfoInterface) exten
 
     def toXmlNode(document : Document) : Node = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil_InventoryView.putF("Starting", this, "toXmlNode")
             }
             var inventoryEntityInterface : InventoryEntity = InventoryEntityFactory.getInstance().getInventoryEntityInstance()
@@ -56,7 +58,7 @@ class InventoryView(param_transformInfoInterface : TransformInfoInterface) exten
             return inventoryNode
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_InventoryView.put(this.commonStrings.FAILURE, this, "toXmlNode", e)
                 }
                 throw e
@@ -76,7 +78,7 @@ class InventoryView(param_transformInfoInterface : TransformInfoInterface) exten
         } catch {
             case e : Exception => {
                 var error : String = "Failed to view Inventory"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil_InventoryView.put(this.commonStrings.EXCEPTION, this, "view()", e)
                 }
                 return error
@@ -85,6 +87,9 @@ class InventoryView(param_transformInfoInterface : TransformInfoInterface) exten
         throw new IllegalStateException()
     }
 
+}
+
+object InventoryView {
 }
 
 

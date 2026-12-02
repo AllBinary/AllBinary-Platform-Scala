@@ -132,47 +132,47 @@ class UnitLayer(param_remoteInfo : RemoteInfo, param_parentLayer : PathFindingLa
     private val cellPositionFactory : CellPositionFactory = CellPositionFactory.getInstance()
 
     //So set a dx dy that is still in
-    private var maxResourceLoad : Short = 0
+    private var maxResourceLoad : Short = scala.compiletime.uninitialized
 
-    private var vehicleProperties : VehicleProperties = null
+    private var vehicleProperties : VehicleProperties = scala.compiletime.uninitialized
 
     //private int repair;
     var accelerationBasicDecimal : BasicDecimal = new BasicDecimal(1600)
 
     var decelerationBasicDecimal : BasicDecimal = new BasicDecimal(-1000)
 
-    private var trackingEvent : TrackingEvent = null
+    private var trackingEvent : TrackingEvent = scala.compiletime.uninitialized
 
-    private var damageFloaters : DamageFloaters = null
+    private var damageFloaters : DamageFloaters = scala.compiletime.uninitialized
 
-    private var damageFloatersPaintableInterface : Paintable = null
+    private var damageFloatersPaintableInterface : Paintable = scala.compiletime.uninitialized
 
-    private var healthBar : Paintable = null
+    private var healthBar : Paintable = scala.compiletime.uninitialized
 
-    private var moveSoundInterface : Sound = null
+    private var moveSoundInterface : Sound = scala.compiletime.uninitialized
 
-    private var initResourceAnimation : RotationAnimation = null
+    private var initResourceAnimation : RotationAnimation = scala.compiletime.uninitialized
 
     private var resourceAnimation : IndexedAnimation = NullIndexedAnimationFactory.getFactoryInstance().getInstance(0).asInstanceOf[IndexedAnimation]
 
-    private var initPathAnimation : PathAnimation = null
+    private var initPathAnimation : PathAnimation = scala.compiletime.uninitialized
 
     private var pathAnimation : Animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
 
     private val captionAnimationHelper : CaptionAnimationHelperBase = new CaptionAnimationHelper(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().get(LayerCaptionResources.getInstance().RESOURCE).getInstance(0), -23, -25, 6, 0)
 
-    private var decalAnimation : RotationAnimation = null
+    private var decalAnimation : RotationAnimation = scala.compiletime.uninitialized
 
-    private var waypointLayerInterfaceFactoryInterface : LayerInterfaceFactoryInterface = null
+    private var waypointLayerInterfaceFactoryInterface : LayerInterfaceFactoryInterface = scala.compiletime.uninitialized
 
     private var resourceLoad : Int = 0
 
-    private var weaponRange : Int = 0
+    private var weaponRange : Int = scala.compiletime.uninitialized
 
     var rtsLogHelper : RTSLayerLogHelper = RTSLayerLogHelper.getInstance()
 
     //Same as parent Animation    
-    var rotationAnimationInterfaceP : RotationAnimation = null
+    var rotationAnimationInterfaceP : RotationAnimation = scala.compiletime.uninitialized
 
     private var movementAngle : NamedAngle = this.angleFactory.NOT_ANGLE
 
@@ -909,6 +909,7 @@ class UnitLayer(param_remoteInfo : RemoteInfo, param_parentLayer : PathFindingLa
 }
 
 object UnitLayer {
+    export AdvancedRTSGameLayer.{*}
     private val partialPositionList : BasicArrayList = new BasicArrayListS(4)
 
     private val SENSOR_RANGE_MULTIPLIER : Int = 6

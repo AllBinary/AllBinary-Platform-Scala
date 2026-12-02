@@ -14,4 +14,7 @@ class TransformInfoTableTag() extends TableTag {
 
 }
 
+object TransformInfoTableTag {
+}
+
 

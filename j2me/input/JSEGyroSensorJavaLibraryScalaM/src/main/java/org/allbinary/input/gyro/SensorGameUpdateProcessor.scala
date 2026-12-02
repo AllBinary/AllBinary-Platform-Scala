@@ -9,7 +9,7 @@ import _root_.org.allbinary.input.accelerometer.AccelerometerSensorFactory
 
 class SensorGameUpdateProcessor {
 
-    private var inputSensor : AllBinarySensor = null
+    private var inputSensor : AllBinarySensor = scala.compiletime.uninitialized
 
     def setInputSensor(inputSensor : AllBinarySensor) : Unit = {
         this.inputSensor = inputSensor
@@ -42,6 +42,9 @@ class SensorGameUpdateProcessor {
         this.setInputSensor(NoAllBinarySensor.getInstance())
     }
 
+}
+
+object SensorGameUpdateProcessor {
 }
 
 

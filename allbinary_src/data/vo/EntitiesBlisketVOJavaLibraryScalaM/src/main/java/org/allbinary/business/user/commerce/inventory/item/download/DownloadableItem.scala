@@ -16,31 +16,31 @@ import _root_.org.allbinary.time.TimeUtil
 
 class DownloadableItem private () {
 
-    private var id : String = null
+    private var id : String = scala.compiletime.uninitialized
 
-    private var basicItemId : String = null
+    private var basicItemId : String = scala.compiletime.uninitialized
 
-    private var enabled : String = null
+    private var enabled : String = scala.compiletime.uninitialized
 
-    private var system : String = null
+    private var system : String = scala.compiletime.uninitialized
 
-    private var platform : String = null
+    private var platform : String = scala.compiletime.uninitialized
 
-    private var specialName : String = null
+    private var specialName : String = scala.compiletime.uninitialized
 
-    private var version : String = null
+    private var version : String = scala.compiletime.uninitialized
 
-    private var changes : String = null
+    private var changes : String = scala.compiletime.uninitialized
 
-    private var licenseFile : String = null
+    private var licenseFile : String = scala.compiletime.uninitialized
 
-    private var file : String = null
+    private var file : String = scala.compiletime.uninitialized
 
-    private var size : _root_.java.lang.Long = null
+    private var size : _root_.java.lang.Long = scala.compiletime.uninitialized
 
-    private var validTime : _root_.java.lang.Long = null
+    private var validTime : _root_.java.lang.Long = scala.compiletime.uninitialized
 
-    private var retries : String = null
+    private var retries : String = scala.compiletime.uninitialized
 
     //private final String lastModified;
     def this(id : String) = {
@@ -192,6 +192,9 @@ class DownloadableItem private () {
         return this.retries
     }
 
+}
+
+object DownloadableItem {
 }
 
 

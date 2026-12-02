@@ -14,6 +14,8 @@ import _root_.org.allbinary.logic.communication.sql.connection.pool.SqlConnectio
 import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.string.CommonSeps
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class AbSqlBasic(param_databaseConnectionInfoInterface : DbConnectionInfo) {
 
@@ -21,12 +23,12 @@ class AbSqlBasic(param_databaseConnectionInfoInterface : DbConnectionInfo) {
 
     private val sqlConnectionPool : SqlConnectionPool = SqlConnectionPool.getInstance()
 
-    private var databaseConnectionInfoInterface : DbConnectionInfo = null
+    private var databaseConnectionInfoInterface : DbConnectionInfo = scala.compiletime.uninitialized
 
-    private var connectAttemptCounter : Int = 0
+    private var connectAttemptCounter : Int = scala.compiletime.uninitialized
 
     //protected String password;
-    var conn : Connection = null
+    var conn : Connection = scala.compiletime.uninitialized
 
     //protected boolean useridAndPassword;
     val stringUtil : StringUtil = StringUtil.getInstance()
@@ -94,7 +96,7 @@ class AbSqlBasic(param_databaseConnectionInfoInterface : DbConnectionInfo) {
             return rset
         } catch {
             case e : SQLException => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                     this.logUtil.put(this.FAILED_SQL_STATEMENT + statement, this, METHOD_EXECUTED_SQL_STATEMENT, e)
                 }
                 this.conn.close()
@@ -108,13 +110,13 @@ class AbSqlBasic(param_databaseConnectionInfoInterface : DbConnectionInfo) {
     def create(databaseName : String) : String = {
         try {
             this.executeSQLStatement(this.sqlStrings.CREATE_DATABASE + databaseName)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil.putF(this.DATABASE_CREATED_LABEL + databaseName, this, this.METHOD_CREATE)
             }
             return databaseName + this.sqlStrings.CREATE_RETURN
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                     this.logUtil.put(this.DATABASE_CREATION_FAILED_LABEL + databaseName, this, this.METHOD_CREATE, e)
                 }
                 return this.DATABASE_CREATION_FAILED_LABEL + databaseName
@@ -129,12 +131,12 @@ class AbSqlBasic(param_databaseConnectionInfoInterface : DbConnectionInfo) {
             this.conn = this.sqlConnectionPool.get(this.getDatabaseConnectionInfoInterface().getUrl())
         } catch {
             case se : SQLException => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                     this.logUtil.put(this.SQL_CONNECTION_RETRYING, this, METHOD_CREATE_CONNECTION, se)
                 }
                 try {
                     //wait and hope mysql catches up
-                    _root_.java.lang.Thread.sleep(2000)
+                    Thread.sleep(2000)
                     //give up after 20tries
                     if (this.connectAttemptCounter < 10) {
                         this.connectAttemptCounter += 1
@@ -142,7 +144,7 @@ class AbSqlBasic(param_databaseConnectionInfoInterface : DbConnectionInfo) {
                     }
                 } catch {
                     case e : Exception => {
-                        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                             this.logUtil.put(this.SQL_CONNECTION_RETRY + se.getMessage(), this, this.METHOD_CREATE_CONNECTION, e)
                         }
                     }
@@ -163,7 +165,7 @@ class AbSqlBasic(param_databaseConnectionInfoInterface : DbConnectionInfo) {
                     jdbcDriverClass.newInstance()
                 } catch {
                     case e : Exception => {
-                        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                             this.logUtil.put(this.LOAD_JDBC_DRIVER_FAILED_LABEL + this.getDatabaseConnectionInfoInterface().getJdbcDriver(), this, METHOD_INITIALIZE, e)
                         }
                     }
@@ -173,7 +175,7 @@ class AbSqlBasic(param_databaseConnectionInfoInterface : DbConnectionInfo) {
             this.createConnection()
         } catch {
             case se : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                     this.logUtil.put(this.SQL_CONNECTION_FAILED, this, this.METHOD_INITIALIZE, se)
                 }
             }
@@ -188,6 +190,9 @@ class AbSqlBasic(param_databaseConnectionInfoInterface : DbConnectionInfo) {
         this.databaseConnectionInfoInterface = databaseConnectionInfoInterface
     }
 
+}
+
+object AbSqlBasic {
 }
 
 

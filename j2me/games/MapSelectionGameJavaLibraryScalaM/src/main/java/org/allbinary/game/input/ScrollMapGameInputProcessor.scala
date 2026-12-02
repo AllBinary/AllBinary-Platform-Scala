@@ -4,8 +4,9 @@ package org.allbinary.game.input
 
 
 class ScrollMapGameInputProcessor(param_scrollMapPlayerGameInput : ScrollMapPlayerGameInput) extends GameInputProcessor {
+    import _root_.org.allbinary.game.input.ScrollMapGameInputProcessor.*
 
-    var scrollMapPlayerGameInput : ScrollMapPlayerGameInput = null
+    var scrollMapPlayerGameInput : ScrollMapPlayerGameInput = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -13,6 +14,10 @@ class ScrollMapGameInputProcessor(param_scrollMapPlayerGameInput : ScrollMapPlay
         this.scrollMapPlayerGameInput = scrollMapPlayerGameInput
     }
 
+}
+
+object ScrollMapGameInputProcessor {
+    export GameInputProcessor.{*}
 }
 
 

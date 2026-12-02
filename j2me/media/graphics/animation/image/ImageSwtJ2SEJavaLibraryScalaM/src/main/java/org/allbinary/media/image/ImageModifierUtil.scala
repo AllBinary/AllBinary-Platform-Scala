@@ -83,7 +83,7 @@ class ImageModifierUtil {
         if (this.features.isFeature(OpenGLFeatureFactory.getInstance().OPENGL)) {
             //this.logUtil.putF(new StringMaker().append(NO_COPY2).append(" from: ").append(originalImage.getWidth()).append(commonSeps.SPACE).append(originalImage.getHeight()).append(" to: ").append(width).append(commonSeps.SPACE).append(height).toString(), this, this.commonStrings.CONSTRUCTOR);
             if (image.getType() >= OpenGLESImage.TYPE) {
-                val openGLESImage : OpenGLESImage = (image.asInstanceOf[OpenGLESImage])
+                val openGLESImage : OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(image)
                 openGLESImage.imageProcessor = ModifierOpenGLESImageProcessor.getInstance()
                 openGLESImage.openGLESImageProperties.redf = basicColor.getRedComponent()
                 openGLESImage.openGLESImageProperties.greenf = basicColor.getGreenComponent()
@@ -137,7 +137,7 @@ class ImageModifierUtil {
         if (this.features.isFeature(OpenGLFeatureFactory.getInstance().OPENGL)) {
             //this.logUtil.putF(new StringMaker().append(NO_COPY2).append(" from: ").append(originalImage.getWidth()).append(commonSeps.SPACE).append(originalImage.getHeight()).append(" to: ").append(width).append(commonSeps.SPACE).append(height).toString(), this, this.commonStrings.CONSTRUCTOR);
             if (image.getType() >= OpenGLESImage.TYPE) {
-                val openGLESImage : OpenGLESImage = (image.asInstanceOf[OpenGLESImage])
+                val openGLESImage : OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(image)
                 openGLESImage.imageProcessor = ModifierOpenGLESImageProcessor.getInstance()
                 openGLESImage.openGLESImageProperties.alphaf = (alphaInt.toFloat) / 255f
                 return

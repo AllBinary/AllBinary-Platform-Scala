@@ -7,4 +7,7 @@ class CenterViewPositionFactory extends CenterStaticViewPositionFactory {
 
 }
 
+object CenterViewPositionFactory {
+}
+
 

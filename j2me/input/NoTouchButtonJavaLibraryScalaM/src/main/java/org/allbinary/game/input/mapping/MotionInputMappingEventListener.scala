@@ -19,4 +19,7 @@ class MotionInputMappingEventListener extends InputMappingEventListenerInterface
 
 }
 
+object MotionInputMappingEventListener {
+}
+
 

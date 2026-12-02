@@ -7,7 +7,7 @@ class CreditCardType(param_cardType : String) {
     import _root_.org.allbinary.business.user.commerce.money.payment.types.CreditCardType.{MAXLEN as _, *}
     def MAXLEN : Int = _root_.org.allbinary.business.user.commerce.money.payment.types.CreditCardType.MAXLEN
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
     //Constructor
     {

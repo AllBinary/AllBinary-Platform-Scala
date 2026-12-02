@@ -15,7 +15,7 @@ import _root_.org.allbinary.logic.string.StringUtil
 class SequenceAI(param_artificialIntelligenceInterfaceArray : Array[ArtificialIntelligenceInterface], param_ownerLayerInterface : AllBinaryLayer, param_gameInput : GameInput) extends ArrayAI(param_artificialIntelligenceInterfaceArray, param_ownerLayerInterface, param_gameInput) {
     import _root_.org.allbinary.game.ag.ai.sequence.SequenceAI.{*}
 
-    private var index : Int = 0
+    private var index : Int = scala.compiletime.uninitialized
 
     //Constructor
     {

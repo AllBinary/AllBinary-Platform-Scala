@@ -50,4 +50,7 @@ class GatewayValidationView(param_transformInfoInterface : TransformInfoInterfac
 
 }
 
+object GatewayValidationView {
+}
+
 

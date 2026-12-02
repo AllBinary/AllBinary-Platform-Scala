@@ -37,6 +37,7 @@ class MineCountedPickedUpLayerInterfaceFactory private() extends CountedPickedUp
 }
 
 object MineCountedPickedUpLayerInterfaceFactory {
+    export CountedPickedUpLayerInterfaceFactory.{*}
     private var pickedUpLayerInterfaceFactoryInterface : PickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY
 
     def init() : Unit = {

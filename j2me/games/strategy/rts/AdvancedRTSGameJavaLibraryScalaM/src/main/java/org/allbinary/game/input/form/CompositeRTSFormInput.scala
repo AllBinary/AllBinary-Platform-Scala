@@ -18,11 +18,11 @@ import _root_.org.allbinary.string.CommonLabels
 /**  *  * @author user  */
 class CompositeRTSFormInput(param_groupInterface : Array[Group], param_isPrimaryWaypointCreator : Boolean, param_itemIndex : Array[Int]) extends RTSFormInput(param_groupInterface) {
 
-    private var rtsFormInputArray : Array[RTSFormInput] = null
+    private var rtsFormInputArray : Array[RTSFormInput] = scala.compiletime.uninitialized
 
-    private var itemIndex : Array[Int] = null
+    private var itemIndex : Array[Int] = scala.compiletime.uninitialized
 
-    private var isPrimaryWaypointCreator : Boolean = false
+    private var isPrimaryWaypointCreator : Boolean = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -109,6 +109,9 @@ class CompositeRTSFormInput(param_groupInterface : Array[Group], param_isPrimary
         this.rtsFormInputArray(0).setSelectedStickyItem(selectedStickyItem)
     }
 
+}
+
+object CompositeRTSFormInput {
 }
 
 

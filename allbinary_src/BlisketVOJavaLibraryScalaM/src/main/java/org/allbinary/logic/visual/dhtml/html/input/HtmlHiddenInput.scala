@@ -7,4 +7,7 @@ class HtmlHiddenInput() {
 
 }
 
+object HtmlHiddenInput {
+}
+
 

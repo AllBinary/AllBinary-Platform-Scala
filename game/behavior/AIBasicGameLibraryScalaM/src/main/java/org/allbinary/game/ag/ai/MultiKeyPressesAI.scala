@@ -81,4 +81,7 @@ class MultiKeyPressesAI(param_hashtable : ABHashtable[Object, Object], param_own
 
 }
 
+object MultiKeyPressesAI {
+}
+
 

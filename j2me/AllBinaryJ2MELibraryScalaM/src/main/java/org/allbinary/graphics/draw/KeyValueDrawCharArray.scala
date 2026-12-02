@@ -13,15 +13,15 @@ class KeyValueDrawCharArray(param_label : String, param_x : Int) extends UpdateM
 
     private var myFontProcessor : MyFontProcessor = new UpdateMyFontProcessor(this)
 
-    private var LABEL : String = null
+    private var LABEL : String = scala.compiletime.uninitialized
 
-    private var labelX : Int = 0
+    private var labelX : Int = scala.compiletime.uninitialized
 
-    private var valueX : Int = 0
+    private var valueX : Int = scala.compiletime.uninitialized
 
     private var value : Array[Char] = CharArrayFactory.getInstance().getZeroCharArray()
 
-    private var len : Int = 0
+    private var len : Int = scala.compiletime.uninitialized
 
     //private String value = StringUtil.getInstance();
     //Constructor
@@ -49,6 +49,9 @@ class KeyValueDrawCharArray(param_label : String, param_x : Int) extends UpdateM
         this.len = len
     }
 
+}
+
+object KeyValueDrawCharArray {
 }
 
 

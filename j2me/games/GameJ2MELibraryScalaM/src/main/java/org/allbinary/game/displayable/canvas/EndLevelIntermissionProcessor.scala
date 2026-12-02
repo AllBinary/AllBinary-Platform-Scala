@@ -5,8 +5,9 @@ package org.allbinary.game.displayable.canvas
 import _root_.org.allbinary.canvas.Processor
 
 class EndLevelIntermissionProcessor(param_gameCanvas : AllBinaryGameCanvas) extends Processor {
+    import _root_.org.allbinary.game.displayable.canvas.EndLevelIntermissionProcessor.*
 
-    private var gameCanvas : AllBinaryGameCanvas = null
+    private var gameCanvas : AllBinaryGameCanvas = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -18,6 +19,10 @@ class EndLevelIntermissionProcessor(param_gameCanvas : AllBinaryGameCanvas) exte
         this.gameCanvas.processEndLevelIntermissionGameState()
     }
 
+}
+
+object EndLevelIntermissionProcessor {
+    export Processor.{*}
 }
 
 

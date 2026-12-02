@@ -28,6 +28,8 @@ import _root_.org.allbinary.logic.visual.media.MediaData
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.apache.commons.fileupload.FileItem
 import _root_.views.business.context.modules.storefront.HttpStoreComponentView
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class InventoryItemView private (super_1 : TransformInfoInterface, constructor_ : Unit) extends HttpStoreComponentView(super_1) with RequestMapInterface {
     import _root_.views.admin.inventory.InventoryItemView.{*}
@@ -36,17 +38,17 @@ class InventoryItemView private (super_1 : TransformInfoInterface, constructor_ 
 
     val basicItemData : BasicItemData = BasicItemData.getInstance()
 
-    var request : HttpServletRequest = null
+    var request : HttpServletRequest = scala.compiletime.uninitialized
 
-    private var imageFileName : String = null
+    private var imageFileName : String = scala.compiletime.uninitialized
 
-    private var mediaData : MediaData = null
+    private var mediaData : MediaData = scala.compiletime.uninitialized
 
-    var itemInterface : ItemInterface = null
+    var itemInterface : ItemInterface = scala.compiletime.uninitialized
 
-    var downloadableItemVector : BasicArrayList = null
+    var downloadableItemVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var requestHashMap : HashMap[Object, Object] = null
+    private var requestHashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
     //Hack TWB - Edit, New, Delete
     def this(transformInfoInterface : TransformInfoInterface, empty : String) = {
@@ -75,7 +77,7 @@ class InventoryItemView private (super_1 : TransformInfoInterface, constructor_ 
                 val pathUtil : PathUtil = PathUtil.getInstance()
                 this.mediaData = MediaData.get(pathData.getExtension(this.imageFileName))
                 this.imageFileName = pathUtil.getWithoutExtension(this.imageFileName)
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     var stringBuffer : StringMaker = new StringMaker()
                     stringBuffer.append("Uploaded File Data: ")
                     stringBuffer.append(this.imageFileName)
@@ -114,7 +116,7 @@ class InventoryItemView private (super_1 : TransformInfoInterface, constructor_ 
             return super.view()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_InventoryItemView.put(this.commonStrings.EXCEPTION, this, "view()", e)
                 }
                 throw e

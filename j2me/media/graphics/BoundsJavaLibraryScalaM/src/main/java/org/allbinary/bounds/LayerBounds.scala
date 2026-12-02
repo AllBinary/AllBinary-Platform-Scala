@@ -14,7 +14,7 @@ class LayerBounds(param_rectangle : Rectangle) extends BoundsChangeEventListener
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    var rectangle : Rectangle = null
+    var rectangle : Rectangle = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -37,6 +37,9 @@ class LayerBounds(param_rectangle : Rectangle) extends BoundsChangeEventListener
         this.rectangle = boundsChangeEvent.getRectangle()
     }
 
+}
+
+object LayerBounds {
 }
 
 

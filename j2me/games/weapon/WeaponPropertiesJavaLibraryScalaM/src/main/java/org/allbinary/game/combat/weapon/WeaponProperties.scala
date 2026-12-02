@@ -14,9 +14,9 @@ class WeaponProperties(param_reloadTime : Long, param_targetingTime : Long, para
     def NULL_WEAPON_PROPERTIES : WeaponProperties = _root_.org.allbinary.game.combat.weapon.WeaponProperties.NULL_WEAPON_PROPERTIES
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    private var reloadTime : Long = 0L
+    private var reloadTime : Long = scala.compiletime.uninitialized
 
-    private var targetingTime : Long = 0L
+    private var targetingTime : Long = scala.compiletime.uninitialized
 
     private var speed : BasicDecimal = BasicDecimal.ZERO_BIGDECIMAL
 
@@ -85,12 +85,12 @@ class WeaponProperties(param_reloadTime : Long, param_targetingTime : Long, para
         var index : Int = 0
         val stringArray : Array[String] = new Array[String](3)
         val stringBuffer : StringMaker = new StringMaker()
-        stringArray({ val value_N69279 = index; index += 1; value_N69279 }) = stringBuffer.append(WeaponProperties.DAMAGE).appendint(this.getDamage()).toString()
+        stringArray({ val value_N68799 = index; index += 1; value_N68799 }) = stringBuffer.append(WeaponProperties.DAMAGE).appendint(this.getDamage()).toString()
         stringBuffer.delete(0, stringBuffer.length())
-        stringArray({ val value_N69421 = index; index += 1; value_N69421 }) = stringBuffer.append(WeaponProperties.RANGE).appendint(this.getRange()).toString()
+        stringArray({ val value_N68941 = index; index += 1; value_N68941 }) = stringBuffer.append(WeaponProperties.RANGE).appendint(this.getRange()).toString()
         //stringArray[index++] = "Speed: " + this.getSpeed();
         stringBuffer.delete(0, stringBuffer.length())
-        stringArray({ val value_N69567 = index; index += 1; value_N69567 }) = stringBuffer.append(WeaponProperties.RELOAD).appendlong(this.getReloadTime()).toString()
+        stringArray({ val value_N69087 = index; index += 1; value_N69087 }) = stringBuffer.append(WeaponProperties.RELOAD).appendlong(this.getReloadTime()).toString()
         return stringArray
     }
 

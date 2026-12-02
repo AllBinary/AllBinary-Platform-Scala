@@ -16,4 +16,7 @@ class ImageArrayRotationAnimationCacheableInterfaceFactory extends CacheableInte
 
 }
 
+object ImageArrayRotationAnimationCacheableInterfaceFactory {
+}
+
 

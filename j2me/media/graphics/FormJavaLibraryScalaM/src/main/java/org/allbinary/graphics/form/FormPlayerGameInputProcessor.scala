@@ -6,9 +6,10 @@ import _root_.org.allbinary.canvas.Processor
 import _root_.org.allbinary.game.input.PlayerGameInputCompositeInterface
 
 class FormPlayerGameInputProcessor(param_playerGameInputCompositeInterface : PlayerGameInputCompositeInterface) extends Processor {
+    import _root_.org.allbinary.graphics.form.FormPlayerGameInputProcessor.*
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    private var playerGameInputCompositeInterface : PlayerGameInputCompositeInterface = null
+    private var playerGameInputCompositeInterface : PlayerGameInputCompositeInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -21,6 +22,10 @@ class FormPlayerGameInputProcessor(param_playerGameInputCompositeInterface : Pla
         this.playerGameInputCompositeInterface.getPlayerGameInput().update()
     }
 
+}
+
+object FormPlayerGameInputProcessor {
+    export Processor.{*}
 }
 
 

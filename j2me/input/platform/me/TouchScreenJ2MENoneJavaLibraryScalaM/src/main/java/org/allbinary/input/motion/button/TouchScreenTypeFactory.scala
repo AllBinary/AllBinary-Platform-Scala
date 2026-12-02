@@ -3,10 +3,11 @@
 package org.allbinary.input.motion.button
 
 
-class TouchScreenTypeFactory {
+class TouchScreenTypeFactory private() {
     import _root_.org.allbinary.input.motion.button.TouchScreenTypeFactory.{*}
 
-    def TouchScreenTypeFactory() : Unit = {
+    //Constructor
+    {
         val touchScreenFactory : TouchScreenFactory = TouchScreenFactory.getInstance()
         touchScreenFactory.setTouch(false)
     }

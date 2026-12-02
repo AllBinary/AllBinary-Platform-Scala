@@ -10,4 +10,7 @@ class DemoSetup {
 
 }
 
+object DemoSetup {
+}
+
 

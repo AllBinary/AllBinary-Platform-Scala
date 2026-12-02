@@ -28,11 +28,11 @@ class HtmlForm(param_action : String) {
     private val METHOD : String = "METHOD=\""
 
     //private final String ENCTYPE
-    private var method : String = null
+    private var method : String = scala.compiletime.uninitialized
 
-    private var action : String = null
+    private var action : String = scala.compiletime.uninitialized
 
-    var inputs : BasicArrayList = null
+    var inputs : BasicArrayList = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -83,6 +83,9 @@ class HtmlForm(param_action : String) {
         return result
     }
 
+}
+
+object HtmlForm {
 }
 
 

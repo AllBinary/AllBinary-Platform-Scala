@@ -17,4 +17,7 @@ class HtmlTextInput(param_before : String, param_name : String, param_value : St
 
 }
 
+object HtmlTextInput {
+}
+
 

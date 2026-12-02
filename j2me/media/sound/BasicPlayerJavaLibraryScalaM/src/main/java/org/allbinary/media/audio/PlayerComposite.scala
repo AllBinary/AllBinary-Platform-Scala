@@ -19,7 +19,7 @@ class PlayerComposite(param_player : Player, param_repeatTime : Int) extends Con
 
     private val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var player : Player = null
+    private var player : Player = scala.compiletime.uninitialized
 
     private val timeElapsedHelper : TimeDelayHelper = new TimeDelayHelper(0)
 
@@ -144,6 +144,9 @@ class PlayerComposite(param_player : Player, param_repeatTime : Int) extends Con
         return this.player
     }
 
+}
+
+object PlayerComposite {
 }
 
 

@@ -6,9 +6,9 @@ import _root_.org.w3c.dom.Node
 
 class TwoDimensionalConstraint(param_node : Node) extends TwoDimensionalConstraintInterface {
 
-    private var widthSizeConstraintInterface : SizeConstraintInterface = null
+    private var widthSizeConstraintInterface : SizeConstraintInterface = scala.compiletime.uninitialized
 
-    private var heightSizeConstraintInterface : SizeConstraintInterface = null
+    private var heightSizeConstraintInterface : SizeConstraintInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -31,6 +31,9 @@ class TwoDimensionalConstraint(param_node : Node) extends TwoDimensionalConstrai
         this.widthSizeConstraintInterface = widthSizeConstraintInterface
     }
 
+}
+
+object TwoDimensionalConstraint {
 }
 
 

@@ -10,4 +10,7 @@ class OptimizedAllBinaryCollisionLayerManager() extends LayerManager(LayerManage
 
 }
 
+object OptimizedAllBinaryCollisionLayerManager {
+}
+
 

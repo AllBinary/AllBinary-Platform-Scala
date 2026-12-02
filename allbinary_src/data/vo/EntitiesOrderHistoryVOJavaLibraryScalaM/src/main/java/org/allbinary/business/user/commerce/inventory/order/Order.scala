@@ -20,25 +20,25 @@ import _root_.org.w3c.dom.Node
 
 class Order private () extends OrderInterface with Serializable {
 
-    private var basket : BasketInterface = null
+    private var basket : BasketInterface = scala.compiletime.uninitialized
 
-    private var paymentMethod : String = null
+    private var paymentMethod : String = scala.compiletime.uninitialized
 
-    private var shippingType : String = null
+    private var shippingType : String = scala.compiletime.uninitialized
 
-    private var storeName : String = null
+    private var storeName : String = scala.compiletime.uninitialized
 
-    private var special : String = null
+    private var special : String = scala.compiletime.uninitialized
 
-    private var id : String = null
+    private var id : String = scala.compiletime.uninitialized
 
-    private var userComment : String = null
+    private var userComment : String = scala.compiletime.uninitialized
 
-    private var userCancelComment : String = null
+    private var userCancelComment : String = scala.compiletime.uninitialized
 
-    private var storeComment : String = null
+    private var storeComment : String = scala.compiletime.uninitialized
 
-    private var storeCancelComment : String = null
+    private var storeCancelComment : String = scala.compiletime.uninitialized
 
     def this(storeName : String, basket : BasketInterface, id : String, shippingType : String, special : String, paymentMethod : String) = {
         this()
@@ -200,6 +200,9 @@ class Order private () extends OrderInterface with Serializable {
         return node
     }
 
+}
+
+object Order {
 }
 
 

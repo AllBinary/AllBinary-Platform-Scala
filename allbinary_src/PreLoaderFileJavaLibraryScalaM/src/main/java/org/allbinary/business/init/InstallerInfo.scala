@@ -14,6 +14,8 @@ import _root_.org.allbinary.logic.io.path.AbPath
 import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.logic.system.security.crypt.DatabaseEncoder
 import _root_.org.allbinary.logic.system.security.crypt.WeakCrypt
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class InstallerInfo() {
     import _root_.org.allbinary.business.init.InstallerInfo.{*}
@@ -33,7 +35,7 @@ class InstallerInfo() {
             InstallerInfo.hasRead = false
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PRELOADERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR)) {
                     this.logUtil.putF("Failed", this, "write")
                 }
                 throw e
@@ -53,13 +55,13 @@ class InstallerInfo() {
                 this.setUserName(new WeakCrypt(1).decrypt(decryptedUserName))
                 this.setPassword(new WeakCrypt(2).decrypt(decryptedPassword))
             } else {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PRELOADER)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADER)) {
                     this.logUtil.putF("Not a File - Failed Loading: " + FILEABPATH.toString(), this, "read")
                 }
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PRELOADERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR)) {
                     this.logUtil.putF("Failed", this, "read")
                 }
             }
@@ -79,7 +81,7 @@ class InstallerInfo() {
             InstallerInfo.hasRead = true
             this.read()
             if ((InstallerInfo.userName == null) || (InstallerInfo.password == null)) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PRELOADER)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADER)) {
                     this.logUtil.putF("Failed", this, "updateIfNeeded")
                 }
             }

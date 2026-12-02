@@ -6,6 +6,7 @@ import _root_.org.allbinary.game.graphics.hud.BasicHudFactory
 import _root_.org.allbinary.graphics.color.BasicColorFactory
 
 class NoGameGameNotificationHud() extends GameNotificationHud(BasicHudFactory.getInstance().TOPCENTER, BasicHudFactory.getInstance().HORIZONTAL, 2, BasicColorFactory.getInstance().RED) {
+    import _root_.org.allbinary.game.ag.layer.hud.basic.notification.NoGameGameNotificationHud.*
 
     //Constructor
     {
@@ -13,6 +14,10 @@ class NoGameGameNotificationHud() extends GameNotificationHud(BasicHudFactory.ge
         this.updateMaxHeight = 14
     }
 
+}
+
+object NoGameGameNotificationHud {
+    export GameNotificationHud.{*}
 }
 
 

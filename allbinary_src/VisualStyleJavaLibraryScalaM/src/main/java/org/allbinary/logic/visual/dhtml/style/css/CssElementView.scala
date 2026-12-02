@@ -19,6 +19,8 @@ import _root_.org.allbinary.string.CommonStrings
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.org.w3c.dom.NodeList
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class CssElementView() extends DomNodeInterface {
 
@@ -30,15 +32,15 @@ class CssElementView() extends DomNodeInterface {
 
     private val DESCRIPTION : String = "description"
 
-    private var value : String = null
+    private var value : String = scala.compiletime.uninitialized
 
-    private var title : String = null
+    private var title : String = scala.compiletime.uninitialized
 
-    private var description : String = null
+    private var description : String = scala.compiletime.uninitialized
 
-    var cssElementVector : BasicArrayList = null
+    var cssElementVector : BasicArrayList = scala.compiletime.uninitialized
 
-    var cssPropertyVector : BasicArrayList = null
+    var cssPropertyVector : BasicArrayList = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -67,12 +69,12 @@ class CssElementView() extends DomNodeInterface {
             } else {
                 this.description = StringUtil.getInstance().EMPTY_STRING
             }
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF(new StringMaker().append("Value: ").append(this.value).append("\nTitle: ").append(this.title).append("\nDescription: ").append(this.description).toString(), this, this.commonStrings.CONSTRUCTOR)
             }
             //Nodes with CssElementData.NAME
             var cssElementStyleNodeVector : BasicArrayList = DomSearchHelper.getAllNodes(CssElementData.getInstance().NAME, node.getChildNodes())
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("Child Css Elements: " + cssElementStyleNodeVector.size(), this, "CssElementView()")
             }
             this.cssElementVector = CssElementsValidationFactory.getInstance(cssElementStyleNodeVector)
@@ -80,10 +82,52 @@ class CssElementView() extends DomNodeInterface {
             this.cssPropertyVector = CssPropertiesValidationFactory.getInstance(nodeList)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil.put(new StringMaker().append("Value: ").append(this.value).append("\nTitle: ").append(this.title).append("\nDescription: ").append(this.description).toString(), this, this.commonStrings.CONSTRUCTOR, e)
                 }
                 throw new Exception("CssElementView")
+            }
+        }
+    }
+
+    def this(jsel_ : Unit, jsel : String, jargs : Array[Any]) = {
+        this()
+        if (jsel == "Node|") {
+            val node : Node = jargs(0).asInstanceOf[Node]
+            try {
+                val valueNode : Node = DomSearchHelper.getNode(DomData.VALUE, node.getChildNodes())
+                this.value = DomNodeHelper.getTextNodeValue(valueNode)
+                val titleValueNode : Node = DomSearchHelper.getNodeNoThrow(this.TITLE, node.getChildNodes())
+                if (titleValueNode != null) {
+                    this.title = DomNodeHelper.getTextNodeValue(titleValueNode)
+                } else {
+                    val stringUtil : StringUtil = StringUtil.getInstance()
+                    this.title = stringUtil.EMPTY_STRING
+                }
+                val descriptionValueNode : Node = DomSearchHelper.getNodeNoThrow(this.DESCRIPTION, node.getChildNodes())
+                if (descriptionValueNode != null) {
+                    this.description = DomNodeHelper.getTextNodeValue(descriptionValueNode)
+                } else {
+                    this.description = StringUtil.getInstance().EMPTY_STRING
+                }
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                    this.logUtil.putF(new StringMaker().append("Value: ").append(this.value).append("\nTitle: ").append(this.title).append("\nDescription: ").append(this.description).toString(), this, this.commonStrings.CONSTRUCTOR)
+                }
+                //Nodes with CssElementData.NAME
+                var cssElementStyleNodeVector : BasicArrayList = DomSearchHelper.getAllNodes(CssElementData.getInstance().NAME, node.getChildNodes())
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
+                    this.logUtil.putF("Child Css Elements: " + cssElementStyleNodeVector.size(), this, "CssElementView()")
+                }
+                this.cssElementVector = CssElementsValidationFactory.getInstance(cssElementStyleNodeVector)
+                val nodeList : NodeList = node.getChildNodes()
+                this.cssPropertyVector = CssPropertiesValidationFactory.getInstance(nodeList)
+            } catch {
+                case e : Exception => {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                        this.logUtil.put(new StringMaker().append("Value: ").append(this.value).append("\nTitle: ").append(this.title).append("\nDescription: ").append(this.description).toString(), this, this.commonStrings.CONSTRUCTOR, e)
+                    }
+                    throw new Exception("CssElementView")
+                }
             }
         }
     }
@@ -103,7 +147,7 @@ class CssElementView() extends DomNodeInterface {
 
     def toXmlNode(document : Document) : Node = {
         var hashMap : HashMap[Object, Object] = this.toHashMap().asInstanceOf[HashMap[Object, Object]]
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("CssView HashMap: " + hashMap.toString(), this, "toXmlNode")
         }
         var node : Node = ModDomHelper.createNodeWithValueNodes(document, CssElementData.getInstance().NAME, hashMap)
@@ -130,6 +174,9 @@ class CssElementView() extends DomNodeInterface {
         return node
     }
 
+}
+
+object CssElementView {
 }
 
 

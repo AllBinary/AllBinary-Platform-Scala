@@ -11,6 +11,8 @@ import _root_.org.allbinary.logic.system.loader.AbeFactory
 import _root_.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 import _root_.org.allbinary.logic.system.security.licensing.LicensingException
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class StoreTagWorkFlowFactory private() {
     import _root_.org.allbinary.logic.control.workflow.StoreTagWorkFlowFactory.{*}
@@ -20,7 +22,7 @@ class StoreTagWorkFlowFactory private() {
     def getInstance(abeClientInformation : AbeClientInformationInterface, propertiesHashMap : HashMap[Object, Object], pageContext : PageContext) : StoreWorkFlowInterface = {
         try {
             var workFlowClassName : String = propertiesHashMap.get(DynamicObjectData.NAME).asInstanceOf[String]
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
                 var stringBuffer : StringMaker = new StringMaker()
                 stringBuffer.append("Creating WorkFlow: ")
                 stringBuffer.append(workFlowClassName)
@@ -40,7 +42,7 @@ class StoreTagWorkFlowFactory private() {
             return AbeFactory.getInstance().getInstance(abeClientInformation, workFlowClassName, classes, params).asInstanceOf[StoreWorkFlowInterface]
         } catch {
             case e : LicensingException => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
                     var workFlowClassName : String = propertiesHashMap.get(DynamicObjectData.NAME).asInstanceOf[String]
                     var stringBuffer : StringMaker = new StringMaker()
                     stringBuffer.append("Error Creating WorkFlow: ")
@@ -53,7 +55,7 @@ class StoreTagWorkFlowFactory private() {
                 throw e
             }
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
                     var workFlowClassName : String = propertiesHashMap.get(DynamicObjectData.NAME).asInstanceOf[String]
                     var stringBuffer : StringMaker = new StringMaker()
                     stringBuffer.append("Error Creating WorkFlow: ")

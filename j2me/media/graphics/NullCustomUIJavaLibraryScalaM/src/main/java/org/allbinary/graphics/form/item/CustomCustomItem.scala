@@ -8,6 +8,7 @@ import _root_.org.allbinary.graphics.font.UpdateMyFontInterface
 import _root_.org.allbinary.graphics.font.UpdateMyFontProcessor
 
 class CustomCustomItem(param_label : String, param_backgroundBasicColor : BasicColor, param_foregroundBasicColor : BasicColor) extends ABCustomItem(param_label, param_backgroundBasicColor, param_foregroundBasicColor) with UpdateMyFontInterface {
+    import _root_.org.allbinary.graphics.form.item.CustomCustomItem.*
 
     val updateMyFontProcessor : MyFontProcessor = new UpdateMyFontProcessor(this)
 
@@ -23,6 +24,10 @@ class CustomCustomItem(param_label : String, param_backgroundBasicColor : BasicC
     override def updateMeasurement(graphics : Graphics) : Unit = {
     }
 
+}
+
+object CustomCustomItem {
+    export ABCustomItem.{*}
 }
 
 

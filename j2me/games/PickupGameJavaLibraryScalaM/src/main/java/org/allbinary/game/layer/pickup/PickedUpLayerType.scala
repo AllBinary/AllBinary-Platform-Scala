@@ -5,7 +5,7 @@ package org.allbinary.game.layer.pickup
 
 class PickedUpLayerType(param_name : String) {
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -17,6 +17,9 @@ class PickedUpLayerType(param_name : String) {
         return this.name
     }
 
+}
+
+object PickedUpLayerType {
 }
 
 

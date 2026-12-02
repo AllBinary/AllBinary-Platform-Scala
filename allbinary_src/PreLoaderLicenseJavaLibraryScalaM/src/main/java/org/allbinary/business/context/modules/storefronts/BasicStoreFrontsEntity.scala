@@ -8,6 +8,8 @@ import _root_.org.allbinary.business.init.InitSql
 import _root_.org.allbinary.business.init.db.UserDbInitInfo
 import _root_.org.allbinary.logic.StdUtil
 import _root_.org.allbinary.logic.communication.log.LogUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class BasicStoreFrontsEntity() extends InitSql(new UserDbInitInfo()) {
 
@@ -27,12 +29,15 @@ class BasicStoreFrontsEntity() extends InitSql(new UserDbInitInfo()) {
         if (storeHashMap == null) {
             throw new Exception("No Such Store: " + name)
         }
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().FACTORYERROR)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR)) {
             this.logUtil.putF("StoreFront: " + storeHashMap.toString(), this, "getStore()")
         }
         return (new BasicStoreFront(storeHashMap)).asInstanceOf[BasicStoreFrontInterface]
     }
 
+}
+
+object BasicStoreFrontsEntity {
 }
 
 

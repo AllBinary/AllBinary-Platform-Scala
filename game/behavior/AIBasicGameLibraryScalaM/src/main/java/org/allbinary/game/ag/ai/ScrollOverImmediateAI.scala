@@ -9,6 +9,7 @@ import _root_.org.allbinary.layer.AllBinaryLayer
 import _root_.org.allbinary.layer.AllBinaryLayerManager
 
 class ScrollOverImmediateAI(param_ownerLayerInterface : AllBinaryLayer, param_gameInput : GameInput) extends BasicAI(param_ownerLayerInterface, param_gameInput) {
+    import _root_.org.allbinary.game.ag.ai.ScrollOverImmediateAI.*
 
     //Constructor
     {
@@ -40,6 +41,10 @@ class ScrollOverImmediateAI(param_ownerLayerInterface : AllBinaryLayer, param_ga
         }
     }
 
+}
+
+object ScrollOverImmediateAI {
+    export BasicAI.{*}
 }
 
 

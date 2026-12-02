@@ -25,31 +25,31 @@ import _root_.org.w3c.dom.Node
 
 class OrderHistory private (super_1 : String, super_2 : BasketInterface, super_3 : String, super_4 : String, super_5 : String, super_6 : String, constructor_ : Unit) extends Order(super_1, super_2, super_3, super_4, super_5, super_6) with OrderHistoryInterface {
 
-    private var userName : String = null
+    private var userName : String = scala.compiletime.uninitialized
 
-    private var shippingAddress : StreetAddress = null
+    private var shippingAddress : StreetAddress = scala.compiletime.uninitialized
 
-    private var billingAddress : StreetAddress = null
+    private var billingAddress : StreetAddress = scala.compiletime.uninitialized
 
-    private var payment : Payment = null
+    private var payment : Payment = scala.compiletime.uninitialized
 
-    private var shipDate : String = null
+    private var shipDate : String = scala.compiletime.uninitialized
 
-    private var orderDate : String = null
+    private var orderDate : String = scala.compiletime.uninitialized
 
-    private var transDate : String = null
+    private var transDate : String = scala.compiletime.uninitialized
 
-    private var cancelDate : String = null
+    private var cancelDate : String = scala.compiletime.uninitialized
 
-    private var status : String = null
+    private var status : String = scala.compiletime.uninitialized
 
-    private var subTotal : Money = null
+    private var subTotal : Money = scala.compiletime.uninitialized
 
-    private var shippingCost : Money = null
+    private var shippingCost : Money = scala.compiletime.uninitialized
 
-    private var taxes : Money = null
+    private var taxes : Money = scala.compiletime.uninitialized
 
-    private var total : Money = null
+    private var total : Money = scala.compiletime.uninitialized
 
     def this(basketInterface : BasketInterface, orderHistory : OrderHistory) = {
         this(orderHistory.getStoreName(), basketInterface, orderHistory.getId(), orderHistory.getShippingMethod(), orderHistory.getSpecial(), orderHistory.getPaymentMethod(), ())
@@ -94,7 +94,7 @@ class OrderHistory private (super_1 : String, super_2 : BasketInterface, super_3
     }
 
     def this(basketInterface : BasketInterface) = {
-        this(basketInterface, null, null, null, null, null, ())
+        this(null.asInstanceOf[String], basketInterface, null.asInstanceOf[String], null.asInstanceOf[String], null.asInstanceOf[String], null.asInstanceOf[String], ())
     }
 
     def setUserName(value : String) : Unit = {
@@ -255,6 +255,9 @@ class OrderHistory private (super_1 : String, super_2 : BasketInterface, super_3
         return super.getPaymentMethod()
     }
 
+}
+
+object OrderHistory {
 }
 
 

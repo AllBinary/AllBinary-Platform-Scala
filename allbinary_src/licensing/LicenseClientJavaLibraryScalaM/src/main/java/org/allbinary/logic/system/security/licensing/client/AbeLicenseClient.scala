@@ -61,4 +61,7 @@ class AbeLicenseClient() {
 
 }
 
+object AbeLicenseClient {
+}
+
 

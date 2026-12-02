@@ -16,4 +16,7 @@ class GeologicalGeographicMapCellPositionFactoryInitVisitor extends GeographicMa
 
 }
 
+object GeologicalGeographicMapCellPositionFactoryInitVisitor {
+}
+
 

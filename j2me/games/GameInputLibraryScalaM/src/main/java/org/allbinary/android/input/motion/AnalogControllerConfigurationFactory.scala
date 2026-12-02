@@ -13,7 +13,7 @@ class AnalogControllerConfigurationFactory private() {
 
     val SCALE_VALUE : Int = ScaleFactorFactory.getInstance().DEFAULT_SCALE_VALUE
 
-    private var available : Boolean = false
+    private var available : Boolean = scala.compiletime.uninitialized
 
     private val analogControllerConfigurationEvent : AnalogControllerConfigurationEvent = new AnalogControllerConfigurationEvent(this)
 

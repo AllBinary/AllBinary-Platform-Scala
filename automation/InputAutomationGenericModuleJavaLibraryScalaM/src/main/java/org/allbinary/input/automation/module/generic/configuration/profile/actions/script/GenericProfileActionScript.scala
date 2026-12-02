@@ -26,9 +26,9 @@ class GenericProfileActionScript private (super_1 : String, constructor_ : Unit)
 
     private val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var genericProfileActionJPanel : GenericProfileActionJPanel = null
+    private var genericProfileActionJPanel : GenericProfileActionJPanel = scala.compiletime.uninitialized
 
-    private var profileActionConditionInterfaceVector : BasicArrayList = null
+    private var profileActionConditionInterfaceVector : BasicArrayList = scala.compiletime.uninitialized
 
     def this(genericProfileActionJPanel : GenericProfileActionJPanel, node : Node) = {
         this(_root_.org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScript.NAME, ())
@@ -54,7 +54,7 @@ class GenericProfileActionScript private (super_1 : String, constructor_ : Unit)
     }
 
     def this(genericProfileActionJPanel : GenericProfileActionJPanel) = {
-        this(null, ())
+        this(null.asInstanceOf[String], ())
         this.genericProfileActionJPanel = genericProfileActionJPanel
         this.setProfileActionConditionInterfaceVector(new BasicArrayListD())
     }

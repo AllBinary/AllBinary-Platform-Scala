@@ -70,4 +70,7 @@ class CollidableBaseBehavior(param_collidable : Boolean) extends CollidableInter
 
 }
 
+object CollidableBaseBehavior {
+}
+
 

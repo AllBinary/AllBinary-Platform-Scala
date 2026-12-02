@@ -9,6 +9,7 @@ import _root_.org.allbinary.graphics.j2me.workarea.canvas.CanvasDom
 import _root_.org.allbinary.math.PositionStrings
 import _root_.org.allbinary.util.BasicArrayList
 import _root_.org.w3c.dom.Node
+import _root_.org.w3c.dom.Document
 
 /**  *  * @author user  */
 class PointsDomUtil {
@@ -31,7 +32,7 @@ class PointsDomUtil {
 
     def toDom(canvasDom : CanvasDom, pointVector : BasicArrayList) : Node = {
         var tempPointVector : BasicArrayList = PointsUtil.getInstance().doTransforms(pointVector, new _root_.java.lang.Double(canvasDom.getAngle()), PointFactory.getInstance().createXY(canvasDom.getDimension().getWidth(), canvasDom.getDimension().getHeight()))
-        var document : _root_.org.w3c.dom.Document = WorkAreaJPanel.getDocument()
+        var document : Document = WorkAreaJPanel.getDocument()
         var linesNode : Node = document.createElement(this.LINES).asInstanceOf[Node]
         var size2 : Int = tempPointVector.size()
         var size : Int = pointVector.size()
@@ -67,7 +68,7 @@ class PointsDomUtil {
     }
 
     private def getPointNode(point : GPoint, pointName : String) : Node = {
-        var document : _root_.org.w3c.dom.Document = WorkAreaJPanel.getDocument()
+        var document : Document = WorkAreaJPanel.getDocument()
         var pointNode : Node = document.createElement(pointName).asInstanceOf[Node]
         var xNode : Node = document.createElement(PositionStrings.getInstance().X).asInstanceOf[Node]
         var xTextNode : Node = document.createTextNode(Integer.toString(point.getX())).asInstanceOf[Node]

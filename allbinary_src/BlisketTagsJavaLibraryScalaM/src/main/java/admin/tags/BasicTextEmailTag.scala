@@ -10,14 +10,16 @@ import _root_.org.allbinary.logic.StdUtil
 import _root_.org.allbinary.logic.communication.http.request.AbResponseHandler
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.tags.CustomTagSupport
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class BasicTextEmailTag() extends CustomTagSupport {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var subject : String = null
+    private var subject : String = scala.compiletime.uninitialized
 
-    private var body : String = null
+    private var body : String = scala.compiletime.uninitialized
 
     def setSubject(value : String) : Unit = {
         this.subject = value
@@ -39,7 +41,7 @@ class BasicTextEmailTag() extends CustomTagSupport {
         } catch {
             case e : Exception => {
                 var error : String = "Failed to Send Email."
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "send()", e)
                 }
                 return error
@@ -48,19 +50,22 @@ class BasicTextEmailTag() extends CustomTagSupport {
         throw new IllegalStateException()
     }
 
-    override def doStartTag() : Int = {
+    def doStartTag() : Int = {
         try {
             this.pageContext.getOut().print(this.send())
-            return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+            return SKIP_BODY
         } catch {
             case e : Exception => {
                 AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
         }
         throw new IllegalStateException()
     }
 
+}
+
+object BasicTextEmailTag {
 }
 
 

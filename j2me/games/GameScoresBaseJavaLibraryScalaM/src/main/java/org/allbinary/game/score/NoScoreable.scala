@@ -15,6 +15,7 @@ class NoScoreable private() extends Scoreable(0) {
 }
 
 object NoScoreable {
+    export Scoreable.{*}
     private val SINGLETON : NoScoreable = new NoScoreable()
 
     def getInstance() : NoScoreable = {

@@ -12,6 +12,7 @@ import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.view.ViewPosition
 
 class HealLayer() extends AllBinaryLayer(StringUtil.getInstance().EMPTY_STRING, new Rectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0), ViewPosition.getInstanceD()) with HealthVisitorInterface {
+    import _root_.org.allbinary.game.ag.layer.pickup.health.HealLayer.*
 
     override def paint(graphics : Graphics) : Unit = {
     }
@@ -25,6 +26,10 @@ class HealLayer() extends AllBinaryLayer(StringUtil.getInstance().EMPTY_STRING, 
         }
     }
 
+}
+
+object HealLayer {
+    export AllBinaryLayer.{*}
 }
 
 

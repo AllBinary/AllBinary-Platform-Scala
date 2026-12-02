@@ -14,7 +14,7 @@ class ConstrainedMotionRectangles(param_motionRectangleConstraintsInterface : Mo
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var motionRectangleConstraintsInterface : MotionRectangleConstraintsInterface = null
+    private var motionRectangleConstraintsInterface : MotionRectangleConstraintsInterface = scala.compiletime.uninitialized
 
     //GenerateImageWithBoundingBoxesAroundMovingArtifacts
     //Constructor
@@ -35,27 +35,27 @@ class ConstrainedMotionRectangles(param_motionRectangleConstraintsInterface : Mo
         {
             var index : Int = 0
             while (index < size) {
-                scala.util.boundary { (continue_N72086 : scala.util.boundary.Label[Unit]) ?=>
+                scala.util.boundary { (continue_N70810 : scala.util.boundary.Label[Unit]) ?=>
                     val motionRectangle : MotionRectangle = vector2.get(index).asInstanceOf[MotionRectangle]
                     val rectangle : Rectangle = motionRectangle.getRectangle()
                     val isTooSmall : Boolean = this.getMotionRectangleConstraintsInterface().isTooSmall(rectangle)
                     if (isTooSmall) {
                         //  rectangle, this, "getTargetableRectangles");
-                        scala.util.boundary.break()(using continue_N72086)
+                        scala.util.boundary.break()(using continue_N70810)
                     }
                     var isAreaTooSmall : Boolean = this.getMotionRectangleConstraintsInterface().isAreaTooSmall(rectangle)
                     if (isAreaTooSmall) {
                         //  rectangle, this, "getTargetableRectangles");
-                        scala.util.boundary.break()(using continue_N72086)
+                        scala.util.boundary.break()(using continue_N70810)
                     }
                     var isTooBig : Boolean = this.getMotionRectangleConstraintsInterface().isTooBig(rectangle)
                     if (isTooBig) {
                         //  rectangle, this, "getTargetableRectangles");
-                        scala.util.boundary.break()(using continue_N72086)
+                        scala.util.boundary.break()(using continue_N70810)
                     }
                     var isValid : Boolean = this.getMotionRectangleConstraintsInterface().isValid(this.getImageComparisonResult().getFrameTwo(), bufferedImage, motionRectangle.getRectangle())
                     if (!isValid) {
-                        scala.util.boundary.break()(using continue_N72086)
+                        scala.util.boundary.break()(using continue_N70810)
                     }
                     if (((!isTooSmall && !isAreaTooSmall) && !isTooBig) && isValid) {
                         vector.add(motionRectangle)

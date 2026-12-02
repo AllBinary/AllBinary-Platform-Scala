@@ -18,7 +18,7 @@ class CheatGameInputProcessor(param_gameCanvas : AllBinaryGameCanvas) extends Pl
 
     private val PROCESS_GAME : String = "processGame"
 
-    private var gameCanvas : AllBinaryGameCanvas = null
+    private var gameCanvas : AllBinaryGameCanvas = scala.compiletime.uninitialized
 
     private val gameKeyFactory : GameKeyFactory = GameKeyFactory.getInstance()
 
@@ -37,43 +37,43 @@ class CheatGameInputProcessor(param_gameCanvas : AllBinaryGameCanvas) extends Pl
 
             {
                 var index : Int = 0
-                scala.util.boundary { (break_N77958 : scala.util.boundary.Label[Unit]) ?=>
+                scala.util.boundary { (break_N79631 : scala.util.boundary.Label[Unit]) ?=>
                     while (index < size) {
                         val anyType : Object = list.objectArray(index)
                         val key : Int = GameKeyEventUtil.getKey(anyType)
                         if (key == this.gameKeyFactory.LEVEL_DOWN.getId()) {
                             CheatGameInputProcessor.inputProcessor.strafeLeft()
                             //this.gameCanvas.buildGame(true);
-                            scala.util.boundary.break()(using break_N77958)
+                            scala.util.boundary.break()(using break_N79631)
                         } else if (key == this.gameKeyFactory.LEVEL_UP.getId()) {
                             CheatGameInputProcessor.inputProcessor.strafeRight()
                             //this.gameCanvas.buildGame(true);
-                            scala.util.boundary.break()(using break_N77958)
+                            scala.util.boundary.break()(using break_N79631)
                         }
                         if (key == this.gameKeyFactory.LEFT.getId()) {
                             CheatGameInputProcessor.inputProcessor.left()
                             //                    this.logUtil.putF(new StringMaker().append("x: ").append(x).toString(), this, PROCESS_GAME);
-                            scala.util.boundary.break()(using break_N77958)
+                            scala.util.boundary.break()(using break_N79631)
                         } else if (key == this.gameKeyFactory.RIGHT.getId()) {
                             CheatGameInputProcessor.inputProcessor.right()
                             //                    this.logUtil.putF(new StringMaker().append("x: ").append(x).toString(), this, PROCESS_GAME);
-                            scala.util.boundary.break()(using break_N77958)
+                            scala.util.boundary.break()(using break_N79631)
                         } else if (key == this.gameKeyFactory.UP.getId()) {
                             CheatGameInputProcessor.inputProcessor.up()
                             //                    this.logUtil.putF(new StringMaker().append("y: ").append(y).toString(), this, PROCESS_GAME);   
-                            scala.util.boundary.break()(using break_N77958)
+                            scala.util.boundary.break()(using break_N79631)
                         } else if (key == this.gameKeyFactory.DOWN.getId()) {
                             CheatGameInputProcessor.inputProcessor.down()
                             //                    this.logUtil.putF(new StringMaker().append("y: ").append(y).toString(), this, PROCESS_GAME);
-                            scala.util.boundary.break()(using break_N77958)
+                            scala.util.boundary.break()(using break_N79631)
                         } else if (key == this.gameKeyFactory.KEY_NUM1.getId()) {
                             CheatGameInputProcessor.inputProcessor.special1(gameLayerManager, GameKeyEvent.NONE)
                             //                    this.logUtil.putF(new StringMaker().append("z: ").append(z).toString(), this, PROCESS_GAME);
-                            scala.util.boundary.break()(using break_N77958)
+                            scala.util.boundary.break()(using break_N79631)
                         } else if (key == this.gameKeyFactory.KEY_NUM3.getId()) {
                             CheatGameInputProcessor.inputProcessor.special2(gameLayerManager, GameKeyEvent.NONE)
                             //                    this.logUtil.putF(new StringMaker().append("z: ").append(z).toString(), this, PROCESS_GAME);
-                            scala.util.boundary.break()(using break_N77958)
+                            scala.util.boundary.break()(using break_N79631)
                         }
                         index += 1
                     }

@@ -44,15 +44,15 @@ class DisplayInfoSingleton private() {
 
     private var full : Array[Int] = new Array[Int](4)
 
-    private var top : Int = 0
+    private var top : Int = scala.compiletime.uninitialized
 
-    private var left : Int = 0
+    private var left : Int = scala.compiletime.uninitialized
 
-    private var xOffset : Int = 0
+    private var xOffset : Int = scala.compiletime.uninitialized
 
-    private var yOffset : Int = 0
+    private var yOffset : Int = scala.compiletime.uninitialized
 
-    private var scaleLargestTo : Float = 0.0f
+    private var scaleLargestTo : Float = scala.compiletime.uninitialized
 
     /*     Test Android Scaling resolutions         284         320         480         720         1024         1920         2550         3000         4000     */
     val WIDTH : Int = 0
@@ -65,7 +65,7 @@ class DisplayInfoSingleton private() {
 
     private var scalableListener : BaseScalable = new BaseScalable()
 
-    private var displayRatio : Float = 0.0f
+    private var displayRatio : Float = scala.compiletime.uninitialized
 
     private var ratio : Float = 1.0f
 

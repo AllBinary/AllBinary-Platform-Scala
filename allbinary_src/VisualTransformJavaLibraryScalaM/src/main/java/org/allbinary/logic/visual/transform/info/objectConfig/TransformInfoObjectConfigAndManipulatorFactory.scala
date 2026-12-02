@@ -10,6 +10,8 @@ import _root_.org.allbinary.logic.string.StringValidationUtil
 import _root_.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.w3c.dom.Document
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class TransformInfoObjectConfigAndManipulatorFactory private() extends TransformInfoObjectConfigAndManipulatorFactoryBase {
     import _root_.org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactory.{*}
@@ -22,8 +24,8 @@ class TransformInfoObjectConfigAndManipulatorFactory private() extends Transform
             return this.getInstance(abeClientInformation, transformInfoInterface, DomDocumentHelper.create(data))
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
-                    this.logUtil.put("Could Not Load Object Config", getInstance(), this.commonStrings.GET_INSTANCE, e)
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                    this.logUtil.put("Could Not Load Object Config", _root_.org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactory.getInstance(), this.commonStrings.GET_INSTANCE, e)
                 }
                 throw e
             }
@@ -47,8 +49,8 @@ class TransformInfoObjectConfigAndManipulatorFactory private() extends Transform
                 if (transformInfoInterface != null) {
                     error = error + transformInfoInterface.getName()
                 }
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
-                    this.logUtil.put(commonStrings.EXCEPTION, getInstance(), commonStrings.GET_INSTANCE, e)
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
+                    this.logUtil.put(commonStrings.EXCEPTION, _root_.org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactory.getInstance(), commonStrings.GET_INSTANCE, e)
                 }
                 throw e
             }
@@ -71,8 +73,8 @@ class TransformInfoObjectConfigAndManipulatorFactory private() extends Transform
                 if (transformInfoInterface != null) {
                     error = error + transformInfoInterface.getName()
                 }
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
-                    this.logUtil.put(commonStrings.EXCEPTION, getInstance(), "getInstance(document)", e)
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
+                    this.logUtil.put(commonStrings.EXCEPTION, _root_.org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactory.getInstance(), "getInstance(document)", e)
                 }
                 throw e
             }

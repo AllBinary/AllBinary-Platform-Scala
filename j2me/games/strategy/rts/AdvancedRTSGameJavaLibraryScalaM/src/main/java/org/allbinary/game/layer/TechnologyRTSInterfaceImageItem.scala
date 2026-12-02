@@ -17,7 +17,7 @@ import _root_.org.allbinary.logic.math.PrimitiveLongUtil
 /**  *  * @author user  */
 class TechnologyRTSInterfaceImageItem(param_label : String, param_img : Image, param_layout : Int, param_altText : String, param_basicColor : BasicColor, param_rtsInterface : RTSInterface) extends ABCustomImageItem(param_label, param_img, param_layout, param_altText, param_basicColor, 0) with UpdateMyFontInterface {
 
-    private var rtsInterface : RTSInterface = null
+    private var rtsInterface : RTSInterface = scala.compiletime.uninitialized
 
     private val primitiveLongUtil : PrimitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(10000)
 
@@ -32,22 +32,22 @@ class TechnologyRTSInterfaceImageItem(param_label : String, param_img : Image, p
     //private String costString = StringUtil.getInstance();
     private var costString : Array[Char] = CharArrayFactory.getInstance().getZeroCharArray()
 
-    private var costLength : Int = 0
+    private var costLength : Int = scala.compiletime.uninitialized
 
     //private String levelString = StringUtil.getInstance();
     private var levelString : Array[Char] = CharArrayFactory.getInstance().getZeroCharArray()
 
-    private var levelLength : Int = 0
+    private var levelLength : Int = scala.compiletime.uninitialized
 
-    private var adjustedCostLabelY : Int = 0
+    private var adjustedCostLabelY : Int = scala.compiletime.uninitialized
 
-    private var adjustedCostX : Int = 0
+    private var adjustedCostX : Int = scala.compiletime.uninitialized
 
-    private var adjustedCostY : Int = 0
+    private var adjustedCostY : Int = scala.compiletime.uninitialized
 
-    private var adjustedLevelX : Int = 0
+    private var adjustedLevelX : Int = scala.compiletime.uninitialized
 
-    private var adjustedLevelY : Int = 0
+    private var adjustedLevelY : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -98,6 +98,9 @@ class TechnologyRTSInterfaceImageItem(param_label : String, param_img : Image, p
         graphics.drawChars(this.levelString, 0, this.levelLength, x + this.adjustedLevelX, y + this.adjustedLevelY, 0)
     }
 
+}
+
+object TechnologyRTSInterfaceImageItem {
 }
 
 

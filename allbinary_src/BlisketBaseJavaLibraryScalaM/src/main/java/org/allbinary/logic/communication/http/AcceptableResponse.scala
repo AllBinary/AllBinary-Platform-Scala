@@ -24,4 +24,7 @@ class AcceptableResponse(param_candidate : String, param_tagName : String, param
 
 }
 
+object AcceptableResponse {
+}
+
 

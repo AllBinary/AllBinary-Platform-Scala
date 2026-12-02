@@ -28,4 +28,7 @@ class TerrainEventListener extends TerrainEventListenerInterface {
 
 }
 
+object TerrainEventListener {
+}
+
 

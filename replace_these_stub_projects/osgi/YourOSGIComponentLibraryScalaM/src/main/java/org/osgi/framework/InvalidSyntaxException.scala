@@ -6,4 +6,7 @@ class InvalidSyntaxException extends Exception {
 
 }
 
+object InvalidSyntaxException {
+}
+
 

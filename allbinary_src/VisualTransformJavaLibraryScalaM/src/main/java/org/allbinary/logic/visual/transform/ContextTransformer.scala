@@ -19,4 +19,7 @@ class ContextTransformer(param_abeClientInformation : AbeClientInformationInterf
 
 }
 
+object ContextTransformer {
+}
+
 

@@ -27,6 +27,8 @@ import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.apache.commons.fileupload.FileItem
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class AddFileValidationView(param_transformInfoInterface : TransformInfoInterface) extends DownloadableInventoryItemView(param_transformInfoInterface) with ValidationComponentInterface {
     import _root_.views.admin.inventory.download.AddFileValidationView.{*}
@@ -44,7 +46,7 @@ class AddFileValidationView(param_transformInfoInterface : TransformInfoInterfac
         try {
             var command : String = this.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND).asInstanceOf[String]
             if (StringValidationUtil.getInstance().isEmpty(command) || ((command.compareTo(AddFileValidationView.ADDPRODUCT) != 0) && (command.compareTo(ADDANOTHERDOWNLOADABLE) != 0))) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_AddFileValidationView.putF("Invalid AdminCommand=" + command, this, this.commonStrings.IS_VALID)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -54,19 +56,19 @@ class AddFileValidationView(param_transformInfoInterface : TransformInfoInterfac
                 this.itemInterface = inventoryEntity.getItem(this.id)
             } catch {
                 case e : MoneyException => {
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                         this.logUtil_AddFileValidationView.put("Existing Item With MoneyException", this, this.commonStrings.IS_VALID, e)
                     }
                 }
             }
             if (this.itemInterface == null) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_AddFileValidationView.putF("Item Does Not Exist", this, this.commonStrings.IS_VALID)
                 }
                 return _root_.java.lang.Boolean.FALSE
             }
             if (new BasicItemValidation(this.itemInterface).isValid() == _root_.java.lang.Boolean.FALSE) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_AddFileValidationView.putF("BasicItem is not valid", this, this.commonStrings.IS_VALID)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -77,7 +79,7 @@ class AddFileValidationView(param_transformInfoInterface : TransformInfoInterfac
             //storeFrontInterface.getCategoryPath()
             var categoryFile : AbFile = AbFile.createAbFile(fullCategory)
             if (!categoryFile.isDirectory()) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_AddFileValidationView.putF("Category Does Not Exist: " + fullCategory, this, this.commonStrings.IS_VALID)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -142,7 +144,7 @@ class AddFileValidationView(param_transformInfoInterface : TransformInfoInterfac
             this.downloadableItem = new DownloadableItem(hashMap)
             var downloadableItemValidation : DownloadableItemValidation = new DownloadableItemValidation(this.downloadableItem)
             if (downloadableItemValidation.isValid() == _root_.java.lang.Boolean.FALSE) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_AddFileValidationView.putF("DownloadableItem is not valid", this, this.commonStrings.IS_VALID)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -150,7 +152,7 @@ class AddFileValidationView(param_transformInfoInterface : TransformInfoInterfac
             return _root_.java.lang.Boolean.TRUE
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_AddFileValidationView.put("Exception in validation", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -177,7 +179,7 @@ class AddFileValidationView(param_transformInfoInterface : TransformInfoInterfac
             }
             if (this.itemInterface == null) {
                 val ITEM_NOT_FOUND : String = "Item Does Not Exist"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_AddFileValidationView.putF(ITEM_NOT_FOUND, this, "validationInfo()")
                 }
                 return ITEM_NOT_FOUND
@@ -189,7 +191,7 @@ class AddFileValidationView(param_transformInfoInterface : TransformInfoInterfac
             }
             var storeFrontInterface : StoreFrontInterface = StoreFrontFactory.getInstance(this.getWeblisketSession().getStoreName())
             var fullCategory : String = new StringMaker().append(URLGLOBALS.getWebappPath()).append(storeFrontInterface.getCurrentHostNamePath()).append(this.itemInterface.getCategory()).toString()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil_AddFileValidationView.putF("Category: " + fullCategory, this, "validationInfo()")
             }
             var categoryFile : AbFile = AbFile.createAbFile(fullCategory)
@@ -229,7 +231,7 @@ class AddFileValidationView(param_transformInfoInterface : TransformInfoInterfac
                 var downloadableItemValidation : DownloadableItemValidation = new DownloadableItemValidation(this.downloadableItem)
                 if (downloadableItemValidation.isValid() == _root_.java.lang.Boolean.FALSE) {
                     val log : String = downloadableItemValidation.validationInfo()
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                         this.logUtil_AddFileValidationView.putF(log, this, this.commonStrings.IS_VALID)
                     }
                     stringBuffer.append(log)
@@ -239,7 +241,7 @@ class AddFileValidationView(param_transformInfoInterface : TransformInfoInterfac
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_AddFileValidationView.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Getting Validation Info"
@@ -253,7 +255,7 @@ class AddFileValidationView(param_transformInfoInterface : TransformInfoInterfac
         if (size > fileData.MINDOWNLOADABLEFILESIZE) {
             if (size < fileData.MAXDOWNLOADABLEFILESIZE) {
                 if (!StringValidationUtil.getInstance().isValidRequired(fileName, fileData.MINLEN, fileData.MAXLEN)) {
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                         var stringBuffer : StringMaker = new StringMaker()
                         stringBuffer.append("File name is not valid: ")
                         stringBuffer.append(fileName)
@@ -263,7 +265,7 @@ class AddFileValidationView(param_transformInfoInterface : TransformInfoInterfac
                 } else {
                 }
             } else {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     var stringBuffer : StringMaker = new StringMaker()
                     stringBuffer.append("File Size To Large: ")
                     stringBuffer.appendlong(size)
@@ -274,7 +276,7 @@ class AddFileValidationView(param_transformInfoInterface : TransformInfoInterfac
                 return _root_.java.lang.Boolean.FALSE
             }
         } else {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 var stringBuffer : StringMaker = new StringMaker()
                 stringBuffer.append("File Size To Small: ")
                 stringBuffer.appendlong(size)
@@ -319,6 +321,7 @@ class AddFileValidationView(param_transformInfoInterface : TransformInfoInterfac
 }
 
 object AddFileValidationView {
+    export DownloadableInventoryItemView.{*}
     private val ADDPRODUCT : String = "Finish"
 
     private val ADDANOTHERDOWNLOADABLE : String = "Add Another"

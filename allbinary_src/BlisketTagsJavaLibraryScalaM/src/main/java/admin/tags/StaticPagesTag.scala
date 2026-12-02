@@ -11,12 +11,14 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.control.search.SearchData
 import _root_.org.allbinary.logic.system.security.licensing.LicensingException
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoData
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class StaticPagesTag() extends TableTag {
 
     val logUtil_StaticPagesTag : LogUtil = LogUtil.getInstance()
 
-    private var xslFile : String = null
+    private var xslFile : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -42,7 +44,7 @@ class StaticPagesTag() extends TableTag {
             }
             case e : Exception => {
                 var error : String = "Failed to generate staticpages table"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil_StaticPagesTag.put(this.commonStrings.EXCEPTION, this, "generateStaticPages()", e)
                 }
                 return error
@@ -64,7 +66,7 @@ class StaticPagesTag() extends TableTag {
             }
             case e : Exception => {
                 var error : String = "Failed to makePublic"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil_StaticPagesTag.put(this.commonStrings.EXCEPTION, this, "makePublic()", e)
                 }
                 return error
@@ -81,12 +83,12 @@ class StaticPagesTag() extends TableTag {
                     if (this.getCommand().compareTo(SearchData.GENERATESTATICPAGES) == 0) {
                         this.getPropertiesHashMap().put(TransformInfoData.getInstance().TEMPLATEFILENAME, this.xslFile)
                         val output : String = this.generateStaticPages()
-                        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
                             this.pageContext.getOut().print(output)
                         }
                     } else if (this.getCommand().compareTo(SearchData.MAKEPUBLIC) == 0) {
                         val output : String = this.makePublic()
-                        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT)) {
                             this.pageContext.getOut().print(output)
                         }
                     } else {
@@ -94,20 +96,23 @@ class StaticPagesTag() extends TableTag {
                     }
                 }
             }
-            return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+            return SKIP_BODY
         } catch {
             case e : LicensingException => {
                 AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
             case e : Exception => {
                 AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
         }
         throw new IllegalStateException()
     }
 
+}
+
+object StaticPagesTag {
 }
 
 

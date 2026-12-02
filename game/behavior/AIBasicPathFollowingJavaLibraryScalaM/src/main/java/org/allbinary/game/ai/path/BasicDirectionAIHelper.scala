@@ -10,9 +10,9 @@ import _root_.org.allbinary.math.AngleInfo
 
 class BasicDirectionAIHelper(param_name : String, param_angleInfo : AngleInfo) {
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var angleInfo : AngleInfo = null
+    private var angleInfo : AngleInfo = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -84,6 +84,9 @@ class BasicDirectionAIHelper(param_name : String, param_angleInfo : AngleInfo) {
         return this.name
     }
 
+}
+
+object BasicDirectionAIHelper {
 }
 
 

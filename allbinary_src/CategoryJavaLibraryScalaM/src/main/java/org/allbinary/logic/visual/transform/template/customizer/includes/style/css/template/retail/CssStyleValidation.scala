@@ -16,12 +16,14 @@ import _root_.org.allbinary.logic.visual.dhtml.style.StylesData
 import _root_.org.allbinary.logic.visual.dhtml.style.StylesValidationFactory
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class CssStyleValidation() extends Validation with DomNodeInterface {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    var cssStyleElementVector : BasicArrayList = null
+    var cssStyleElementVector : BasicArrayList = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -38,10 +40,22 @@ class CssStyleValidation() extends Validation with DomNodeInterface {
         this.cssStyleElementVector = StylesValidationFactory.getInstance(hashMap)
     }
 
+    def this(jsel_ : Unit, jsel : String, jargs : Array[Any]) = {
+        this()
+        if (jsel == "Document|") {
+            val document : Document = jargs(0).asInstanceOf[Document]
+            this.cssStyleElementVector = StylesValidationFactory.getInstance().getInstance(document)
+        }
+        if (jsel == "HashMap|") {
+            val hashMap : HashMap[Object, Object] = jargs(0).asInstanceOf[HashMap[Object, Object]]
+            this.cssStyleElementVector = StylesValidationFactory.getInstance(hashMap)
+        }
+    }
+
     override def isValid() : _root_.java.lang.Boolean = {
         try {
             var isValid : _root_.java.lang.Boolean = _root_.java.lang.Boolean.TRUE
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.IS_VALID)
             }
             var size : Int = this.cssStyleElementVector.size()
@@ -56,13 +70,13 @@ class CssStyleValidation() extends Validation with DomNodeInterface {
                     i += 1
                 }
             }
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("End: " + isValid, this, this.commonStrings.IS_VALID)
             }
             return isValid
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put("Failed to validate form", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -77,7 +91,7 @@ class CssStyleValidation() extends Validation with DomNodeInterface {
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Validating Form"
@@ -111,6 +125,9 @@ class CssStyleValidation() extends Validation with DomNodeInterface {
         return node
     }
 
+}
+
+object CssStyleValidation {
 }
 
 

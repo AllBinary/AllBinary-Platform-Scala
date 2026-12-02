@@ -12,6 +12,7 @@ import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.view.ViewPosition
 
 class LifeLayer() extends AllBinaryLayer(StringUtil.getInstance().EMPTY_STRING, new Rectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0), ViewPosition.getInstanceD()) with LifeVisitorInterface {
+    import _root_.org.allbinary.game.ag.layer.pickup.life.LifeLayer.*
 
     override def paint(graphics : Graphics) : Unit = {
     }
@@ -20,6 +21,10 @@ class LifeLayer() extends AllBinaryLayer(StringUtil.getInstance().EMPTY_STRING, 
         lifeInterface.add((1).toShort)
     }
 
+}
+
+object LifeLayer {
+    export AllBinaryLayer.{*}
 }
 
 

@@ -7,6 +7,8 @@ import _root_.java.io.FileOutputStream
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.io.file.AbFileSystem
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class SmallDelete(param_fileName : String) {
 
@@ -14,9 +16,9 @@ class SmallDelete(param_fileName : String) {
 
     private val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var fileName : String = null
+    private var fileName : String = scala.compiletime.uninitialized
 
-    private var string : String = null
+    private var string : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -43,7 +45,7 @@ class SmallDelete(param_fileName : String) {
             return false
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().IDLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().IDLOGGING)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "deleteAtStart", e)
                 }
                 return false
@@ -70,7 +72,7 @@ class SmallDelete(param_fileName : String) {
             return false
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().IDLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().IDLOGGING)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "deleteAtStart", e)
                 }
                 return false
@@ -79,6 +81,9 @@ class SmallDelete(param_fileName : String) {
         throw new IllegalStateException()
     }
 
+}
+
+object SmallDelete {
 }
 
 

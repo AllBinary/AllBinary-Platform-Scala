@@ -22,6 +22,8 @@ import _root_.org.allbinary.logic.visual.transform.info.TransformInfoFactoryInte
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactoryBase
 import _root_.org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactoryInterface
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class TransformInfoEntity(param_transformInfoObjectConfigGeneratorFactoryInterface : TransformInfoObjectConfigGeneratorFactoryInterface, param_transformInfoObjectConfigAndManipulatorFactoryInterface : TransformInfoObjectConfigAndManipulatorFactoryBase, param_transformInfoFactoryInterface : TransformInfoFactoryInterface) extends AbSqlBean(new UserDbInitInfo()) with TransformInfoEntityInterface {
 
@@ -31,11 +33,11 @@ class TransformInfoEntity(param_transformInfoObjectConfigGeneratorFactoryInterfa
 
     private val abeClientInformation : AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
 
-    private var transformInfoFactoryInterface : TransformInfoFactoryInterface = null
+    private var transformInfoFactoryInterface : TransformInfoFactoryInterface = scala.compiletime.uninitialized
 
-    private var transformInfoObjectConfigAndManipulatorFactoryInterface : TransformInfoObjectConfigAndManipulatorFactoryBase = null
+    private var transformInfoObjectConfigAndManipulatorFactoryInterface : TransformInfoObjectConfigAndManipulatorFactoryBase = scala.compiletime.uninitialized
 
-    private var transformInfoObjectConfigGeneratorFactoryInterface : TransformInfoObjectConfigGeneratorFactoryInterface = null
+    private var transformInfoObjectConfigGeneratorFactoryInterface : TransformInfoObjectConfigGeneratorFactoryInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -51,12 +53,12 @@ class TransformInfoEntity(param_transformInfoObjectConfigGeneratorFactoryInterfa
     override def insert(values : BasicArrayList) : Unit = {
         try {
             super.insert(values)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_TransformInfoEntity.putF(this.commonStrings.SUCCESS, this, INSERT)
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_TransformInfoEntity.put(this.commonStrings.FAILURE, this, INSERT, e)
                 }
             }
@@ -66,12 +68,12 @@ class TransformInfoEntity(param_transformInfoObjectConfigGeneratorFactoryInterfa
     def delete(value : String) : Unit = {
         try {
             super.deleteWhere(TransformInfoData.getInstance().NAME, value)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_TransformInfoEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete)
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_TransformInfoEntity.put(this.commonStrings.FAILURE, this, this.commonStrings.delete, e)
                 }
             }
@@ -185,6 +187,9 @@ class TransformInfoEntity(param_transformInfoObjectConfigGeneratorFactoryInterfa
         return super.dropTable()
     }
 
+}
+
+object TransformInfoEntity {
 }
 
 

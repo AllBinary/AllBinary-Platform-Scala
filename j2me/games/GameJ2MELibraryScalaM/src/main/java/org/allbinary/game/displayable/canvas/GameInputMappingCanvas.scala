@@ -30,17 +30,17 @@ class GameInputMappingCanvas(param_abeClientInformation : AbeClientInformationIn
     def DISPLAY : Command = _root_.org.allbinary.game.displayable.canvas.GameInputMappingCanvas.DISPLAY
     def DEFAULT : Command = _root_.org.allbinary.game.displayable.canvas.GameInputMappingCanvas.DEFAULT
 
-    private var paintable : ProcessPaintable = null
+    private var paintable : ProcessPaintable = scala.compiletime.uninitialized
 
-    private var helpPaintable : InputMappingHelpPaintable = null
+    private var helpPaintable : InputMappingHelpPaintable = scala.compiletime.uninitialized
 
-    var colorFillPaintable : ColorFillBasePaintable = null
+    var colorFillPaintable : ColorFillBasePaintable = scala.compiletime.uninitialized
 
-    private var inputMapping : PersistentInputMapping = null
+    private var inputMapping : PersistentInputMapping = scala.compiletime.uninitialized
 
     private val NONE : GameKey = GameKeyFactory.getInstance().NONE
 
-    private var abeClientInformation : AbeClientInformationInterface = null
+    private var abeClientInformation : AbeClientInformationInterface = scala.compiletime.uninitialized
 
     private var selectedGameKey : GameKey = this.NONE
 
@@ -228,6 +228,7 @@ class GameInputMappingCanvas(param_abeClientInformation : AbeClientInformationIn
 }
 
 object GameInputMappingCanvas {
+    export GameCommandCanvas.{*}
     val NAME : String = "GameInputMappingCanvas"
 
     //Input Mapping

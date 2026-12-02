@@ -16,4 +16,7 @@ class KeyFactoryInitializer extends Init {
 
 }
 
+object KeyFactoryInitializer {
+}
+
 

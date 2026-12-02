@@ -7,7 +7,7 @@ import _root_.org.allbinary.graphics.paint.Paintable
 
 class EndGamePaintable(param_gameCanvas : AllBinaryGameCanvas) extends Paintable {
 
-    private var gameCanvas : AllBinaryGameCanvas = null
+    private var gameCanvas : AllBinaryGameCanvas = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -19,6 +19,9 @@ class EndGamePaintable(param_gameCanvas : AllBinaryGameCanvas) extends Paintable
         this.gameCanvas.paintGameOver(graphics)
     }
 
+}
+
+object EndGamePaintable {
 }
 
 

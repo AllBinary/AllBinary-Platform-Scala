@@ -18,4 +18,7 @@ class SpecialAnalogLeftGameInputProcessor(param_collidableDestroyableDamageableL
 
 }
 
+object SpecialAnalogLeftGameInputProcessor {
+}
+
 

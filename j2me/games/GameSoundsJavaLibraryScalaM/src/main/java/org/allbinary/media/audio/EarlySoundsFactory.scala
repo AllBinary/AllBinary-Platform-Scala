@@ -9,8 +9,8 @@ class EarlySoundsFactory extends BaseSoundsFactory {
     override def getSoundInterfaceArray() : Array[Sound] = {
         var soundInterfaceArray : Array[Sound] = new Array[Sound](2)
         var index : Int = 0
-        soundInterfaceArray({ val value_N66102 = index; index += 1; value_N66102 }) = SelectSound.getInstance()
-        soundInterfaceArray({ val value_N66152 = index; index += 1; value_N66152 }) = ErrorSound.getInstance()
+        soundInterfaceArray({ val value_N66463 = index; index += 1; value_N66463 }) = SelectSound.getInstance()
+        soundInterfaceArray({ val value_N66513 = index; index += 1; value_N66513 }) = ErrorSound.getInstance()
         //soundInterfaceArray[1] = FireworksSound.getInstance();
         return soundInterfaceArray
     }

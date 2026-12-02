@@ -31,4 +31,7 @@ class StoreThemeCategoryPathValidationView(param_categoryInterface : StoreThemeC
 
 }
 
+object StoreThemeCategoryPathValidationView {
+}
+
 

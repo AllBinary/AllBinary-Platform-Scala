@@ -10,6 +10,8 @@ import _root_.org.w3c.dom.Attr
 import _root_.org.w3c.dom.NamedNodeMap
 import _root_.org.w3c.dom.Node
 import _root_.org.w3c.dom.NodeList
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class TransformInfoPropertiesFactory private() {
     import _root_.org.allbinary.logic.visual.transform.info.TransformInfoPropertiesFactory.{*}
@@ -22,7 +24,7 @@ class TransformInfoPropertiesFactory private() {
         val attributes : NamedNodeMap = node.getAttributes()
         val attrNode : Attr = attributes.getNamedItem(transformInfoData.NAME).asInstanceOf[Attr]
         val name : String = attrNode.getValue()
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF((CommonLabels.getInstance().NEXT + " View Name: ") + name, this, "toTransformInfoPropertiesHashMap()")
         }
         val labelNode : Node = DomSearchHelper.getNodeNoThrow(transformInfoData.LABEL, transformInfoChildNodeList)

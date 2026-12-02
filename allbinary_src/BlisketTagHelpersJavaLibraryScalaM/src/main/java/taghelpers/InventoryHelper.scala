@@ -21,6 +21,8 @@ import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoData
 import _root_.views.admin.inventory.listings.InventoryViewFactory
 import _root_.views.admin.inventory.listings.InventoryViewSearchInterface
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class InventoryHelper(param_propertiesHashMap : HashMap[Object, Object], param_pageContext : PageContext) extends TagHelper {
 
@@ -28,18 +30,18 @@ class InventoryHelper(param_propertiesHashMap : HashMap[Object, Object], param_p
 
     val basicItemData : BasicItemData = BasicItemData.getInstance()
 
-    private var weblisketSession : WeblisketSession = null
+    private var weblisketSession : WeblisketSession = scala.compiletime.uninitialized
 
-    private var response : HttpServletResponse = null
+    private var response : HttpServletResponse = scala.compiletime.uninitialized
 
-    private var request : HttpServletRequest = null
+    private var request : HttpServletRequest = scala.compiletime.uninitialized
 
-    private var streetAddress : StreetAddress = null
+    private var streetAddress : StreetAddress = scala.compiletime.uninitialized
 
-    private var id : String = null
+    private var id : String = scala.compiletime.uninitialized
 
     //private SearchParams searchParams;
-    private var searchRequest : SearchRequest = null
+    private var searchRequest : SearchRequest = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -66,14 +68,14 @@ class InventoryHelper(param_propertiesHashMap : HashMap[Object, Object], param_p
         try {
             var inventoryViewSearchInterface : InventoryViewSearchInterface = InventoryViewFactory.getInstance(this.searchRequest)
             var result : String = inventoryViewSearchInterface.getProduct(this.id)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF("Successfull Inventory View Summary", this, "viewSummary()")
             }
             return result
         } catch {
             case e : Exception => {
                 var error : String = "Failed to View Summary"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "viewSummary()", e)
                 }
                 return (((error + "<br>") + "Exception: ") + e) + "<br>"
@@ -92,14 +94,14 @@ class InventoryHelper(param_propertiesHashMap : HashMap[Object, Object], param_p
             var inventoryViewSearchInterface : InventoryViewSearchInterface = InventoryViewFactory.getInstance(this.searchRequest)
             //if(inventoryDomNodeInterface==null) 
             var result : String = inventoryViewSearchInterface.searchSingleDynamicPage()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF("Successful Inventory Dynamic Search", this, "searchSingleDynamicPage()")
             }
             return result
         } catch {
             case e : Exception => {
                 var error : String = "Failed to search Inventory by keyword"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "searchSingleDynamicPage()", e)
                 }
                 return (((error + "<br>") + "Exception: ") + e) + "<br>"
@@ -108,6 +110,9 @@ class InventoryHelper(param_propertiesHashMap : HashMap[Object, Object], param_p
         throw new IllegalStateException()
     }
 
+}
+
+object InventoryHelper {
 }
 
 

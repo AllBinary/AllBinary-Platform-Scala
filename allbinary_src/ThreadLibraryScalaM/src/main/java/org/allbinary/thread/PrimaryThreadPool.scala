@@ -32,6 +32,7 @@ class PrimaryThreadPool(param_poolName : String, param_numThreads : Int, param_p
 }
 
 object PrimaryThreadPool {
+    export ThreadPool.{*}
     //Watch out for the Android/J2ME thread limit
     private val THREAD_POOL : ThreadPool = new ThreadPool("Primary", 1, ThreadPool.NORMAL_PRIORITY)
 

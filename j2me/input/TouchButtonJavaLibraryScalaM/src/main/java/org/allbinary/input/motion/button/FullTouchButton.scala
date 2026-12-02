@@ -43,6 +43,7 @@ class FullTouchButton(param_touchButtonInput : TouchButtonInput, param_animation
 }
 
 object FullTouchButton {
+    export TouchButton.{createButton as _, *}
     def createButton(touchButtonInput : TouchButtonInput, touchButtonResource : TouchButtonResource, rawRectangle : Rectangle, cellPosition : CellPosition, xBorder : Int, yBorder : Int) : FullTouchButton = {
         return new FullTouchButton(touchButtonInput, FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().get(touchButtonResource.RESOURCE).getInstance(0), FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().get(touchButtonResource.HINT).getInstance(0), rawRectangle, cellPosition, xBorder, yBorder)
     }

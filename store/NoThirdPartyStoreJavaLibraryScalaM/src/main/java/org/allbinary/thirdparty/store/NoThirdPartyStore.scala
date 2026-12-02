@@ -14,4 +14,7 @@ class NoThirdPartyStore() extends ThirdPartyStore(StringUtil.getInstance().EMPTY
 
 }
 
+object NoThirdPartyStore {
+}
+
 

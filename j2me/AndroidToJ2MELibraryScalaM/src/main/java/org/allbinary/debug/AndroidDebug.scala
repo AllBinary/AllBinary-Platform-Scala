@@ -48,4 +48,7 @@ class AndroidDebug extends DebugInterface {
 
 }
 
+object AndroidDebug {
+}
+
 

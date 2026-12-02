@@ -20,4 +20,7 @@ class DirectoryBooleanFileVisitor() extends VisitorInterface {
 
 }
 
+object DirectoryBooleanFileVisitor {
+}
+
 

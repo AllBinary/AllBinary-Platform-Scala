@@ -16,7 +16,7 @@ import _root_.org.allbinary.logic.string.StringUtil
 class CustomTextBoxIndexedAnimation(param_customTextBox : CustomTextBox) extends IndexedAnimation(AnimationBehavior.getInstance()) with RawKeyEventListener with UpdateMyFontInterface with TextInterface {
 
     //GameKeyEventListenerInterface 
-    private var customTextBox : CustomTextBox = null
+    private var customTextBox : CustomTextBox = scala.compiletime.uninitialized
 
     //private final int HEIGHT = 8;
     private var lastText : String = StringUtil.getInstance().INIT_STRING
@@ -84,6 +84,9 @@ class CustomTextBoxIndexedAnimation(param_customTextBox : CustomTextBox) extends
         return super.getWidth()
     }
 
+}
+
+object CustomTextBoxIndexedAnimation {
 }
 
 

@@ -21,11 +21,12 @@ import _root_.org.allbinary.util.BasicArrayList
 import _root_.org.allbinary.util.BasicArrayListD
 
 class PacePatrolAI(param_hashtable : ABHashtable[Object, Object], param_ownerLayerInterface : AllBinaryLayer, param_gameInput : GameInput) extends BasePatrolAI(param_hashtable, param_ownerLayerInterface, param_gameInput) with TrackingEventListenerInterface {
+    import _root_.org.allbinary.game.ag.ai.scroller.PacePatrolAI.*
 
-    private var trackingList : BasicArrayList = null
+    private var trackingList : BasicArrayList = scala.compiletime.uninitialized
 
     // private final int MIN_DISTANCE = 0;
-    private var firingDistance : Int = 0
+    private var firingDistance : Int = scala.compiletime.uninitialized
 
     var isFollowLimitedByTerrain : Boolean = false
 
@@ -127,6 +128,10 @@ class PacePatrolAI(param_hashtable : ABHashtable[Object, Object], param_ownerLay
         this.firingDistance = firingDistance
     }
 
+}
+
+object PacePatrolAI {
+    export BasePatrolAI.{*}
 }
 
 

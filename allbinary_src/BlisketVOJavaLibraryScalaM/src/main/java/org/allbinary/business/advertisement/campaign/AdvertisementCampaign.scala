@@ -9,7 +9,7 @@ import _root_.org.allbinary.business.advertisement.search.AdvertisementSearchInt
 
 class AdvertisementCampaign(param_hashMap : HashMap[Object, Object]) extends AdvertisementCampaignInterface {
 
-    private var hashMap : HashMap[Object, Object] = null
+    private var hashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -39,6 +39,9 @@ class AdvertisementCampaign(param_hashMap : HashMap[Object, Object]) extends Adv
         return null
     }
 
+}
+
+object AdvertisementCampaign {
 }
 
 

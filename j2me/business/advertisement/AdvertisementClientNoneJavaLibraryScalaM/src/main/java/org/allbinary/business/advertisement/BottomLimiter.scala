@@ -8,13 +8,13 @@ import _root_.org.allbinary.graphics.displayable.DisplayInfoSingleton
 class BottomLimiter private() {
     import _root_.org.allbinary.business.advertisement.BottomLimiter.{*}
 
-    private var bottom : Int = 0
+    private var bottom : Int = scala.compiletime.uninitialized
 
-    private var deltaY : Int = 0
+    private var deltaY : Int = scala.compiletime.uninitialized
 
-    private var lower : Int = 0
+    private var lower : Int = scala.compiletime.uninitialized
 
-    private var higher : Int = 0
+    private var higher : Int = scala.compiletime.uninitialized
 
     def init(lower : Int, higher : Int) : Unit = {
         this.lower = lower

@@ -18,11 +18,11 @@ class AllBinaryGameLayerManager(param_backgroundBasicColor : BasicColor, param_f
     import _root_.org.allbinary.game.layer.AllBinaryGameLayerManager.{ID as _, *}
     def ID : Integer = _root_.org.allbinary.game.layer.AllBinaryGameLayerManager.ID
 
-    private var backgroundBasicColor : BasicColor = null
+    private var backgroundBasicColor : BasicColor = scala.compiletime.uninitialized
 
-    private var foregroundBasicColor : BasicColor = null
+    private var foregroundBasicColor : BasicColor = scala.compiletime.uninitialized
 
-    private var gameInfo : GameInfo = null
+    private var gameInfo : GameInfo = scala.compiletime.uninitialized
 
     private var playerGameInputCompositeInterface : PlayerGameInputCompositeInterface = NullPlayerGameInputComposite.NULL_PLAYER_GAME_INPUT_COMPOSITE
 

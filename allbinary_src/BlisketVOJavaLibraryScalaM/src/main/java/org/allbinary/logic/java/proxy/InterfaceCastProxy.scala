@@ -4,12 +4,13 @@ package org.allbinary.logic.java.proxy
 
 import _root_.java.lang.reflect.Method
 import _root_.java.lang.reflect.Proxy
+import _root_.java.lang.reflect.InvocationHandler
 
-class InterfaceCastProxy private(param_anyType : Object) extends _root_.java.lang.reflect.InvocationHandler {
+class InterfaceCastProxy private(param_anyType : Object) extends InvocationHandler {
     import _root_.org.allbinary.logic.java.proxy.InterfaceCastProxy.{*}
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    private var anyType : Object = null
+    private var anyType : Object = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -25,7 +26,7 @@ class InterfaceCastProxy private(param_anyType : Object) extends _root_.java.lan
         if (!realMethod.isAccessible()) {
             realMethod.setAccessible(true)
         }
-        return proxyMethod.invoke(this.anyType, proxyArgs*)
+        return proxyMethod.invoke(this.anyType, proxyArgs)
     }
 
 }

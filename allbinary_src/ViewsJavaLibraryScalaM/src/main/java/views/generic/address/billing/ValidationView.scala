@@ -46,4 +46,7 @@ class ValidationView(param_transformInfoInterface : TransformInfoInterface) exte
 
 }
 
+object ValidationView {
+}
+
 

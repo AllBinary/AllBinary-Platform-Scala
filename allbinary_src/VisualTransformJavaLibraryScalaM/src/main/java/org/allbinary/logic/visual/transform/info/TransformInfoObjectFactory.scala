@@ -9,6 +9,8 @@ import _root_.org.allbinary.logic.system.security.licensing.AbeClientInformation
 import _root_.org.allbinary.logic.system.security.licensing.LicensingException
 import _root_.org.allbinary.logic.visual.transform.TransformInterface
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class TransformInfoObjectFactory private() {
     import _root_.org.allbinary.logic.visual.transform.info.TransformInfoObjectFactory.{*}
@@ -17,7 +19,7 @@ class TransformInfoObjectFactory private() {
 
     def getInstance(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface) : TransformInterface = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
                 val commonStrings : CommonStrings = CommonStrings.getInstance()
                 this.logUtil.putF("Creating View: " + transformInfoInterface.getName(), this, commonStrings.GET_INSTANCE)
             }
@@ -48,7 +50,7 @@ class TransformInfoObjectFactory private() {
                 if (transformInfoInterface != null) {
                     error = error + transformInfoInterface.getName()
                 }
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
                     val commonStrings : CommonStrings = CommonStrings.getInstance()
                     this.logUtil.put(error, this, commonStrings.GET_INSTANCE, e)
                 }
@@ -59,7 +61,7 @@ class TransformInfoObjectFactory private() {
                 if (transformInfoInterface != null) {
                     error = error + transformInfoInterface.getName()
                 }
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
                     val commonStrings : CommonStrings = CommonStrings.getInstance()
                     this.logUtil.put(error, this, commonStrings.GET_INSTANCE, e)
                 }

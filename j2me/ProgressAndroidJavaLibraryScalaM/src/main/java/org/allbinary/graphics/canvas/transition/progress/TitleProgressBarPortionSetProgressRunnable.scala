@@ -30,4 +30,7 @@ class TitleProgressBarPortionSetProgressRunnable(param_midletActivity : Activity
 
 }
 
+object TitleProgressBarPortionSetProgressRunnable {
+}
+
 

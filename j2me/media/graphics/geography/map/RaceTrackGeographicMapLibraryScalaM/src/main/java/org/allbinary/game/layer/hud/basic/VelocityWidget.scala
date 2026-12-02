@@ -19,18 +19,18 @@ class VelocityWidget(param_powerOfTenVelocity : Int, param_location : Int, param
 
     private val totalChars : Int = this.KILOMETERS_PER_HOUR_STR.length
 
-    private var velocity : Int = 0
+    private var velocity : Int = scala.compiletime.uninitialized
 
-    private var maxVelocity : Int = 0
+    private var maxVelocity : Int = scala.compiletime.uninitialized
 
     //private String string = StringUtil.getInstance();
     private var string : Array[Char] = PrimitiveLongSingleton.getInstance().ZERO
 
     private var totalDigits : Int = 1
 
-    private var powerOfTenVelocity : Int = 0
+    private var powerOfTenVelocity : Int = scala.compiletime.uninitialized
 
-    private var primitiveLongUtil : PrimitiveLongUtil = null
+    private var primitiveLongUtil : PrimitiveLongUtil = scala.compiletime.uninitialized
 
     private var offset : Int = 0
 
@@ -93,6 +93,9 @@ class VelocityWidget(param_powerOfTenVelocity : Int, param_location : Int, param
         super.paintDXY(graphics, this.string, 0, this.totalDigits, this.KILOMETERS_PER_HOUR_STR, 0, this.totalChars, this.offset2, this.offset)
     }
 
+}
+
+object VelocityWidget {
 }
 
 

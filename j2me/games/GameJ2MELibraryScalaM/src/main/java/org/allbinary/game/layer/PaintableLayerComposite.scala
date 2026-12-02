@@ -9,7 +9,7 @@ import _root_.org.allbinary.layer.Layer
 
 class PaintableLayerComposite(param_paintableArray : Array[Layer]) extends Paintable {
 
-    private var paintableArray : Array[Layer] = null
+    private var paintableArray : Array[Layer] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -39,6 +39,9 @@ class PaintableLayerComposite(param_paintableArray : Array[Layer]) extends Paint
         }
     }
 
+}
+
+object PaintableLayerComposite {
 }
 
 

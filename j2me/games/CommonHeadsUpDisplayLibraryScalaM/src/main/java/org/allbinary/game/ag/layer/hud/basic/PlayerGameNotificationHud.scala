@@ -25,6 +25,7 @@ import _root_.org.allbinary.time.TimeDelayHelper
 import _root_.org.allbinary.util.CircularIndexUtil
 
 class PlayerGameNotificationHud(param_location : Int, param_direction : Int, param_bufferZone : Int, param_basicColor : BasicColor) extends GameNotificationHud(param_location, param_direction, param_bufferZone, param_basicColor) with UpdateMyFontInterface {
+    import _root_.org.allbinary.game.ag.layer.hud.basic.PlayerGameNotificationHud.*
 
     private val gameTickTimeDelayHelper : GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()
 
@@ -34,7 +35,7 @@ class PlayerGameNotificationHud(param_location : Int, param_direction : Int, par
 
     private val timeDelayHelper : TimeDelayHelper = new TimeDelayHelper(0)
 
-    private var circularIndexUtil : CircularIndexUtil = null
+    private var circularIndexUtil : CircularIndexUtil = scala.compiletime.uninitialized
 
     private val gameNotification : GameNotification = new GameNotification()
 
@@ -55,7 +56,7 @@ class PlayerGameNotificationHud(param_location : Int, param_direction : Int, par
 
     private var point : CustomGPoint = CustomGPoint.NULL_CUSTOM_POINT
 
-    private var width : Int = 0
+    private var width : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -174,6 +175,10 @@ class PlayerGameNotificationHud(param_location : Int, param_direction : Int, par
         super.paintString(graphics, this.string)
     }
 
+}
+
+object PlayerGameNotificationHud {
+    export GameNotificationHud.{*}
 }
 
 

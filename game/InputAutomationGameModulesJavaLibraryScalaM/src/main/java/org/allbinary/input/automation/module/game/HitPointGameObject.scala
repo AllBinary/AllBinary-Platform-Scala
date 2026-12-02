@@ -77,4 +77,7 @@ class HitPointGameObject(param_bufferedImage : Array[BufferedImage], param_minX 
 
 }
 
+object HitPointGameObject {
+}
+
 

@@ -43,4 +43,7 @@ class CollidableDestroyableDamageableBehavior(param_collidable : Boolean) extend
 
 }
 
+object CollidableDestroyableDamageableBehavior {
+}
+
 

@@ -16,7 +16,7 @@ class DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor private (super
 
     private val gitProcessHelper : GitProcessHelper = GitProcessHelper.getInstance()
 
-    private var includesString : String = null
+    private var includesString : String = scala.compiletime.uninitialized
 
     def this(filterStringBasicArrayList : BasicArrayList, includesString : String) = {
         this(filterStringBasicArrayList, ())

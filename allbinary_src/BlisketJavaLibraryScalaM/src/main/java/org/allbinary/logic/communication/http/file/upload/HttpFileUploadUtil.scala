@@ -8,6 +8,8 @@ import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.string.CommonSeps
 import _root_.org.apache.commons.fileupload.FileItem
 import _root_.org.apache.commons.fileupload.FileItemStream
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class HttpFileUploadUtil private() {
     import _root_.org.allbinary.logic.communication.http.file.upload.HttpFileUploadUtil.{*}
@@ -53,7 +55,7 @@ object HttpFileUploadUtil {
         stringBuffer.append("Size:")
         //result.append(fileItem.openStream().available());
         stringBuffer.append(" Not Calculated Yet")
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTP)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTP)) {
             logUtil.putF(stringBuffer.toString(), getInstance(), "log()")
         }
     }
@@ -75,7 +77,7 @@ object HttpFileUploadUtil {
         stringBuffer.append(commonSeps.NEW_LINE)
         stringBuffer.append("Size:")
         stringBuffer.appendlong(fileItem.getSize())
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
             logUtil.putF(stringBuffer.toString(), getInstance(), "log()")
         }
     }

@@ -6,6 +6,8 @@ import _root_.org.allbinary.data.tree.dom.document.XmlDocumentHelper
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.views.business.context.modules.storefront.HttpStoreComponentView
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class CompoundComponentView(param_transformInfoInterface : TransformInfoInterface) extends HttpStoreComponentView(param_transformInfoInterface) {
 
@@ -25,7 +27,7 @@ class CompoundComponentView(param_transformInfoInterface : TransformInfoInterfac
         } catch {
             case e : Exception => {
                 //String error = "Failed To View Store Template Compound Component";
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil_CompoundComponentView.put(this.commonStrings.EXCEPTION, this, "view()", e)
                 }
                 throw e
@@ -34,6 +36,9 @@ class CompoundComponentView(param_transformInfoInterface : TransformInfoInterfac
         throw new IllegalStateException()
     }
 
+}
+
+object CompoundComponentView {
 }
 
 

@@ -37,4 +37,7 @@ class AutoValidationInventoryView(param_transformInfoInterface : TransformInfoIn
 
 }
 
+object AutoValidationInventoryView {
+}
+
 

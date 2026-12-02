@@ -30,56 +30,58 @@ import _root_.org.allbinary.logic.string.StringValidationUtil
 import _root_.org.allbinary.string.CommonStrings
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class User() extends UserInterface {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var userName : String = null
+    private var userName : String = scala.compiletime.uninitialized
 
-    private var prefixName : String = null
+    private var prefixName : String = scala.compiletime.uninitialized
 
-    private var firstName : String = null
+    private var firstName : String = scala.compiletime.uninitialized
 
-    private var lastName : String = null
+    private var lastName : String = scala.compiletime.uninitialized
 
-    private var middleName : String = null
+    private var middleName : String = scala.compiletime.uninitialized
 
-    private var suffixName : String = null
+    private var suffixName : String = scala.compiletime.uninitialized
 
-    private var company : String = null
+    private var company : String = scala.compiletime.uninitialized
 
-    private var positionAtCompany : String = null
+    private var positionAtCompany : String = scala.compiletime.uninitialized
 
-    private var mainEmail : String = null
+    private var mainEmail : String = scala.compiletime.uninitialized
 
-    private var secondaryEmail : String = null
+    private var secondaryEmail : String = scala.compiletime.uninitialized
 
-    private var homePhone : String = null
+    private var homePhone : String = scala.compiletime.uninitialized
 
-    private var cellPhone : String = null
+    private var cellPhone : String = scala.compiletime.uninitialized
 
-    private var workPhone : String = null
+    private var workPhone : String = scala.compiletime.uninitialized
 
-    private var otherContact : String = null
+    private var otherContact : String = scala.compiletime.uninitialized
 
-    private var electronicDevice : String = null
+    private var electronicDevice : String = scala.compiletime.uninitialized
 
-    private var fax : String = null
+    private var fax : String = scala.compiletime.uninitialized
 
-    private var role : UserRole = null
+    private var role : UserRole = scala.compiletime.uninitialized
 
-    private var encryption : String = null
+    private var encryption : String = scala.compiletime.uninitialized
 
-    private var secret : String = null
+    private var secret : String = scala.compiletime.uninitialized
 
-    private var password : Password = null
+    private var password : Password = scala.compiletime.uninitialized
 
-    private var enable_User : String = null
+    private var enable_User : String = scala.compiletime.uninitialized
 
-    private var permissions : String = null
+    private var permissions : String = scala.compiletime.uninitialized
 
-    private var userConfigurationInterface : UserConfigurationInterface = null
+    private var userConfigurationInterface : UserConfigurationInterface = scala.compiletime.uninitialized
 
     /*   protected final String[] HEADING = {USERNAME,PREFIXNAME,FIRSTNAME,LASTNAME,       MIDDLENAME,SUFFIXNAME,COMPANY,POSITIONATCOMPANY,MAINEMAIL,SECONDARYEMAIL,       HOMEPHONE,CELLPHONE,WORKPHONE,OTHERCONTACT,ELECTRONICDEVICE,FAX,ROLE,       ENCRYPTION,SECRET,PASSWORD,DEFAULTSHIPPINGADDRESS,DEFAULTBILLINGADDRESS};  */
     //Constructor
@@ -101,6 +103,22 @@ class User() extends UserInterface {
         this.getFormData(userHashMap)
         //Use Blob data from database
         this.userConfigurationInterface = UserConfigurationInterfaceFactory.getInstance(this.getRole())
+    }
+
+    def this(jsel_ : Unit, jsel : String, jargs : Array[Any]) = {
+        this()
+        if (jsel == "HttpServletRequest|") {
+            val request : HttpServletRequest = jargs(0).asInstanceOf[HttpServletRequest]
+            this.getFormData(new RequestParams(request).toHashMap())
+            //Use Default for role - future Imp will allow adjusting config with request - then move this default code to when user is new in view (same for storefront)
+            this.userConfigurationInterface = UserConfigurationInterfaceFactory.getInstance(this.getRole())
+        }
+        if (jsel == "HashMap|") {
+            val userHashMap : HashMap[Object, Object] = jargs(0).asInstanceOf[HashMap[Object, Object]]
+            this.getFormData(userHashMap)
+            //Use Blob data from database
+            this.userConfigurationInterface = UserConfigurationInterfaceFactory.getInstance(this.getRole())
+        }
     }
 
     def getFormData(userHashMap : HashMap[Object, Object]) : Unit = {
@@ -163,7 +181,7 @@ class User() extends UserInterface {
             return valid
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VALIDATIONERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VALIDATIONERROR)) {
                     val commonStrings : CommonStrings = CommonStrings.getInstance()
                     this.logUtil.put("Failed to validate form", this, commonStrings.IS_VALID, e)
                 }
@@ -191,7 +209,7 @@ class User() extends UserInterface {
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Validating Form"
@@ -444,7 +462,7 @@ class User() extends UserInterface {
     }
 
     def toPasswordHashMap() : HashMap[Object, Object] = {
-        return this.password.toHashMap(this.secret)
+        return this.password.toHashMap(this.secret).asInstanceOf[HashMap[Object, Object]]
     }
 
     def validateSession(weblisketSession : WeblisketSessionInterface) : Unit = {
@@ -481,6 +499,9 @@ class User() extends UserInterface {
         this.userConfigurationInterface = userConfigurationInterface
     }
 
+}
+
+object User {
 }
 
 

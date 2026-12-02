@@ -9,9 +9,9 @@ import _root_.org.allbinary.logic.util.cache.CacheableInterface
 
 class IIOImageCacheable(param_key : String) extends CacheableInterface {
 
-    private var key : String = null
+    private var key : String = scala.compiletime.uninitialized
 
-    private var iioImage : IIOImage = null
+    private var iioImage : IIOImage = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -42,6 +42,9 @@ class IIOImageCacheable(param_key : String) extends CacheableInterface {
         return stringBuffer.toString()
     }
 
+}
+
+object IIOImageCacheable {
 }
 
 

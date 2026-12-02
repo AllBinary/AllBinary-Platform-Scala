@@ -6,10 +6,12 @@ import _root_.java.util.HashMap
 import _root_.javax.mail.internet.MimeMessage
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class AbEmail(param_server : String, param_from : String, param_to : String, param_subject : String, param_textBody : String, param_htmlAttachment : String, param_contentBase : String) extends EmailInterface {
 
-    private var email : Email = null
+    private var email : Email = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -20,7 +22,7 @@ class AbEmail(param_server : String, param_from : String, param_to : String, par
         val textBody : String = param_textBody
         val htmlAttachment : String = param_htmlAttachment
         val contentBase : String = param_contentBase
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGINGERROR)) {
             this.email = new Email(from, to, subject, server, textBody, htmlAttachment, contentBase, true)
         } else {
             this.email = new Email(from, to, subject, server, textBody, htmlAttachment, contentBase)
@@ -40,7 +42,7 @@ class AbEmail(param_server : String, param_from : String, param_to : String, par
     }
 
     def toHashMap() : HashMap[Object, Object] = {
-        return this.email.toHashMap()
+        return this.email.toHashMap().asInstanceOf[HashMap[Object, Object]]
     }
 
     def toXmlNode(document : Document) : Node = {
@@ -55,6 +57,9 @@ class AbEmail(param_server : String, param_from : String, param_to : String, par
         return this.email.toXmlDoc()
     }
 
+}
+
+object AbEmail {
 }
 
 

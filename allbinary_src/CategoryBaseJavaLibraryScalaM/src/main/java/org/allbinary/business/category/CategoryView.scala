@@ -12,12 +12,14 @@ import _root_.org.allbinary.logic.java.anyType.InterfaceUtil
 import _root_.org.allbinary.string.CommonSeps
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class CategoryView(param_categoryInterface : CategoryInterface) extends DomNodeInterface {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var categoryInterface : CategoryInterface = null
+    private var categoryInterface : CategoryInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -33,7 +35,7 @@ class CategoryView(param_categoryInterface : CategoryInterface) extends DomNodeI
         var node : Node = document.createElement(CategoryData.getInstance().NAME)
         /*       NamedNodeMap nodeAttributes = node.getAttributes();       Attr nameAttr = document.createAttribute(DomData.ID);       nameAttr.setValue(this.getCategoryInterface().getPath());       CategoryData.ROOTCATEGORY       nodeAttributes.setNamedItem(nameAttr);        */
         var childCategoryVector : BasicArrayList = this.categoryInterface.getChildNodes()
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().CATEGORY)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
             this.logUtil.putF("Number Of Children: " + childCategoryVector.size(), this, "toXmlNode")
         }
         var size : Int = childCategoryVector.size()
@@ -61,6 +63,9 @@ class CategoryView(param_categoryInterface : CategoryInterface) extends DomNodeI
         return node
     }
 
+}
+
+object CategoryView {
 }
 
 

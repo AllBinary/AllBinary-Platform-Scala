@@ -8,4 +8,7 @@ class SynchObject {
 
 }
 
+object SynchObject {
+}
+
 

@@ -16,4 +16,7 @@ class UsernameValidator(param_textFieldItem : ABTextFieldItem, param_min : Int, 
 
 }
 
+object UsernameValidator {
+}
+
 

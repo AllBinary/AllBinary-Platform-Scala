@@ -7,7 +7,7 @@ import _root_.org.allbinary.logic.system.hardware.components.interfaces.MediaInt
 
 class Media(param_data : String) extends HardwareComponentInterface with MediaInterface {
 
-    private var data : String = null
+    private var data : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -23,6 +23,9 @@ class Media(param_data : String) extends HardwareComponentInterface with MediaIn
         return this.data
     }
 
+}
+
+object Media {
 }
 
 

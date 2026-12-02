@@ -15,4 +15,7 @@ class UserDbInitInfo private (super_1 : String, super_2 : Boolean, constructor_ 
 
 }
 
+object UserDbInitInfo {
+}
+
 

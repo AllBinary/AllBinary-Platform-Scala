@@ -11,4 +11,7 @@ class StatePaintable() extends Paintable with StateControlledInterface {
 
 }
 
+object StatePaintable {
+}
+
 

@@ -129,23 +129,23 @@ class StartCanvas(param_abeClientInformation : AbeClientInformationInterface, pa
     private val timeDelayHelper : TimeDelayHelper = new TimeDelayHelper(6000)
 
     //private BasicColor basicColor = basicColorFactory.RED;
-    private var highScoresFactoryInterface : HighScoresFactoryInterface = null
+    private var highScoresFactoryInterface : HighScoresFactoryInterface = scala.compiletime.uninitialized
 
     //Menu
     private var menuInputProcessor : BasicMenuInputProcessor = NoMenuInputProcessor.getInstance()
 
     private var menuForm : ScrollSelectionForm = ScrollSelectionForm.getNullScrollSelectionForm()
 
-    private var gameInitializationInterfaceFactoryInterface : BasicBuildGameInitializerFactory = null
+    private var gameInitializationInterfaceFactoryInterface : BasicBuildGameInitializerFactory = scala.compiletime.uninitialized
 
-    private var initialized : Boolean = false
+    private var initialized : Boolean = scala.compiletime.uninitialized
 
     //private final DemoGameStartupRunnable demoGameRunnable;
     private var defaultPaintableInterface : Paintable = NullPaintable.getInstance()
 
     private var paintableInterface : PaintableInterface = NullPaintable.getInstance()
 
-    private var overlayPaintable : InitUpdatePaintable = null
+    private var overlayPaintable : InitUpdatePaintable = scala.compiletime.uninitialized
 
     private var tempWait : Int = NullWaitGameRunnable.getInstance().WAIT
 

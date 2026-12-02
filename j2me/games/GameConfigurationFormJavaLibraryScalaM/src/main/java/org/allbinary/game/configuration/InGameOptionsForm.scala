@@ -41,6 +41,7 @@ class InGameOptionsForm(param_commandListener : CommandListener, param_title : S
 }
 
 object InGameOptionsForm {
+    export CommandForm.{*}
     val DISPLAY : Command = new Command("Options In Game", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1)
 
     val SAVE : Command = new Command("Save", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1)

@@ -14,6 +14,8 @@ import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.logic.string.StringValidationUtil
 import _root_.org.allbinary.logic.string.regex.replace.Replace
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class AbSqlRow(param_databaseConnectionInfoInterface : DbConnectionInfo) extends AbSqlColumn(param_databaseConnectionInfoInterface) {
 
@@ -99,12 +101,12 @@ class AbSqlRow(param_databaseConnectionInfoInterface : DbConnectionInfo) extends
             stringBuffer.append(this.sqlStrings.CLOSE_QUOTE)
             val sqlStatement : String = stringBuffer.toString()
             this.executeSQLStatement(sqlStatement)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_AbSqlRow.putF(this.SUCCESS_SQL_STATEMENT + sqlStatement, this, this.METHOD_UPDATE_WHERE)
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                     this.logUtil_AbSqlRow.put(this.FAILED_SQL_STATEMENT + stringBuffer, this, METHOD_UPDATE_WHERE, e)
                 }
             }
@@ -127,7 +129,7 @@ class AbSqlRow(param_databaseConnectionInfoInterface : DbConnectionInfo) extends
                     stringBuffer.append(this.commonSeps.SPACE)
                     stringBuffer.append(columnName)
                     stringBuffer.append(this.EQUAL_QUOTE)
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                         this.logUtil_AbSqlRow.putF(this.COLUMN_NAME_LABEL + columnName, this, this.METHOD_UPDATE_WHERE)
                     }
                     var columnValue : String = updatedKeyValuePairs.get(columnName).asInstanceOf[String]
@@ -170,12 +172,12 @@ class AbSqlRow(param_databaseConnectionInfoInterface : DbConnectionInfo) extends
             }
             val sqlStatement : String = stringBuffer.toString()
             this.executeSQLStatement(sqlStatement)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_AbSqlRow.putF(this.SUCCESS_SQL_STATEMENT + sqlStatement, this, this.METHOD_UPDATE_WHERE)
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                     this.logUtil_AbSqlRow.put(this.FAILED_SQL_STATEMENT + stringBuffer, this, METHOD_UPDATE_WHERE, e)
                 }
                 throw e
@@ -196,12 +198,12 @@ class AbSqlRow(param_databaseConnectionInfoInterface : DbConnectionInfo) extends
         try {
             val sqlStatement : String = stringBuffer.toString()
             this.executeSQLStatement(sqlStatement)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_AbSqlRow.putF(this.SUCCESS_SQL_STATEMENT + sqlStatement, this, this.METHOD_DELETE_WHERE)
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                     this.logUtil_AbSqlRow.put(this.FAILED_SQL_STATEMENT + stringBuffer.toString(), this, this.METHOD_DELETE_WHERE, e)
                 }
             }
@@ -236,12 +238,12 @@ class AbSqlRow(param_databaseConnectionInfoInterface : DbConnectionInfo) extends
             }
             val sqlStatement : String = stringBuffer.toString()
             this.executeSQLStatement(sqlStatement)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_AbSqlRow.putF(this.SUCCESS_SQL_STATEMENT + sqlStatement, this, this.METHOD_DELETE_WHERE)
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                     this.logUtil_AbSqlRow.put(this.FAILED_SQL_STATEMENT + stringBuffer.toString(), this, this.METHOD_DELETE_WHERE, e)
                 }
             }
@@ -271,12 +273,12 @@ class AbSqlRow(param_databaseConnectionInfoInterface : DbConnectionInfo) extends
             stringBuffer.append(this.INSERT_END)
             var sqlStatement : String = stringBuffer.toString()
             this.executeSQLStatement(sqlStatement)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_AbSqlRow.putF(this.SUCCESS_SQL_STATEMENT + sqlStatement, this, this.INSERT)
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                     this.logUtil_AbSqlRow.put(this.FAILED_SQL_STATEMENT + stringBuffer.toString(), this, INSERT, e)
                 }
             }
@@ -310,7 +312,7 @@ class AbSqlRow(param_databaseConnectionInfoInterface : DbConnectionInfo) extends
                 }
             }
             val sqlStatement : String = stringBuffer.toString()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_AbSqlRow.putF(this.sqlStrings.SQL_STATEMENT_LABEL + sqlStatement, this, this.METHOD_GET_ROW)
             }
             val rset : ResultSet = this.executeSQLStatement(sqlStatement)
@@ -331,19 +333,19 @@ class AbSqlRow(param_databaseConnectionInfoInterface : DbConnectionInfo) extends
                             index += 1
                         }
                     }
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                         this.logUtil_AbSqlRow.putF(this.ROW_VALUE_LABEL + result.toString(), this, this.METHOD_GET_ROW)
                     }
                     return result
                 }
             }
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                 this.logUtil_AbSqlRow.putF(this.NO_RESULTS_IN_RESULT_SET, this, this.METHOD_GET_ROW)
             }
             return null
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                     this.logUtil_AbSqlRow.put(this.FAILED_SQL_STATEMENT + stringBuffer, this, this.METHOD_GET_ROW, e)
                 }
                 return null
@@ -382,7 +384,7 @@ class AbSqlRow(param_databaseConnectionInfoInterface : DbConnectionInfo) extends
                     index += 1
                 }
             }
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_AbSqlRow.putF(this.sqlStrings.SQL_STATEMENT_LABEL + stringBuffer, this, this.METHOD_GET_ROWS)
             }
             stringBuffer.append(more)
@@ -406,7 +408,7 @@ class AbSqlRow(param_databaseConnectionInfoInterface : DbConnectionInfo) extends
                         }
                     }
                     val resultAsString : String = result.toString()
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                         this.logUtil_AbSqlRow.putF(this.GET_ROW + resultAsString, this, this.METHOD_GET_ROWS)
                     }
                     //this.logUtil.putF(this.GET_ROW + resultAsString, this, this.METHOD_GET_ROWS);
@@ -416,7 +418,7 @@ class AbSqlRow(param_databaseConnectionInfoInterface : DbConnectionInfo) extends
             return rows
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                     this.logUtil_AbSqlRow.put(this.FAILED_SQL_STATEMENT + stringBuffer, this, this.METHOD_GET_ROWS, e)
                 }
                 return null
@@ -430,7 +432,7 @@ class AbSqlRow(param_databaseConnectionInfoInterface : DbConnectionInfo) extends
         stringBuffer.append(this.sqlStrings.SELECT_ALL_FROM)
         stringBuffer.append(this.getTableName())
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_AbSqlRow.putF(this.sqlStrings.SQL_STATEMENT_LABEL + stringBuffer, this, this.METHOD_GET_ALL_ROWS)
             }
             val rows : BasicArrayList = new BasicArrayListD()
@@ -453,7 +455,7 @@ class AbSqlRow(param_databaseConnectionInfoInterface : DbConnectionInfo) extends
                             index += 1
                         }
                     }
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                         this.logUtil_AbSqlRow.putF(this.ROW_VALUES_LABEL + result.toString(), this, this.METHOD_GET_ALL_ROWS)
                     }
                     rows.add(result)
@@ -462,7 +464,7 @@ class AbSqlRow(param_databaseConnectionInfoInterface : DbConnectionInfo) extends
             return rows
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                     this.logUtil_AbSqlRow.put(this.FAILED_SQL_STATEMENT + stringBuffer, this, this.METHOD_GET_ALL_ROWS, e)
                 }
                 return null
@@ -508,7 +510,7 @@ class AbSqlRow(param_databaseConnectionInfoInterface : DbConnectionInfo) extends
             stringBuffer.append(largest)
             stringBuffer.append(this.sqlStrings.CLOSE_QUOTE)
             val sqlStatement : String = stringBuffer.toString()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_AbSqlRow.putF(this.sqlStrings.SQL_STATEMENT_LABEL + sqlStatement, this, this.METHOD_GET_ROWS_WHERE_BETWEEN)
             }
             val rset : ResultSet = this.executeSQLStatement(sqlStatement)
@@ -534,7 +536,7 @@ class AbSqlRow(param_databaseConnectionInfoInterface : DbConnectionInfo) extends
                             index += 1
                         }
                     }
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                         this.logUtil_AbSqlRow.putF(this.ROW_VALUE_LABEL + result.toString(), this, this.METHOD_GET_ROWS_WHERE_BETWEEN)
                     }
                     rows.add(result)
@@ -543,7 +545,7 @@ class AbSqlRow(param_databaseConnectionInfoInterface : DbConnectionInfo) extends
             return rows
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                     this.logUtil_AbSqlRow.put(this.FAILED_SQL_STATEMENT + stringBuffer, this, METHOD_GET_ROWS_WHERE_BETWEEN, e)
                 }
                 return null
@@ -569,7 +571,7 @@ class AbSqlRow(param_databaseConnectionInfoInterface : DbConnectionInfo) extends
             stringBuffer.append(largest)
             stringBuffer.append(this.sqlStrings.CLOSE_QUOTE)
             val sqlStatement : String = stringBuffer.toString()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_AbSqlRow.putF(this.sqlStrings.SQL_STATEMENT_LABEL + sqlStatement, this, this.METHOD_GET_ROWS_WHERE_BETWEEN)
             }
             val rset : ResultSet = this.executeSQLStatement(sqlStatement)
@@ -595,7 +597,7 @@ class AbSqlRow(param_databaseConnectionInfoInterface : DbConnectionInfo) extends
                             index += 1
                         }
                     }
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                         this.logUtil_AbSqlRow.putF(this.ROW_VALUE_LABEL + result.toString(), this, this.METHOD_GET_ROWS_WHERE_BETWEEN)
                     }
                     rows.add(result)
@@ -604,7 +606,7 @@ class AbSqlRow(param_databaseConnectionInfoInterface : DbConnectionInfo) extends
             return rows
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                     this.logUtil_AbSqlRow.put(this.FAILED_SQL_STATEMENT + stringBuffer, this, METHOD_GET_ROWS_WHERE_BETWEEN, e)
                 }
                 return null
@@ -613,6 +615,9 @@ class AbSqlRow(param_databaseConnectionInfoInterface : DbConnectionInfo) extends
         throw new IllegalStateException()
     }
 
+}
+
+object AbSqlRow {
 }
 
 

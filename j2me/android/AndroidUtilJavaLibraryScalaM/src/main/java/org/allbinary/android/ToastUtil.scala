@@ -28,11 +28,11 @@ object ToastUtil {
     //A member class instead of a local class using the method parameters since most of the converted languages do not have local classes.
     class MakeToast(param_context : Context, param_string : String, param_time : Int) extends Runnable {
 
-        private[MakeToast] var context : Context = null
+        private[ToastUtil] var context : Context = scala.compiletime.uninitialized
 
-        private[MakeToast] var string : String = null
+        private[ToastUtil] var string : String = scala.compiletime.uninitialized
 
-        private[MakeToast] var time : Int = 0
+        private[ToastUtil] var time : Int = scala.compiletime.uninitialized
 
         //Constructor
         {

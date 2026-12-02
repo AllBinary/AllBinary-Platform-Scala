@@ -17,28 +17,28 @@ class TitleAnimation(param_animationInterfaceArray : Array[IndexedAnimation], pa
 
     val systemWrapper : ABSystemWrapper = ABSystemWrapper.getInstance()
 
-    var deltaX : Float = 0.0f
+    var deltaX : Float = scala.compiletime.uninitialized
 
-    var deltaY : Float = 0.0f
+    var deltaY : Float = scala.compiletime.uninitialized
 
-    var deltaZ : Float = 0.0f
+    var deltaZ : Float = scala.compiletime.uninitialized
 
-    var basicColorArray : Array[BasicColor] = null
+    var basicColorArray : Array[BasicColor] = scala.compiletime.uninitialized
 
-    var dxArray : Array[Int] = null
+    var dxArray : Array[Int] = scala.compiletime.uninitialized
 
-    var dyArray : Array[Int] = null
+    var dyArray : Array[Int] = scala.compiletime.uninitialized
 
-    var widthP : Int = 0
+    var widthP : Int = scala.compiletime.uninitialized
 
     // private final int HEIGHT = 45;
-    var animationInterfaceArray : Array[IndexedAnimation] = null
+    var animationInterfaceArray : Array[IndexedAnimation] = scala.compiletime.uninitialized
 
-    var sizeP : Int = 0
+    var sizeP : Int = scala.compiletime.uninitialized
 
-    var y : Int = 0
+    var y : Int = scala.compiletime.uninitialized
 
-    private var lastFrameStartTime : Long = 0L
+    private var lastFrameStartTime : Long = scala.compiletime.uninitialized
 
     private val displayInfoSingleton : DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
 
@@ -170,6 +170,7 @@ class TitleAnimation(param_animationInterfaceArray : Array[IndexedAnimation], pa
 }
 
 object TitleAnimation {
+    export SpecialAnimation.{*}
     //    }
     def createAnimation(animationInterfaceArray : Array[IndexedAnimation], basicColorArray : Array[BasicColor], dxArray : Array[Int], dyArray : Array[Int], y : Int, width : Int) : TitleAnimation = {
         return new TitleAnimation(animationInterfaceArray, basicColorArray, dxArray, dyArray, y, width, new IndexedAnimationBehavior(1, 250))

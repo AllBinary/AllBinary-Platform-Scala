@@ -47,4 +47,7 @@ class GameKeyCompleteMotionGestureInputEvent(param_name : String, param_motionGe
 
 }
 
+object GameKeyCompleteMotionGestureInputEvent {
+}
+
 

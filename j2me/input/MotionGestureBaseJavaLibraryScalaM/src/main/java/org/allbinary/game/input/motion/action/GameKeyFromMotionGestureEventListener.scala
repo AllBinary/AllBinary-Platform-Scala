@@ -52,4 +52,7 @@ class GameKeyFromMotionGestureEventListener extends CompleteMotionGestureInputEv
 
 }
 
+object GameKeyFromMotionGestureEventListener {
+}
+
 

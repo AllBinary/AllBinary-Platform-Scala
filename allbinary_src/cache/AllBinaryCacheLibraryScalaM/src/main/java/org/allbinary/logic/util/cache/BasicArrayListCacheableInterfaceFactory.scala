@@ -11,4 +11,7 @@ class BasicArrayListCacheableInterfaceFactory extends CacheableInterfaceFactoryI
 
 }
 
+object BasicArrayListCacheableInterfaceFactory {
+}
+
 

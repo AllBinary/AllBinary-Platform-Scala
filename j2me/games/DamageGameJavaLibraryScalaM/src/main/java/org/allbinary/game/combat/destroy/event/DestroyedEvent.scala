@@ -10,6 +10,7 @@ import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.logic.util.event.AllBinaryEventObject
 
 class DestroyedEvent(param_combatGameCanvas : AllBinaryGameCanvas) extends AllBinaryEventObject(DestroyedEventHandler.getInstance()) {
+    import _root_.org.allbinary.game.combat.destroy.event.DestroyedEvent.*
 
     private var allBinaryGameCanvas : AllBinaryGameCanvas = NullGameCanvas.getInstance()
 
@@ -49,6 +50,10 @@ class DestroyedEvent(param_combatGameCanvas : AllBinaryGameCanvas) extends AllBi
         return stringBuffer.toString()
     }
 
+}
+
+object DestroyedEvent {
+    export AllBinaryEventObject.{*}
 }
 
 

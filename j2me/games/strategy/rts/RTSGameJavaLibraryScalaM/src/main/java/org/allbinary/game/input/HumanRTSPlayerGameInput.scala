@@ -64,9 +64,9 @@ class HumanRTSPlayerGameInput(param_gameCanvas : AllBinaryGameCanvas, param_inpu
 
     private val RELEASED : MotionGestureInput = this.touchMotionGestureFactory.RELEASED
 
-    private var touchButtonsBuilderFactory : TouchButtonsBuilderFactory = null
+    private var touchButtonsBuilderFactory : TouchButtonsBuilderFactory = scala.compiletime.uninitialized
 
-    private var notYoursGameNotificationEvent : GameNotificationEvent = null
+    private var notYoursGameNotificationEvent : GameNotificationEvent = scala.compiletime.uninitialized
 
     private var selectedRtsLayer : CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer.getNullInstance()
 
@@ -371,6 +371,9 @@ class HumanRTSPlayerGameInput(param_gameCanvas : AllBinaryGameCanvas, param_inpu
         this.selectedRtsLayer = selectedRtsLayer
     }
 
+}
+
+object HumanRTSPlayerGameInput {
 }
 
 

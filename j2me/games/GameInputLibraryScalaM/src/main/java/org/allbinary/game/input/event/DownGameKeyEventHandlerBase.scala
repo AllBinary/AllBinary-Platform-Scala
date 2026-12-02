@@ -92,6 +92,7 @@ class DownGameKeyEventHandlerBase() extends BasicEventHandler {
 }
 
 object DownGameKeyEventHandlerBase {
+    export BasicEventHandler.{*}
     private val TOTAL_LISTENERS : String = " Total PlayerGameInput Listeners: "
 
     private val LISTENER_LABEL : String = " PlayerGameInput Listener: "

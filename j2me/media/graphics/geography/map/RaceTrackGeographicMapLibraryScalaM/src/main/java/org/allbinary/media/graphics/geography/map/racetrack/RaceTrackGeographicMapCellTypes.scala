@@ -6,21 +6,21 @@ package org.allbinary.media.graphics.geography.map.racetrack
 class RaceTrackGeographicMapCellTypes() {
     import _root_.org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypes.{*}
 
-    var BOTTOM_LEFT_TURN_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = null
+    var BOTTOM_LEFT_TURN_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = scala.compiletime.uninitialized
 
-    var BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = null
+    var BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = scala.compiletime.uninitialized
 
-    var TOP_LEFT_TURN_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = null
+    var TOP_LEFT_TURN_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = scala.compiletime.uninitialized
 
-    var TOP_RIGHT_TURN_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = null
+    var TOP_RIGHT_TURN_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = scala.compiletime.uninitialized
 
-    var HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = null
+    var HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = scala.compiletime.uninitialized
 
-    var VERTICAL_STRAIGHT_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = null
+    var VERTICAL_STRAIGHT_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = scala.compiletime.uninitialized
 
-    var START_LINE_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = null
+    var START_LINE_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = scala.compiletime.uninitialized
 
-    var DEFAULT_FINISH_LINE_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = null
+    var DEFAULT_FINISH_LINE_ROAD_CELL_TYPE : RaceTrackGeographicMapCellType = scala.compiletime.uninitialized
 
     //Constructor
     {

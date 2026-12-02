@@ -16,4 +16,7 @@ class InputProcessor {
 
 }
 
+object InputProcessor {
+}
+
 

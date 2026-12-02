@@ -27,17 +27,17 @@ class HtmlSelect(param_before : String, param_size : String, param_name : String
 
     private val ENDOPTION : String = "</OPTION>"
 
-    private var before : String = null
+    private var before : String = scala.compiletime.uninitialized
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var after : String = null
+    private var after : String = scala.compiletime.uninitialized
 
-    private var size : String = null
+    private var size : String = scala.compiletime.uninitialized
 
-    private var selected : String = null
+    private var selected : String = scala.compiletime.uninitialized
 
-    private var options : BasicArrayList = null
+    private var options : BasicArrayList = scala.compiletime.uninitialized
 
     private var multiple : String = "multiple"
 
@@ -149,6 +149,9 @@ class HtmlSelect(param_before : String, param_size : String, param_name : String
         return result
     }
 
+}
+
+object HtmlSelect {
 }
 
 

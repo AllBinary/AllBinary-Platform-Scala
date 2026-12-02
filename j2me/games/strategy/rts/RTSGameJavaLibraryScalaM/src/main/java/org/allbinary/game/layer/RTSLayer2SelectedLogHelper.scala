@@ -58,6 +58,7 @@ class RTSLayer2SelectedLogHelper extends RTSLayer2LogHelper {
 }
 
 object RTSLayer2SelectedLogHelper {
+    export RTSLayer2LogHelper.{getInstance as _, *}
     private val instanceC : RTSLayer2SelectedLogHelper = new RTSLayer2SelectedLogHelper()
 
     /**      * @return the instance      */

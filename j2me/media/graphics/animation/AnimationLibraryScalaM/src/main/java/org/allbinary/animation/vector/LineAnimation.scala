@@ -65,4 +65,7 @@ class LineAnimation(param_basicColor : BasicColor) extends Animation with ColorC
 
 }
 
+object LineAnimation {
+}
+
 

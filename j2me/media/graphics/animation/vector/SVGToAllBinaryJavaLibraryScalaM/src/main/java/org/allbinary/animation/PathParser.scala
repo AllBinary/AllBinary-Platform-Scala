@@ -30,9 +30,9 @@ object PathParser {
                         tokens.add(sb.toString())
                         sb.setLength(0)
                     }
-                    tokens.add(String.valueOf(c))
+                    tokens.add(String.valueOf(Character.valueOf(c)))
                 } else {
-                    sb.append(c)
+                    sb.append(Character.valueOf(c))
                 }
                 i += 1
             }
@@ -57,11 +57,11 @@ object PathParser {
 
         {
             while (idx < tokens.length) {
-                var tok : String = tokens({ val value_N71955 = idx; idx += 1; value_N71955 })
+                var tok : String = tokens({ val value_N69669 = idx; idx += 1; value_N69669 })
                 var cmd : Char = tok.charAt(0)
                 if ((cmd == 'M') || (cmd == 'm')) {
-                    var x : Int = fixedPoint.toFixed(_root_.java.lang.Double.parseDouble(tokens({ val value_N74064 = idx; idx += 1; value_N74064 })))
-                    var y : Int = fixedPoint.toFixed(_root_.java.lang.Double.parseDouble(tokens({ val value_N74150 = idx; idx += 1; value_N74150 })))
+                    var x : Int = fixedPoint.toFixed(_root_.java.lang.Double.parseDouble(tokens({ val value_N71778 = idx; idx += 1; value_N71778 })))
+                    var y : Int = fixedPoint.toFixed(_root_.java.lang.Double.parseDouble(tokens({ val value_N71864 = idx; idx += 1; value_N71864 })))
                     if (cmd == 'm') {
                         x += curX
                         y += curY
@@ -74,8 +74,8 @@ object PathParser {
                     outY(count(0)) = curY
                     count(0) += 1
                 } else if ((cmd == 'L') || (cmd == 'l')) {
-                    var x : Int = fixedPoint.toFixed(_root_.java.lang.Double.parseDouble(tokens({ val value_N73641 = idx; idx += 1; value_N73641 })))
-                    var y : Int = fixedPoint.toFixed(_root_.java.lang.Double.parseDouble(tokens({ val value_N73727 = idx; idx += 1; value_N73727 })))
+                    var x : Int = fixedPoint.toFixed(_root_.java.lang.Double.parseDouble(tokens({ val value_N71355 = idx; idx += 1; value_N71355 })))
+                    var y : Int = fixedPoint.toFixed(_root_.java.lang.Double.parseDouble(tokens({ val value_N71441 = idx; idx += 1; value_N71441 })))
                     if (cmd == 'l') {
                         x += curX
                         y += curY
@@ -86,7 +86,7 @@ object PathParser {
                     outY(count(0)) = curY
                     count(0) += 1
                 } else if ((cmd == 'V') || (cmd == 'v')) {
-                    var y : Int = fixedPoint.toFixed(_root_.java.lang.Double.parseDouble(tokens({ val value_N73354 = idx; idx += 1; value_N73354 })))
+                    var y : Int = fixedPoint.toFixed(_root_.java.lang.Double.parseDouble(tokens({ val value_N71068 = idx; idx += 1; value_N71068 })))
                     if (cmd == 'v') {
                         y += curY
                     }
@@ -95,12 +95,12 @@ object PathParser {
                     outY(count(0)) = curY
                     count(0) += 1
                 } else if ((cmd == 'C') || (cmd == 'c')) {
-                    var x1 : Int = fixedPoint.toFixed(_root_.java.lang.Double.parseDouble(tokens({ val value_N72475 = idx; idx += 1; value_N72475 })))
-                    var y1 : Int = fixedPoint.toFixed(_root_.java.lang.Double.parseDouble(tokens({ val value_N72561 = idx; idx += 1; value_N72561 })))
-                    var x2 : Int = fixedPoint.toFixed(_root_.java.lang.Double.parseDouble(tokens({ val value_N72647 = idx; idx += 1; value_N72647 })))
-                    var y2 : Int = fixedPoint.toFixed(_root_.java.lang.Double.parseDouble(tokens({ val value_N72733 = idx; idx += 1; value_N72733 })))
-                    var x3 : Int = fixedPoint.toFixed(_root_.java.lang.Double.parseDouble(tokens({ val value_N72819 = idx; idx += 1; value_N72819 })))
-                    var y3 : Int = fixedPoint.toFixed(_root_.java.lang.Double.parseDouble(tokens({ val value_N72905 = idx; idx += 1; value_N72905 })))
+                    var x1 : Int = fixedPoint.toFixed(_root_.java.lang.Double.parseDouble(tokens({ val value_N70189 = idx; idx += 1; value_N70189 })))
+                    var y1 : Int = fixedPoint.toFixed(_root_.java.lang.Double.parseDouble(tokens({ val value_N70275 = idx; idx += 1; value_N70275 })))
+                    var x2 : Int = fixedPoint.toFixed(_root_.java.lang.Double.parseDouble(tokens({ val value_N70361 = idx; idx += 1; value_N70361 })))
+                    var y2 : Int = fixedPoint.toFixed(_root_.java.lang.Double.parseDouble(tokens({ val value_N70447 = idx; idx += 1; value_N70447 })))
+                    var x3 : Int = fixedPoint.toFixed(_root_.java.lang.Double.parseDouble(tokens({ val value_N70533 = idx; idx += 1; value_N70533 })))
+                    var y3 : Int = fixedPoint.toFixed(_root_.java.lang.Double.parseDouble(tokens({ val value_N70619 = idx; idx += 1; value_N70619 })))
                     if (cmd == 'c') {
                         x1 += curX
                         y1 += curY
@@ -125,8 +125,8 @@ object PathParser {
                     while ((idx < tokens.length) && !isCommand(tokens(idx))) {
                         // If it was lineTo/MoveTo parameters following without explicit token
                         if ((((cmd == 'M') || (cmd == 'm')) || (cmd == 'L')) || (cmd == 'l')) {
-                            var x : Int = fixedPoint.toFixed(_root_.java.lang.Double.parseDouble(tokens({ val value_N74960 = idx; idx += 1; value_N74960 })))
-                            var y : Int = fixedPoint.toFixed(_root_.java.lang.Double.parseDouble(tokens({ val value_N75046 = idx; idx += 1; value_N75046 })))
+                            var x : Int = fixedPoint.toFixed(_root_.java.lang.Double.parseDouble(tokens({ val value_N72674 = idx; idx += 1; value_N72674 })))
+                            var y : Int = fixedPoint.toFixed(_root_.java.lang.Double.parseDouble(tokens({ val value_N72760 = idx; idx += 1; value_N72760 })))
                             if ((cmd == 'm') || (cmd == 'l')) {
                                 x += curX
                                 y += curY
@@ -137,7 +137,7 @@ object PathParser {
                             outY(count(0)) = curY
                             count(0) += 1
                         } else if ((cmd == 'V') || (cmd == 'v')) {
-                            var y : Int = fixedPoint.toFixed(_root_.java.lang.Double.parseDouble(tokens({ val value_N74673 = idx; idx += 1; value_N74673 })))
+                            var y : Int = fixedPoint.toFixed(_root_.java.lang.Double.parseDouble(tokens({ val value_N72387 = idx; idx += 1; value_N72387 })))
                             if (cmd == 'v') {
                                 y += curY
                             }

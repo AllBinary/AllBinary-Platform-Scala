@@ -38,4 +38,7 @@ class SelectValidationView(param_transformInfoInterface : TransformInfoInterface
 
 }
 
+object SelectValidationView {
+}
+
 

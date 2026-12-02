@@ -11,7 +11,7 @@ import _root_.org.allbinary.gui.dialog.BasicTextJDialog
 class DesktopBundle() {
     import _root_.org.allbinary.input.automation.osgi.DesktopBundle.{*}
 
-    private var bundle : Bundle = null
+    private var bundle : Bundle = scala.compiletime.uninitialized
 
     //Constructor
     {

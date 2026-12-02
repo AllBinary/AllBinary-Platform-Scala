@@ -102,4 +102,7 @@ class InputMapping() {
 
 }
 
+object InputMapping {
+}
+
 

@@ -11,7 +11,7 @@ import _root_.org.w3c.dom.Node
 
 class TimeLastModifiedView private () extends DomNodeInterface {
 
-    private var timeLastModified : TimeLastModified = null
+    private var timeLastModified : TimeLastModified = scala.compiletime.uninitialized
 
     def this(timeLastModified : TimeLastModified) = {
         this()
@@ -35,6 +35,9 @@ class TimeLastModifiedView private () extends DomNodeInterface {
         this.timeLastModified = timeLastModified
     }
 
+}
+
+object TimeLastModifiedView {
 }
 
 

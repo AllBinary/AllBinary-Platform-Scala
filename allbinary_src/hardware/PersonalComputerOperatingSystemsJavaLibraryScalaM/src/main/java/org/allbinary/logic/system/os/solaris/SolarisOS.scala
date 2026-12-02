@@ -17,4 +17,7 @@ class SolarisOS() extends GenericOperatingSystem {
 
 }
 
+object SolarisOS {
+}
+
 

@@ -14,6 +14,8 @@ import _root_.org.allbinary.logic.communication.smtp.event.handler.UserEmailEven
 import _root_.org.allbinary.logic.communication.smtp.event.modules.log.LogUserEmailEventListenerModule
 import _root_.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class UserEmailEventHandlerSingletons private() {
     import _root_.org.allbinary.logic.communication.smtp.event.handler.factory.UserEmailEventHandlerSingletons.{*}
@@ -26,18 +28,18 @@ class UserEmailEventHandlerSingletons private() {
 
     //Constructor
     {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
         }
     }
 
     def getInstance(abeClientInformation : AbeClientInformationInterface, userEmailEventNameData : UserEmailEventNameData, userInterface : UserInterface) : UserEmailEventHandler = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.GET_INSTANCE)
         }
         var userEmailEventHandler : UserEmailEventHandler = this.userEmailEventHandlerHashMap.get(userEmailEventNameData).asInstanceOf[UserEmailEventHandler]
         if (userEmailEventHandler == null) {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
                 this.logUtil.putF("Creating New Named UserEmailEventHandler", this, this.commonStrings.GET_INSTANCE)
             }
             //Create New Handler and add listeners
@@ -48,7 +50,7 @@ class UserEmailEventHandlerSingletons private() {
             this.userEmailEventHandlerHashMap.put(userEmailEventNameData, newUserEmailEventHandler)
             return newUserEmailEventHandler
         } else {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
                 this.logUtil.putF("Returning existing UserEmailEventHandler", this, this.commonStrings.GET_INSTANCE)
             }
             //Return existing event Handler

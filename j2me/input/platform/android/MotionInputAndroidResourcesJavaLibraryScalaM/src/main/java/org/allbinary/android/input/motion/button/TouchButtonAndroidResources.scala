@@ -62,4 +62,7 @@ class TouchButtonAndroidResources extends Init {
 
 }
 
+object TouchButtonAndroidResources {
+}
+
 

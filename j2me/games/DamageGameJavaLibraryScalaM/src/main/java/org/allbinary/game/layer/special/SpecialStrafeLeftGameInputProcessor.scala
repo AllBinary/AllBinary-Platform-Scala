@@ -18,4 +18,7 @@ class SpecialStrafeLeftGameInputProcessor(param_collidableDestroyableDamageableL
 
 }
 
+object SpecialStrafeLeftGameInputProcessor {
+}
+
 

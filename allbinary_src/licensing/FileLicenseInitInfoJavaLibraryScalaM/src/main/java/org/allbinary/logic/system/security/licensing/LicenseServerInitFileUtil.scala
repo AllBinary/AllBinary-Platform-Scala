@@ -53,11 +53,11 @@ class LicenseServerInitFileUtil {
             var index : Int = 0
 
             {
-                scala.util.boundary { (break_N71290 : scala.util.boundary.Label[Unit]) ?=>
+                scala.util.boundary { (break_N72455 : scala.util.boundary.Label[Unit]) ?=>
                     while (true) {
                         b = inputStream.read()
                         if (b == -1) {
-                            scala.util.boundary.break()(using break_N71290)
+                            scala.util.boundary.break()(using break_N72455)
                         }
                         fileOutputStream.write(b)
                         index += 1
@@ -76,6 +76,9 @@ class LicenseServerInitFileUtil {
         }
     }
 
+}
+
+object LicenseServerInitFileUtil {
 }
 
 

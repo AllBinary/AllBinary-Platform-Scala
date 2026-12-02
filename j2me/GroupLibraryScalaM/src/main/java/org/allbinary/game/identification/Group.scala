@@ -9,7 +9,7 @@ class Group(param_teamName : String, param_teamId : Short) extends GroupInterfac
 
     private var name : String = StringUtil.getInstance().EMPTY_STRING
 
-    private var teamId : Short = 0
+    private var teamId : Short = scala.compiletime.uninitialized
 
     private var string : String = StringUtil.getInstance().EMPTY_STRING
 
@@ -44,6 +44,9 @@ class Group(param_teamName : String, param_teamId : Short) extends GroupInterfac
         return this.string
     }
 
+}
+
+object Group {
 }
 
 

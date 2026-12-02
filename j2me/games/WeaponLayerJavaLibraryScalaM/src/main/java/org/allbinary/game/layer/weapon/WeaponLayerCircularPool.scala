@@ -19,4 +19,7 @@ class WeaponLayerCircularPool() extends AllBinaryLayerCircularPool {
 
 }
 
+object WeaponLayerCircularPool {
+}
+
 

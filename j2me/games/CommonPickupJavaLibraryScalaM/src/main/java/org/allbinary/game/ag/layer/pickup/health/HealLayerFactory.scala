@@ -14,4 +14,7 @@ class HealLayerFactory extends AllBinaryLayerFactoryInterface {
 
 }
 
+object HealLayerFactory {
+}
+
 

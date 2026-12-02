@@ -23,6 +23,8 @@ import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.string.CommonLabels
 import _root_.org.allbinary.string.CommonStrings
 import _root_.org.allbinary.util.BasicArrayList
+import _root_.java.io.File
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 //data/init/views/TestStore/template/type/genericTemplateObjectConfig.xml
 class FileUtil private() {
@@ -90,7 +92,7 @@ class FileUtil private() {
         var fixedPath : AbPath = new AbPath(fixedPathString, StringUtil.getInstance().EMPTY_STRING)
         this.directory.create(fixedPath)
         val string : String = fixedPath.toFileSystemString()
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+        if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
             this.logUtil.putF(string, this, "fixPath")
         }
         var outPath : AbPath = new AbPath(string, file.getName())
@@ -109,7 +111,7 @@ class FileUtil private() {
             if (!this.copyPrepare(file, outFile, overwriteNewer, overwriteAll)) {
                 return
             } else {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+                if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                     var stringBuffer : StringMaker = new StringMaker()
                     stringBuffer.append("Out File: ")
                     stringBuffer.append(outFile.getPath())
@@ -125,7 +127,7 @@ class FileUtil private() {
             this.copy(fileInputStream, dataOutputStream)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILEERROR)) {
+                if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILEERROR)) {
                     var stringBuffer : StringMaker = new StringMaker()
                     stringBuffer.append("Error Copying File File: ")
                     stringBuffer.append(file.toString())
@@ -148,7 +150,7 @@ class FileUtil private() {
             if (!this.copyPrepare(file, outFile, overwriteNewer, overwriteAll)) {
                 return
             } else {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+                if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                     stringBuffer.delete(0, stringBuffer.length())
                     stringBuffer.append("Out File: ")
                     stringBuffer.append(outFile.getPath())
@@ -164,7 +166,7 @@ class FileUtil private() {
             this.copy(fileInputStream, dataOutputStream)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILEERROR)) {
+                if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILEERROR)) {
                     var stringBuffer : StringMaker = new StringMaker()
                     stringBuffer.append("Error Copying File File: ")
                     stringBuffer.append(file.toString())
@@ -181,7 +183,7 @@ class FileUtil private() {
             var stringBuffer : StringMaker = new StringMaker()
             //Overwrite existing
             if (overwriteAll) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+                if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                     stringBuffer.delete(0, stringBuffer.length())
                     stringBuffer.append("Overwriting File: ")
                     stringBuffer.append(toFile.getPath())
@@ -190,7 +192,7 @@ class FileUtil private() {
                 toFile.delete()
                 toFile.createNewFile()
             } else if ((toFile.lastModified() < fromFile.lastModified()) && overwriteNewer) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+                if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                     stringBuffer.delete(0, stringBuffer.length())
                     stringBuffer.append("Newer by: ")
                     stringBuffer.appendlong(fromFile.lastModified() - toFile.lastModified())
@@ -202,7 +204,7 @@ class FileUtil private() {
                 toFile.delete()
                 toFile.createNewFile()
             } else {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+                if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                     stringBuffer.delete(0, stringBuffer.length())
                     stringBuffer.append("File Already Exists")
                     if (overwriteNewer) {
@@ -228,7 +230,7 @@ class FileUtil private() {
 
     private def copyFile(fromFile : AbFile, toFile : AbFile, overwriteNewer : Boolean, overwriteAll : Boolean) : Unit = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+            if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                 var stringBuffer : StringMaker = new StringMaker()
                 stringBuffer.append("Copying ")
                 stringBuffer.appendlong(fromFile.length())
@@ -247,7 +249,7 @@ class FileUtil private() {
             this.copy(fileInputStream, dataOutputStream)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILEERROR)) {
+                if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILEERROR)) {
                     var stringBuffer : StringMaker = new StringMaker()
                     stringBuffer.append("Error Copying File fromFile: ")
                     stringBuffer.append(fromFile.toString())
@@ -283,7 +285,7 @@ class FileUtil private() {
         stringBuffer.appendint(start)
         stringBuffer.append(" - ")
         stringBuffer.appendint(end)
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+        if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
             this.logUtil.putF(stringBuffer.toString(), getInstance(), "copySomeFilesToDirectory()")
         }
         //PreLogUtil.put(stringBuffer.toString(), this, "copySomeFilesToDirectory()");
@@ -316,7 +318,7 @@ class FileUtil private() {
     //recursively copy files and create directories
     private def copyDirectory(fromFile : AbFile, to : AbFile) : Unit = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+            if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                 val stringBuffer : StringMaker = new StringMaker()
                 stringBuffer.append("Copying Directory from: ")
                 stringBuffer.append(fromFile.getPath())
@@ -333,7 +335,7 @@ class FileUtil private() {
             //copy all files and subdirectories
             val fileArray : Array[AbFile] = FileWrapperUtil.wrapFiles(fromFile.listFiles().asInstanceOf[Array[Object]])
             val size : Int = fileArray.length
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+            if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                 val stringBuffer : StringMaker = new StringMaker()
                 stringBuffer.append("Copying ")
                 stringBuffer.appendint(size)
@@ -361,7 +363,7 @@ class FileUtil private() {
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILEERROR)) {
+                if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILEERROR)) {
                     val stringBuffer : StringMaker = new StringMaker()
                     stringBuffer.append("Error Copying Directory fromFile: ")
                     stringBuffer.append(fromFile.toString())
@@ -378,7 +380,7 @@ class FileUtil private() {
     def copy(fromAbPath : AbPath, to : AbPath) : Boolean = this.synchronized {
         val COPY : String = "copy"
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+            if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                 val stringBuffer : StringMaker = new StringMaker()
                 stringBuffer.append("Copying AbPaths from: ")
                 stringBuffer.append(fromAbPath.toString())
@@ -400,7 +402,7 @@ class FileUtil private() {
                     //keep the same file
                     var file : AbFile = AbFile.createAbFileWithChild(toLocationFile, fromLocationFile.getName())
                     this.copyFile(fromLocationFile, file)
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+                    if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                         var stringBuffer : StringMaker = new StringMaker()
                         stringBuffer.append("Copied file=")
                         stringBuffer.append(fromLocationFile.getName())
@@ -413,7 +415,7 @@ class FileUtil private() {
                 } else {
                     //rename the file
                     this.copyFile(fromLocationFile, toLocationFile)
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+                    if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                         var stringBuffer : StringMaker = new StringMaker()
                         stringBuffer.append("Copied file with new name ")
                         stringBuffer.append(" from: ")
@@ -425,8 +427,8 @@ class FileUtil private() {
                 }
             } else if (fromLocationFile.isDirectory() && toLocationFile.isDirectory()) {
                 //check last character
-                if (fromAbPath.toFileSystemString().charAt(fromAbPath.toFileSystemString().length() - 1) == _root_.java.io.File.separatorChar) {
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+                if (fromAbPath.toFileSystemString().charAt(fromAbPath.toFileSystemString().length() - 1) == File.separatorChar) {
+                    if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                         this.logUtil.putF("Copying subdirectories", getInstance(), COPY)
                     }
                     var fileArray : Array[AbFile] = FileWrapperUtil.wrapFiles(fromLocationFile.listFiles().asInstanceOf[Array[Object]])
@@ -446,15 +448,15 @@ class FileUtil private() {
                             index += 1
                         }
                     }
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+                    if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                         this.logUtil.putF("Copied subdirectories", getInstance(), COPY)
                     }
                 } else {
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+                    if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                         this.logUtil.putF("Copyinhg directory", getInstance(), COPY)
                     }
                     this.copyDirectory(fromLocationFile, toLocationFile)
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
+                    if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILE)) {
                         this.logUtil.putF("Copied directory", getInstance(), COPY)
                     }
                 }
@@ -462,7 +464,7 @@ class FileUtil private() {
             return true
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILEERROR)) {
+                if (LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory.FILEERROR)) {
                     val stringBuffer : StringMaker = new StringMaker()
                     stringBuffer.append("Error Copying fromAbPath: ")
                     stringBuffer.append(fromAbPath.toString())

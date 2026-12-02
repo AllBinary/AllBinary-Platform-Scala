@@ -6,10 +6,11 @@ import _root_.java.awt.image.BufferedImage
 import _root_.org.allbinary.logic.util.event.AllBinaryEventObject
 
 class CapturedImageWorkerResultsEvent(param_anyType : Object, param_frame : _root_.java.lang.Long, param_bufferedImage : BufferedImage) extends AllBinaryEventObject(param_anyType) {
+    import _root_.org.allbinary.input.media.image.capture.CapturedImageWorkerResultsEvent.*
 
-    private var frame : _root_.java.lang.Long = null
+    private var frame : _root_.java.lang.Long = scala.compiletime.uninitialized
 
-    private var bufferedImage : BufferedImage = null
+    private var bufferedImage : BufferedImage = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -32,6 +33,10 @@ class CapturedImageWorkerResultsEvent(param_anyType : Object, param_frame : _roo
         return this.frame
     }
 
+}
+
+object CapturedImageWorkerResultsEvent {
+    export AllBinaryEventObject.{*}
 }
 
 

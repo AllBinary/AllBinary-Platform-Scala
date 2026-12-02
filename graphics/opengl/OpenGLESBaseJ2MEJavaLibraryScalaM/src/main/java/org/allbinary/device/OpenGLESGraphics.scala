@@ -42,4 +42,7 @@ class OpenGLESGraphics() extends OpenGLSurfaceChangedInterface with GraphicsInte
 
 }
 
+object OpenGLESGraphics {
+}
+
 

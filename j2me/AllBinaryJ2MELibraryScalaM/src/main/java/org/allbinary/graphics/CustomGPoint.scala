@@ -7,11 +7,11 @@ class CustomGPoint(param_x : Int, param_y : Int, param_z : Int) extends GPoint(p
     import _root_.org.allbinary.graphics.CustomGPoint.{NULL_CUSTOM_POINT as _, *}
     def NULL_CUSTOM_POINT : CustomGPoint = _root_.org.allbinary.graphics.CustomGPoint.NULL_CUSTOM_POINT
 
-    private var cx : Int = 0
+    private var cx : Int = scala.compiletime.uninitialized
 
-    private var cy : Int = 0
+    private var cy : Int = scala.compiletime.uninitialized
 
-    private var cz : Int = 0
+    private var cz : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -47,6 +47,7 @@ class CustomGPoint(param_x : Int, param_y : Int, param_z : Int) extends GPoint(p
 }
 
 object CustomGPoint {
+    export GPoint.{getInstance as _, *}
     val NULL_CUSTOM_POINT : CustomGPoint = new CustomGPoint(0, 0, 0)
 
     def getInstance(point : GPoint) : CustomGPoint = {

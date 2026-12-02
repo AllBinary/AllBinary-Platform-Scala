@@ -16,11 +16,11 @@ import _root_.org.allbinary.string.CommonStrings
 class OnDemandLoader(param_onDemandResourcesFactory : OnDemandResourcesFactory, param_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory : GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, param_resourceAnimationInterfaceFactoryInterfaceFactory : BaseResourceAnimationInterfaceFactoryInterfaceFactory) {
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    private var onDemandResourcesFactory : OnDemandResourcesFactory = null
+    private var onDemandResourcesFactory : OnDemandResourcesFactory = scala.compiletime.uninitialized
 
-    private var gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory : GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory = null
+    private var gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory : GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory = scala.compiletime.uninitialized
 
-    private var resourceAnimationInterfaceFactoryInterfaceFactory : BaseResourceAnimationInterfaceFactoryInterfaceFactory = null
+    private var resourceAnimationInterfaceFactoryInterfaceFactory : BaseResourceAnimationInterfaceFactoryInterfaceFactory = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -82,6 +82,9 @@ class OnDemandLoader(param_onDemandResourcesFactory : OnDemandResourcesFactory, 
         }
     }
 
+}
+
+object OnDemandLoader {
 }
 
 

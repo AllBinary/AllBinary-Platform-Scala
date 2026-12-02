@@ -16,10 +16,11 @@ import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.util.BasicArrayList
 
 class GameDifficultyOptions(param_commandListener : CommandListener, param_title : String, param_list : BasicArrayList, param_backgrounBasicColor : BasicColor, param_foregroundBasicColor : BasicColor) extends CommandForm(param_commandListener, param_title, param_backgrounBasicColor, param_foregroundBasicColor) {
+    import _root_.org.allbinary.game.configuration.GameDifficultyOptions.*
 
     private val meUtil : MIDPUtil = MIDPUtil.getInstance()
 
-    private var list : BasicArrayList = null
+    private var list : BasicArrayList = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -106,6 +107,10 @@ class GameDifficultyOptions(param_commandListener : CommandListener, param_title
         return value
     }
 
+}
+
+object GameDifficultyOptions {
+    export CommandForm.{*}
 }
 
 

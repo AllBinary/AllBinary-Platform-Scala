@@ -12,4 +12,7 @@ class HighScoresCanvasNoInputProcessorFactory extends HighScoresCanvasInputProce
 
 }
 
+object HighScoresCanvasNoInputProcessorFactory {
+}
+
 

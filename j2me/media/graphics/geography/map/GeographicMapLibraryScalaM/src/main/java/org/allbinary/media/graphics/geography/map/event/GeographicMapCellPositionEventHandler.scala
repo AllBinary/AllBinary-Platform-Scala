@@ -94,6 +94,7 @@ class GeographicMapCellPositionEventHandler private() extends BasicEventHandler 
 }
 
 object GeographicMapCellPositionEventHandler {
+    export BasicEventHandler.{*}
     private var instance : GeographicMapCellPositionEventHandler = new GeographicMapCellPositionEventHandler()
 
     def getInstance() : GeographicMapCellPositionEventHandler = {

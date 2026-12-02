@@ -9,6 +9,7 @@ import _root_.org.allbinary.string.CommonStrings
 import _root_.org.eclipse.swt.SWT
 import _root_.org.eclipse.swt.graphics.GC
 import _root_.org.eclipse.swt.graphics.ImageData
+import _root_.org.eclipse.swt.graphics.Image
 
 class ImageSwtRotationUtil private() {
     import _root_.org.allbinary.media.image.ImageSwtRotationUtil.{*}
@@ -26,7 +27,7 @@ class ImageSwtRotationUtil private() {
 
     private val NO_COPY : String = "SWT should not copy images after initial loading as the alpha is not honored"
 
-    def getRotatedImage(bufferedImage : _root_.org.eclipse.swt.graphics.Image, totalAngle : Int) : _root_.org.eclipse.swt.graphics.Image = {
+    def getRotatedImage(bufferedImage : Image, totalAngle : Int) : Image = {
         if (!this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)) {
             this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR)
             return bufferedImage
@@ -35,7 +36,7 @@ class ImageSwtRotationUtil private() {
         return bufferedImage
     }
 
-    private def getRotatedImage2(bufferedImage : _root_.org.eclipse.swt.graphics.Image, newBufferedImage : _root_.org.eclipse.swt.graphics.Image, gc : GC, angle : Float) : _root_.org.eclipse.swt.graphics.Image = {
+    private def getRotatedImage2(bufferedImage : Image, newBufferedImage : Image, gc : GC, angle : Float) : Image = {
         if (!this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)) {
             this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR)
             return bufferedImage
@@ -44,17 +45,17 @@ class ImageSwtRotationUtil private() {
         return bufferedImage
     }
 
-    def rotateImage(originalSwtImage : _root_.org.eclipse.swt.graphics.Image, newSwtImage : _root_.org.eclipse.swt.graphics.Image, gc : GC, totalAngle : Int) : _root_.org.eclipse.swt.graphics.Image = {
+    def rotateImage(originalSwtImage : Image, newSwtImage : Image, gc : GC, totalAngle : Int) : Image = {
         //final org.eclipse.swt.graphics.Image bufferedImage
         return this.getRotatedImage2(originalSwtImage, newSwtImage, gc, totalAngle)
     }
 
-    def getRotatedImageSWT(bufferedImage : _root_.org.eclipse.swt.graphics.Image, newSwtImage : _root_.org.eclipse.swt.graphics.Image, gc : GC, totalAngle : Int) : _root_.org.eclipse.swt.graphics.Image = {
+    def getRotatedImageSWT(bufferedImage : Image, newSwtImage : Image, gc : GC, totalAngle : Int) : Image = {
         return this.getRotatedImage2(bufferedImage, newSwtImage, gc, totalAngle)
     }
 
-    def getRotatedImages(bufferedImage : _root_.org.eclipse.swt.graphics.Image, numberOfFrames : Int, totalAngle : Int) : Array[_root_.org.eclipse.swt.graphics.Image] = {
-        val bufferedImageArray : Array[_root_.org.eclipse.swt.graphics.Image] = new Array[_root_.org.eclipse.swt.graphics.Image](numberOfFrames)
+    def getRotatedImages(bufferedImage : Image, numberOfFrames : Int, totalAngle : Int) : Array[Image] = {
+        val bufferedImageArray : Array[Image] = new Array[Image](numberOfFrames)
         var angle : Int = 0
         val size : Int = bufferedImageArray.length
 
@@ -69,7 +70,7 @@ class ImageSwtRotationUtil private() {
         return bufferedImageArray
     }
 
-    def createSpriteImage(bufferedImageArray : Array[_root_.org.eclipse.swt.graphics.Image]) : _root_.org.eclipse.swt.graphics.Image = {
+    def createSpriteImage(bufferedImageArray : Array[Image]) : Image = {
         var columns : Int = 9
         var rows : Int = 0
         val size : Int = bufferedImageArray.length
@@ -81,16 +82,16 @@ class ImageSwtRotationUtil private() {
         if ((size % columns) != 0) {
             rows += 1
         }
-        val firstBufferedImage : _root_.org.eclipse.swt.graphics.Image = bufferedImageArray(0)
+        val firstBufferedImage : Image = bufferedImageArray(0)
         var imageData : ImageData = firstBufferedImage.getImageData()
-        val bufferedImage : _root_.org.eclipse.swt.graphics.Image = this.imageUtil.create(imageData.width * columns, imageData.height * rows)
+        val bufferedImage : Image = this.imageUtil.create(imageData.width * columns, imageData.height * rows)
         val gc : GC = new GC(bufferedImage)
         //g.clearRect(0, 0, newBufferedImage.getWidth(), newBufferedImage.getHeight());
         gc.setAntialias(SWT.ON)
         gc.setInterpolation(SWT.HIGH)
         var columnIndex : Int = 0
         var rowIndex : Int = 0
-        var nextBufferedImage : _root_.org.eclipse.swt.graphics.Image = null
+        var nextBufferedImage : Image = null
 
         {
             var index : Int = 0

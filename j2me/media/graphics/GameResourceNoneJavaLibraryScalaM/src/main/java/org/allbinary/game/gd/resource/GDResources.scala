@@ -9,7 +9,7 @@ class GDResources {
 
     val resourceStringArray : Array[String] = Array[String]()
 
-    var currentLayoutRequiredTotal : Int = 0
+    var currentLayoutRequiredTotal : Int = scala.compiletime.uninitialized
 
 }
 

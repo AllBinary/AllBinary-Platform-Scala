@@ -14,4 +14,7 @@ class RTSLayerFormFactory extends RTSLayerFormFactoryInterface {
 
 }
 
+object RTSLayerFormFactory {
+}
+
 

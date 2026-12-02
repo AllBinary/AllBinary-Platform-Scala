@@ -6,20 +6,22 @@ import _root_.java.util.HashMap
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class EmailServerConfiguration() extends EmailServerConfigurationInterface {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var accountName : String = null
+    private var accountName : String = scala.compiletime.uninitialized
 
-    private var password : String = null
+    private var password : String = scala.compiletime.uninitialized
 
-    private var smtpServer : String = null
+    private var smtpServer : String = scala.compiletime.uninitialized
 
     //Constructor
     {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             val commonStrings : CommonStrings = CommonStrings.getInstance()
             this.logUtil.putF(commonStrings.START, this, commonStrings.CONSTRUCTOR)
         }
@@ -28,7 +30,7 @@ class EmailServerConfiguration() extends EmailServerConfigurationInterface {
 
     def this(account : String, password : String, server : String) = {
         this()
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             val commonStrings : CommonStrings = CommonStrings.getInstance()
             this.logUtil.putF(commonStrings.START, this, "EmailServerConfiguration(HashMap)")
         }
@@ -40,7 +42,7 @@ class EmailServerConfiguration() extends EmailServerConfigurationInterface {
 
     def this(hashMap : HashMap[Object, Object]) = {
         this()
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             val commonStrings : CommonStrings = CommonStrings.getInstance()
             this.logUtil.putF(commonStrings.START, this, "EmailServerConfiguration(HashMap)")
         }
@@ -75,7 +77,7 @@ class EmailServerConfiguration() extends EmailServerConfigurationInterface {
     }
 
     def log() : Unit = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             this.logUtil.putF(this.toString(), this, "EmailServerConfiguration")
         }
     }
@@ -84,6 +86,9 @@ class EmailServerConfiguration() extends EmailServerConfigurationInterface {
         return ((((("Email Server Configuration:\n" + "Smtp Server: \n") + this.getSmtpServer()) + "\nAccount Name: ") + this.getAccountName()) + "\nPassword: ") + this.getPassword()
     }
 
+}
+
+object EmailServerConfiguration {
 }
 
 

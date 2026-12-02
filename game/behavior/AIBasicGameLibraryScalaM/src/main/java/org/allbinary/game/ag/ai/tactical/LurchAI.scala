@@ -10,10 +10,11 @@ import _root_.org.allbinary.layer.AllBinaryLayer
 import _root_.org.allbinary.layer.AllBinaryLayerManager
 
 class LurchAI(param_ownerLayerInterface : AllBinaryLayer, param_gameInput : GameInput) extends BasicAI(param_ownerLayerInterface, param_gameInput) {
+    import _root_.org.allbinary.game.ag.ai.tactical.LurchAI.*
 
     var currentRelativeAngle : Int = 0
 
-    private var currentSpeed : Int = 0
+    private var currentSpeed : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -78,6 +79,10 @@ class LurchAI(param_ownerLayerInterface : AllBinaryLayer, param_gameInput : Game
         ownerLayerInterface.setPosition(ownerLayerInterface.getXP(), y, ownerLayerInterface.getZP())
     }
 
+}
+
+object LurchAI {
+    export BasicAI.{*}
 }
 
 

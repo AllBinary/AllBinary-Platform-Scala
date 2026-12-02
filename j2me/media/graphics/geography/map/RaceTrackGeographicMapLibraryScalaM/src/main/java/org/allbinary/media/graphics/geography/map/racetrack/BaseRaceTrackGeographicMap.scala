@@ -15,15 +15,16 @@ import _root_.org.allbinary.media.graphics.geography.map.GeographicMapCellPositi
 import _root_.org.allbinary.media.graphics.geography.map.GeographicMapCellType
 
 class BaseRaceTrackGeographicMap(param_raceTrackInfo : RaceTrackInfo, param_raceTrackData : RaceTrackData, param_tiledLayer : AllBinaryTiledLayer, param_miniGeographicMap : BasicGeographicMap, param_geographicMapCellPositionFactoryInterface : GeographicMapCellPositionFactoryInterface, param_geographicMapCellPositionBaseFactory : GeographicMapCellPositionBaseFactory, param_geographicMapCellTypeFactory : GeographicMapCellTypeFactory) extends BasicGeographicMap(param_raceTrackInfo.getId(), param_raceTrackInfo.getName(), param_raceTrackData.getCellTypeIdToGeographicMapCellTypeArray(), param_tiledLayer, param_raceTrackInfo.getForegroundBasicColor(), param_raceTrackInfo.getBackgroundBasicColor(), param_geographicMapCellPositionFactoryInterface, param_geographicMapCellPositionBaseFactory, param_geographicMapCellTypeFactory) with RaceTrackGeographicMapInterface {
+    import _root_.org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap.*
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
     //public static final String NAME = "RACE_TRACK_MAP";
-    private var raceTrackInfo : RaceTrackInfo = null
+    private var raceTrackInfo : RaceTrackInfo = scala.compiletime.uninitialized
 
-    private var raceTrackData : RaceTrackData = null
+    private var raceTrackData : RaceTrackData = scala.compiletime.uninitialized
 
-    private var miniGeographicMap : BasicGeographicMap = null
+    private var miniGeographicMap : BasicGeographicMap = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -116,6 +117,10 @@ class BaseRaceTrackGeographicMap(param_raceTrackInfo : RaceTrackInfo, param_race
         return super.getBackgroundBasicColor()
     }
 
+}
+
+object BaseRaceTrackGeographicMap {
+    export BasicGeographicMap.{*}
 }
 
 

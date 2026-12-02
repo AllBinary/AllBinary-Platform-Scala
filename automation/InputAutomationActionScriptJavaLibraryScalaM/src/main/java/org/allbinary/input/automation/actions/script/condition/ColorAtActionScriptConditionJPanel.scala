@@ -6,60 +6,70 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.string.StringValidationUtil
 import _root_.org.allbinary.media.image.analysis.ColorRangeInterface
 import _root_.org.allbinary.string.CommonStrings
+import _root_.java.awt.Dimension
+import _root_.java.awt.event.ActionEvent
+import _root_.java.awt.event.ActionListener
+import _root_.javax.swing.GroupLayout
+import _root_.javax.swing.JButton
+import _root_.javax.swing.JDialog
+import _root_.javax.swing.JLabel
+import _root_.javax.swing.JPanel
+import _root_.javax.swing.JTextField
+import _root_.javax.swing.LayoutStyle
 
 /**  *  * @author  USER  */
-class ColorAtActionScriptConditionJPanel(param_colorAtActionScriptConditionInterface : ColorAtActionScriptConditionInterface) extends _root_.javax.swing.JPanel {
+class ColorAtActionScriptConditionJPanel(param_colorAtActionScriptConditionInterface : ColorAtActionScriptConditionInterface) extends JPanel {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var colorAtActionScriptConditionInterface : ColorAtActionScriptConditionInterface = null
+    private var colorAtActionScriptConditionInterface : ColorAtActionScriptConditionInterface = scala.compiletime.uninitialized
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private var blueJLabel : _root_.javax.swing.JLabel = null
+    private var blueJLabel : JLabel = scala.compiletime.uninitialized
 
-    private var colorAtActionJButton : _root_.javax.swing.JButton = null
+    private var colorAtActionJButton : JButton = scala.compiletime.uninitialized
 
-    private var colorAtActionJDialog : _root_.javax.swing.JDialog = null
+    private var colorAtActionJDialog : JDialog = scala.compiletime.uninitialized
 
-    private var colorAtXJTextField : _root_.javax.swing.JTextField = null
+    private var colorAtXJTextField : JTextField = scala.compiletime.uninitialized
 
-    private var colorAtYJTextField : _root_.javax.swing.JTextField = null
+    private var colorAtYJTextField : JTextField = scala.compiletime.uninitialized
 
-    private var colorRangeJLabel : _root_.javax.swing.JLabel = null
+    private var colorRangeJLabel : JLabel = scala.compiletime.uninitialized
 
-    private var greenJLabel : _root_.javax.swing.JLabel = null
+    private var greenJLabel : JLabel = scala.compiletime.uninitialized
 
-    private var jLabel1 : _root_.javax.swing.JLabel = null
+    private var jLabel1 : JLabel = scala.compiletime.uninitialized
 
-    private var locationJLabel : _root_.javax.swing.JLabel = null
+    private var locationJLabel : JLabel = scala.compiletime.uninitialized
 
-    private var maxBlueJTextField : _root_.javax.swing.JTextField = null
+    private var maxBlueJTextField : JTextField = scala.compiletime.uninitialized
 
-    private var maxGreenJTextField : _root_.javax.swing.JTextField = null
+    private var maxGreenJTextField : JTextField = scala.compiletime.uninitialized
 
-    private var maxJLabel : _root_.javax.swing.JLabel = null
+    private var maxJLabel : JLabel = scala.compiletime.uninitialized
 
-    private var maxRedJTextField : _root_.javax.swing.JTextField = null
+    private var maxRedJTextField : JTextField = scala.compiletime.uninitialized
 
-    private var minBlueJTextField : _root_.javax.swing.JTextField = null
+    private var minBlueJTextField : JTextField = scala.compiletime.uninitialized
 
-    private var minGreenJTextField : _root_.javax.swing.JTextField = null
+    private var minGreenJTextField : JTextField = scala.compiletime.uninitialized
 
-    private var minJLabel : _root_.javax.swing.JLabel = null
+    private var minJLabel : JLabel = scala.compiletime.uninitialized
 
-    private var minRedJTextField : _root_.javax.swing.JTextField = null
+    private var minRedJTextField : JTextField = scala.compiletime.uninitialized
 
-    private var okJButton : _root_.javax.swing.JButton = null
+    private var okJButton : JButton = scala.compiletime.uninitialized
 
-    private var redJLabel : _root_.javax.swing.JLabel = null
+    private var redJLabel : JLabel = scala.compiletime.uninitialized
 
-    private var titleJLabel : _root_.javax.swing.JLabel = null
+    private var titleJLabel : JLabel = scala.compiletime.uninitialized
 
-    private var xJLabel : _root_.javax.swing.JLabel = null
+    private var xJLabel : JLabel = scala.compiletime.uninitialized
 
-    private var yJLabel : _root_.javax.swing.JLabel = null
+    private var yJLabel : JLabel = scala.compiletime.uninitialized
 
     /** Creates new form ColorAtActionJPanel */
     //Constructor
@@ -103,111 +113,111 @@ class ColorAtActionScriptConditionJPanel(param_colorAtActionScriptConditionInter
         this.colorAtActionScriptConditionInterface.log()
     }
 
-    def getColorAtXJTextField() : _root_.javax.swing.JTextField = {
+    def getColorAtXJTextField() : JTextField = {
         return this.colorAtXJTextField
     }
 
-    def setColorAtXJTextField(colorAtXJTextField : _root_.javax.swing.JTextField) : Unit = {
+    def setColorAtXJTextField(colorAtXJTextField : JTextField) : Unit = {
         this.colorAtXJTextField = colorAtXJTextField
     }
 
-    def getColorAtYJTextField() : _root_.javax.swing.JTextField = {
+    def getColorAtYJTextField() : JTextField = {
         return this.colorAtYJTextField
     }
 
-    def setColorAtYJTextField(colorAtYJTextField : _root_.javax.swing.JTextField) : Unit = {
+    def setColorAtYJTextField(colorAtYJTextField : JTextField) : Unit = {
         this.colorAtYJTextField = colorAtYJTextField
     }
 
-    def getMaxBlueJTextField() : _root_.javax.swing.JTextField = {
+    def getMaxBlueJTextField() : JTextField = {
         return this.maxBlueJTextField
     }
 
-    def setMaxBlueJTextField(maxBlueJTextField : _root_.javax.swing.JTextField) : Unit = {
+    def setMaxBlueJTextField(maxBlueJTextField : JTextField) : Unit = {
         this.maxBlueJTextField = maxBlueJTextField
     }
 
-    def getMaxGreenJTextField() : _root_.javax.swing.JTextField = {
+    def getMaxGreenJTextField() : JTextField = {
         return this.maxGreenJTextField
     }
 
-    def setMaxGreenJTextField(maxGreenJTextField : _root_.javax.swing.JTextField) : Unit = {
+    def setMaxGreenJTextField(maxGreenJTextField : JTextField) : Unit = {
         this.maxGreenJTextField = maxGreenJTextField
     }
 
-    def getMaxRedJTextField() : _root_.javax.swing.JTextField = {
+    def getMaxRedJTextField() : JTextField = {
         return this.maxRedJTextField
     }
 
-    def setMaxRedJTextField(maxRedJTextField : _root_.javax.swing.JTextField) : Unit = {
+    def setMaxRedJTextField(maxRedJTextField : JTextField) : Unit = {
         this.maxRedJTextField = maxRedJTextField
     }
 
-    def getMinBlueJTextField() : _root_.javax.swing.JTextField = {
+    def getMinBlueJTextField() : JTextField = {
         return this.minBlueJTextField
     }
 
-    def setMinBlueJTextField(minBlueJTextField : _root_.javax.swing.JTextField) : Unit = {
+    def setMinBlueJTextField(minBlueJTextField : JTextField) : Unit = {
         this.minBlueJTextField = minBlueJTextField
     }
 
-    def getMinGreenJTextField() : _root_.javax.swing.JTextField = {
+    def getMinGreenJTextField() : JTextField = {
         return this.minGreenJTextField
     }
 
-    def setMinGreenJTextField(minGreenJTextField : _root_.javax.swing.JTextField) : Unit = {
+    def setMinGreenJTextField(minGreenJTextField : JTextField) : Unit = {
         this.minGreenJTextField = minGreenJTextField
     }
 
-    def getMinRedJTextField() : _root_.javax.swing.JTextField = {
+    def getMinRedJTextField() : JTextField = {
         return this.minRedJTextField
     }
 
-    def setMinRedJTextField(minRedJTextField : _root_.javax.swing.JTextField) : Unit = {
+    def setMinRedJTextField(minRedJTextField : JTextField) : Unit = {
         this.minRedJTextField = minRedJTextField
     }
 
-    def getYJLabel() : _root_.javax.swing.JLabel = {
+    def getYJLabel() : JLabel = {
         return this.yJLabel
     }
 
-    def setYJLabel(yJLabel : _root_.javax.swing.JLabel) : Unit = {
+    def setYJLabel(yJLabel : JLabel) : Unit = {
         this.yJLabel = yJLabel
     }
 
-    def getColorAtActionJDialog() : _root_.javax.swing.JDialog = {
+    def getColorAtActionJDialog() : JDialog = {
         return this.colorAtActionJDialog
     }
 
-    def setColorAtActionJDialog(colorAtActionJDialog : _root_.javax.swing.JDialog) : Unit = {
+    def setColorAtActionJDialog(colorAtActionJDialog : JDialog) : Unit = {
         this.colorAtActionJDialog = colorAtActionJDialog
     }
 
     // <editor-fold defaultstate="collapsed" desc=" Generated Code ">//GEN-BEGIN:initComponents
     private def initComponents() : Unit = {
-        this.colorAtActionJDialog = new _root_.javax.swing.JDialog()
-        this.titleJLabel = new _root_.javax.swing.JLabel()
-        this.locationJLabel = new _root_.javax.swing.JLabel()
-        this.colorAtXJTextField = new _root_.javax.swing.JTextField()
-        this.xJLabel = new _root_.javax.swing.JLabel()
-        this.yJLabel = new _root_.javax.swing.JLabel()
-        this.colorAtYJTextField = new _root_.javax.swing.JTextField()
-        this.colorRangeJLabel = new _root_.javax.swing.JLabel()
-        this.redJLabel = new _root_.javax.swing.JLabel()
-        this.minJLabel = new _root_.javax.swing.JLabel()
-        this.maxJLabel = new _root_.javax.swing.JLabel()
-        this.greenJLabel = new _root_.javax.swing.JLabel()
-        this.blueJLabel = new _root_.javax.swing.JLabel()
-        this.minRedJTextField = new _root_.javax.swing.JTextField()
-        this.maxRedJTextField = new _root_.javax.swing.JTextField()
-        this.maxGreenJTextField = new _root_.javax.swing.JTextField()
-        this.minBlueJTextField = new _root_.javax.swing.JTextField()
-        this.maxBlueJTextField = new _root_.javax.swing.JTextField()
-        this.okJButton = new _root_.javax.swing.JButton()
-        this.minGreenJTextField = new _root_.javax.swing.JTextField()
-        this.colorAtActionJButton = new _root_.javax.swing.JButton()
-        this.jLabel1 = new _root_.javax.swing.JLabel()
-        this.colorAtActionJDialog.setMinimumSize(new _root_.java.awt.Dimension(350, 250))
+        this.colorAtActionJDialog = new JDialog()
+        this.titleJLabel = new JLabel()
+        this.locationJLabel = new JLabel()
+        this.colorAtXJTextField = new JTextField()
+        this.xJLabel = new JLabel()
+        this.yJLabel = new JLabel()
+        this.colorAtYJTextField = new JTextField()
+        this.colorRangeJLabel = new JLabel()
+        this.redJLabel = new JLabel()
+        this.minJLabel = new JLabel()
+        this.maxJLabel = new JLabel()
+        this.greenJLabel = new JLabel()
+        this.blueJLabel = new JLabel()
+        this.minRedJTextField = new JTextField()
+        this.maxRedJTextField = new JTextField()
+        this.maxGreenJTextField = new JTextField()
+        this.minBlueJTextField = new JTextField()
+        this.maxBlueJTextField = new JTextField()
+        this.okJButton = new JButton()
+        this.minGreenJTextField = new JTextField()
+        this.colorAtActionJButton = new JButton()
+        this.jLabel1 = new JLabel()
+        this.colorAtActionJDialog.setMinimumSize(new Dimension(350, 250))
         this.titleJLabel.setText("              Color At Action Options            ")
         this.locationJLabel.setText("Location:")
         this.xJLabel.setText("X:")
@@ -219,44 +229,47 @@ class ColorAtActionScriptConditionJPanel(param_colorAtActionScriptConditionInter
         this.greenJLabel.setText("Green:")
         this.blueJLabel.setText("Blue:")
         this.okJButton.setText("OK")
-        this.okJButton.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.okJButton.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     okJButtonActionPerformed(evt)
                 }
 
             })
-        var colorAtActionJDialogLayout : _root_.javax.swing.GroupLayout = new _root_.javax.swing.GroupLayout(this.colorAtActionJDialog.getContentPane())
+        var colorAtActionJDialogLayout : GroupLayout = new GroupLayout(this.colorAtActionJDialog.getContentPane())
         this.colorAtActionJDialog.getContentPane().setLayout(colorAtActionJDialogLayout)
-        colorAtActionJDialogLayout.setHorizontalGroup(colorAtActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(colorAtActionJDialogLayout.createSequentialGroup().addContainerGap().addGroup(colorAtActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(colorAtActionJDialogLayout.createSequentialGroup().addGroup(colorAtActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.TRAILING).addComponent(okJButton).addGroup(colorAtActionJDialogLayout.createSequentialGroup().addGroup(colorAtActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING, false).addGroup(colorAtActionJDialogLayout.createSequentialGroup().addGroup(colorAtActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addComponent(blueJLabel).addComponent(greenJLabel).addComponent(redJLabel).addComponent(colorRangeJLabel)).addGap(29, 29, 29)).addGroup(_root_.javax.swing.GroupLayout.Alignment.TRAILING, colorAtActionJDialogLayout.createSequentialGroup().addComponent(locationJLabel).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.java.lang.Short.MAX_VALUE).addComponent(xJLabel).addGap(18, 18, 18))).addGroup(colorAtActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addComponent(minBlueJTextField, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 40, _root_.java.lang.Short.MAX_VALUE).addComponent(minGreenJTextField, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 40, _root_.java.lang.Short.MAX_VALUE).addComponent(minJLabel, _root_.javax.swing.GroupLayout.Alignment.TRAILING, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.java.lang.Short.MAX_VALUE).addComponent(minRedJTextField, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 40, _root_.java.lang.Short.MAX_VALUE).addComponent(colorAtXJTextField, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 40, _root_.java.lang.Short.MAX_VALUE)).addGap(16, 16, 16))).addGap(6, 6, 6).addComponent(yJLabel).addGap(24, 24, 24).addGroup(colorAtActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.TRAILING).addComponent(maxJLabel, _root_.javax.swing.GroupLayout.Alignment.LEADING, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.java.lang.Short.MAX_VALUE).addGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING, colorAtActionJDialogLayout.createSequentialGroup().addGap(1, 1, 1).addGroup(colorAtActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING, false).addComponent(maxBlueJTextField, _root_.javax.swing.GroupLayout.Alignment.TRAILING).addComponent(maxRedJTextField, _root_.javax.swing.GroupLayout.Alignment.TRAILING, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 43, _root_.java.lang.Short.MAX_VALUE).addComponent(maxGreenJTextField, _root_.javax.swing.GroupLayout.Alignment.TRAILING, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, 43, _root_.javax.swing.GroupLayout.PREFERRED_SIZE))).addComponent(colorAtYJTextField, _root_.javax.swing.GroupLayout.Alignment.LEADING, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, 44, _root_.java.lang.Short.MAX_VALUE)).addGap(22, 22, 22)).addGroup(_root_.javax.swing.GroupLayout.Alignment.TRAILING, colorAtActionJDialogLayout.createSequentialGroup().addComponent(titleJLabel).addGap(33, 33, 33)))))
-        colorAtActionJDialogLayout.setVerticalGroup(colorAtActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(colorAtActionJDialogLayout.createSequentialGroup().addContainerGap().addComponent(titleJLabel).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(colorAtActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(colorAtActionJDialogLayout.createSequentialGroup().addGap(15, 15, 15).addGroup(colorAtActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.BASELINE).addComponent(xJLabel).addComponent(locationJLabel).addComponent(colorAtXJTextField, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE).addComponent(yJLabel)).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(colorAtActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.BASELINE).addComponent(minJLabel).addComponent(colorRangeJLabel)).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(colorAtActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.BASELINE).addComponent(minRedJTextField, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE).addComponent(redJLabel)).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(colorAtActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.BASELINE).addComponent(greenJLabel).addComponent(minGreenJTextField, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE)).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(colorAtActionJDialogLayout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.BASELINE).addComponent(blueJLabel).addComponent(minBlueJTextField, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE)).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED, 17, _root_.java.lang.Short.MAX_VALUE).addComponent(okJButton)).addGroup(colorAtActionJDialogLayout.createSequentialGroup().addGap(14, 14, 14).addComponent(colorAtYJTextField, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(maxJLabel).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(maxRedJTextField, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(maxGreenJTextField, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(maxBlueJTextField, _root_.javax.swing.GroupLayout.PREFERRED_SIZE, _root_.javax.swing.GroupLayout.DEFAULT_SIZE, _root_.javax.swing.GroupLayout.PREFERRED_SIZE))).addContainerGap()))
-        setPreferredSize(new _root_.java.awt.Dimension(100, 0))
+        colorAtActionJDialogLayout.setHorizontalGroup(colorAtActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(colorAtActionJDialogLayout.createSequentialGroup().addContainerGap().addGroup(colorAtActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(colorAtActionJDialogLayout.createSequentialGroup().addGroup(colorAtActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.TRAILING).addComponent(okJButton).addGroup(colorAtActionJDialogLayout.createSequentialGroup().addGroup(colorAtActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING, false).addGroup(colorAtActionJDialogLayout.createSequentialGroup().addGroup(colorAtActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(blueJLabel).addComponent(greenJLabel).addComponent(redJLabel).addComponent(colorRangeJLabel)).addGap(29, 29, 29)).addGroup(GroupLayout.Alignment.TRAILING, colorAtActionJDialogLayout.createSequentialGroup().addComponent(locationJLabel).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, GroupLayout.DEFAULT_SIZE, _root_.java.lang.Short.MAX_VALUE).addComponent(xJLabel).addGap(18, 18, 18))).addGroup(colorAtActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(minBlueJTextField, GroupLayout.DEFAULT_SIZE, 40, _root_.java.lang.Short.MAX_VALUE).addComponent(minGreenJTextField, GroupLayout.DEFAULT_SIZE, 40, _root_.java.lang.Short.MAX_VALUE).addComponent(minJLabel, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, _root_.java.lang.Short.MAX_VALUE).addComponent(minRedJTextField, GroupLayout.DEFAULT_SIZE, 40, _root_.java.lang.Short.MAX_VALUE).addComponent(colorAtXJTextField, GroupLayout.DEFAULT_SIZE, 40, _root_.java.lang.Short.MAX_VALUE)).addGap(16, 16, 16))).addGap(6, 6, 6).addComponent(yJLabel).addGap(24, 24, 24).addGroup(colorAtActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.TRAILING).addComponent(maxJLabel, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, _root_.java.lang.Short.MAX_VALUE).addGroup(GroupLayout.Alignment.LEADING, colorAtActionJDialogLayout.createSequentialGroup().addGap(1, 1, 1).addGroup(colorAtActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING, false).addComponent(maxBlueJTextField, GroupLayout.Alignment.TRAILING).addComponent(maxRedJTextField, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 43, _root_.java.lang.Short.MAX_VALUE).addComponent(maxGreenJTextField, GroupLayout.Alignment.TRAILING, GroupLayout.PREFERRED_SIZE, 43, GroupLayout.PREFERRED_SIZE))).addComponent(colorAtYJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 44, _root_.java.lang.Short.MAX_VALUE)).addGap(22, 22, 22)).addGroup(GroupLayout.Alignment.TRAILING, colorAtActionJDialogLayout.createSequentialGroup().addComponent(titleJLabel).addGap(33, 33, 33)))))
+        colorAtActionJDialogLayout.setVerticalGroup(colorAtActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(colorAtActionJDialogLayout.createSequentialGroup().addContainerGap().addComponent(titleJLabel).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(colorAtActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(colorAtActionJDialogLayout.createSequentialGroup().addGap(15, 15, 15).addGroup(colorAtActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(xJLabel).addComponent(locationJLabel).addComponent(colorAtXJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addComponent(yJLabel)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(colorAtActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(minJLabel).addComponent(colorRangeJLabel)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(colorAtActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(minRedJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addComponent(redJLabel)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(colorAtActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(greenJLabel).addComponent(minGreenJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(colorAtActionJDialogLayout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(blueJLabel).addComponent(minBlueJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 17, _root_.java.lang.Short.MAX_VALUE).addComponent(okJButton)).addGroup(colorAtActionJDialogLayout.createSequentialGroup().addGap(14, 14, 14).addComponent(colorAtYJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(maxJLabel).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(maxRedJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(maxGreenJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addComponent(maxBlueJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))).addContainerGap()))
+        setPreferredSize(new Dimension(100, 0))
         this.colorAtActionJButton.setText("Edit")
-        this.colorAtActionJButton.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.colorAtActionJButton.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     colorAtActionJButtonActionPerformed(evt)
                 }
 
             })
         this.jLabel1.setText("Color At:")
-        var layout : _root_.javax.swing.GroupLayout = new _root_.javax.swing.GroupLayout(this)
+        var layout : GroupLayout = new GroupLayout(this)
         this.setLayout(layout)
-        layout.setHorizontalGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(jLabel1).addPreferredGap(_root_.javax.swing.LayoutStyle.ComponentPlacement.RELATED, 15, _root_.java.lang.Short.MAX_VALUE).addComponent(colorAtActionJButton)))
-        layout.setVerticalGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createParallelGroup(_root_.javax.swing.GroupLayout.Alignment.BASELINE).addComponent(jLabel1).addComponent(colorAtActionJButton)))
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(jLabel1).addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 15, _root_.java.lang.Short.MAX_VALUE).addComponent(colorAtActionJButton)))
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE).addComponent(jLabel1).addComponent(colorAtActionJButton)))
     }
 
     // </editor-fold>//GEN-END:initComponents
-    private def okJButtonActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def okJButtonActionPerformed(evt : ActionEvent) : Unit = {
         // TODO add your handling code here:
         this.update()
         this.getColorAtActionJDialog().setVisible(false)
     }
 
     //GEN-LAST:event_okJButtonActionPerformed
-    private def colorAtActionJButtonActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def colorAtActionJButtonActionPerformed(evt : ActionEvent) : Unit = {
         // TODO add your handling code here:
         this.getColorAtActionJDialog().setVisible(true)
     }
 
+}
+
+object ColorAtActionScriptConditionJPanel {
 }
 
 

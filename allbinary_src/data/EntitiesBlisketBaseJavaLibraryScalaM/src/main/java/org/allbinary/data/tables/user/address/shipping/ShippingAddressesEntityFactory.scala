@@ -5,6 +5,8 @@ package org.allbinary.data.tables.user.address.shipping
 import _root_.org.allbinary.data.tables.user.address.StreetAddressesEntity
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class ShippingAddressesEntityFactory private() {
     import _root_.org.allbinary.data.tables.user.address.shipping.ShippingAddressesEntityFactory.{*}
@@ -18,7 +20,7 @@ class ShippingAddressesEntityFactory private() {
         } catch {
             case e : Exception => {
                 val commonStrings : CommonStrings = CommonStrings.getInstance()
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                     this.logUtil.put(commonStrings.EXCEPTION, this, "getShippingAddressesEntityInstance()", e)
                 }
                 return null

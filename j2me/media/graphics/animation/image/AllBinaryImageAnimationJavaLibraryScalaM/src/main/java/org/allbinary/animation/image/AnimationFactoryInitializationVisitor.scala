@@ -10,17 +10,17 @@ import _root_.org.allbinary.string.CommonSeps
 /**  *  * @author User  */
 class AnimationFactoryInitializationVisitor {
 
-    var width : Int = 0
+    var width : Int = scala.compiletime.uninitialized
 
-    var height : Int = 0
+    var height : Int = scala.compiletime.uninitialized
 
-    var dx : Int = 0
+    var dx : Int = scala.compiletime.uninitialized
 
-    var dy : Int = 0
+    var dy : Int = scala.compiletime.uninitialized
 
-    var originalDx : Int = 0
+    var originalDx : Int = scala.compiletime.uninitialized
 
-    var originalDy : Int = 0
+    var originalDy : Int = scala.compiletime.uninitialized
 
     def visit() : Unit = {
     }
@@ -39,6 +39,9 @@ class AnimationFactoryInitializationVisitor {
         return stringBuffer.toString()
     }
 
+}
+
+object AnimationFactoryInitializationVisitor {
 }
 
 

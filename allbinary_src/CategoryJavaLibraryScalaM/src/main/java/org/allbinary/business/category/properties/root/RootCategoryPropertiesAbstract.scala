@@ -98,4 +98,7 @@ class RootCategoryPropertiesAbstract() extends RootCategoryPropertiesInterface {
 
 }
 
+object RootCategoryPropertiesAbstract {
+}
+
 

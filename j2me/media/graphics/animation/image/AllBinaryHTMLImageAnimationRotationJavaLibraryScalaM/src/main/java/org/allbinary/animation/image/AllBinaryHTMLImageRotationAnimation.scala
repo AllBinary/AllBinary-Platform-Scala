@@ -22,15 +22,15 @@ class AllBinaryHTMLImageRotationAnimation(param_originalImage : Image, param_ima
     private val imageModifierUtil : ImageModifierUtil = ImageModifierUtil.getInstanceOrCreate()
 
     //private final float increment;
-    private var originalImage : Image = null
+    private var originalImage : Image = scala.compiletime.uninitialized
 
     private val twoImages : Array[Image] = new Array[Image](2)
 
     private val canvasSurfaceArray : Array[CanvasSurface] = new Array[CanvasSurface](2)
 
-    private var imageToShow : Image = null
+    private var imageToShow : Image = scala.compiletime.uninitialized
 
-    private var bufferedImageIndex : Int = 0
+    private var bufferedImageIndex : Int = scala.compiletime.uninitialized
 
     private var alphaProcessor : AlphaBaseProcessor = AlphaBaseProcessor.getInstance()
 
@@ -121,6 +121,9 @@ class AllBinaryHTMLImageRotationAnimation(param_originalImage : Image, param_ima
         graphics.drawImage(this.imageToShow, x, y, this.anchor)
     }
 
+}
+
+object AllBinaryHTMLImageRotationAnimation {
 }
 
 

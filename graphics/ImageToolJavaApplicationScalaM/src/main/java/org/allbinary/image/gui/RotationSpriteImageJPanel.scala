@@ -16,8 +16,16 @@ import _root_.org.allbinary.media.image.ImageStrings
 import _root_.org.allbinary.string.CommonPhoneStrings
 import _root_.org.allbinary.string.CommonSeps
 import _root_.org.allbinary.string.CommonStrings
+import _root_.java.awt.event.ActionEvent
+import _root_.java.awt.event.ActionListener
+import _root_.javax.swing.DefaultComboBoxModel
+import _root_.javax.swing.JButton
+import _root_.javax.swing.JCheckBox
+import _root_.javax.swing.JComboBox
+import _root_.javax.swing.JLabel
+import _root_.javax.swing.JPanel
 
-class RotationSpriteImageJPanel(param_imageProcessorInput : ImageProcessorInput) extends _root_.javax.swing.JPanel() with ImageProcessorInputCompositeInterface {
+class RotationSpriteImageJPanel(param_imageProcessorInput : ImageProcessorInput) extends JPanel() with ImageProcessorInputCompositeInterface {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
@@ -25,30 +33,30 @@ class RotationSpriteImageJPanel(param_imageProcessorInput : ImageProcessorInput)
 
     private val imageStrings : ImageStrings = ImageStrings.getInstance()
 
-    private var imageProcessorInput : ImageProcessorInput = null
+    private var imageProcessorInput : ImageProcessorInput = scala.compiletime.uninitialized
 
-    private var result : BufferedImage = null
+    private var result : BufferedImage = scala.compiletime.uninitialized
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private var generateJButton : _root_.javax.swing.JButton = null
+    private var generateJButton : JButton = scala.compiletime.uninitialized
 
-    private var jLabel1 : _root_.javax.swing.JLabel = null
+    private var jLabel1 : JLabel = scala.compiletime.uninitialized
 
-    private var jLabel2 : _root_.javax.swing.JLabel = null
+    private var jLabel2 : JLabel = scala.compiletime.uninitialized
 
-    private var jLabel3 : _root_.javax.swing.JLabel = null
+    private var jLabel3 : JLabel = scala.compiletime.uninitialized
 
-    private var jPanel1 : _root_.javax.swing.JPanel = null
+    private var jPanel1 : JPanel = scala.compiletime.uninitialized
 
-    private var jPanel2 : _root_.javax.swing.JPanel = null
+    private var jPanel2 : JPanel = scala.compiletime.uninitialized
 
-    private var jPanel3 : _root_.javax.swing.JPanel = null
+    private var jPanel3 : JPanel = scala.compiletime.uninitialized
 
-    private var totalAngleJComboBox : _root_.javax.swing.JComboBox[Object] = null
+    private var totalAngleJComboBox : JComboBox[Object] = scala.compiletime.uninitialized
 
-    private var totalFramesJComboBox : _root_.javax.swing.JComboBox[Object] = null
+    private var totalFramesJComboBox : JComboBox[Object] = scala.compiletime.uninitialized
 
-    private var writeOverOriginalJCheckBox : _root_.javax.swing.JCheckBox = null
+    private var writeOverOriginalJCheckBox : JCheckBox = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -99,7 +107,7 @@ class RotationSpriteImageJPanel(param_imageProcessorInput : ImageProcessorInput)
 
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private def initComponents() : Unit = {
-        this.jPanel1 = new _root_.javax.swing.JPanel {
+        this.jPanel1 = new JPanel {
                 override def paint(graphics : Graphics) : Unit = {
                     if (RotationSpriteImageJPanel.this.result != null) {
                         graphics.drawImage(RotationSpriteImageJPanel.this.result, 0, 0, RotationSpriteImageJPanel.this.result.getWidth(null), RotationSpriteImageJPanel.this.result.getHeight(null), null)
@@ -107,31 +115,31 @@ class RotationSpriteImageJPanel(param_imageProcessorInput : ImageProcessorInput)
                 }
 
             }
-        this.jPanel2 = new _root_.javax.swing.JPanel()
-        this.totalFramesJComboBox = new _root_.javax.swing.JComboBox[Object]()
-        this.jLabel1 = new _root_.javax.swing.JLabel()
-        this.generateJButton = new _root_.javax.swing.JButton()
-        this.totalAngleJComboBox = new _root_.javax.swing.JComboBox[Object]()
-        this.jLabel3 = new _root_.javax.swing.JLabel()
-        this.writeOverOriginalJCheckBox = new _root_.javax.swing.JCheckBox()
-        this.jPanel3 = new _root_.javax.swing.JPanel()
-        this.jLabel2 = new _root_.javax.swing.JLabel()
+        this.jPanel2 = new JPanel()
+        this.totalFramesJComboBox = new JComboBox()
+        this.jLabel1 = new JLabel()
+        this.generateJButton = new JButton()
+        this.totalAngleJComboBox = new JComboBox()
+        this.jLabel3 = new JLabel()
+        this.writeOverOriginalJCheckBox = new JCheckBox()
+        this.jPanel3 = new JPanel()
+        this.jLabel2 = new JLabel()
         var jPanel1Layout : _root_.org.jdesktop.layout.GroupLayout = new _root_.org.jdesktop.layout.GroupLayout(this.jPanel1)
         this.jPanel1.setLayout(jPanel1Layout)
         jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(_root_.org.jdesktop.layout.GroupLayout.LEADING).add(0, 436, _root_.java.lang.Short.MAX_VALUE))
         jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(_root_.org.jdesktop.layout.GroupLayout.LEADING).add(0, 227, _root_.java.lang.Short.MAX_VALUE))
-        this.totalFramesJComboBox.setModel(new _root_.javax.swing.DefaultComboBoxModel[Object](Array[String](CommonPhoneStrings.getInstance().FOUR, CommonPhoneStrings.getInstance().NINE, "18", "20", "36").asInstanceOf[Array[Object]]))
+        this.totalFramesJComboBox.setModel(new DefaultComboBoxModel[Object](Array[String](CommonPhoneStrings.getInstance().FOUR, CommonPhoneStrings.getInstance().NINE, "18", "20", "36").asInstanceOf[Array[Object]]))
         this.jLabel1.setText("Total Frames:")
         this.generateJButton.setText("Generate")
-        this.generateJButton.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.generateJButton.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     generateJButtonActionPerformed(evt)
                 }
 
             })
-        this.totalAngleJComboBox.setModel(new _root_.javax.swing.DefaultComboBoxModel[Object](Array[String]("360", "90").asInstanceOf[Array[Object]]))
-        this.totalAngleJComboBox.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.totalAngleJComboBox.setModel(new DefaultComboBoxModel[Object](Array[String]("360", "90").asInstanceOf[Array[Object]]))
+        this.totalAngleJComboBox.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     totalAngleJComboBoxActionPerformed(evt)
                 }
 
@@ -155,13 +163,13 @@ class RotationSpriteImageJPanel(param_imageProcessorInput : ImageProcessorInput)
     }
 
     // </editor-fold>//GEN-END:initComponents
-    private def generateJButtonActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def generateJButtonActionPerformed(evt : ActionEvent) : Unit = {
         // TODO add your handling code here:
         this.process()
     }
 
     //GEN-LAST:event_generateJButtonActionPerformed
-    private def totalAngleJComboBoxActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def totalAngleJComboBoxActionPerformed(evt : ActionEvent) : Unit = {
     }
 
     // End of variables declaration//GEN-END:variables
@@ -173,6 +181,9 @@ class RotationSpriteImageJPanel(param_imageProcessorInput : ImageProcessorInput)
         this.imageProcessorInput = imageProcessorInput
     }
 
+}
+
+object RotationSpriteImageJPanel {
 }
 
 

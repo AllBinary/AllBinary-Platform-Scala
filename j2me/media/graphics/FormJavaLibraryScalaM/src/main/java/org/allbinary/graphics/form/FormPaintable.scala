@@ -7,7 +7,7 @@ import _root_.org.allbinary.graphics.paint.Paintable
 
 class FormPaintable(param_form : PaintableForm) extends Paintable {
 
-    private var form : PaintableForm = null
+    private var form : PaintableForm = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -23,6 +23,9 @@ class FormPaintable(param_form : PaintableForm) extends Paintable {
         return this.form
     }
 
+}
+
+object FormPaintable {
 }
 
 

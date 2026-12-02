@@ -33,6 +33,7 @@ class AlwaysRepaintBehavior extends RepaintBehavior {
 }
 
 object AlwaysRepaintBehavior {
+    export RepaintBehavior.{getInstance as _, *}
     private val instanceC : AlwaysRepaintBehavior = new AlwaysRepaintBehavior()
 
     /**      * @return the instance      */

@@ -26,4 +26,7 @@ class OverlayPaintable() extends InitUpdatePaintable {
 
 }
 
+object OverlayPaintable {
+}
+
 

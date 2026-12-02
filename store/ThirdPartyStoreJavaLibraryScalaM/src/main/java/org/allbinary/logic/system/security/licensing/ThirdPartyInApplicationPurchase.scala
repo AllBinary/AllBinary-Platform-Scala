@@ -50,4 +50,7 @@ class ThirdPartyInApplicationPurchase extends ThirdPartyInApplicationPurchaseInt
 
 }
 
+object ThirdPartyInApplicationPurchase {
+}
+
 

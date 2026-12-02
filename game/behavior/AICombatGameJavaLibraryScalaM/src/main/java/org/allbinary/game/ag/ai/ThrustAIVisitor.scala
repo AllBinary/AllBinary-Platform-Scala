@@ -10,6 +10,7 @@ import _root_.org.allbinary.logic.util.visitor.Visitor
 import _root_.org.allbinary.string.CommonStrings
 
 class ThrustAIVisitor() extends Visitor {
+    import _root_.org.allbinary.game.ag.ai.ThrustAIVisitor.*
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
@@ -28,6 +29,10 @@ class ThrustAIVisitor() extends Visitor {
         return this.TRUE
     }
 
+}
+
+object ThrustAIVisitor {
+    export Visitor.{*}
 }
 
 

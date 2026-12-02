@@ -16,9 +16,9 @@ import _root_.org.allbinary.math.AngleInfo
 class AllBinaryAndroidImageRotationAnimationFactory(param_image : Image, param_width : Int, param_height : Int, param_angleIncrement : Short, param_animationBehaviorFactory : AnimationBehaviorFactory, param_resizeCanvasForRotation : Boolean) extends BaseImageAnimationFactory(param_image, PrimitiveIntUtil.getArrayInstance(), param_width, param_height, 0, 0, param_animationBehaviorFactory) {
     import _root_.org.allbinary.animation.image.AllBinaryAndroidImageRotationAnimationFactory.{*}
 
-    private var angleIncrement : Short = 0
+    private var angleIncrement : Short = scala.compiletime.uninitialized
 
-    private var resizeCanvasForRotation : Boolean = false
+    private var resizeCanvasForRotation : Boolean = scala.compiletime.uninitialized
 
     //    }
     //Constructor
@@ -71,6 +71,7 @@ class AllBinaryAndroidImageRotationAnimationFactory(param_image : Image, param_w
 }
 
 object AllBinaryAndroidImageRotationAnimationFactory {
+    export BaseImageAnimationFactory.{*}
     def createFactory(image : Image, width : Int, height : Int, animationBehaviorFactory : AnimationBehaviorFactory) : AllBinaryAndroidImageRotationAnimationFactory = {
         return new AllBinaryAndroidImageRotationAnimationFactory(image, width, height, (AngleFactory.getInstance().TOTAL_ANGLE / GameConfigurationCentral.getInstance().getGameControlFidelity()).toShort, animationBehaviorFactory, false)
     }

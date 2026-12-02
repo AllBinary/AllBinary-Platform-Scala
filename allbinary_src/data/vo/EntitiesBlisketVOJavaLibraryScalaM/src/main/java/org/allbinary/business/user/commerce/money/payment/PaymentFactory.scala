@@ -5,6 +5,8 @@ package org.allbinary.business.user.commerce.money.payment
 import _root_.javax.servlet.ServletRequest
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 //import org.allbinary.business.user.commerce.money.payment.*;
 class PaymentFactory private() {
@@ -16,11 +18,11 @@ object PaymentFactory {
     def getInstance(request : ServletRequest) : PaymentInterface = {
         val logUtil : LogUtil = LogUtil.getInstance()
         try {
-            return (new _root_.org.allbinary.business.user.commerce.money.payment.Payment(request)).asInstanceOf[PaymentInterface]
+            return (new Payment(request)).asInstanceOf[PaymentInterface]
         } catch {
             case e : Exception => {
                 val commonStrings : CommonStrings = CommonStrings.getInstance()
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().FACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR)) {
                     logUtil.put(commonStrings.EXCEPTION, "PaymentFactory", commonStrings.GET_INSTANCE, e)
                 }
                 return null

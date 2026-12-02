@@ -6,13 +6,13 @@ import _root_.org.w3c.dom.Node
 
 class DisplayInBrowserContraints(param_node : Node) extends DisplayInBrowserContraintsInterface {
 
-    private var frameable : Boolean = false
+    private var frameable : Boolean = scala.compiletime.uninitialized
 
-    private var mountable : Boolean = false
+    private var mountable : Boolean = scala.compiletime.uninitialized
 
-    private var quickFrameable : Boolean = false
+    private var quickFrameable : Boolean = scala.compiletime.uninitialized
 
-    private var mountedLink : String = null
+    private var mountedLink : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -51,6 +51,9 @@ class DisplayInBrowserContraints(param_node : Node) extends DisplayInBrowserCont
         this.mountedLink = mountedLink
     }
 
+}
+
+object DisplayInBrowserContraints {
 }
 
 

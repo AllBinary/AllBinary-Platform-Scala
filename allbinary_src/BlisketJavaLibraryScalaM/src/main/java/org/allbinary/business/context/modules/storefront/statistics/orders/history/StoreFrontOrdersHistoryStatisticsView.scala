@@ -10,7 +10,7 @@ import _root_.org.w3c.dom.Node
 
 class StoreFrontOrdersHistoryStatisticsView(param_storeFrontOrdersHistoryStatisticsInterface : StoreFrontOrdersHistoryStatisticsInterface) extends DomNodeInterface {
 
-    private var storeFrontOrdersHistoryStatisticsInterface : StoreFrontOrdersHistoryStatisticsInterface = null
+    private var storeFrontOrdersHistoryStatisticsInterface : StoreFrontOrdersHistoryStatisticsInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -24,6 +24,9 @@ class StoreFrontOrdersHistoryStatisticsView(param_storeFrontOrdersHistoryStatist
         return node
     }
 
+}
+
+object StoreFrontOrdersHistoryStatisticsView {
 }
 
 

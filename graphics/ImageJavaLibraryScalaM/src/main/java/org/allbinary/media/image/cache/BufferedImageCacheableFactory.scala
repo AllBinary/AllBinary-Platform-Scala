@@ -13,4 +13,7 @@ class BufferedImageCacheableFactory() extends CacheableInterfaceFactoryInterface
 
 }
 
+object BufferedImageCacheableFactory {
+}
+
 

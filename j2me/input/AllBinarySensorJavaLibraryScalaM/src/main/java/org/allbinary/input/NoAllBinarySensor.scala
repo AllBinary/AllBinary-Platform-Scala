@@ -9,6 +9,7 @@ class NoAllBinarySensor private() extends AllBinarySensor {
 }
 
 object NoAllBinarySensor {
+    export AllBinarySensor.{*}
     private val instance : NoAllBinarySensor = new NoAllBinarySensor()
 
     def getInstance() : NoAllBinarySensor = {

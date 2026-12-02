@@ -12,13 +12,13 @@ import _root_.org.allbinary.string.CommonSeps
 class GameSkill(param_gameSkillType : GameSkillType, param_extra : String, param_time : Int) {
     import _root_.org.allbinary.input.automation.module.game.skill.GameSkill.{*}
 
-    private var gameSkillType : GameSkillType = null
+    private var gameSkillType : GameSkillType = scala.compiletime.uninitialized
 
-    private var extra : String = null
+    private var extra : String = scala.compiletime.uninitialized
 
-    private var time : Int = 0
+    private var time : Int = scala.compiletime.uninitialized
 
-    private var vector : BasicArrayList = null
+    private var vector : BasicArrayList = scala.compiletime.uninitialized
 
     private val GAME_SKILL_LABEL : String = "GameSkill: "
 

@@ -12,6 +12,8 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.communication.sql.AbSqlBean
 import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.util.BasicArrayList
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class AffiliateSalesEntity() extends AbSqlBean(new UserDbInitInfo()) with AffiliateSalesEntityInterface {
 
@@ -28,12 +30,12 @@ class AffiliateSalesEntity() extends AbSqlBean(new UserDbInitInfo()) with Affili
     def delete(value : String) : Unit = {
         try {
             super.deleteWhere(StoreFrontData.getInstance().NAME, value)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_AffiliateSalesEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete)
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_AffiliateSalesEntity.put(this.commonStrings.FAILURE, this, this.commonStrings.delete, e)
                 }
             }
@@ -70,6 +72,9 @@ class AffiliateSalesEntity() extends AbSqlBean(new UserDbInitInfo()) with Affili
         super.insert(values)
     }
 
+}
+
+object AffiliateSalesEntity {
 }
 
 

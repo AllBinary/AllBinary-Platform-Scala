@@ -10,10 +10,11 @@ import _root_.org.allbinary.layer.AllBinaryLayer
 import _root_.org.allbinary.layer.AllBinaryLayerManager
 
 class HorizontalManeuverAI(param_ownerLayerInterface : AllBinaryLayer, param_gameInput : GameInput) extends BasicAI(param_ownerLayerInterface, param_gameInput) {
+    import _root_.org.allbinary.game.ag.ai.tactical.HorizontalManeuverAI.*
 
     var currentRelativeAngle : Int = 0
 
-    private var currentSpeed : Int = 0
+    private var currentSpeed : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -75,6 +76,10 @@ class HorizontalManeuverAI(param_ownerLayerInterface : AllBinaryLayer, param_gam
         ownerLayerInterface.setPosition(ownerLayerInterface.getXP(), y, ownerLayerInterface.getZP())
     }
 
+}
+
+object HorizontalManeuverAI {
+    export BasicAI.{*}
 }
 
 

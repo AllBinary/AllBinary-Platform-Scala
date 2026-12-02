@@ -9,11 +9,11 @@ import _root_.org.allbinary.media.graphics.geography.pathfinding.PathFinderGraph
 /**  *  * @author user  */
 class PathFinderGraphHackVisitorFactory(param_edgeMinimum : Int, param_minPathWeight : Int, param_maxPathWeight : Int) extends PathFinderGraphVisitorFactoryBase {
 
-    private var edgeMinimum : Int = 0
+    private var edgeMinimum : Int = scala.compiletime.uninitialized
 
-    private var minPathWeight : Int = 0
+    private var minPathWeight : Int = scala.compiletime.uninitialized
 
-    private var maxPathWeight : Int = 0
+    private var maxPathWeight : Int = scala.compiletime.uninitialized
 
     //    }
     //Constructor
@@ -30,6 +30,9 @@ class PathFinderGraphHackVisitorFactory(param_edgeMinimum : Int, param_minPathWe
         return new PathFinderGraphHackVisitor[Object, Object](geographicMapInterface, this.edgeMinimum, this.minPathWeight, this.maxPathWeight)
     }
 
+}
+
+object PathFinderGraphHackVisitorFactory {
 }
 
 

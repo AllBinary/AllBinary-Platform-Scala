@@ -38,6 +38,7 @@ class GameNotificationEventHandler private() extends BasicEventHandler {
 }
 
 object GameNotificationEventHandler {
+    export BasicEventHandler.{*}
     //protected final LogUtil logUtil = LogUtil.getInstance();
     private val instance : GameNotificationEventHandler = new GameNotificationEventHandler()
 

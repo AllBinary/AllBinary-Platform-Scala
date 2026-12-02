@@ -128,4 +128,7 @@ class PropsTileMapPlacementVisitor extends TileMapPlacementVisitor {
 
 }
 
+object PropsTileMapPlacementVisitor {
+}
+
 

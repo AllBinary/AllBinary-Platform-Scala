@@ -3,8 +3,9 @@
 package org.allbinary.graphics.j2me.workarea.tools.event
 
 import _root_.javax.swing.tree.MutableTreeNode
+import _root_.java.util.EventObject
 
-class MyGraphicItemEvent(param_source : Object) extends _root_.java.util.EventObject(param_source) {
+class MyGraphicItemEvent(param_source : Object) extends EventObject(param_source) {
 
     //Constructor
     {
@@ -34,6 +35,9 @@ class MyGraphicItemEvent(param_source : Object) extends _root_.java.util.EventOb
         return myEventSource.getAngle()
     }
 
+}
+
+object MyGraphicItemEvent {
 }
 
 

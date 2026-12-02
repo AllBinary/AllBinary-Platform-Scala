@@ -31,6 +31,7 @@ class AndroidAPI12KeyFactory private() extends AndroidAPI9KeyFactory {
 }
 
 object AndroidAPI12KeyFactory {
+    export AndroidAPI9KeyFactory.{*}
     private var instance12 : Object = NullUtil.getInstance().NULL_OBJECT
 
     def getAPI12Instance() : AndroidAPI12KeyFactory = {

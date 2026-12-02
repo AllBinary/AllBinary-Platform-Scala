@@ -25,16 +25,16 @@ class CountedLayerInterfaceFactoryPart(param_total : Int, param_countedPickedUpL
 
     private var animationInterface : Animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
 
-    private var total : Int = 0
+    private var total : Int = scala.compiletime.uninitialized
 
     //private String totalString;
     private var totalString : Array[Char] = NullUtil.getInstance().NULL_CHAR_ARRAY
 
-    private var xOffset : Int = 0
+    private var xOffset : Int = scala.compiletime.uninitialized
 
     private var countedPickedUpLayerInterfaceFactory : CountedPickedUpLayerInterfaceFactory = CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY
 
-    private var primitiveLongUtil : PrimitiveLongUtil = null
+    private var primitiveLongUtil : PrimitiveLongUtil = scala.compiletime.uninitialized
 
     //Constructor
     {

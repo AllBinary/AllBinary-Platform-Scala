@@ -7,9 +7,9 @@ import _root_.org.allbinary.logic.util.cache.CacheableInterface
 
 class ImageComparisonResultFrameCacheable(param_imageComparisonResult : ImageComparisonResult, param_frame : _root_.java.lang.Long) extends CacheableInterface {
 
-    private var frame : _root_.java.lang.Long = null
+    private var frame : _root_.java.lang.Long = scala.compiletime.uninitialized
 
-    private var imageComparisonResult : ImageComparisonResult = null
+    private var imageComparisonResult : ImageComparisonResult = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -47,6 +47,9 @@ class ImageComparisonResultFrameCacheable(param_imageComparisonResult : ImageCom
         return stringBuffer.toString()
     }
 
+}
+
+object ImageComparisonResultFrameCacheable {
 }
 
 

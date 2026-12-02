@@ -22,15 +22,15 @@ class ThreadPool(param_poolName : String, param_numThreads : Int, param_priority
     val threadObjectUtil : ThreadObjectUtil = ThreadObjectUtil.getInstance()
 
     //private final int priority;
-    private var isAlive : Boolean = false
+    private var isAlive : Boolean = scala.compiletime.uninitialized
 
     private var taskQueue : BasicArrayList = new BasicArrayListD()
 
     //private int threadID;
-    private var numThreads : Int = 0
+    private var numThreads : Int = scala.compiletime.uninitialized
 
     //private static int threadPoolID;
-    private var runningTask : Boolean = false
+    private var runningTask : Boolean = scala.compiletime.uninitialized
 
     //TWB - PlayN Single Thread Fix
     private var currentPriorityRunnable : PriorityRunnable = this.threadObjectUtil.NULL_PRIORITY_RUNNABLE
@@ -86,13 +86,13 @@ class ThreadPool(param_poolName : String, param_numThreads : Int, param_priority
 
             {
                 var index : Int = 0
-                scala.util.boundary { (break_N69485 : scala.util.boundary.Label[Unit]) ?=>
+                scala.util.boundary { (break_N69231 : scala.util.boundary.Label[Unit]) ?=>
                     while (index < size) {
                         runnable = this.taskQueue.get(index).asInstanceOf[PriorityRunnable]
                         //this.logUtil.putF(new StringMaker().append(COMPARE_PRIORITY).append(task.getPriority()).toString(), this, this.threadPoolStrings.ADD_TASK);
                         if (runnable.getPriority() > task.getPriority()) {
                             lowerPriorityRunnable = runnable
-                            scala.util.boundary.break()(using break_N69485)
+                            scala.util.boundary.break()(using break_N69231)
                         }
                         index += 1
                     }

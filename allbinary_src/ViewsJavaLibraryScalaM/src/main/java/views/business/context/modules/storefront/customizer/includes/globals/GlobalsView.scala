@@ -9,12 +9,14 @@ import _root_.org.allbinary.logic.visual.transform.template.customizer.includes.
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.views.business.context.modules.storefront.HttpStoreComponentView
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class GlobalsView(param_transformInfoInterface : TransformInfoInterface) extends HttpStoreComponentView(param_transformInfoInterface) with DomNodeInterface {
 
     val logUtil_GlobalsView : LogUtil = LogUtil.getInstance()
 
-    var globalsValidation : GlobalsValidation = null
+    var globalsValidation : GlobalsValidation = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -31,7 +33,7 @@ class GlobalsView(param_transformInfoInterface : TransformInfoInterface) extends
             return this.globalsValidation.toXmlNode(document)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
                     this.logUtil_GlobalsView.put(this.commonStrings.FAILURE, this, "toXmlNode", e)
                 }
                 throw e
@@ -46,7 +48,7 @@ class GlobalsView(param_transformInfoInterface : TransformInfoInterface) extends
             return super.view()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_GlobalsView.put(commonStrings.EXCEPTION, this, "view()", e)
                 }
                 throw e
@@ -55,6 +57,9 @@ class GlobalsView(param_transformInfoInterface : TransformInfoInterface) extends
         throw new IllegalStateException()
     }
 
+}
+
+object GlobalsView {
 }
 
 

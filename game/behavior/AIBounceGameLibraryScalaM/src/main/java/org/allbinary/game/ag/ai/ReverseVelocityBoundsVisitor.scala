@@ -13,10 +13,10 @@ class ReverseVelocityBoundsVisitor(param_layerInterface : LayerInterface) extend
     val logUtil : LogUtil = LogUtil.getInstance()
 
     //private GPoint point;
-    var velocityInterface : VelocityInterface = null
+    var velocityInterface : VelocityInterface = scala.compiletime.uninitialized
 
     //private RotationAnimationInterface rotationAnimationInterface;
-    private var layerInterface : LayerInterface = null
+    private var layerInterface : LayerInterface = scala.compiletime.uninitialized
 
     //GPoint point,
     //Constructor
@@ -64,6 +64,9 @@ class ReverseVelocityBoundsVisitor(param_layerInterface : LayerInterface) extend
         }
     }
 
+}
+
+object ReverseVelocityBoundsVisitor {
 }
 
 

@@ -18,4 +18,7 @@ class SpecialFireGameInputProcessor(param_collidableDestroyableDamageableLayer :
 
 }
 
+object SpecialFireGameInputProcessor {
+}
+
 

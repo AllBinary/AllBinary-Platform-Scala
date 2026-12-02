@@ -10,7 +10,7 @@ import _root_.org.w3c.dom.Node
 
 class FileDomDataModel(param_file : AbFile) extends DomNodeInterface {
 
-    private var file : AbFile = null
+    private var file : AbFile = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -25,6 +25,9 @@ class FileDomDataModel(param_file : AbFile) extends DomNodeInterface {
         return ModDomHelper.createNodeWithValueNodes(document, "file", hashMap)
     }
 
+}
+
+object FileDomDataModel {
 }
 
 

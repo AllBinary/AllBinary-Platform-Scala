@@ -39,4 +39,7 @@ class PreGameScrollSelectionTouchButtonsBuilder extends BaseTouchInput {
 
 }
 
+object PreGameScrollSelectionTouchButtonsBuilder {
+}
+
 

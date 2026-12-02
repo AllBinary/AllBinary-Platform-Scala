@@ -14,8 +14,15 @@ import _root_.org.allbinary.media.image.ImageProcessorInputCompositeInterface
 import _root_.org.allbinary.media.image.ImageStrings
 import _root_.org.allbinary.media.image.MirrorImageUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.java.awt.event.ActionEvent
+import _root_.java.awt.event.ActionListener
+import _root_.javax.swing.JButton
+import _root_.javax.swing.JCheckBox
+import _root_.javax.swing.JLabel
+import _root_.javax.swing.JLayeredPane
+import _root_.javax.swing.JPanel
 
-class MirrorSpriteImageJPanel(param_imageProcessorInput : ImageProcessorInput) extends _root_.javax.swing.JPanel() with ImageProcessorInputCompositeInterface {
+class MirrorSpriteImageJPanel(param_imageProcessorInput : ImageProcessorInput) extends JPanel() with ImageProcessorInputCompositeInterface {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
@@ -23,30 +30,30 @@ class MirrorSpriteImageJPanel(param_imageProcessorInput : ImageProcessorInput) e
 
     private val imageStrings : ImageStrings = ImageStrings.getInstance()
 
-    private var imageProcessorInput : ImageProcessorInput = null
+    private var imageProcessorInput : ImageProcessorInput = scala.compiletime.uninitialized
 
-    private var result : BufferedImage = null
+    private var result : BufferedImage = scala.compiletime.uninitialized
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private var generateJButton : _root_.javax.swing.JButton = null
+    private var generateJButton : JButton = scala.compiletime.uninitialized
 
-    private var horizontalJCheckBox : _root_.javax.swing.JCheckBox = null
+    private var horizontalJCheckBox : JCheckBox = scala.compiletime.uninitialized
 
-    private var imageHeightIsFrameSizeJCheckBox : _root_.javax.swing.JCheckBox = null
+    private var imageHeightIsFrameSizeJCheckBox : JCheckBox = scala.compiletime.uninitialized
 
-    private var jLabel2 : _root_.javax.swing.JLabel = null
+    private var jLabel2 : JLabel = scala.compiletime.uninitialized
 
-    private var jLayeredPane1 : _root_.javax.swing.JLayeredPane = null
+    private var jLayeredPane1 : JLayeredPane = scala.compiletime.uninitialized
 
-    private var jPanel1 : _root_.javax.swing.JPanel = null
+    private var jPanel1 : JPanel = scala.compiletime.uninitialized
 
-    private var jPanel2 : _root_.javax.swing.JPanel = null
+    private var jPanel2 : JPanel = scala.compiletime.uninitialized
 
-    private var jPanel3 : _root_.javax.swing.JPanel = null
+    private var jPanel3 : JPanel = scala.compiletime.uninitialized
 
-    private var verticleJCheckBox : _root_.javax.swing.JCheckBox = null
+    private var verticleJCheckBox : JCheckBox = scala.compiletime.uninitialized
 
-    private var writeOverOriginalJCheckBox : _root_.javax.swing.JCheckBox = null
+    private var writeOverOriginalJCheckBox : JCheckBox = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -96,8 +103,8 @@ class MirrorSpriteImageJPanel(param_imageProcessorInput : ImageProcessorInput) e
 
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private def initComponents() : Unit = {
-        jLayeredPane1 = new _root_.javax.swing.JLayeredPane()
-        this.jPanel1 = new _root_.javax.swing.JPanel {
+        jLayeredPane1 = new JLayeredPane()
+        this.jPanel1 = new JPanel {
                 override def paint(graphics : Graphics) : Unit = {
                     if (MirrorSpriteImageJPanel.this.result != null) {
                         graphics.drawImage(MirrorSpriteImageJPanel.this.result, 0, 0, MirrorSpriteImageJPanel.this.result.getWidth(null), MirrorSpriteImageJPanel.this.result.getHeight(null), null)
@@ -105,14 +112,14 @@ class MirrorSpriteImageJPanel(param_imageProcessorInput : ImageProcessorInput) e
                 }
 
             }
-        this.jPanel2 = new _root_.javax.swing.JPanel()
-        this.imageHeightIsFrameSizeJCheckBox = new _root_.javax.swing.JCheckBox()
-        this.horizontalJCheckBox = new _root_.javax.swing.JCheckBox()
-        this.verticleJCheckBox = new _root_.javax.swing.JCheckBox()
-        this.writeOverOriginalJCheckBox = new _root_.javax.swing.JCheckBox()
-        this.generateJButton = new _root_.javax.swing.JButton()
-        this.jPanel3 = new _root_.javax.swing.JPanel()
-        this.jLabel2 = new _root_.javax.swing.JLabel()
+        this.jPanel2 = new JPanel()
+        this.imageHeightIsFrameSizeJCheckBox = new JCheckBox()
+        this.horizontalJCheckBox = new JCheckBox()
+        this.verticleJCheckBox = new JCheckBox()
+        this.writeOverOriginalJCheckBox = new JCheckBox()
+        this.generateJButton = new JButton()
+        this.jPanel3 = new JPanel()
+        this.jLabel2 = new JLabel()
         var jPanel1Layout : _root_.org.jdesktop.layout.GroupLayout = new _root_.org.jdesktop.layout.GroupLayout(this.jPanel1)
         this.jPanel1.setLayout(jPanel1Layout)
         jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(_root_.org.jdesktop.layout.GroupLayout.LEADING).add(0, 507, _root_.java.lang.Short.MAX_VALUE))
@@ -120,8 +127,8 @@ class MirrorSpriteImageJPanel(param_imageProcessorInput : ImageProcessorInput) e
         this.imageHeightIsFrameSizeJCheckBox.setSelected(true)
         this.imageHeightIsFrameSizeJCheckBox.setText("Image Height Is Frame Size")
         this.imageHeightIsFrameSizeJCheckBox.setEnabled(false)
-        this.imageHeightIsFrameSizeJCheckBox.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.imageHeightIsFrameSizeJCheckBox.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     imageHeightIsFrameSizeJCheckBoxActionPerformed(evt)
                 }
 
@@ -134,8 +141,8 @@ class MirrorSpriteImageJPanel(param_imageProcessorInput : ImageProcessorInput) e
         //writeOverOriginalJCheckBox.setSelected(true);
         this.writeOverOriginalJCheckBox.setText("Write Over Original")
         this.generateJButton.setText("Generate")
-        this.generateJButton.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.generateJButton.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     generateJButtonActionPerformed(evt)
                 }
 
@@ -156,13 +163,13 @@ class MirrorSpriteImageJPanel(param_imageProcessorInput : ImageProcessorInput) e
     }
 
     // </editor-fold>//GEN-END:initComponents
-    private def generateJButtonActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def generateJButtonActionPerformed(evt : ActionEvent) : Unit = {
         //GEN-FIRST:event_generateJButtonActionPerformed
         this.process()
     }
 
     //GEN-LAST:event_generateJButtonActionPerformed
-    private def imageHeightIsFrameSizeJCheckBoxActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def imageHeightIsFrameSizeJCheckBoxActionPerformed(evt : ActionEvent) : Unit = {
     }
 
     // End of variables declaration//GEN-END:variables
@@ -174,6 +181,9 @@ class MirrorSpriteImageJPanel(param_imageProcessorInput : ImageProcessorInput) e
         this.imageProcessorInput = imageProcessorInput
     }
 
+}
+
+object MirrorSpriteImageJPanel {
 }
 
 

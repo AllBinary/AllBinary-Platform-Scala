@@ -17,4 +17,7 @@ class LayerManagerEventListener extends LayerManagerEventListenerInterface {
 
 }
 
+object LayerManagerEventListener {
+}
+
 

@@ -11,7 +11,7 @@ class BasicHighScoresFactory(param_abeClientInformation : AbeClientInformationIn
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var abeClientInformation : AbeClientInformationInterface = null
+    private var abeClientInformation : AbeClientInformationInterface = scala.compiletime.uninitialized
 
     private val highScoresArray : Array[HighScores] = new Array[HighScores](1)
 

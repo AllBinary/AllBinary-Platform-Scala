@@ -15,4 +15,7 @@ class HtmlSubmitInput(param_before : String, param_name : String, param_value : 
 
 }
 
+object HtmlSubmitInput {
+}
+
 

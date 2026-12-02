@@ -8,10 +8,11 @@ import _root_.admin.taghelpers.InventoryHelperFactory
 import _root_.admin.taghelpers.InventoryRequestHelperFactory
 import _root_.org.allbinary.business.context.modules.storefront.StoreFrontData
 import _root_.org.allbinary.logic.communication.http.request.AbResponseHandler
+import _root_.org.allbinary.globals.GLOBALS2
 
 class InventoryTag() extends TableTag() {
 
-    private var storeName : String = null
+    private var storeName : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -27,7 +28,7 @@ class InventoryTag() extends TableTag() {
         try {
             if (this.isEnabled()) {
                 if (this.getCommand() != null) {
-                    if ((((this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.BACKUP) != 0) && (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.RESTORE) != 0)) && (this.getCommand().compareTo(this.commonStrings.CREATE) != 0)) && (this.getCommand().compareTo(this.commonStrings.DROP) != 0)) {
+                    if ((((this.getCommand().compareTo(GLOBALS2.BACKUP) != 0) && (this.getCommand().compareTo(GLOBALS2.RESTORE) != 0)) && (this.getCommand().compareTo(this.commonStrings.CREATE) != 0)) && (this.getCommand().compareTo(this.commonStrings.DROP) != 0)) {
                         var parentTag : Tag = this.getParent()
                         ParentInventoryTagHelper.getInstance().isValid(this, parentTag)
                         this.getPropertiesHashMap().put(AbTagData.PARENT, parentTag)
@@ -36,16 +37,19 @@ class InventoryTag() extends TableTag() {
                     return super.doStartTag()
                 }
             }
-            return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+            return SKIP_BODY
         } catch {
             case e : Exception => {
                 AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
         }
         throw new IllegalStateException()
     }
 
+}
+
+object InventoryTag {
 }
 
 

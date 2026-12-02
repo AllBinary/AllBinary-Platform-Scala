@@ -6,10 +6,11 @@ import _root_.javax.servlet.jsp.JspTagException
 import _root_.org.allbinary.business.user.role.UserRoleData
 import _root_.org.allbinary.logic.communication.http.request.AbResponseHandler
 import _root_.tags.StoreValidationTransformTag
+import _root_.org.allbinary.globals.GLOBALS2
 
 class UsersTag() extends StoreValidationTransformTag {
 
-    private var role : String = null
+    private var role : String = scala.compiletime.uninitialized
 
     def setRole(value : String) : Unit = {
         this.role = value
@@ -21,7 +22,7 @@ class UsersTag() extends StoreValidationTransformTag {
             this.setObjectFile("views.admin.user.UsersValidationView")
             if (this.getCommand() != null) {
                 this.getPropertiesHashMap().put(UserRoleData.NAME, this.role)
-                if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.VIEW) == 0) {
+                if (this.getCommand().compareTo(GLOBALS2.VIEW) == 0) {
                 } else {
                     throw new Exception("No Such View Command: " + this.getCommand())
                 }
@@ -37,6 +38,9 @@ class UsersTag() extends StoreValidationTransformTag {
         throw new IllegalStateException()
     }
 
+}
+
+object UsersTag {
 }
 
 

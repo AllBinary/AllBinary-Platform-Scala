@@ -33,4 +33,7 @@ class DbInitInfo(param_initFileName : String, param_read : Boolean) extends DbCo
 
 }
 
+object DbInitInfo {
+}
+
 

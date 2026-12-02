@@ -8,6 +8,7 @@ import _root_.org.allbinary.layer.AllBinaryLayer
 import _root_.org.allbinary.layer.AllBinaryLayerManager
 
 class ComboSequenceAI(param_artificialIntelligenceInterface : Array[ArtificialIntelligenceInterface], param_ownerLayerInterface : AllBinaryLayer, param_gameInput : GameInput) extends SequenceAI(param_artificialIntelligenceInterface, param_ownerLayerInterface, param_gameInput) {
+    import _root_.org.allbinary.game.ag.ai.sequence.ComboSequenceAI.*
 
     //Constructor
     {
@@ -30,6 +31,10 @@ class ComboSequenceAI(param_artificialIntelligenceInterface : Array[ArtificialIn
         }
     }
 
+}
+
+object ComboSequenceAI {
+    export SequenceAI.{*}
 }
 
 

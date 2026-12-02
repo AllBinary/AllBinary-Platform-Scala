@@ -22,22 +22,24 @@ import _root_.org.allbinary.logic.java.bool.BooleanFactory
 import _root_.org.allbinary.logic.java.bool.BooleanUtil
 import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.string.StringUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class AuthenticationHelper(param_hashMap : HashMap[Object, Object], param_httpServletRequest : HttpServletRequest) extends TagHelper {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var weblisketSession : WeblisketSession = null
+    private var weblisketSession : WeblisketSession = scala.compiletime.uninitialized
 
-    private var authenticated : String = null
+    private var authenticated : String = scala.compiletime.uninitialized
 
-    private var sessionUserName : String = null
+    private var sessionUserName : String = scala.compiletime.uninitialized
 
-    private var role : UserRole = null
+    private var role : UserRole = scala.compiletime.uninitialized
 
-    private var timeout : String = null
+    private var timeout : String = scala.compiletime.uninitialized
 
-    private var attemptsInteger : Integer = null
+    private var attemptsInteger : Integer = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -45,7 +47,7 @@ class AuthenticationHelper(param_hashMap : HashMap[Object, Object], param_httpSe
         val httpServletRequest : HttpServletRequest = param_httpServletRequest
         this.weblisketSession = new WeblisketSession(hashMap, httpServletRequest)
         this.getFormData()
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
             this.logUtil.putF(this.outputSessionInfo(), this, this.commonStrings.CONSTRUCTOR)
         }
     }
@@ -70,7 +72,7 @@ class AuthenticationHelper(param_hashMap : HashMap[Object, Object], param_httpSe
             return new Integer(TagSupport.EVAL_BODY_INCLUDE)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "invalidateSession()", e)
                 }
                 return null
@@ -86,7 +88,7 @@ class AuthenticationHelper(param_hashMap : HashMap[Object, Object], param_httpSe
             var calendar : Calendar = Calendar.getInstance()
             var timeFirst : Long = calendar.getTimeInMillis() - sessionTimout
             if (timeFirst > timeCreated) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
                     var stringBuffer : StringMaker = new StringMaker()
                     stringBuffer.append("Session Is Old - Timeout: ")
                     stringBuffer.appendlong(sessionTimout)
@@ -99,7 +101,7 @@ class AuthenticationHelper(param_hashMap : HashMap[Object, Object], param_httpSe
                 return _root_.java.lang.Boolean.TRUE
             }
         } else {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
                 this.logUtil.putF("Role Is Not In Session", this, "isSessionOld()")
             }
         }
@@ -114,7 +116,7 @@ class AuthenticationHelper(param_hashMap : HashMap[Object, Object], param_httpSe
             var calendar : Calendar = Calendar.getInstance()
             var timeFirst : Long = calendar.getTimeInMillis() - lastAccess
             //Temp log - remove when fixed
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
                 var stringBuffer : StringMaker = new StringMaker()
                 stringBuffer.append("Session Is Rarely Used - Timeout: ")
                 stringBuffer.appendlong(lastAccess)
@@ -125,7 +127,7 @@ class AuthenticationHelper(param_hashMap : HashMap[Object, Object], param_httpSe
                 this.logUtil.putF(stringBuffer.toString(), this, "isRarelyUsedSession()")
             }
         } else {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
                 this.logUtil.putF("Role Is Not In Session", this, "isRarelyUsedSession()")
             }
         }
@@ -141,7 +143,7 @@ class AuthenticationHelper(param_hashMap : HashMap[Object, Object], param_httpSe
         } catch {
             case e : Exception => {
                 var error : String = "Failed to set valid role"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "validRole()", e)
                 }
                 return error
@@ -160,7 +162,7 @@ class AuthenticationHelper(param_hashMap : HashMap[Object, Object], param_httpSe
         } catch {
             case e : Exception => {
                 var error : String = "Failed to set role invalid"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "invalidRole()", e)
                 }
                 return error
@@ -209,14 +211,14 @@ class AuthenticationHelper(param_hashMap : HashMap[Object, Object], param_httpSe
                     return _root_.java.lang.Boolean.FALSE
                 }
             } else {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATION)) {
                     this.logUtil.putF("Role Is Not In Session", this, "isAuthenticationSessionValid()")
                 }
             }
             return _root_.java.lang.Boolean.FALSE
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "isAuthenticatedSessionValid()", e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -235,7 +237,7 @@ class AuthenticationHelper(param_hashMap : HashMap[Object, Object], param_httpSe
 
     def processIfNewLogin(userName : String, password : String) : _root_.java.lang.Boolean = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR)) {
                 this.logUtil.putF("Starting: " + userName, this, "processIfNewLogin()")
             }
             if ((((userName != null) && (userName.compareTo(StringUtil.getInstance().EMPTY_STRING) != 0)) && (password != null)) && (password.compareTo(StringUtil.getInstance().EMPTY_STRING) != 0)) {
@@ -258,7 +260,7 @@ class AuthenticationHelper(param_hashMap : HashMap[Object, Object], param_httpSe
             return _root_.java.lang.Boolean.FALSE
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "processIfNewLogin()", e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -280,7 +282,7 @@ class AuthenticationHelper(param_hashMap : HashMap[Object, Object], param_httpSe
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().AUTHENTICATIONERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "processInvalidation()", e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -332,6 +334,9 @@ class AuthenticationHelper(param_hashMap : HashMap[Object, Object], param_httpSe
         return this.role
     }
 
+}
+
+object AuthenticationHelper {
 }
 
 

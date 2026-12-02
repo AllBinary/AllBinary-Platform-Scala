@@ -11,10 +11,11 @@ import _root_.org.allbinary.thread.ThreadPool
 
 //SWTForJ2ME
 class ProgressMidlet(param_clientInformationFactory : ClientInformationFactory) extends AllBinaryMidlet {
+    import _root_.org.allbinary.midlet.ProgressMidlet.*
 
     val logUtil_ProgressMidlet : LogUtil = LogUtil.getInstance()
 
-    var abeClientInformation : AbeClientInformationInterface = null
+    var abeClientInformation : AbeClientInformationInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -46,6 +47,10 @@ class ProgressMidlet(param_clientInformationFactory : ClientInformationFactory) 
         }
     }
 
+}
+
+object ProgressMidlet {
+    export AllBinaryMidlet.{*}
 }
 
 

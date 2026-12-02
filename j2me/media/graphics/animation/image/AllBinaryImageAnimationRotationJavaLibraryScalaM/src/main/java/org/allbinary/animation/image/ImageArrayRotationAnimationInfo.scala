@@ -7,15 +7,15 @@ import _root_.org.allbinary.math.AngleInfo
 
 class ImageArrayRotationAnimationInfo(param_imageArray : Array[Image], param_angleIncrement : Int, param_totalAngle : Int, param_dx : Int, param_dy : Int) {
 
-    private var imageArray : Array[Image] = null
+    private var imageArray : Array[Image] = scala.compiletime.uninitialized
 
-    private var angleIncrement : Int = 0
+    private var angleIncrement : Int = scala.compiletime.uninitialized
 
-    private var totalAngle : Int = 0
+    private var totalAngle : Int = scala.compiletime.uninitialized
 
-    private var dx : Int = 0
+    private var dx : Int = scala.compiletime.uninitialized
 
-    private var dy : Int = 0
+    private var dy : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -67,6 +67,9 @@ class ImageArrayRotationAnimationInfo(param_imageArray : Array[Image], param_ang
         return this.dy
     }
 
+}
+
+object ImageArrayRotationAnimationInfo {
 }
 
 

@@ -13,7 +13,7 @@ class CompositeGroup(param_groupInterface : Group) {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var groupInterface : Group = null
+    private var groupInterface : Group = scala.compiletime.uninitialized
 
     private val list : BasicArrayList = new BasicArrayListD()
 
@@ -52,6 +52,9 @@ class CompositeGroup(param_groupInterface : Group) {
         return this.groupInterface
     }
 
+}
+
+object CompositeGroup {
 }
 
 

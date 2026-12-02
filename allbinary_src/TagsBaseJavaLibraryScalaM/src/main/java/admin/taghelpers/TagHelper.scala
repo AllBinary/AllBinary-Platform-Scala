@@ -11,4 +11,7 @@ class TagHelper extends TagHelperInterface {
 
 }
 
+object TagHelper {
+}
+
 

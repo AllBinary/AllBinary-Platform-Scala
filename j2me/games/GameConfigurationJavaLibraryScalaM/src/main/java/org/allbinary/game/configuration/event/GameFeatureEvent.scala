@@ -5,8 +5,9 @@ package org.allbinary.game.configuration.event
 import _root_.org.allbinary.logic.util.event.AllBinaryEventObject
 
 class GameFeatureEvent(param_anyType : Object, param_whatChanged : String) extends AllBinaryEventObject(param_anyType) {
+    import _root_.org.allbinary.game.configuration.event.GameFeatureEvent.*
 
-    private var whatChanged : String = null
+    private var whatChanged : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -23,6 +24,10 @@ class GameFeatureEvent(param_anyType : Object, param_whatChanged : String) exten
         return this.getSource()
     }
 
+}
+
+object GameFeatureEvent {
+    export AllBinaryEventObject.{*}
 }
 
 

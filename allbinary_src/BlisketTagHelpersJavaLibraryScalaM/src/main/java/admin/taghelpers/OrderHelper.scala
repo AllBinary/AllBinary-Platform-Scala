@@ -22,20 +22,22 @@ import _root_.org.allbinary.logic.communication.http.request.session.WeblisketSe
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.string.StringValidationUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class OrderHelper(param_propertiesHashMap : HashMap[Object, Object], param_pageContext : PageContext) extends TagHelper {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var weblisketSession : WeblisketSession = null
+    private var weblisketSession : WeblisketSession = scala.compiletime.uninitialized
 
-    private var storeFrontInterface : StoreFrontInterface = null
+    private var storeFrontInterface : StoreFrontInterface = scala.compiletime.uninitialized
 
-    private var propertiesHashMap : HashMap[Object, Object] = null
+    private var propertiesHashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
-    private var pageContext : PageContext = null
+    private var pageContext : PageContext = scala.compiletime.uninitialized
 
-    private var request : HttpServletRequest = null
+    private var request : HttpServletRequest = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -73,7 +75,7 @@ class OrderHelper(param_propertiesHashMap : HashMap[Object, Object], param_pageC
                 orderInterface.setPaymentMethod(paymentGateway)
                 paymentGatewayBoolean = _root_.java.lang.Boolean.TRUE
             }
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 var stringBuffer : StringMaker = new StringMaker()
                 stringBuffer.append("Successfully set PaymentGateway Order: ")
                 stringBuffer.append(orderInterface.getId())
@@ -84,7 +86,7 @@ class OrderHelper(param_propertiesHashMap : HashMap[Object, Object], param_pageC
             return paymentGatewayBoolean
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     var stringBuffer : StringMaker = new StringMaker()
                     stringBuffer.append("Failed to set PaymentGateway for Order: ")
                     try {
@@ -113,7 +115,7 @@ class OrderHelper(param_propertiesHashMap : HashMap[Object, Object], param_pageC
             order.setStoreName(this.storeFrontInterface.getName())
             var result : String = OrderProcessorUtil.getInstance().process(this.weblisketSession.getUserName(), order.asInstanceOf[Order])
             //OrderHistoryEntityFactory.getInstance().setPaymentMethod(order.getId(),this.paymentMethod);
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF("Successfully Processed Order: " + result, this, "processOrder()")
             }
             return result
@@ -129,7 +131,7 @@ class OrderHelper(param_propertiesHashMap : HashMap[Object, Object], param_pageC
                     }
                 }
                 val error : String = stringBuffer.toString()
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e)
                 }
                 return error
@@ -138,6 +140,9 @@ class OrderHelper(param_propertiesHashMap : HashMap[Object, Object], param_pageC
         throw new IllegalStateException()
     }
 
+}
+
+object OrderHelper {
 }
 
 

@@ -18,6 +18,7 @@ class BasicMotionGesturesHandler() extends BasicEventHandler {
 }
 
 object BasicMotionGesturesHandler {
+    export BasicEventHandler.{*}
     //protected final LogUtil logUtil = LogUtil.getInstance();
     private val SINGLETON : BasicMotionGesturesHandler = new BasicMotionGesturesHandler()
 

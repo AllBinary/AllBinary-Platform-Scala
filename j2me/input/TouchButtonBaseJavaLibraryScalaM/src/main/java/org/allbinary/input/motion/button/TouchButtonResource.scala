@@ -6,9 +6,9 @@ package org.allbinary.input.motion.button
 /**  *  * @author user  */
 class TouchButtonResource(param_resource : String, param_hint : String) {
 
-    var RESOURCE : String = null
+    var RESOURCE : String = scala.compiletime.uninitialized
 
-    var HINT : String = null
+    var HINT : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -18,6 +18,9 @@ class TouchButtonResource(param_resource : String, param_hint : String) {
         this.HINT = hint
     }
 
+}
+
+object TouchButtonResource {
 }
 
 

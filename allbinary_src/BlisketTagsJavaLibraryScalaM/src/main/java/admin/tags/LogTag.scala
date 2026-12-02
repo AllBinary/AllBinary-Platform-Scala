@@ -14,4 +14,7 @@ class LogTag() extends TableTag {
 
 }
 
+object LogTag {
+}
+
 

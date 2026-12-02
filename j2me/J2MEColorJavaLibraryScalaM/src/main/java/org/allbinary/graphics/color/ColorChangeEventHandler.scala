@@ -10,6 +10,7 @@ class ColorChangeEventHandler private() extends BasicEventHandler {
 }
 
 object ColorChangeEventHandler {
+    export BasicEventHandler.{*}
     private val eventHandler : ColorChangeEventHandler = new ColorChangeEventHandler()
 
     def getInstance() : ColorChangeEventHandler = this.synchronized {

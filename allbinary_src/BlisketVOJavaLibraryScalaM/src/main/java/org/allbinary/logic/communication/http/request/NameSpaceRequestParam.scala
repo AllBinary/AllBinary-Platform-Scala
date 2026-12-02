@@ -10,17 +10,19 @@ import _root_.org.allbinary.logic.string.tokens.Tokenizer
 import _root_.org.allbinary.logic.visual.dhtml.html.name.HtmlNameMathData
 import _root_.org.allbinary.util.BasicArrayList
 import _root_.org.allbinary.util.BasicArrayListD
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class NameSpaceRequestParam(param_nameSpace : String, param_value : String) {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var nameSpaceVector : BasicArrayList = null
+    private var nameSpaceVector : BasicArrayList = scala.compiletime.uninitialized
 
     //A hashmap of hashmaps
-    private var nameSpacePropertiesHashMap : HashMap[Object, Object] = null
+    private var nameSpacePropertiesHashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
-    private var value : String = null
+    private var value : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -36,7 +38,7 @@ class NameSpaceRequestParam(param_nameSpace : String, param_value : String) {
         var packages : String = nameSpace.substring((beginIndex + NameSpaceRequestParamData.NAME.length()) + NameSpaceRequestParamData.SEP.length())
         var sepTokenizer : Tokenizer = new Tokenizer(NameSpaceRequestParamData.SEP)
         var nameSpaceWithPropertiesVector : BasicArrayList = sepTokenizer.getTokensFromString(packages, new BasicArrayListD())
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
             this.logUtil.putF("\nSep Tokens: " + nameSpaceWithPropertiesVector.toString(), this, "NameSpaceRequestParam()")
         }
         var nameSpaceAndPropertiesTokenizer : Tokenizer = new Tokenizer(NameSpaceRequestParamData.PROPERTIES)
@@ -47,11 +49,11 @@ class NameSpaceRequestParam(param_nameSpace : String, param_value : String) {
 
         {
             while (index < size) {
-                var nameSpaceWithProperties : String = nameSpaceWithPropertiesVector.get({ val value_N72695 = index; index += 1; value_N72695 }).asInstanceOf[String]
+                var nameSpaceWithProperties : String = nameSpaceWithPropertiesVector.get({ val value_N71075 = index; index += 1; value_N71075 }).asInstanceOf[String]
                 // ["nameSpace", "properties"]
                 list.clear()
                 var nameSpaceAndPropertiesVector : BasicArrayList = nameSpaceAndPropertiesTokenizer.getTokensFromString(nameSpaceWithProperties, list)
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
                     this.logUtil.putF("\nPackageName and PackageName Properties Tokens: " + nameSpaceAndPropertiesVector.toString(), this, "NameSpaceRequestParam()")
                 }
                 //add packageName and packageName properties
@@ -72,13 +74,13 @@ class NameSpaceRequestParam(param_nameSpace : String, param_value : String) {
                 }
             }
         }
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
             this.logUtil.putF("NameSpace: " + this.nameSpaceVector.toString(), this, "NameSpaceRequestParam()")
         }
     }
 
     def getPackages() : BasicArrayList = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
             this.logUtil.putF("NameSpace: " + this.nameSpaceVector.toString(), this, "getPackages()")
         }
         return this.nameSpaceVector
@@ -89,14 +91,14 @@ class NameSpaceRequestParam(param_nameSpace : String, param_value : String) {
         if (packagePropertiesHashMap == null) {
             packagePropertiesHashMap = StdUtil.getInstance().createHashMap().asInstanceOf[HashMap[Object, Object]]
         }
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
             this.logUtil.putF("Package Properties: " + packagePropertiesHashMap.toString(), this, "getPackagesProperties()")
         }
         return packagePropertiesHashMap
     }
 
     def getValue() : String = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
             this.logUtil.putF("\nValue: " + this.value, this, "getValue()")
         }
         return this.value
@@ -121,10 +123,10 @@ class NameSpaceRequestParam(param_nameSpace : String, param_value : String) {
 
                 {
                     while (index2 < propertyNameValueVector.size()) {
-                        var propertyName : String = propertyNameValueVector.get({ val value_N75385 = index2; index2 += 1; value_N75385 }).asInstanceOf[String]
+                        var propertyName : String = propertyNameValueVector.get({ val value_N73205 = index2; index2 += 1; value_N73205 }).asInstanceOf[String]
                         if (propertyNameValueVector.size() > 1) {
-                            var propertyValue : String = propertyNameValueVector.get({ val value_N75551 = index2; index2 += 1; value_N75551 }).asInstanceOf[String]
-                            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                            var propertyValue : String = propertyNameValueVector.get({ val value_N73371 = index2; index2 += 1; value_N73371 }).asInstanceOf[String]
+                            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
                                 this.logUtil.putF((("\nProperty Name: " + propertyName) + "\nProperty Value: ") + propertyValue, this, "generatePackagePropertiesHashMap()")
                             }
                             packagePropertiesHashMap.put(propertyName, propertyValue)
@@ -138,6 +140,9 @@ class NameSpaceRequestParam(param_nameSpace : String, param_value : String) {
         return packagePropertiesHashMap
     }
 
+}
+
+object NameSpaceRequestParam {
 }
 
 

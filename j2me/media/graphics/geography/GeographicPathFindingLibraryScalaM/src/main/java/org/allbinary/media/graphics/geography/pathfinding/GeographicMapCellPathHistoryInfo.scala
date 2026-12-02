@@ -60,4 +60,7 @@ class GeographicMapCellPathHistoryInfo {
 
 }
 
+object GeographicMapCellPathHistoryInfo {
+}
+
 

@@ -5,7 +5,7 @@ package org.allbinary.business.time
 
 class Time private () {
 
-    private var timeLong : _root_.java.lang.Long = null
+    private var timeLong : _root_.java.lang.Long = scala.compiletime.uninitialized
 
     def this(time : String) = {
         this()
@@ -29,6 +29,9 @@ class Time private () {
         return this.getLong().toString()
     }
 
+}
+
+object Time {
 }
 
 

@@ -37,4 +37,7 @@ class StoreThemeCategoryView(param_categoryInterface : StoreThemeCategoryInterfa
 
 }
 
+object StoreThemeCategoryView {
+}
+
 

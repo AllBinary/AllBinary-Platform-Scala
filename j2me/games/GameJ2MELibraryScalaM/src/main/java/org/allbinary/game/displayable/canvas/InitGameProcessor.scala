@@ -8,8 +8,9 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
 
 class InitGameProcessor(param_gameCanvas : AllBinaryGameCanvas) extends Processor {
+    import _root_.org.allbinary.game.displayable.canvas.InitGameProcessor.*
 
-    private var gameCanvas : AllBinaryGameCanvas = null
+    private var gameCanvas : AllBinaryGameCanvas = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -24,6 +25,10 @@ class InitGameProcessor(param_gameCanvas : AllBinaryGameCanvas) extends Processo
         }
     }
 
+}
+
+object InitGameProcessor {
+    export Processor.{*}
 }
 
 

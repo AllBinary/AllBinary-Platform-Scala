@@ -10,25 +10,36 @@ import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.system.security.licensing.LicensingException
 import _root_.taghelpers.ViewHelperFactory
 import _root_.tags.transform.info.TransformInfoTag
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
-class TransformTag private (super_1 : ViewHelperFactory, constructor_ : Unit) extends TransformInfoTag(super_1) {
+class TransformTag protected (jsel_ : Unit, jsel : String, jargs : Array[Any]) extends TransformInfoTag((), if (jsel == "") "TagHelperFactoryInterface|" else if (jsel == "TagHelperFactoryInterface|") "TagHelperFactoryInterface|" else "", if (jsel == "") { Array[Any](new ViewHelperFactory()) } else if (jsel == "TagHelperFactoryInterface|") { val tagHelperFactoryInterface : TagHelperFactoryInterface = jargs(0).asInstanceOf[TagHelperFactoryInterface]; Array[Any](tagHelperFactoryInterface) } else null) {
 
     val logUtil_TransformTag : LogUtil = LogUtil.getInstance()
 
-    def this(tagHelperFactoryInterface : TagHelperFactoryInterface) = {
-        this(tagHelperFactoryInterface, ())
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
-            this.logUtil_TransformTag.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
+    //Constructor
+    {
+        if (jsel == "") {
+            //this.helperObject = null;
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
+                this.logUtil_TransformTag.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
+            }
+        }
+        if (jsel == "TagHelperFactoryInterface|") {
+            val tagHelperFactoryInterface : TagHelperFactoryInterface = jargs(0).asInstanceOf[TagHelperFactoryInterface]
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
+                this.logUtil_TransformTag.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
+            }
         }
     }
 
     //view object that implements the view interface
     def this() = {
-        this(new ViewHelperFactory(), ())
-        //this.helperObject = null;
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
-            this.logUtil_TransformTag.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
-        }
+        this((), "", Array[Any]())
+    }
+
+    def this(tagHelperFactoryInterface : TagHelperFactoryInterface) = {
+        this((), "TagHelperFactoryInterface|", Array[Any](tagHelperFactoryInterface))
     }
 
     def view() : String = {
@@ -37,7 +48,7 @@ class TransformTag private (super_1 : ViewHelperFactory, constructor_ : Unit) ex
             return result
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
                     this.logUtil_TransformTag.put(this.commonStrings.EXCEPTION, this, "view()", e)
                 }
                 throw e
@@ -48,10 +59,10 @@ class TransformTag private (super_1 : ViewHelperFactory, constructor_ : Unit) ex
 
     override def doStartTag() : Int = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                 this.logUtil_TransformTag.putF("Creating with: \n" + this.getPropertiesHashMap().toString(), this, tagStrings.DO_START_TAG)
             }
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                 var stringBuffer : StringMaker = new StringMaker()
                 stringBuffer.append("ViewTag Start For: ")
                 stringBuffer.append(this.getName())
@@ -61,23 +72,26 @@ class TransformTag private (super_1 : ViewHelperFactory, constructor_ : Unit) ex
             }
             this.setHelper()
             pageContext.getOut().print(this.view())
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                 this.logUtil_TransformTag.putF("Tag End", this, tagStrings.DO_START_TAG)
             }
-            return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+            return SKIP_BODY
         } catch {
             case e : LicensingException => {
                 AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
             case e : Exception => {
                 AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
         }
         throw new IllegalStateException()
     }
 
+}
+
+object TransformTag {
 }
 
 

@@ -10,6 +10,7 @@ class SimpleShaderInitializer extends ShaderInitializer {
 }
 
 object SimpleShaderInitializer {
+    export ShaderInitializer.{getInstance as _, *}
     private val instanceC : SimpleShaderInitializer = new SimpleShaderInitializer()
 
     /**      * @return the instance      */

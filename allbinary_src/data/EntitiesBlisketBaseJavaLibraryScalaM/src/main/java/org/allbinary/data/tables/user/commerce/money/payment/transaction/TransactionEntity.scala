@@ -16,6 +16,8 @@ import _root_.org.allbinary.logic.StdUtil
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.communication.sql.AbSqlBean
 import _root_.org.allbinary.logic.string.StringMaker
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class TransactionEntity() extends AbSqlBean(new UserDbInitInfo()) with TransactionEntityInterface {
 
@@ -34,12 +36,12 @@ class TransactionEntity() extends AbSqlBean(new UserDbInitInfo()) with Transacti
             whereHashMap.put(OrderData.ID, orderNumber.asInstanceOf[String])
             whereHashMap.put(UserData.USERNAME, userName)
             super.deleteWhere(whereHashMap)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_TransactionEntity.putF(this.commonStrings.SUCCESS, this, "remove")
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_TransactionEntity.put(this.commonStrings.FAILURE, this, "remove", e)
                 }
             }
@@ -57,12 +59,12 @@ class TransactionEntity() extends AbSqlBean(new UserDbInitInfo()) with Transacti
             values.add(time)
             values.add(time)
             super.insert(values)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_TransactionEntity.putF(this.commonStrings.SUCCESS, this, "add")
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_TransactionEntity.put(this.commonStrings.FAILURE, this, "add", e)
                 }
             }
@@ -89,6 +91,9 @@ class TransactionEntity() extends AbSqlBean(new UserDbInitInfo()) with Transacti
         return super.dropTable()
     }
 
+}
+
+object TransactionEntity {
 }
 
 

@@ -6,7 +6,7 @@ import _root_.org.allbinary.logic.string.StringUtil
 
 class HtmlValueInput(param_before : String, param_type : String, param_name : String, param_value : String, param_after : String) extends HtmlInput(param_before, param_type, param_name, param_after) {
 
-    private var value : String = null
+    private var value : String = scala.compiletime.uninitialized
 
     private val VALUE : String = "VALUE"
 
@@ -22,6 +22,9 @@ class HtmlValueInput(param_before : String, param_type : String, param_name : St
         addAttribute(this.VALUE, value)
     }
 
+}
+
+object HtmlValueInput {
 }
 
 

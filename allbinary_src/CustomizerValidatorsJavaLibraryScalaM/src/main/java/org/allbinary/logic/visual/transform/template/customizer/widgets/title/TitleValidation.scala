@@ -9,39 +9,46 @@ import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.string.StringValidationUtil
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
-class TitleValidation private (super_1 : Node, constructor_ : Unit) extends TitleView(super_1) with ValidationInterface {
+class TitleValidation protected (jsel_ : Unit, jsel : String, jargs : Array[Any]) extends TitleView((), if (jsel == "") "" else if (jsel == "Node|") "Node|" else if (jsel == "HashMap|") "HashMap|" else "", if (jsel == "") { Array[Any]() } else if (jsel == "Node|") { val node : Node = jargs(0).asInstanceOf[Node]; Array[Any](node) } else if (jsel == "HashMap|") { val hashMap : HashMap[Object, Object] = jargs(0).asInstanceOf[HashMap[Object, Object]]; Array[Any](hashMap) } else null) with ValidationInterface {
+    import _root_.org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleValidation.*
 
     val logUtil_TitleValidation : LogUtil = LogUtil.getInstance()
 
-    def this(node : Node) = {
-        this(node, ())
-    }
-
-    def this(hashMap : HashMap[Object, Object]) = {
-        this(hashMap, ())
+    //Constructor
+    {
     }
 
     def this() = {
-        this(null, ())
+        this((), "", Array[Any]())
+    }
+
+    def this(node : Node) = {
+        this((), "Node|", Array[Any](node))
+    }
+
+    def this(hashMap : HashMap[Object, Object]) = {
+        this((), "HashMap|", Array[Any](hashMap))
     }
 
     def isValid() : _root_.java.lang.Boolean = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil_TitleValidation.putF("TitleValidation", this, this.commonStrings.IS_VALID)
             }
             var valid : _root_.java.lang.Boolean = _root_.java.lang.Boolean.TRUE
             if (!StringValidationUtil.getInstance().isValidRequired(this.getTitle(), 1, TitleData.getInstance().MAXLEN)) {
                 valid = _root_.java.lang.Boolean.FALSE
             }
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil_TitleValidation.putF("TitleValidation: " + valid, this, this.commonStrings.IS_VALID)
             }
             return valid
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_TitleValidation.put("Failed to validate form", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -57,7 +64,7 @@ class TitleValidation private (super_1 : Node, constructor_ : Unit) extends Titl
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_TitleValidation.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Validating Form"
@@ -74,6 +81,10 @@ class TitleValidation private (super_1 : Node, constructor_ : Unit) extends Titl
         return null
     }
 
+}
+
+object TitleValidation {
+    export TitleView.{*}
 }
 
 

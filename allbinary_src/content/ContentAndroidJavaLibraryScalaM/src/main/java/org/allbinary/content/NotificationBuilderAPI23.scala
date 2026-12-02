@@ -11,6 +11,7 @@ import _root_.android.os.Parcelable
 
 /**  *  * @author user  */
 class NotificationBuilderAPI23 extends NotificationBuilder {
+    import _root_.org.allbinary.content.NotificationBuilderAPI23.*
 
     override def build(context : Context, command : Command, message : String, integer : Integer, pendingIntent : PendingIntent) : Parcelable = {
         //int icon, java.lang.CharSequence tickerText, long when
@@ -18,6 +19,10 @@ class NotificationBuilderAPI23 extends NotificationBuilder {
         return notification
     }
 
+}
+
+object NotificationBuilderAPI23 {
+    export NotificationBuilder.{*}
 }
 
 

@@ -7,9 +7,9 @@ import _root_.org.allbinary.logic.system.security.licensing.AbeClientInformation
 /**  *  * @author user  */
 class ThirdPartyStore(param_name : String) {
 
-    private var authorized : Boolean = false
+    private var authorized : Boolean = scala.compiletime.uninitialized
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -35,6 +35,9 @@ class ThirdPartyStore(param_name : String) {
         return this.name
     }
 
+}
+
+object ThirdPartyStore {
 }
 
 

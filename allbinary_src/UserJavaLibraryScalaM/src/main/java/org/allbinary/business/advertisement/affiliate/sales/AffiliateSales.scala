@@ -12,4 +12,7 @@ class AffiliateSales() {
 
 }
 
+object AffiliateSales {
+}
+
 

@@ -10,7 +10,7 @@ import _root_.org.allbinary.logic.util.visitor.VisitorInterface
 
 class VisitorFileFilter(param_booleanVisitorInterface : VisitorInterface) extends FileFilter {
 
-    private var booleanVisitorInterface : VisitorInterface = null
+    private var booleanVisitorInterface : VisitorInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -33,6 +33,9 @@ class VisitorFileFilter(param_booleanVisitorInterface : VisitorInterface) extend
         return isFileAcceptable || file.isDirectory()
     }
 
+}
+
+object VisitorFileFilter {
 }
 
 

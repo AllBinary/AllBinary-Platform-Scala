@@ -17,6 +17,7 @@ import _root_.org.eclipse.swt.events.PaintListener
 import _root_.org.eclipse.swt.graphics.Transform
 import _root_.org.eclipse.swt.widgets.Display
 import _root_.org.microemu.app.BareMain
+import _root_.org.eclipse.swt.graphics.Image
 
 class ImageUtil private() {
     import _root_.org.allbinary.media.image.ImageUtil.{*}
@@ -43,15 +44,15 @@ class ImageUtil private() {
         }
     }
 
-    def create(width : Int, height : Int) : _root_.org.eclipse.swt.graphics.Image = {
+    def create(width : Int, height : Int) : Image = {
         val display : Display = BareMain.shell.getDisplay()
-        return new _root_.org.eclipse.swt.graphics.Image(display, width, height)
+        return new Image(display, width, height)
     }
 
-    def createBufferedImage(bufferedImageArray : Array[_root_.org.eclipse.swt.graphics.Image], percent : Int, scale : Boolean) : Array[_root_.org.eclipse.swt.graphics.Image] = {
+    def createBufferedImage(bufferedImageArray : Array[Image], percent : Int, scale : Boolean) : Array[Image] = {
         val size : Int = bufferedImageArray.length
-        val scaledBufferedImageArray : Array[_root_.org.eclipse.swt.graphics.Image] = new Array[_root_.org.eclipse.swt.graphics.Image](size)
-        var bufferedImage : _root_.org.eclipse.swt.graphics.Image = null
+        val scaledBufferedImageArray : Array[Image] = new Array[Image](size)
+        var bufferedImage : Image = null
         var imageData : ImageData = null
 
         {
@@ -68,10 +69,10 @@ class ImageUtil private() {
         return scaledBufferedImageArray
     }
 
-    def createBufferedImage2(bufferedImageArray : Array[_root_.org.eclipse.swt.graphics.Image], percent : Float, scale : Boolean) : Array[_root_.org.eclipse.swt.graphics.Image] = {
+    def createBufferedImage2(bufferedImageArray : Array[Image], percent : Float, scale : Boolean) : Array[Image] = {
         val size : Int = bufferedImageArray.length
-        val scaledBufferedImageArray : Array[_root_.org.eclipse.swt.graphics.Image] = new Array[_root_.org.eclipse.swt.graphics.Image](size)
-        var bufferedImage : _root_.org.eclipse.swt.graphics.Image = null
+        val scaledBufferedImageArray : Array[Image] = new Array[Image](size)
+        var bufferedImage : Image = null
         var imageData : ImageData = null
 
         {
@@ -88,9 +89,9 @@ class ImageUtil private() {
         return scaledBufferedImageArray
     }
 
-    def createBufferedImage3(bufferedImageArray : Array[_root_.org.eclipse.swt.graphics.Image], width : Int, height : Int, scale : Boolean) : Array[_root_.org.eclipse.swt.graphics.Image] = {
+    def createBufferedImage3(bufferedImageArray : Array[Image], width : Int, height : Int, scale : Boolean) : Array[Image] = {
         val size : Int = bufferedImageArray.length
-        val scaledBufferedImageArray : Array[_root_.org.eclipse.swt.graphics.Image] = new Array[_root_.org.eclipse.swt.graphics.Image](size)
+        val scaledBufferedImageArray : Array[Image] = new Array[Image](size)
 
         {
             var index : Int = 0
@@ -102,15 +103,15 @@ class ImageUtil private() {
         return scaledBufferedImageArray
     }
 
-    def createBufferedImage4(bufferedImage : _root_.org.eclipse.swt.graphics.Image, newWidth : Int, newHeight : Int) : _root_.org.eclipse.swt.graphics.Image = {
+    def createBufferedImage4(bufferedImage : Image, newWidth : Int, newHeight : Int) : Image = {
         return this.createBufferedImage5(bufferedImage, newWidth, newHeight, true)
     }
 
-    def createBufferedImage5(bufferedImage : _root_.org.eclipse.swt.graphics.Image, newWidth : Int, newHeight : Int, scale : Boolean) : _root_.org.eclipse.swt.graphics.Image = {
+    def createBufferedImage5(bufferedImage : Image, newWidth : Int, newHeight : Int, scale : Boolean) : Image = {
         return this.createBufferedImage6(bufferedImage, newWidth, newHeight, scale, false)
     }
 
-    def createBufferedImage6(bufferedImage : _root_.org.eclipse.swt.graphics.Image, newWidth : Int, newHeight : Int, scale : Boolean, allowTranslate : Boolean) : _root_.org.eclipse.swt.graphics.Image = {
+    def createBufferedImage6(bufferedImage : Image, newWidth : Int, newHeight : Int, scale : Boolean, allowTranslate : Boolean) : Image = {
         val imageData : ImageData = bufferedImage.getImageData()
         val width : Float = imageData.width
         val height : Float = imageData.height
@@ -132,7 +133,7 @@ class ImageUtil private() {
             dy = (newHeight - height) / 2
             this.logUtil.putF(new StringMaker().append("Translate dx: ").appendfloat(dx).append(" dy: ").appendfloat(dy).toString(), this, this.CREATE_BUFFERED_IMAGE)
         }
-        val newBufferedImage : _root_.org.eclipse.swt.graphics.Image = new _root_.org.eclipse.swt.graphics.Image(BareMain.shell.getDisplay(), newWidth, newHeight)
+        val newBufferedImage : Image = new Image(BareMain.shell.getDisplay(), newWidth, newHeight)
         //bufferedImage.getImageData().scaledTo(newWidth, newHeight);
         val gc : GC = new GC(newBufferedImage)
         val affineTransform : Transform = new Transform(gc.getDevice())
@@ -147,10 +148,10 @@ class ImageUtil private() {
         return newBufferedImage
     }
 
-    def drawTransformedImage(image : _root_.org.eclipse.swt.graphics.Image, parent : Composite, dx : Int, dy : Int, width : Int, height : Int) : Canvas = {
+    def drawTransformedImage(image : Image, parent : Composite, dx : Int, dy : Int, width : Int, height : Int) : Canvas = {
         val imageCanvas : Canvas = new Canvas(parent, SWT.NONE)
         imageCanvas.addPaintListener(new PaintListener {
-                def paintControl(event : PaintEvent) : Unit = {
+                override def paintControl(event : PaintEvent) : Unit = {
                     val gc : GC = event.gc
                     val affineTransform : Transform = new Transform(gc.getDevice())
                     affineTransform.translate(dx, dy)
@@ -163,7 +164,7 @@ class ImageUtil private() {
         return imageCanvas
     }
 
-    def toString(bufferedImage : _root_.org.eclipse.swt.graphics.Image) : String = {
+    def toString(bufferedImage : Image) : String = {
         val commonLabels : CommonLabels = CommonLabels.getInstance()
         val stringBuffer : StringMaker = new StringMaker()
         val imageData : ImageData = bufferedImage.getImageData()

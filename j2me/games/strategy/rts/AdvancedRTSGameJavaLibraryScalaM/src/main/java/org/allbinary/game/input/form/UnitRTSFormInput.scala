@@ -36,9 +36,9 @@ class UnitRTSFormInput(param_groupInterface : Array[Group]) extends RTSFormInput
     import _root_.org.allbinary.game.input.form.UnitRTSFormInput.{DECAL_ID as _, *}
     def DECAL_ID : Integer = _root_.org.allbinary.game.input.form.UnitRTSFormInput.DECAL_ID
 
-    var noMoneyGameNotificationEvent : GameNotificationEvent = null
+    var noMoneyGameNotificationEvent : GameNotificationEvent = scala.compiletime.uninitialized
 
-    var newUnitGameNotificationEvent : GameNotificationEvent = null
+    var newUnitGameNotificationEvent : GameNotificationEvent = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -70,12 +70,12 @@ class UnitRTSFormInput(param_groupInterface : Array[Group]) extends RTSFormInput
             this.newUnconstructedRTSLayerInterfaceArray(itemIndex) = this.getInstance(layerManager, item, geographicMapCellPosition)
         } else {
             //update area and position            
-            var cellPoint : GPoint = geographicMapCellPosition.getPoint()
-            val rtsLayer : RTSLayer = this.newUnconstructedRTSLayerInterfaceArray(itemIndex).asInstanceOf[RTSLayer]
-            rtsLayer.setPosition(cellPoint.getX(), cellPoint.getY(), rtsLayer.getZP())
-            val geographicMapCompositeInterface : GeographicMapCompositeInterface = rtsLayer.allBinaryGameLayerManagerP.asInstanceOf[GeographicMapCompositeInterface]
+            var selectedCellPoint : GPoint = geographicMapCellPosition.getPoint()
+            val positionedLayer : RTSLayer = this.newUnconstructedRTSLayerInterfaceArray(itemIndex).asInstanceOf[RTSLayer]
+            positionedLayer.setPosition(selectedCellPoint.getX(), selectedCellPoint.getY(), positionedLayer.getZP())
+            val geographicMapCompositeInterface : GeographicMapCompositeInterface = positionedLayer.allBinaryGameLayerManagerP.asInstanceOf[GeographicMapCompositeInterface]
             val geographicMapInterface : BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()(0)
-            rtsLayer.geographicMapCellPositionAreaBase.update(geographicMapInterface)
+            positionedLayer.geographicMapCellPositionAreaBase.update(geographicMapInterface)
         }
         // Move unit to center
         val cellPoint : GPoint = geographicMapCellPosition.getMidPoint()

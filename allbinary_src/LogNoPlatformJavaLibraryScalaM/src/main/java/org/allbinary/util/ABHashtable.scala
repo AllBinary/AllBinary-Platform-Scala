@@ -17,4 +17,7 @@ class ABHashtable[K, V] private (super_1 : Int, constructor_ : Unit) extends Has
 
 }
 
+object ABHashtable {
+}
+
 

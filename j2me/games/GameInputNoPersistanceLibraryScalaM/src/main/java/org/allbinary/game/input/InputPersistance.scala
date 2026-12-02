@@ -87,4 +87,7 @@ class InputPersistance(param_name : String) extends BasicPersitance(param_name) 
 
 }
 
+object InputPersistance {
+}
+
 

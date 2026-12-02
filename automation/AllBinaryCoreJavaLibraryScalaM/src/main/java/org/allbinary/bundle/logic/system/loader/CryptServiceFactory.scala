@@ -26,4 +26,7 @@ class CryptServiceFactory() extends ServiceFactory {
 
 }
 
+object CryptServiceFactory {
+}
+
 

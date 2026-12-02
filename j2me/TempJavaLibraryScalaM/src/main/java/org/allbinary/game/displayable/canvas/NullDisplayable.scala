@@ -14,6 +14,7 @@ class NullDisplayable private() extends Canvas {
 }
 
 object NullDisplayable {
+    export Canvas.{*}
     private val SINGLETON : NullDisplayable = new NullDisplayable()
 
     def getInstance() : NullDisplayable = {

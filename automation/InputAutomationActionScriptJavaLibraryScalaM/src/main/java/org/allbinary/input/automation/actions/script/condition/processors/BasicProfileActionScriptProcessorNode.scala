@@ -20,4 +20,7 @@ class BasicProfileActionScriptProcessorNode() {
 
 }
 
+object BasicProfileActionScriptProcessorNode {
+}
+
 

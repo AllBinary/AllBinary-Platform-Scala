@@ -15,4 +15,7 @@ class NullIndexedAnimation(param_animationBehavior : AnimationBehavior) extends 
 
 }
 
+object NullIndexedAnimation {
+}
+
 

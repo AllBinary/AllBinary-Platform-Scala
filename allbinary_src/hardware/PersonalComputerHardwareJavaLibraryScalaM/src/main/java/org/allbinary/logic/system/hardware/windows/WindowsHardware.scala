@@ -25,29 +25,29 @@ import _root_.org.allbinary.util.ABHashtable
 
 class WindowsHardware() extends HardwareInterface {
 
-    private var componentInterfaceVector : BasicArrayList = null
+    private var componentInterfaceVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var videoInterfaceVector : BasicArrayList = null
+    private var videoInterfaceVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var hardDriveControllerInterfaceVector : BasicArrayList = null
+    private var hardDriveControllerInterfaceVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var cpuInterfaceVector : BasicArrayList = null
+    private var cpuInterfaceVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var usbInterfaceVector : BasicArrayList = null
+    private var usbInterfaceVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var ethernetInterfaceVector : BasicArrayList = null
+    private var ethernetInterfaceVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var multimediaInterfaceVector : BasicArrayList = null
+    private var multimediaInterfaceVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var fireWireInterfaceVector : BasicArrayList = null
+    private var fireWireInterfaceVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var bridgeInterfaceVector : BasicArrayList = null
+    private var bridgeInterfaceVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var hardDriveInterfaceVector : BasicArrayList = null
+    private var hardDriveInterfaceVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var macInterfaceVector : BasicArrayList = null
+    private var macInterfaceVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var monitorInterfaceVector : BasicArrayList = null
+    private var monitorInterfaceVector : BasicArrayList = scala.compiletime.uninitialized
 
     private val NAME : String = "Windows Hardware Profile"
 
@@ -173,6 +173,9 @@ class WindowsHardware() extends HardwareInterface {
         return StdUtil.getInstance().NULL_TABLE
     }
 
+}
+
+object WindowsHardware {
 }
 
 

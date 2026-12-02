@@ -19,9 +19,9 @@ class SimpleTextPaintable(param_text : String, param_basicColor : BasicColor) ex
 
     private var myFontProcessor : MyFontProcessor = this.updateMyFontProcessor
 
-    private var text : String = null
+    private var text : String = scala.compiletime.uninitialized
 
-    private var basicColor : BasicColor = null
+    private var basicColor : BasicColor = scala.compiletime.uninitialized
 
     private var topScoresWidth : Int = 0
 
@@ -69,6 +69,9 @@ class SimpleTextPaintable(param_text : String, param_basicColor : BasicColor) ex
         return this.text
     }
 
+}
+
+object SimpleTextPaintable {
 }
 
 

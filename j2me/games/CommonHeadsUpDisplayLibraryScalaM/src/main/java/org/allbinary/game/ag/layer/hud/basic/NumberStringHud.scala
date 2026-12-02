@@ -14,23 +14,23 @@ import _root_.org.allbinary.logic.math.PrimitiveLongUtil
 
 class NumberStringHud(param_prependString : String, param_max : Int, param_location : Int, param_direction : Int, param_bufferZone : Int, param_basicColor : BasicColor) extends BasicHud(param_location, param_direction, param_bufferZone, param_basicColor) with PaintableInterface {
 
-    private var primitiveLongUtil : PrimitiveLongUtil = null
+    private var primitiveLongUtil : PrimitiveLongUtil = scala.compiletime.uninitialized
 
-    private var prependString : String = null
+    private var prependString : String = scala.compiletime.uninitialized
 
     //private final String PREPEND_STRING;
-    private var PREPEND_STRING : Array[Char] = null
+    private var PREPEND_STRING : Array[Char] = scala.compiletime.uninitialized
 
-    private var value : Int = 0
+    private var value : Int = scala.compiletime.uninitialized
 
-    private var max : Int = 0
+    private var max : Int = scala.compiletime.uninitialized
 
-    private var offset : Int = 0
+    private var offset : Int = scala.compiletime.uninitialized
 
     //private String valueString;
-    private var valueString : Array[Char] = null
+    private var valueString : Array[Char] = scala.compiletime.uninitialized
 
-    private var valueTotalDigits : Int = 0
+    private var valueTotalDigits : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -102,6 +102,9 @@ class NumberStringHud(param_prependString : String, param_max : Int, param_locat
     override def paintThreed(graphics : Graphics) : Unit = {
     }
 
+}
+
+object NumberStringHud {
 }
 
 

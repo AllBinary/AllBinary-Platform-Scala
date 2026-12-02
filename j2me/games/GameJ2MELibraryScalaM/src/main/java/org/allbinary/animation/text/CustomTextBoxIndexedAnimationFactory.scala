@@ -20,9 +20,9 @@ class CustomTextBoxIndexedAnimationFactory(param_fontSize : Int, param_maxLength
     val logUtil : LogUtil = LogUtil.getInstance()
 
     //private final CommonStrings commonStrings = CommonStrings.getInstance();
-    var scaleProperties : ScaleProperties = null
+    var scaleProperties : ScaleProperties = scala.compiletime.uninitialized
 
-    private var maxLength : Int = 0
+    private var maxLength : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -52,6 +52,9 @@ class CustomTextBoxIndexedAnimationFactory(param_fontSize : Int, param_maxLength
         }
     }
 
+}
+
+object CustomTextBoxIndexedAnimationFactory {
 }
 
 

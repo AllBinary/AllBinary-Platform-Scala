@@ -10,7 +10,7 @@ import _root_.org.allbinary.game.physics.velocity.VelocityProperties
 class TopViewGameLayerBehavior(param_maxGravityActionIndex : Int) extends GameLayerBehavior {
 
     //private final CommonStrings commonStrings = CommonStrings.getInstance();
-    var maxGravityActionIndex : Int = 0
+    var maxGravityActionIndex : Int = scala.compiletime.uninitialized
 
     var isJumpAction : Boolean = true
 
@@ -75,6 +75,9 @@ class TopViewGameLayerBehavior(param_maxGravityActionIndex : Int) extends GameLa
         }
     }
 
+}
+
+object TopViewGameLayerBehavior {
 }
 
 

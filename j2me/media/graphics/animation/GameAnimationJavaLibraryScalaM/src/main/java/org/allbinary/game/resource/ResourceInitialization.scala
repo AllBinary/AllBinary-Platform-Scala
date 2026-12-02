@@ -8,4 +8,7 @@ class ResourceInitialization extends Init {
 
 }
 
+object ResourceInitialization {
+}
+
 

@@ -8,7 +8,7 @@ import _root_.org.allbinary.util.BasicArrayListD
 /**  *  * @author user  */
 class Points() extends PointsInterface {
 
-    private var pointVector : BasicArrayList = null
+    private var pointVector : BasicArrayList = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -40,6 +40,9 @@ class Points() extends PointsInterface {
         return this.pointVector.size()
     }
 
+}
+
+object Points {
 }
 
 

@@ -12,35 +12,44 @@ import _root_.org.allbinary.business.user.commerce.money.MoneyException
 import _root_.org.allbinary.business.user.commerce.shipping.ShippingMethodData
 import _root_.org.allbinary.logic.string.StringUtil
 
-class Item private (super_1 : HashMap[Object, Object], constructor_ : Unit) extends BasicItem(super_1) with OrderItemInterface {
+class Item protected (jsel_ : Unit, jsel : String, jargs : Array[Any]) extends BasicItem((), if (jsel == "HashMap|") "HashMap|" else if (jsel == "") "" else "", if (jsel == "HashMap|") { val itemHashMap : HashMap[Object, Object] = jargs(0).asInstanceOf[HashMap[Object, Object]]; Array[Any](itemHashMap) } else if (jsel == "") { Array[Any]() } else null) with OrderItemInterface {
 
-    private var group : String = null
+    private var group : String = scala.compiletime.uninitialized
 
-    private var tax : String = null
+    private var tax : String = scala.compiletime.uninitialized
 
-    private var shippingType : String = null
+    private var shippingType : String = scala.compiletime.uninitialized
 
-    private var shippingCost : String = null
+    private var shippingCost : String = scala.compiletime.uninitialized
 
-    private var shippedDate : String = null
+    private var shippedDate : String = scala.compiletime.uninitialized
 
-    private var shippingAddress : StreetAddress = null
+    private var shippingAddress : StreetAddress = scala.compiletime.uninitialized
 
-    private var special : String = null
+    private var special : String = scala.compiletime.uninitialized
+
+    //Constructor
+    {
+        if (jsel == "HashMap|") {
+            val itemHashMap : HashMap[Object, Object] = jargs(0).asInstanceOf[HashMap[Object, Object]]
+            this.setData(itemHashMap)
+        }
+        if (jsel == "") {
+            val EMPTY : String = StringUtil.getInstance().EMPTY_STRING
+            this.group = EMPTY
+            this.tax = EMPTY
+            this.shippingType = EMPTY
+            this.shippingCost = EMPTY
+            this.shippingAddress = new StreetAddress()
+        }
+    }
 
     def this(itemHashMap : HashMap[Object, Object]) = {
-        this(itemHashMap, ())
-        this.setData(itemHashMap)
+        this((), "HashMap|", Array[Any](itemHashMap))
     }
 
     def this() = {
-        this(null, ())
-        val EMPTY : String = StringUtil.getInstance().EMPTY_STRING
-        this.group = EMPTY
-        this.tax = EMPTY
-        this.shippingType = EMPTY
-        this.shippingCost = EMPTY
-        this.shippingAddress = new StreetAddress()
+        this((), "", Array[Any]())
     }
 
     private def setData(itemHashMap : HashMap[Object, Object]) : Unit = {
@@ -117,6 +126,9 @@ class Item private (super_1 : HashMap[Object, Object], constructor_ : Unit) exte
         return hashMap
     }
 
+}
+
+object Item {
 }
 
 

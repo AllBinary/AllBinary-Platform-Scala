@@ -18,9 +18,9 @@ class TransactionResult private () extends TransactionResultInterface {
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var keyValuePairs : HashMap[Object, Object] = null
+    private var keyValuePairs : HashMap[Object, Object] = scala.compiletime.uninitialized
 
-    private var result : String = null
+    private var result : String = scala.compiletime.uninitialized
 
     def this(result : String) = {
         this()
@@ -189,6 +189,9 @@ class TransactionResult private () extends TransactionResultInterface {
         return this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().REASON3.toString()).asInstanceOf[String]
     }
 
+}
+
+object TransactionResult {
 }
 
 

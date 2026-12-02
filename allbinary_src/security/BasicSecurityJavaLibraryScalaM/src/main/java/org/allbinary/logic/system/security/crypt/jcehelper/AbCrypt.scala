@@ -21,7 +21,7 @@ class AbCrypt(param_algorithm : String) extends CryptInterface {
 
     private var secretComposite : BaseSecretComposite = BaseSecretComposite.NULL_SECRET_COMPOSITE
 
-    private var algorithm : String = null
+    private var algorithm : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -82,6 +82,9 @@ class AbCrypt(param_algorithm : String) extends CryptInterface {
         throw new IllegalStateException()
     }
 
+}
+
+object AbCrypt {
 }
 
 

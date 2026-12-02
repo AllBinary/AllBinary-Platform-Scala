@@ -17,6 +17,8 @@ import _root_.org.allbinary.logic.visual.media.MediaData
 import _root_.org.allbinary.logic.visual.media.MediaTypeData
 import _root_.org.allbinary.logic.visual.media.MediaUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class InventoryUploadMediaUtil(param_storeFrontInterface : StoreFrontInterface, param_itemInterface : ItemInterface) {
 
@@ -43,9 +45,9 @@ class InventoryUploadMediaUtil(param_storeFrontInterface : StoreFrontInterface, 
 
     private val LARGE : String = "Large"
 
-    private var storeFrontInterface : StoreFrontInterface = null
+    private var storeFrontInterface : StoreFrontInterface = scala.compiletime.uninitialized
 
-    private var itemInterface : ItemInterface = null
+    private var itemInterface : ItemInterface = scala.compiletime.uninitialized
 
     //Save to default file type
     //Constructor
@@ -57,7 +59,7 @@ class InventoryUploadMediaUtil(param_storeFrontInterface : StoreFrontInterface, 
     }
 
     def saveFiles(byteArray : Array[Byte], fileName : String, mediaData : MediaData) : ItemInterface = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().CATEGORY)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
             this.logUtil.putF("Start FileName: " + fileName, this, "saveFiles()")
         }
         if (StringValidationUtil.getInstance().isEmpty(fileName)) {
@@ -80,7 +82,7 @@ class InventoryUploadMediaUtil(param_storeFrontInterface : StoreFrontInterface, 
         stringBuffer.append(AbPathData.getInstance().EXTENSION_SEP)
         stringBuffer.append(mediaData.getName())
         var originalImageFile : AbFile = AbFile.createAbFile(stringBuffer.toString())
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().CATEGORY)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
             this.logUtil.putF("Saving Original Image: " + originalImageFile, this, "saveFiles()")
         }
         originalImageFile.createNewFile()
@@ -88,7 +90,7 @@ class InventoryUploadMediaUtil(param_storeFrontInterface : StoreFrontInterface, 
         //fileItemUtil.write(fileItem, originalImageFile);
         var uploadMedia : UploadMediaSingleton = UploadMediaSingleton.getInstance()
         var isMediaSupported : Boolean = uploadMedia.isWriterSupported(mediaData.getName()) || uploadMedia.isReaderSupported(mediaData.getName())
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().CATEGORY)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
             stringBuffer.delete(0, stringBuffer.length())
             stringBuffer.append("Is Image Type: ")
             stringBuffer.append(mediaData.getName())
@@ -100,7 +102,7 @@ class InventoryUploadMediaUtil(param_storeFrontInterface : StoreFrontInterface, 
         this.setFileNames(fileName)
         if (isMediaSupported) {
             var isMediaResizable : Boolean = uploadMedia.isWriterMedia(mediaData.getName(), MediaTypeData.getInstance().RESIZABLE_MEDIA)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().CATEGORY)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
                 stringBuffer.delete(0, stringBuffer.length())
                 stringBuffer.append("Is ")
                 stringBuffer.append(mediaData.toString())
@@ -112,7 +114,7 @@ class InventoryUploadMediaUtil(param_storeFrontInterface : StoreFrontInterface, 
             }
             //Is the uploaded File an image that ImageIO can resize
             if (isMediaResizable) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().CATEGORY)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
                     this.logUtil.putF("Saving Small Image: " + this.itemInterface.getSmallImage(), this, "saveFiles()")
                 }
                 this.mediaUtil.saveImageFile(originalImageFile, this.itemInterface.getSmallImage(), fullPath, mediaData, this.SMALLWIDTH, this.SMALLHEIGHT)
@@ -121,7 +123,7 @@ class InventoryUploadMediaUtil(param_storeFrontInterface : StoreFrontInterface, 
             } else {
                 //a different ImageIO format
                 var isConvertable : Boolean = mediaData.isConvertableTo(defaultMediaData)
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().CATEGORY)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
                     stringBuffer.delete(0, stringBuffer.length())
                     stringBuffer.append("Converting: ")
                     stringBuffer.append(defaultMediaData.getName())
@@ -132,7 +134,7 @@ class InventoryUploadMediaUtil(param_storeFrontInterface : StoreFrontInterface, 
                     this.logUtil.putF(stringBuffer.toString(), this, "saveFiles()")
                 }
                 if (isConvertable) {
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().CATEGORY)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
                         this.logUtil.putF("Saving Small Image: " + this.itemInterface.getSmallImage(), this, "saveFiles()")
                     }
                     this.mediaUtil.saveImageFile(originalImageFile, this.itemInterface.getSmallImage(), fullPath, defaultMediaData, this.SMALLWIDTH, this.SMALLHEIGHT)
@@ -154,7 +156,7 @@ class InventoryUploadMediaUtil(param_storeFrontInterface : StoreFrontInterface, 
                 }
             }
         }
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().CATEGORY)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
             val commonStrings : CommonStrings = CommonStrings.getInstance()
             this.logUtil.putF(commonStrings.END, this, "saveFiles()")
         }
@@ -187,6 +189,9 @@ class InventoryUploadMediaUtil(param_storeFrontInterface : StoreFrontInterface, 
         this.itemInterface.setLargeImage(newImageFileName)
     }
 
+}
+
+object InventoryUploadMediaUtil {
 }
 
 

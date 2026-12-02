@@ -15,7 +15,6 @@ import _root_.org.allbinary.string.CommonStrings
 class NullGameCanvas(param_gameLayerManager : AllBinaryGameLayerManager) extends AllBinaryGameCanvas(NullCommandListener.NULL_COMMAND_LISTENER, param_gameLayerManager, NoHighScoresFactory.getInstance(), BasicBuildGameInitializerFactory.NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY, false) {
     import _root_.org.allbinary.game.displayable.canvas.NullGameCanvas.{NO_GAME as _, TYPE as _, *}
     def NO_GAME : String = _root_.org.allbinary.game.displayable.canvas.NullGameCanvas.NO_GAME
-    override def TYPE : Int = _root_.org.allbinary.game.displayable.canvas.NullGameCanvas.TYPE
 
     private var runningNull : Boolean = true
 
@@ -76,6 +75,7 @@ class NullGameCanvas(param_gameLayerManager : AllBinaryGameLayerManager) extends
 }
 
 object NullGameCanvas {
+    export AllBinaryGameCanvas.{TYPE as _, *}
     private def createNull() : NullGameCanvas = {
         try {
             return new NullGameCanvas(AllBinaryGameLayerManager.getNullInstance())

@@ -10,6 +10,8 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoObjectFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class TransformTemplateFactory private() {
     import _root_.org.allbinary.logic.visual.transform.template.TransformTemplateFactory.{*}
@@ -25,7 +27,7 @@ class TransformTemplateFactory private() {
         } catch {
             case e : Exception => {
                 var error : String = "Failed To Get Instance"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
                     this.logUtil.put((error + templateName) + "->TemplateFactory", this, "getInstance(viewName, HashMap, PageContext)", e)
                 }
                 throw e

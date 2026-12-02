@@ -55,4 +55,7 @@ class PathFindingNode(param_parent : Object, param_geographicMapCellPosition : G
 
 }
 
+object PathFindingNode {
+}
+
 

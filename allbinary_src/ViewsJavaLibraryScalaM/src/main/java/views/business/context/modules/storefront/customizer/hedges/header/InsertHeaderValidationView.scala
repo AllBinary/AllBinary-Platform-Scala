@@ -17,6 +17,8 @@ import _root_.org.allbinary.logic.visual.transform.template.customizer.widgets.l
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.views.business.context.modules.storefront.customizer.CustomizerUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class InsertHeaderValidationView(param_transformInfoInterface : TransformInfoInterface) extends TopBarView(param_transformInfoInterface) with ValidationComponentInterface {
 
@@ -41,7 +43,7 @@ class InsertHeaderValidationView(param_transformInfoInterface : TransformInfoInt
 
     def isValid() : _root_.java.lang.Boolean = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil_InsertHeaderValidationView.putF("topbarValidation", this, this.commonStrings.IS_VALID)
             }
             var isValid : _root_.java.lang.Boolean = this.heading.isValid()
@@ -52,7 +54,7 @@ class InsertHeaderValidationView(param_transformInfoInterface : TransformInfoInt
             return isValid
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_InsertHeaderValidationView.put("Failed to validate", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -68,7 +70,7 @@ class InsertHeaderValidationView(param_transformInfoInterface : TransformInfoInt
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_InsertHeaderValidationView.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Getting Validation Info"
@@ -90,6 +92,9 @@ class InsertHeaderValidationView(param_transformInfoInterface : TransformInfoInt
         return super.getTransformInfoInterface()
     }
 
+}
+
+object InsertHeaderValidationView {
 }
 
 

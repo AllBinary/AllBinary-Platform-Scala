@@ -22,20 +22,21 @@ import _root_.org.allbinary.thread.ThreadObjectUtil
 import _root_.org.allbinary.time.TimeDelayHelper
 
 class PreGameSelectionGameInputProcessor(param_gameCanvas : AllBinaryGameCanvas, param_preGameSelectorPaintable : PreGameSelectorPaintable, param_nextGameState : GameState, param_lockedIndex : Int) extends Processor with GameInputProcessorInterface with PlayerGameInputCompositeInterface {
+    import _root_.org.allbinary.game.input.PreGameSelectionGameInputProcessor.*
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var gameCanvas : AllBinaryGameCanvas = null
+    private var gameCanvas : AllBinaryGameCanvas = scala.compiletime.uninitialized
 
-    private var preGameSelectorPaintable : PreGameSelectorPaintable = null
+    private var preGameSelectorPaintable : PreGameSelectorPaintable = scala.compiletime.uninitialized
 
     private val inputTimeHelper : TimeDelayHelper = new TimeDelayHelper(650)
 
-    private var nextGameState : GameState = null
+    private var nextGameState : GameState = scala.compiletime.uninitialized
 
-    private var playerGameInput : PlayerGameInput = null
+    private var playerGameInput : PlayerGameInput = scala.compiletime.uninitialized
 
-    private var lockedIndex : Int = 0
+    private var lockedIndex : Int = scala.compiletime.uninitialized
 
     private val abRunnable : ABRunnable = new PreGameSelectionRunnable(this)
 
@@ -54,7 +55,7 @@ class PreGameSelectionGameInputProcessor(param_gameCanvas : AllBinaryGameCanvas,
 
     class PreGameSelectionRunnable(param_inputProcessor : PreGameSelectionGameInputProcessor) extends ABRunnable {
 
-        private[PreGameSelectionRunnable] var inputProcessor : PreGameSelectionGameInputProcessor = null
+        private[PreGameSelectionGameInputProcessor] var inputProcessor : PreGameSelectionGameInputProcessor = scala.compiletime.uninitialized
 
         //Constructor
         {
@@ -90,7 +91,7 @@ class PreGameSelectionGameInputProcessor(param_gameCanvas : AllBinaryGameCanvas,
 
         {
             var index : Int = 0
-            scala.util.boundary { (break_N79639 : scala.util.boundary.Label[Unit]) ?=>
+            scala.util.boundary { (break_N81449 : scala.util.boundary.Label[Unit]) ?=>
                 while (index < size) {
                     var anyType : Object = list.get(index)
                     var key : Int = GameKeyEventUtil.getKey(anyType)
@@ -98,7 +99,7 @@ class PreGameSelectionGameInputProcessor(param_gameCanvas : AllBinaryGameCanvas,
                         if (this.inputTimeHelper.isTimeTNT()) {
                             SecondaryPlayerQueueFactory.getInstance().add(SelectSound.getInstance())
                             this.getPreGameSelectorPaintable().getPreGameSelectionForm().processInputKey(key)
-                            scala.util.boundary.break()(using break_N79639)
+                            scala.util.boundary.break()(using break_N81449)
                         }
                     } else if (key == Canvas.KEY_NUM0) {
                         var selectedIndex : Int = this.preGameSelectorPaintable.getPreGameSelectionForm().getSelectedIndex()
@@ -109,7 +110,7 @@ class PreGameSelectionGameInputProcessor(param_gameCanvas : AllBinaryGameCanvas,
                                 //Better to mix this in with the UI thread that is already running.
                                 ThreadObjectUtil.getInstance().processThread(abRunnable)
                             }
-                            scala.util.boundary.break()(using break_N79639)
+                            scala.util.boundary.break()(using break_N81449)
                         } else {
                             LockedFeatureNotificationUtil.getInstance().fire()
                         }
@@ -140,6 +141,10 @@ class PreGameSelectionGameInputProcessor(param_gameCanvas : AllBinaryGameCanvas,
         return this.playerGameInput
     }
 
+}
+
+object PreGameSelectionGameInputProcessor {
+    export Processor.{*}
 }
 
 

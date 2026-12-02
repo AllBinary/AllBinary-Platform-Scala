@@ -11,4 +11,7 @@ class EGLConfig() {
 
 }
 
+object EGLConfig {
+}
+
 

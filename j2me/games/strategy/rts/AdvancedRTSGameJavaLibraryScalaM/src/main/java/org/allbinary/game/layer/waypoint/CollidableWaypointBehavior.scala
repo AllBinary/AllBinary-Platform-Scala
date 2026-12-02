@@ -30,4 +30,7 @@ class CollidableWaypointBehavior(param_collidable : Boolean) extends CollidableR
 
 }
 
+object CollidableWaypointBehavior {
+}
+
 

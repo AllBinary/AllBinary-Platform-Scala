@@ -10,7 +10,7 @@ class ImageArrayRotationAnimation(param_imageArray : Array[Image], param_angleIn
     import _root_.org.allbinary.animation.image.ImageArrayRotationAnimation.{*}
 
     // , 10, AngleIncrementInfo.TOTAL_ANGLE, angleIncrement, AngleIncrementInfo.TOTAL_ANGLE
-    private var expectedTotalFrames : Int = 0
+    private var expectedTotalFrames : Int = scala.compiletime.uninitialized
 
     //Constructor
     {

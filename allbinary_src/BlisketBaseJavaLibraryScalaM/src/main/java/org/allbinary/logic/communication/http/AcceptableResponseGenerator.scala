@@ -5,6 +5,8 @@ package org.allbinary.logic.communication.http
 import _root_.javax.servlet.http.HttpServletRequest
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class AcceptableResponseGenerator private() {
     import _root_.org.allbinary.logic.communication.http.AcceptableResponseGenerator.{*}
@@ -17,7 +19,7 @@ class AcceptableResponseGenerator private() {
             var acceptableResponseUtil : AcceptableResponseUtil = AcceptableResponseUtil.getInstance()
             var acceptable : String = httpServletRequest.getHeader("accept")
             var result : String = acceptableResponseUtil.getTagName(0)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTP)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTP)) {
                 this.logUtil.putF("Request Type: " + acceptable, this, commonStrings.GET)
             }
             if (acceptable != null) {
@@ -34,13 +36,13 @@ class AcceptableResponseGenerator private() {
                     }
                 }
             }
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTP)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTP)) {
                 this.logUtil.putF("Response Type: " + result, this, commonStrings.GET)
             }
             return result
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPERROR)) {
                     this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET, e)
                 }
                 throw e

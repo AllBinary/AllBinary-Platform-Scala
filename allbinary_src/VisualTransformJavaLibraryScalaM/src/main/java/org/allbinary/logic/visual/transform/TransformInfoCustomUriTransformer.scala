@@ -22,4 +22,7 @@ class TransformInfoCustomUriTransformer(param_abeClientInformation : AbeClientIn
 
 }
 
+object TransformInfoCustomUriTransformer {
+}
+
 

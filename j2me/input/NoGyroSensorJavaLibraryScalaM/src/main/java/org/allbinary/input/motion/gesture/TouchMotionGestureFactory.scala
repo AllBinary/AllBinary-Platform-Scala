@@ -8,34 +8,34 @@ import _root_.org.allbinary.logic.NullUtil
 class TouchMotionGestureFactory private() {
     import _root_.org.allbinary.input.motion.gesture.TouchMotionGestureFactory.{*}
 
-    var LEFT : MotionGestureInput = null
+    var LEFT : MotionGestureInput = scala.compiletime.uninitialized
 
-    var RIGHT : MotionGestureInput = null
+    var RIGHT : MotionGestureInput = scala.compiletime.uninitialized
 
-    var UP : MotionGestureInput = null
+    var UP : MotionGestureInput = scala.compiletime.uninitialized
 
-    var DOWN : MotionGestureInput = null
+    var DOWN : MotionGestureInput = scala.compiletime.uninitialized
 
-    var PRESSED : MotionGestureInput = null
+    var PRESSED : MotionGestureInput = scala.compiletime.uninitialized
 
-    var RELEASED : MotionGestureInput = null
+    var RELEASED : MotionGestureInput = scala.compiletime.uninitialized
 
-    var DIAGONAL_DOWN_RIGHT : MotionGestureInput = null
+    var DIAGONAL_DOWN_RIGHT : MotionGestureInput = scala.compiletime.uninitialized
 
-    var DIAGONAL_DOWN_LEFT : MotionGestureInput = null
+    var DIAGONAL_DOWN_LEFT : MotionGestureInput = scala.compiletime.uninitialized
 
-    var DIAGONAL_UP_RIGHT : MotionGestureInput = null
+    var DIAGONAL_UP_RIGHT : MotionGestureInput = scala.compiletime.uninitialized
 
-    var DIAGONAL_UP_LEFT : MotionGestureInput = null
+    var DIAGONAL_UP_LEFT : MotionGestureInput = scala.compiletime.uninitialized
 
-    var SCROLL_UP : MotionGestureInput = null
+    var SCROLL_UP : MotionGestureInput = scala.compiletime.uninitialized
 
-    var SCROLL_DOWN : MotionGestureInput = null
+    var SCROLL_DOWN : MotionGestureInput = scala.compiletime.uninitialized
 
     //public final MotionGestureInput TOUCH = new MotionGestureInput(Input.MAX - 12, "Touch");
-    var NO_MOTION : MotionGestureInput = null
+    var NO_MOTION : MotionGestureInput = scala.compiletime.uninitialized
 
-    var LAST_MOTION : MotionGestureInput = null
+    var LAST_MOTION : MotionGestureInput = scala.compiletime.uninitialized
 
     //Constructor
     {

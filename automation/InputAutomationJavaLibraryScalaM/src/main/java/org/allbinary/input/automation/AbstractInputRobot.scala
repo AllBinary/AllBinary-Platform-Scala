@@ -10,7 +10,7 @@ class AbstractInputRobot(param_helpSet : HelpSet) {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var helpSet : HelpSet = null
+    private var helpSet : HelpSet = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -45,6 +45,9 @@ class AbstractInputRobot(param_helpSet : HelpSet) {
         this.helpSet = helpSet
     }
 
+}
+
+object AbstractInputRobot {
 }
 
 

@@ -27,7 +27,7 @@ class InputRobotFactory private() {
 
     private val hashtable : ABHashtable[Object, Object] = StdUtil.getInstance().createHashtable()
 
-    private var helpSetListenerInterface : HelpSetListener = null
+    private var helpSetListenerInterface : HelpSetListener = scala.compiletime.uninitialized
 
     //Constructor
     {

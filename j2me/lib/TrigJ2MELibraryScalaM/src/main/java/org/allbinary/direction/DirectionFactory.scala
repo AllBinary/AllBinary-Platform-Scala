@@ -19,13 +19,13 @@ class DirectionFactory private() {
 
     val UP : Direction = new Direction(CommonPhoneStrings.getInstance().UP, "NORTH", 3, 0)
 
-    var UP_LEFT : Direction = null
+    var UP_LEFT : Direction = scala.compiletime.uninitialized
 
-    var UP_RIGHT : Direction = null
+    var UP_RIGHT : Direction = scala.compiletime.uninitialized
 
-    var DOWN_LEFT : Direction = null
+    var DOWN_LEFT : Direction = scala.compiletime.uninitialized
 
-    var DOWN_RIGHT : Direction = null
+    var DOWN_RIGHT : Direction = scala.compiletime.uninitialized
 
     val NOT_BORDERED_WITH : Direction = new Direction("NOT_BORDERED_WITH", "NOT_BORDERED_WITH", 8, 0)
 

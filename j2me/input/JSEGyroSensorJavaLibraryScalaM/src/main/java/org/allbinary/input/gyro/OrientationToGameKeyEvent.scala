@@ -8,7 +8,7 @@ import _root_.org.allbinary.logic.math.Orientation
 
 class OrientationToGameKeyEvent() {
 
-    private var allBinaryGyroSensor : AllBinaryOrientationSensor = null
+    private var allBinaryGyroSensor : AllBinaryOrientationSensor = scala.compiletime.uninitialized
 
     private val MIN : Int = 15
 
@@ -35,6 +35,9 @@ class OrientationToGameKeyEvent() {
     private def updateGameKeyEvents(orientation : Orientation, yaw : Int, pitch : Int, roll : Int) : Unit = {
     }
 
+}
+
+object OrientationToGameKeyEvent {
 }
 
 

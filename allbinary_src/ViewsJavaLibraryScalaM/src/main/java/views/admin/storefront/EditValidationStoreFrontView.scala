@@ -9,6 +9,8 @@ import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class EditValidationStoreFrontView(param_transformInfoInterface : TransformInfoInterface) extends StoreFrontComponent(param_transformInfoInterface) with ValidationComponentInterface {
 
@@ -32,7 +34,7 @@ class EditValidationStoreFrontView(param_transformInfoInterface : TransformInfoI
             return valid
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_EditValidationStoreFrontView.put("Failed to validate form", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -53,7 +55,7 @@ class EditValidationStoreFrontView(param_transformInfoInterface : TransformInfoI
             return "Unkown Error"
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_EditValidationStoreFrontView.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Validating Form"
@@ -75,6 +77,9 @@ class EditValidationStoreFrontView(param_transformInfoInterface : TransformInfoI
         return super.getTransformInfoInterface()
     }
 
+}
+
+object EditValidationStoreFrontView {
 }
 
 

@@ -6,13 +6,13 @@ import _root_.java.util.HashMap
 
 class FtpConfiguration() extends FtpConfigurationInterface {
 
-    private var ftpServer : String = null
+    private var ftpServer : String = scala.compiletime.uninitialized
 
-    private var ftpPath : String = null
+    private var ftpPath : String = scala.compiletime.uninitialized
 
-    private var ftpUserName : String = null
+    private var ftpUserName : String = scala.compiletime.uninitialized
 
-    private var ftpPassword : String = null
+    private var ftpPassword : String = scala.compiletime.uninitialized
 
     def this(hashMap : HashMap[Object, Object]) = {
         this()
@@ -54,6 +54,9 @@ class FtpConfiguration() extends FtpConfigurationInterface {
         this.ftpPassword = value
     }
 
+}
+
+object FtpConfiguration {
 }
 
 

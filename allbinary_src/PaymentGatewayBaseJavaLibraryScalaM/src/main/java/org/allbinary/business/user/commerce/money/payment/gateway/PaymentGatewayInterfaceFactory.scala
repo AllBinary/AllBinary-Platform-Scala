@@ -10,6 +10,8 @@ import _root_.org.allbinary.logic.StdUtil
 import _root_.org.allbinary.logic.communication.http.request.RequestParams
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class PaymentGatewayInterfaceFactory() extends PaymentGatewayInterfaceFactoryInterface {
 
@@ -18,13 +20,13 @@ class PaymentGatewayInterfaceFactory() extends PaymentGatewayInterfaceFactoryInt
     def getInstance(httpServletRequest : HttpServletRequest) : PaymentGatewayInterface = {
         val commonStrings : CommonStrings = CommonStrings.getInstance()
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PAYMENT)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENT)) {
                 this.logUtil.putF("Getting", this, commonStrings.GET_INSTANCE)
             }
             return this.getInstance(new RequestParams(httpServletRequest).toHashMap())
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PAYMENTERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENTERROR)) {
                     this.logUtil.put(commonStrings.EXCEPTION, this, "getInstance(HttpServletRequest)", e)
                 }
                 throw e
@@ -44,14 +46,14 @@ class PaymentGatewayInterfaceFactory() extends PaymentGatewayInterfaceFactoryInt
         try {
             var gatewayName : String = hashMap.get(PaymentGatewayData.NAME.toString()).asInstanceOf[String]
             var paymentType : BasicPaymentType = BasicPaymentTypeUtil.getInstance().get(gatewayName)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PAYMENT)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENT)) {
                 this.logUtil.putF((("Getting PaymentGatewayInterface for PaymentType: " + paymentType.getName()) + " with: ") + hashMap, this, commonStrings.GET_INSTANCE)
             }
             var paymentGatewayInterfaceFactoryInterface : PaymentGatewayInterfaceFactoryInterface = paymentType.getPaymentGatewayInterfaceFactoryInterface()
             return paymentGatewayInterfaceFactoryInterface.getInstance(hashMap)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PAYMENTERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENTERROR)) {
                     this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
                 }
                 throw e
@@ -60,6 +62,9 @@ class PaymentGatewayInterfaceFactory() extends PaymentGatewayInterfaceFactoryInt
         throw new IllegalStateException()
     }
 
+}
+
+object PaymentGatewayInterfaceFactory {
 }
 
 

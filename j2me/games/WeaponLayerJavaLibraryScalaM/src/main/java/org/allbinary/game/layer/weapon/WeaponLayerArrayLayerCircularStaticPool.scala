@@ -11,23 +11,20 @@ class WeaponLayerArrayLayerCircularStaticPool {
 
     private var circularIndexUtil : CircularIndexUtil = CircularIndexUtil.createInstance(this.MAX)
 
-    private var WEAPONLAYER_ARRAY : Array[Array[WeaponLayer]] = null
+    private var WEAPONLAYER_ARRAY : Array[Array[WeaponLayer]] = new Array[Array[WeaponLayer]](this.MAX * 2)
 
-    private var TWO_WEAPONLAYER_ARRAY : Array[Array[WeaponLayer]] = null
+    private var TWO_WEAPONLAYER_ARRAY : Array[Array[WeaponLayer]] = new Array[Array[WeaponLayer]](this.MAX)
 
-    private var THREE_WEAPONLAYER_ARRAY : Array[Array[WeaponLayer]] = null
+    private var THREE_WEAPONLAYER_ARRAY : Array[Array[WeaponLayer]] = new Array[Array[WeaponLayer]](this.MAX)
 
     def init() : Unit = {
-        val WEAPONLAYER_ARRAY : Array[Array[WeaponLayer]] = new Array[Array[WeaponLayer]](this.MAX * 2)
-        val TWO_WEAPONLAYER_ARRAY : Array[Array[WeaponLayer]] = new Array[Array[WeaponLayer]](this.MAX)
-        val THREE_WEAPONLAYER_ARRAY : Array[Array[WeaponLayer]] = new Array[Array[WeaponLayer]](this.MAX)
 
         {
             var index : Int = 0
             while (index < this.MAX) {
-                WEAPONLAYER_ARRAY(index) = new Array[WeaponLayer](1)
-                TWO_WEAPONLAYER_ARRAY(index) = new Array[WeaponLayer](2)
-                THREE_WEAPONLAYER_ARRAY(index) = new Array[WeaponLayer](3)
+                this.WEAPONLAYER_ARRAY(index) = new Array[WeaponLayer](1)
+                this.TWO_WEAPONLAYER_ARRAY(index) = new Array[WeaponLayer](2)
+                this.THREE_WEAPONLAYER_ARRAY(index) = new Array[WeaponLayer](3)
                 index += 1
             }
         }

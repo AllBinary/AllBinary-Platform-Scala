@@ -20,27 +20,27 @@ class ImageComparisonResult(param_name : String, param_bufferedImage : BufferedI
 
     private val bufferedImages : Array[BufferedImage] = new Array[BufferedImage](2)
 
-    var name : String = null
+    var name : String = scala.compiletime.uninitialized
 
-    var isSameHeight : Boolean = false
+    var isSameHeight : Boolean = scala.compiletime.uninitialized
 
-    var isSameWidth : Boolean = false
+    var isSameWidth : Boolean = scala.compiletime.uninitialized
 
-    var imageHeight : Int = 0
+    var imageHeight : Int = scala.compiletime.uninitialized
 
-    var imageWidth : Int = 0
+    var imageWidth : Int = scala.compiletime.uninitialized
 
-    private var nonMatchingPixelVector : BasicArrayList = null
+    private var nonMatchingPixelVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var frameOne : _root_.java.lang.Long = null
+    private var frameOne : _root_.java.lang.Long = scala.compiletime.uninitialized
 
-    private var frameTwo : _root_.java.lang.Long = null
+    private var frameTwo : _root_.java.lang.Long = scala.compiletime.uninitialized
 
-    var pixelsThatMatch : Int = 0
+    var pixelsThatMatch : Int = scala.compiletime.uninitialized
 
-    var pixelsIgnored : Int = 0
+    var pixelsIgnored : Int = scala.compiletime.uninitialized
 
-    private var tolerance : Int = 0
+    private var tolerance : Int = scala.compiletime.uninitialized
 
     private var matchingPercent : Float = -1
 
@@ -126,6 +126,9 @@ class ImageComparisonResult(param_name : String, param_bufferedImage : BufferedI
         return this.frameTwo
     }
 
+}
+
+object ImageComparisonResult {
 }
 
 

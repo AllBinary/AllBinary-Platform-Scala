@@ -24,4 +24,7 @@ class ViewCustomizersTag() extends StoreValidationTransformTag {
 
 }
 
+object ViewCustomizersTag {
+}
+
 

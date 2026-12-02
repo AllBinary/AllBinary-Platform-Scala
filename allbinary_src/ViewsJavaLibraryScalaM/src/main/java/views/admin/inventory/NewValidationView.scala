@@ -11,6 +11,7 @@ import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 
 class NewValidationView(param_transformInfoInterface : TransformInfoInterface) extends InventoryItemView(param_transformInfoInterface, StringUtil.getInstance().EMPTY_STRING) with ValidationComponentInterface {
+    import _root_.views.admin.inventory.NewValidationView.*
 
     //Constructor
     {
@@ -46,6 +47,10 @@ class NewValidationView(param_transformInfoInterface : TransformInfoInterface) e
         return super.getTransformInfoInterface()
     }
 
+}
+
+object NewValidationView {
+    export InventoryItemView.{*}
 }
 
 

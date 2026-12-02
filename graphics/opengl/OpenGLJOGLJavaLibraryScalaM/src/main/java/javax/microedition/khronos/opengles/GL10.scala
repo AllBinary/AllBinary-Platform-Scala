@@ -1,8 +1,11 @@
 /* Generated Code Do Not Modify */
 package javax.microedition.khronos.opengles
 
+import _root_.java.nio.Buffer
+import _root_.java.nio.FloatBuffer
+import _root_.java.nio.IntBuffer
 
-trait GL10 extends _root_.javax.microedition.khronos.opengles.GL {
+trait GL10 extends GL {
     import _root_.javax.microedition.khronos.opengles.GL10.{*}
 
     def glActiveTexture(texture : Int) : Unit
@@ -31,11 +34,11 @@ trait GL10 extends _root_.javax.microedition.khronos.opengles.GL {
     //void glColor4x(int red, int green, int blue, int alpha);
     def glColorMask(red : Boolean, green : Boolean, blue : Boolean, alpha : Boolean) : Unit
 
-    def glColorPointer(size : Int, `type` : Int, stride : Int, pointer : _root_.java.nio.Buffer) : Unit
+    def glColorPointer(size : Int, `type` : Int, stride : Int, pointer : Buffer) : Unit
 
-    def glCompressedTexImage2D(target : Int, level : Int, internalformat : Int, width : Int, height : Int, border : Int, imageSize : Int, data : _root_.java.nio.Buffer) : Unit
+    def glCompressedTexImage2D(target : Int, level : Int, internalformat : Int, width : Int, height : Int, border : Int, imageSize : Int, data : Buffer) : Unit
 
-    def glCompressedTexSubImage2D(target : Int, level : Int, xoffset : Int, yoffset : Int, width : Int, height : Int, format : Int, imageSize : Int, data : _root_.java.nio.Buffer) : Unit
+    def glCompressedTexSubImage2D(target : Int, level : Int, xoffset : Int, yoffset : Int, width : Int, height : Int, format : Int, imageSize : Int, data : Buffer) : Unit
 
     def glCopyTexImage2D(target : Int, level : Int, internalformat : Int, x : Int, y : Int, width : Int, height : Int, border : Int) : Unit
 
@@ -45,7 +48,7 @@ trait GL10 extends _root_.javax.microedition.khronos.opengles.GL {
 
     def glDeleteTextures(n : Int, textures : Array[Int], offset : Int) : Unit
 
-    def glDeleteTextures(n : Int, textures : _root_.java.nio.IntBuffer) : Unit
+    def glDeleteTextures(n : Int, textures : IntBuffer) : Unit
 
     def glDepthFunc(func : Int) : Unit
 
@@ -60,7 +63,7 @@ trait GL10 extends _root_.javax.microedition.khronos.opengles.GL {
 
     def glDrawArrays(mode : Int, first : Int, count : Int) : Unit
 
-    def glDrawElements(mode : Int, count : Int, `type` : Int, indices : _root_.java.nio.Buffer) : Unit
+    def glDrawElements(mode : Int, count : Int, `type` : Int, indices : Buffer) : Unit
 
     def glEnable(cap : Int) : Unit
 
@@ -74,7 +77,7 @@ trait GL10 extends _root_.javax.microedition.khronos.opengles.GL {
 
     def glFogfv(pname : Int, params : Array[Float], offset : Int) : Unit
 
-    def glFogfv(pname : Int, params : _root_.java.nio.FloatBuffer) : Unit
+    def glFogfv(pname : Int, params : FloatBuffer) : Unit
 
     //void glFogxv(int pname, java.nio.IntBuffer params);
     def glFrontFace(mode : Int) : Unit
@@ -84,13 +87,13 @@ trait GL10 extends _root_.javax.microedition.khronos.opengles.GL {
     //void glFrustumx(int left, int right, int bottom, int top, int zNear, int zFar);
     def glGenTextures(n : Int, textures : Array[Int], offset : Int) : Unit
 
-    def glGenTextures(n : Int, textures : _root_.java.nio.IntBuffer) : Unit
+    def glGenTextures(n : Int, textures : IntBuffer) : Unit
 
     def glGetError() : Int
 
     def glGetIntegerv(pname : Int, params : Array[Int], offset : Int) : Unit
 
-    def glGetIntegerv(pname : Int, params : _root_.java.nio.IntBuffer) : Unit
+    def glGetIntegerv(pname : Int, params : IntBuffer) : Unit
 
     def glGetString(name : Int) : String
 
@@ -100,14 +103,14 @@ trait GL10 extends _root_.javax.microedition.khronos.opengles.GL {
 
     def glLightModelfv(pname : Int, params : Array[Float], offset : Int) : Unit
 
-    def glLightModelfv(pname : Int, params : _root_.java.nio.FloatBuffer) : Unit
+    def glLightModelfv(pname : Int, params : FloatBuffer) : Unit
 
     //void glLightModelxv(int pname, java.nio.IntBuffer params);
     def glLightf(light : Int, pname : Int, param : Float) : Unit
 
     def glLightfv(light : Int, pname : Int, params : Array[Float], offset : Int) : Unit
 
-    def glLightfv(light : Int, pname : Int, params : _root_.java.nio.FloatBuffer) : Unit
+    def glLightfv(light : Int, pname : Int, params : FloatBuffer) : Unit
 
     //void glLightxv(int light, int pname, java.nio.IntBuffer params);
     def glLineWidth(width : Float) : Unit
@@ -117,7 +120,7 @@ trait GL10 extends _root_.javax.microedition.khronos.opengles.GL {
 
     def glLoadMatrixf(m : Array[Float], offset : Int) : Unit
 
-    def glLoadMatrixf(m : _root_.java.nio.FloatBuffer) : Unit
+    def glLoadMatrixf(m : FloatBuffer) : Unit
 
     //void glLoadMatrixx(java.nio.IntBuffer m);
     def glLogicOp(opcode : Int) : Unit
@@ -126,14 +129,14 @@ trait GL10 extends _root_.javax.microedition.khronos.opengles.GL {
 
     def glMaterialfv(face : Int, pname : Int, params : Array[Float], offset : Int) : Unit
 
-    def glMaterialfv(face : Int, pname : Int, params : _root_.java.nio.FloatBuffer) : Unit
+    def glMaterialfv(face : Int, pname : Int, params : FloatBuffer) : Unit
 
     //void glMaterialxv(int face, int pname, java.nio.IntBuffer params);
     def glMatrixMode(mode : Int) : Unit
 
     def glMultMatrixf(m : Array[Float], offset : Int) : Unit
 
-    def glMultMatrixf(m : _root_.java.nio.FloatBuffer) : Unit
+    def glMultMatrixf(m : FloatBuffer) : Unit
 
     //void glMultMatrixx(java.nio.IntBuffer m);
     def glMultiTexCoord4f(target : Int, s : Float, t : Float, r : Float, q : Float) : Unit
@@ -142,7 +145,7 @@ trait GL10 extends _root_.javax.microedition.khronos.opengles.GL {
     def glNormal3f(nx : Float, ny : Float, nz : Float) : Unit
 
     //void glNormal3x(int nx, int ny, int nz);
-    def glNormalPointer(`type` : Int, stride : Int, pointer : _root_.java.nio.Buffer) : Unit
+    def glNormalPointer(`type` : Int, stride : Int, pointer : Buffer) : Unit
 
     def glOrthof(left : Float, right : Float, bottom : Float, top : Float, zNear : Float, zFar : Float) : Unit
 
@@ -159,7 +162,7 @@ trait GL10 extends _root_.javax.microedition.khronos.opengles.GL {
 
     def glPushMatrix() : Unit
 
-    def glReadPixels(x : Int, y : Int, width : Int, height : Int, format : Int, `type` : Int, pixels : _root_.java.nio.Buffer) : Unit
+    def glReadPixels(x : Int, y : Int, width : Int, height : Int, format : Int, `type` : Int, pixels : Buffer) : Unit
 
     def glRotatef(angle : Float, x : Float, y : Float, z : Float) : Unit
 
@@ -182,28 +185,28 @@ trait GL10 extends _root_.javax.microedition.khronos.opengles.GL {
 
     def glStencilOp(fail : Int, zfail : Int, zpass : Int) : Unit
 
-    def glTexCoordPointer(size : Int, `type` : Int, stride : Int, pointer : _root_.java.nio.Buffer) : Unit
+    def glTexCoordPointer(size : Int, `type` : Int, stride : Int, pointer : Buffer) : Unit
 
     def glTexEnvf(target : Int, pname : Int, param : Float) : Unit
 
     def glTexEnvfv(target : Int, pname : Int, params : Array[Float], offset : Int) : Unit
 
-    def glTexEnvfv(target : Int, pname : Int, params : _root_.java.nio.FloatBuffer) : Unit
+    def glTexEnvfv(target : Int, pname : Int, params : FloatBuffer) : Unit
 
     //void glTexEnvxv(int target, int pname, java.nio.IntBuffer params);
-    def glTexImage2D(target : Int, level : Int, internalformat : Int, width : Int, height : Int, border : Int, format : Int, `type` : Int, pixels : _root_.java.nio.Buffer) : Unit
+    def glTexImage2D(target : Int, level : Int, internalformat : Int, width : Int, height : Int, border : Int, format : Int, `type` : Int, pixels : Buffer) : Unit
 
     def glTexParameterf(target : Int, pname : Int, param : Float) : Unit
 
     //void glTexParameterx(int target, int pname, int param);
     def glTexParameteri(target : Int, pname : Int, param : Int) : Unit
 
-    def glTexSubImage2D(target : Int, level : Int, xoffset : Int, yoffset : Int, width : Int, height : Int, format : Int, `type` : Int, pixels : _root_.java.nio.Buffer) : Unit
+    def glTexSubImage2D(target : Int, level : Int, xoffset : Int, yoffset : Int, width : Int, height : Int, format : Int, `type` : Int, pixels : Buffer) : Unit
 
     def glTranslatef(x : Float, y : Float, z : Float) : Unit
 
     //void glTranslatex(int x, int y, int z);
-    def glVertexPointer(size : Int, `type` : Int, stride : Int, pointer : _root_.java.nio.Buffer) : Unit
+    def glVertexPointer(size : Int, `type` : Int, stride : Int, pointer : Buffer) : Unit
 
     def glViewport(x : Int, y : Int, width : Int, height : Int) : Unit
 

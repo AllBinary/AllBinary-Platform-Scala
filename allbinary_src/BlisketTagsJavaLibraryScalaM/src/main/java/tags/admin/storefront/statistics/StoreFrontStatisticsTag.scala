@@ -6,13 +6,14 @@ import _root_.javax.servlet.jsp.JspTagException
 import _root_.org.allbinary.logic.communication.http.request.AbResponseHandler
 import _root_.org.allbinary.logic.system.security.licensing.LicensingException
 import _root_.tags.StoreValidationTransformTag
+import _root_.org.allbinary.globals.GLOBALS2
 
 class StoreFrontStatisticsTag() extends StoreValidationTransformTag {
 
     override def doStartTag() : Int = {
         try {
             if (this.getCommand() != null) {
-                if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.VIEW) == 0) {
+                if (this.getCommand().compareTo(GLOBALS2.VIEW) == 0) {
                     this.setName("Validation StoreFrontStatistics View")
                     this.setObjectFile("views.admin.storefront.statistics.ValidationStoreFrontStatisticsView")
                 } else {
@@ -34,6 +35,9 @@ class StoreFrontStatisticsTag() extends StoreValidationTransformTag {
         throw new IllegalStateException()
     }
 
+}
+
+object StoreFrontStatisticsTag {
 }
 
 

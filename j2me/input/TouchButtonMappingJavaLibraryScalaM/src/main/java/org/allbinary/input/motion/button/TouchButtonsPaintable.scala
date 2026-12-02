@@ -11,9 +11,9 @@ import _root_.org.allbinary.util.BasicArrayList
 class TouchButtonsPaintable(param_basicColor : BasicColor) extends Paintable {
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    var foregroundBasicColor : BasicColor = null
+    var foregroundBasicColor : BasicColor = scala.compiletime.uninitialized
 
-    var foregroundColor : Int = 0
+    var foregroundColor : Int = scala.compiletime.uninitialized
 
     val basicSetColorUtil : BasicColorSetUtil = BasicColorSetUtil.getInstance()
 
@@ -49,6 +49,9 @@ class TouchButtonsPaintable(param_basicColor : BasicColor) extends Paintable {
         }
     }
 
+}
+
+object TouchButtonsPaintable {
 }
 
 

@@ -15,6 +15,7 @@ import _root_.org.allbinary.graphics.j2me.workarea.tools.LinesGraphicItem
 import _root_.org.allbinary.logic.StdUtil
 import _root_.org.allbinary.util.BasicArrayList
 import _root_.org.w3c.dom.Node
+import _root_.org.w3c.dom.Document
 
 class CanvasDom private () {
     import _root_.org.allbinary.graphics.j2me.workarea.canvas.CanvasDom.{FRAME as _, ROTATE as _, SIZE as _, X as _, Y as _, ZOOM as _, GRID as _, ENABLED as _, POSSIBLE as _, GRAPHICITEMS as _, REAL_SIZE as _, *}
@@ -34,13 +35,13 @@ class CanvasDom private () {
     private val graphicsStrings : GraphicsStrings = GraphicsStrings.getInstance()
 
     // public static final String WORKAREA = "workArea";
-    private var graphicItemHashMap : HashMap[Object, Object] = null
+    private var graphicItemHashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
-    private var angle : Double = 0.0
+    private var angle : Double = scala.compiletime.uninitialized
 
-    private var dimension : IntegerDimension = null
+    private var dimension : IntegerDimension = scala.compiletime.uninitialized
 
-    private var grid : Grid = null
+    private var grid : Grid = scala.compiletime.uninitialized
 
     //For loading a canvas from a file
     def this(canvasNode : Node) = {
@@ -122,7 +123,7 @@ class CanvasDom private () {
     }
 
     private def getPointNode(point : GPoint, pointName : String) : Node = {
-        var document : _root_.org.w3c.dom.Document = WorkAreaJPanel.getDocument()
+        var document : Document = WorkAreaJPanel.getDocument()
         var pointNode : Node = document.createElement(pointName).asInstanceOf[Node]
         var xNode : Node = document.createElement(_root_.org.allbinary.graphics.j2me.workarea.canvas.CanvasDom.X).asInstanceOf[Node]
         var xTextNode : Node = document.createTextNode(Integer.toString(point.getX())).asInstanceOf[Node]
@@ -137,7 +138,7 @@ class CanvasDom private () {
 
     //used for saving and exporting a canvas in a workarea
     def toDom() : Node = {
-        var document : _root_.org.w3c.dom.Document = WorkAreaJPanel.getDocument()
+        var document : Document = WorkAreaJPanel.getDocument()
         var frameNode : Node = document.createElement(_root_.org.allbinary.graphics.j2me.workarea.canvas.CanvasDom.FRAME).asInstanceOf[Node]
         var angleNode : Node = document.createElement(_root_.org.allbinary.graphics.j2me.workarea.canvas.CanvasDom.ROTATE).asInstanceOf[Node]
         var angleTextNode : Node = document.createTextNode(new _root_.java.lang.Double(this.getAngle()).toString()).asInstanceOf[Node]

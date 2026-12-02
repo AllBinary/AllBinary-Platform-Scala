@@ -7,7 +7,7 @@ import _root_.org.allbinary.graphics.GPoint
 /**  *  * @author user  */
 class Grid() {
 
-    var grid : GPoint = null
+    var grid : GPoint = scala.compiletime.uninitialized
 
     var isGridOn_Grid : Boolean = true
 
@@ -54,6 +54,9 @@ class Grid() {
         this.isChanged = true
     }
 
+}
+
+object Grid {
 }
 
 

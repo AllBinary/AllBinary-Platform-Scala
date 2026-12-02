@@ -55,4 +55,7 @@ class OpenGLESStrings {
 
 }
 
+object OpenGLESStrings {
+}
+
 

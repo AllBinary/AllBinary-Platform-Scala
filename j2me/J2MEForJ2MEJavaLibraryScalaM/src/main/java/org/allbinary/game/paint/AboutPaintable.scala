@@ -20,21 +20,21 @@ class AboutPaintable private(param_info : Array[String], param_developers : Arra
 
     private val ABOUT : String = CanvasStrings.getInstance().ABOUT
 
-    private var info : Array[String] = null
+    private var info : Array[String] = scala.compiletime.uninitialized
 
-    private var developers : Array[String] = null
+    private var developers : Array[String] = scala.compiletime.uninitialized
 
     private val paintableArray : Array[Paintable] = Array[Paintable](this)
 
     private var myFontProcessor : MyFontProcessor = new UpdateMyFontProcessor(this)
 
-    private var charHeight : Int = 0
+    private var charHeight : Int = scala.compiletime.uninitialized
 
-    private var aboutBeginWidth : Int = 0
+    private var aboutBeginWidth : Int = scala.compiletime.uninitialized
 
-    private var infoBeginWidth : Array[Int] = null
+    private var infoBeginWidth : Array[Int] = scala.compiletime.uninitialized
 
-    private var developersBeginWidth : Array[Int] = null
+    private var developersBeginWidth : Array[Int] = scala.compiletime.uninitialized
 
     private var anchor : Int = Anchor.TOP_LEFT
 

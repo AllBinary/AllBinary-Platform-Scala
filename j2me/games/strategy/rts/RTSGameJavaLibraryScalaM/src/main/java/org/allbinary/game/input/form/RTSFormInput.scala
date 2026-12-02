@@ -34,13 +34,13 @@ class RTSFormInput(param_groupInterfaceArray : Array[Group]) {
 
     val newUnconstructedRTSLayerInterfaceArray : Array[CollidableDestroyableDamageableLayer] = new Array[CollidableDestroyableDamageableLayer](7)
 
-    var groupInterfaceArray : Array[Group] = null
+    var groupInterfaceArray : Array[Group] = scala.compiletime.uninitialized
 
     private var selectedGeographicCellPosition : GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
 
-    private var stickyItemSelected : Boolean = false
+    private var stickyItemSelected : Boolean = scala.compiletime.uninitialized
 
-    private var selectedStickyItemIndex : Int = 0
+    private var selectedStickyItemIndex : Int = scala.compiletime.uninitialized
 
     private var selectedStickyItem : ABCustomItem = ABCustomItem.getNullInstance()
 
@@ -176,6 +176,9 @@ class RTSFormInput(param_groupInterfaceArray : Array[Group]) {
         return this.hashtable
     }
 
+}
+
+object RTSFormInput {
 }
 
 

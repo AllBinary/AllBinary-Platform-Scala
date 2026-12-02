@@ -8,6 +8,8 @@ import _root_.org.allbinary.graphics.GPoint
 import _root_.org.allbinary.graphics.j2me.workarea.canvas.CanvasDom
 import _root_.org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension
 import _root_.org.w3c.dom.Node
+import _root_.java.awt.event.KeyEvent
+import _root_.java.awt.event.MouseEvent
 
 trait GraphicItemInterface {
 
@@ -53,25 +55,25 @@ trait GraphicItemInterface {
     def addPoint(point : GPoint) : Unit
 
     //is used and not by the tool itself
-    def mouseClicked(mouseEvent : _root_.java.awt.event.MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Unit
+    def mouseClicked(mouseEvent : MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Unit
 
-    def mouseEntered(mouseEvent : _root_.java.awt.event.MouseEvent) : Unit
+    def mouseEntered(mouseEvent : MouseEvent) : Unit
 
-    def mouseExited(mouseEvent : _root_.java.awt.event.MouseEvent) : Unit
+    def mouseExited(mouseEvent : MouseEvent) : Unit
 
-    def mousePressed(mouseEvent : _root_.java.awt.event.MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Unit
+    def mousePressed(mouseEvent : MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Unit
 
-    def mouseReleased(mouseEvent : _root_.java.awt.event.MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Unit
+    def mouseReleased(mouseEvent : MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Unit
 
-    def mouseDragged(mouseEvent : _root_.java.awt.event.MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Unit
+    def mouseDragged(mouseEvent : MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Unit
 
-    def mouseMoved(mouseEvent : _root_.java.awt.event.MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Unit
+    def mouseMoved(mouseEvent : MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Unit
 
-    def keyPressed(keyEvent : _root_.java.awt.event.KeyEvent) : Unit
+    def keyPressed(keyEvent : KeyEvent) : Unit
 
-    def keyReleased(keyEvent : _root_.java.awt.event.KeyEvent) : Unit
+    def keyReleased(keyEvent : KeyEvent) : Unit
 
-    def keyTyped(keyEvent : _root_.java.awt.event.KeyEvent) : Unit
+    def keyTyped(keyEvent : KeyEvent) : Unit
 
     def duplicate() : GraphicItemInterface
 

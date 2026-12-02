@@ -6,13 +6,14 @@ import _root_.javax.servlet.jsp.JspTagException
 import _root_.org.allbinary.logic.communication.http.request.AbResponseHandler
 import _root_.org.allbinary.logic.system.security.licensing.LicensingException
 import _root_.tags.StoreValidationTransformTag
+import _root_.org.allbinary.globals.GLOBALS2
 
 class DownloadItemTag() extends StoreValidationTransformTag {
 
     override def doStartTag() : Int = {
         try {
             if (this.getCommand() != null) {
-                if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.VIEW) == 0) {
+                if (this.getCommand().compareTo(GLOBALS2.VIEW) == 0) {
                     //Probably use generic taglib
                     throw new Exception("No Such View Command: " + this.getCommand())
                 } else if (this.getCommand().compareTo(this.commonStrings.INSERT) == 0) {
@@ -21,10 +22,10 @@ class DownloadItemTag() extends StoreValidationTransformTag {
                 } else if (this.getCommand().compareTo(this.commonStrings.DELETE) == 0) {
                     this.setName("Delete Inventory Item Validation View")
                     this.setObjectFile("views.admin.inventory.download.DeleteFileValidationView")
-                } else if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.EDIT) == 0) {
+                } else if (this.getCommand().compareTo(GLOBALS2.EDIT) == 0) {
                     this.setName("Edit Inventory Item Validation View")
                     this.setObjectFile("views.admin.inventory.download.EditValidationView")
-                } else if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.NEW) == 0) {
+                } else if (this.getCommand().compareTo(GLOBALS2.NEW) == 0) {
                     this.setName("New Inventory Item Validation View")
                     this.setObjectFile("views.admin.inventory.download.NewValidationView")
                 } else if (this.getCommand().compareTo(this.commonStrings.UPDATE) == 0) {
@@ -49,6 +50,9 @@ class DownloadItemTag() extends StoreValidationTransformTag {
         throw new IllegalStateException()
     }
 
+}
+
+object DownloadItemTag {
 }
 
 

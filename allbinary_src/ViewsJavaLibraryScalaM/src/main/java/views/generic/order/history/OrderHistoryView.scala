@@ -17,22 +17,24 @@ import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.views.business.context.modules.storefront.HttpStoreComponentView
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class OrderHistoryView(param_transformInfoInterface : TransformInfoInterface) extends HttpStoreComponentView(param_transformInfoInterface) with DomNodeInterface {
 
     val logUtil_OrderHistoryView : LogUtil = LogUtil.getInstance()
 
-    private var request : HttpServletRequest = null
+    private var request : HttpServletRequest = scala.compiletime.uninitialized
 
-    private var shipped : String = null
+    private var shipped : String = scala.compiletime.uninitialized
 
-    private var partiallyShipped : String = null
+    private var partiallyShipped : String = scala.compiletime.uninitialized
 
-    private var processing : String = null
+    private var processing : String = scala.compiletime.uninitialized
 
-    private var preprocessing : String = null
+    private var preprocessing : String = scala.compiletime.uninitialized
 
-    private var cancelled : String = null
+    private var cancelled : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -63,7 +65,7 @@ class OrderHistoryView(param_transformInfoInterface : TransformInfoInterface) ex
                     index += 1
                 }
             }
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil_OrderHistoryView.putF("Attempt to View a users order history", this, "view")
             }
             node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.PREPROCESSINGNAME, OrderHistoryData.PREPROCESSING))
@@ -75,7 +77,7 @@ class OrderHistoryView(param_transformInfoInterface : TransformInfoInterface) ex
             return node
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
                     this.logUtil_OrderHistoryView.put(this.commonStrings.FAILURE, this, "toXmlNode", e)
                 }
                 throw e
@@ -94,7 +96,7 @@ class OrderHistoryView(param_transformInfoInterface : TransformInfoInterface) ex
             return super.view()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil_OrderHistoryView.put(this.commonStrings.EXCEPTION, this, "view()", e)
                 }
                 throw e
@@ -103,6 +105,9 @@ class OrderHistoryView(param_transformInfoInterface : TransformInfoInterface) ex
         throw new IllegalStateException()
     }
 
+}
+
+object OrderHistoryView {
 }
 
 

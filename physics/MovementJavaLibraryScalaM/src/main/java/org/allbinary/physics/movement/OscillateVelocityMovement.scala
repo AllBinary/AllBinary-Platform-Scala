@@ -8,13 +8,13 @@ import _root_.org.allbinary.logic.math.BasicDecimal
 
 class OscillateVelocityMovement(param_speedBasicDecimal : BasicDecimal, param_oscillateMin : Int, param_oscillateMax : Int) extends BasicConstantVelocityMovement(param_speedBasicDecimal, new VelocityProperties(param_speedBasicDecimal.getUnscaled().toInt, param_speedBasicDecimal.getUnscaled().toInt)) {
 
-    private var oscillateMin : Int = 0
+    private var oscillateMin : Int = scala.compiletime.uninitialized
 
-    private var oscillateMax : Int = 0
+    private var oscillateMax : Int = scala.compiletime.uninitialized
 
-    private var oscillate : Int = 0
+    private var oscillate : Int = scala.compiletime.uninitialized
 
-    private var oscillatePositive : Boolean = false
+    private var oscillatePositive : Boolean = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -41,6 +41,9 @@ class OscillateVelocityMovement(param_speedBasicDecimal : BasicDecimal, param_os
         }
     }
 
+}
+
+object OscillateVelocityMovement {
 }
 
 

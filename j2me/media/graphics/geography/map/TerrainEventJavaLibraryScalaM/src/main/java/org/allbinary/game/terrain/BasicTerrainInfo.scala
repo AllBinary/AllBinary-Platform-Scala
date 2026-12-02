@@ -9,7 +9,7 @@ class BasicTerrainInfo(param_angle : Angle) {
     import _root_.org.allbinary.game.terrain.BasicTerrainInfo.{NULL_BASIC_TERRAIN_INFO as _, *}
     def NULL_BASIC_TERRAIN_INFO : BasicTerrainInfo = _root_.org.allbinary.game.terrain.BasicTerrainInfo.NULL_BASIC_TERRAIN_INFO
 
-    private var angle : Angle = null
+    private var angle : Angle = scala.compiletime.uninitialized
 
     //Constructor
     {

@@ -6,21 +6,21 @@ import _root_.org.allbinary.graphics.color.BasicColor
 
 class RaceTrackInfo(param_id : Integer, param_name : String, param_raceTrackFrictionProperties : RaceTrackFrictionProperties, param_foregroundBasicColor : BasicColor, param_backgroundBasicColor : BasicColor, param_qualifyTime : Int, param_worstContinuePosition : Int, param_totalLaps : Int) {
 
-    private var id : Integer = null
+    private var id : Integer = scala.compiletime.uninitialized
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var raceTrackFrictionProperties : RaceTrackFrictionProperties = null
+    private var raceTrackFrictionProperties : RaceTrackFrictionProperties = scala.compiletime.uninitialized
 
-    private var foregroundBasicColor : BasicColor = null
+    private var foregroundBasicColor : BasicColor = scala.compiletime.uninitialized
 
-    private var backgroundBasicColor : BasicColor = null
+    private var backgroundBasicColor : BasicColor = scala.compiletime.uninitialized
 
-    private var qualifyTime : Int = 0
+    private var qualifyTime : Int = scala.compiletime.uninitialized
 
-    private var worstContinuePosition : Int = 0
+    private var worstContinuePosition : Int = scala.compiletime.uninitialized
 
-    private var totalLaps : Int = 0
+    private var totalLaps : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -106,6 +106,9 @@ class RaceTrackInfo(param_id : Integer, param_name : String, param_raceTrackFric
         this.raceTrackFrictionProperties = raceTrackFrictionProperties
     }
 
+}
+
+object RaceTrackInfo {
 }
 
 

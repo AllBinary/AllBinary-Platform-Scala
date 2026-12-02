@@ -13,4 +13,7 @@ class NormalJ2MEGameInputMapping extends J2MEGameInputMapping {
 
 }
 
+object NormalJ2MEGameInputMapping {
+}
+
 

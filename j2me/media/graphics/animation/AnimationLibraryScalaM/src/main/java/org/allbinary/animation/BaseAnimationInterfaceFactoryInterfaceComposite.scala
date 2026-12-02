@@ -6,7 +6,7 @@ import _root_.org.allbinary.media.ScaleProperties
 
 class BaseAnimationInterfaceFactoryInterfaceComposite(param_basicAnimationInterfaceFactoryInterfaceArray : Array[BasicAnimationInterfaceFactoryInterface]) extends AnimationInterfaceFactoryInterface {
 
-    private var basicAnimationInterfaceFactoryInterfaceArray : Array[BasicAnimationInterfaceFactoryInterface] = null
+    private var basicAnimationInterfaceFactoryInterfaceArray : Array[BasicAnimationInterfaceFactoryInterface] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -31,6 +31,9 @@ class BaseAnimationInterfaceFactoryInterfaceComposite(param_basicAnimationInterf
     override def setInitialScale(scaleProperties : ScaleProperties) : Unit = {
     }
 
+}
+
+object BaseAnimationInterfaceFactoryInterfaceComposite {
 }
 
 

@@ -31,4 +31,7 @@ class AutoSearchValidationInventoryView(param_searchRequest : SearchRequest) ext
 
 }
 
+object AutoSearchValidationInventoryView {
+}
+
 

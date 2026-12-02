@@ -31,7 +31,7 @@ class TechRTSFormInput(param_groupInterface : Array[Group]) extends RTSFormInput
 
     private val EVENT : AllBinaryEventObject = new AllBinaryEventObject(this)
 
-    var noMoneyGameNotificationEvent : GameNotificationEvent = null
+    var noMoneyGameNotificationEvent : GameNotificationEvent = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -75,6 +75,9 @@ class TechRTSFormInput(param_groupInterface : Array[Group]) extends RTSFormInput
         }
     }
 
+}
+
+object TechRTSFormInput {
 }
 
 

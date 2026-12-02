@@ -5,6 +5,8 @@ package org.allbinary.business.user.commerce.inventory.order
 import _root_.org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntity
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 //Retrieves a single order for a user
 class OrderHistoryFactory private() {
@@ -19,12 +21,12 @@ object OrderHistoryFactory {
         val logUtil : LogUtil = LogUtil.getInstance()
         try {
             //   = (OrderHistoryEntityInterface) InterfaceCastProxy.newInstance(object);
-            var orderHistoryEntityInterface : OrderHistoryEntity = new _root_.org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntity()
+            var orderHistoryEntityInterface : OrderHistoryEntity = new OrderHistoryEntity()
             return orderHistoryEntityInterface.getOrder(id).asInstanceOf[OrderHistory]
         } catch {
             case e : Exception => {
                 val commonStrings : CommonStrings = CommonStrings.getInstance()
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().FACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR)) {
                     logUtil.put(commonStrings.EXCEPTION, "OrderHistoryFactory", commonStrings.GET_INSTANCE, e)
                 }
                 return null

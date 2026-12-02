@@ -12,16 +12,16 @@ import _root_.org.w3c.dom.Node
 
 class SearchRequest(param_storeFront : StoreFrontInterface, param_searchParams : SearchParams, param_xslFile : String, param_contentType : String, param_propertiesHashMap : HashMap[Object, Object], param_pageContext : PageContext) extends AbContext(param_propertiesHashMap, param_pageContext) {
 
-    private var xslFile : String = null
+    private var xslFile : String = scala.compiletime.uninitialized
 
-    private var pageName : String = null
+    private var pageName : String = scala.compiletime.uninitialized
 
-    private var contentType : String = null
+    private var contentType : String = scala.compiletime.uninitialized
 
     //private String keywords;
-    private var searchParams : SearchParams = null
+    private var searchParams : SearchParams = scala.compiletime.uninitialized
 
-    private var storeFront : StoreFrontInterface = null
+    private var storeFront : StoreFrontInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -86,6 +86,9 @@ class SearchRequest(param_storeFront : StoreFrontInterface, param_searchParams :
         return ModDomHelper.createNameValueNodes(document, SearchData.FILENAME, this.getFileBaseName())
     }
 
+}
+
+object SearchRequest {
 }
 
 

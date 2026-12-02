@@ -31,7 +31,7 @@ class ImageUnifierUtil private() {
         {
             var index : Int = 0
             while (index < bufferedImageArray.length) {
-                var x : Int = imageUnifierProperties.getImageUnifierCell().getWidth().intValue() * { val value_N69612 = columnIndex; columnIndex += 1; value_N69612 }
+                var x : Int = imageUnifierProperties.getImageUnifierCell().getWidth().intValue() * { val value_N71527 = columnIndex; columnIndex += 1; value_N71527 }
                 var y : Int = imageUnifierProperties.getImageUnifierCell().getHeight().intValue() * rowIndex
                 //imageUnifierProperties.getRows()
                 this.logUtil.putF((((("Adding Image: " + index) + " x: ") + x) + " y: ") + y, this, "getImage")

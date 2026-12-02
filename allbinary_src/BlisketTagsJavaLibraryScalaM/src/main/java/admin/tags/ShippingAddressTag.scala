@@ -9,12 +9,14 @@ import _root_.org.allbinary.business.user.address.ShippingAddressData
 import _root_.org.allbinary.logic.communication.http.request.AbResponseHandler
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.system.security.licensing.LicensingException
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class ShippingAddressTag() extends TableTag {
 
     val logUtil_ShippingAddressTag : LogUtil = LogUtil.getInstance()
 
-    private var value : String = null
+    private var value : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -39,7 +41,7 @@ class ShippingAddressTag() extends TableTag {
             }
             case e : Exception => {
                 var error : String = "Failed to set Shipping Address"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil_ShippingAddressTag.put(this.commonStrings.EXCEPTION, this, "set()", e)
                 }
                 return error
@@ -61,7 +63,7 @@ class ShippingAddressTag() extends TableTag {
             }
             case e : Exception => {
                 var error : String = "Failed Setting Shipping address to Billing Address"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil_ShippingAddressTag.put(this.commonStrings.EXCEPTION, this, "setShippingAddressToBillingAddress()", e)
                 }
                 return error
@@ -84,20 +86,23 @@ class ShippingAddressTag() extends TableTag {
                     }
                 }
             }
-            return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+            return SKIP_BODY
         } catch {
             case e : LicensingException => {
                 AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
             case e : Exception => {
                 AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
         }
         throw new IllegalStateException()
     }
 
+}
+
+object ShippingAddressTag {
 }
 
 

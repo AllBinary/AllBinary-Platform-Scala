@@ -25,7 +25,7 @@ class ImageModifierUtil {
 
     private val resourceCallbackStrings : ResourceCallbackStrings = ResourceCallbackStrings.getInstance()
 
-    private var alphaArray : Array[Boolean] = null
+    private var alphaArray : Array[Boolean] = scala.compiletime.uninitialized
 
     def setColor(unusedOriginalImage : Image, image : Image, imageIndex : Int, basicColor : BasicColor) : Unit = {
     }
@@ -89,13 +89,13 @@ class ImageModifierUtil {
     def handleImage(imageArray : Array[Image], index : Int, image : Image) : Unit = {
         val image3 : _root_.playn.core.Image = (image.asInstanceOf[PlaynImage]).getImage().asInstanceOf[_root_.playn.core.Image]
         if (image3 != null) {
-            if ((image3.isReady() || ((image3.width() + image3.height()) <= 0)) || (image.getName() == this.resourceCallbackStrings.FROM_DATA)) {
+            if ((image3.isReady() || ((image3.width() + image3.height()) <= 0)) || (image.getName() eq this.resourceCallbackStrings.FROM_DATA)) {
                 this.copy(imageArray, index, image, image3)
             } else {
                 val callback : Callback = new Callback {
                         override def onSuccess(resource : Object) : Unit = {
                             val logUtil : LogUtil = LogUtil.getInstance()
-                            logUtil.putF(resourceCallbackStrings.DONE + image.getName(), this, resourceCallbackStrings.HANDLE_IMAGE)
+                            logUtil.putF(String.valueOf(resourceCallbackStrings.DONE) + image.getName(), this, resourceCallbackStrings.HANDLE_IMAGE)
                             copy(imageArray, index, image, image3)
                         }
 

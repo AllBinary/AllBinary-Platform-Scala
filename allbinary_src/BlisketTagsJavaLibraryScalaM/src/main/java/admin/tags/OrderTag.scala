@@ -14,16 +14,19 @@ import _root_.org.allbinary.logic.communication.http.request.AbResponseHandler
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.system.security.licensing.LicensingException
 import _root_.tags.CustomTagSupport
+import _root_.org.allbinary.globals.GLOBALS2
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class OrderTag() extends CustomTagSupport {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var command : String = null
+    private var command : String = scala.compiletime.uninitialized
 
-    private var storeName : String = null
+    private var storeName : String = scala.compiletime.uninitialized
 
-    private var propertiesHashMap : HashMap[Object, Object] = null
+    private var propertiesHashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
     def setCommand(command : String) : Unit = {
         this.command = command
@@ -46,7 +49,7 @@ class OrderTag() extends CustomTagSupport {
             }
             case e : Exception => {
                 var error : String = "Failed to Process Order: "
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e)
                 }
                 return error
@@ -68,7 +71,7 @@ class OrderTag() extends CustomTagSupport {
             }
             case e : Exception => {
                 var error : String = "Failed to setPaymentGateway for Order"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "setPaymentGateway()", e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -78,12 +81,12 @@ class OrderTag() extends CustomTagSupport {
     }
 
     /*    private String getOrderIdFromSession() throws LicensingException    {       try       {          Object object = OrderHelperFactory.getInstance(this.storeName,          pageContext.getSession();          Class addressHelperClass = object.getClass();          Method method = addressHelperClass.getMethod("getOrderIdFromSession",null);                    String result = (String) method.invoke(object,null);          return result;       }       catch(LicensingException e)       {          throw e;       }       catch(Exception e)       {          String error = "Failed to get Order id from session";                    if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().SQLTAGSERROR))          {             this.logUtil.put(this.commonStrings.EXCEPTION,this,"getOrderIdFromSession()",e);          }          return "Unknown";       }    }       */
-    override def doStartTag() : Int = {
+    def doStartTag() : Int = {
         try {
             if (this.command != null) {
                 this.propertiesHashMap = StdUtil.getInstance().createHashMap().asInstanceOf[HashMap[Object, Object]]
                 this.propertiesHashMap.put(StoreFrontData.getInstance().NAME, this.storeName)
-                if (this.command.compareTo(_root_.org.allbinary.globals.GLOBALS2.PROCESS) == 0) {
+                if (this.command.compareTo(GLOBALS2.PROCESS) == 0) {
                     this.process()
                 } else if (this.command.compareTo(PaymentGatewayData.NAME.toString()) == 0) {
                     if (this.setPaymentGateway() == _root_.java.lang.Boolean.TRUE) {
@@ -95,16 +98,19 @@ class OrderTag() extends CustomTagSupport {
         } catch {
             case e : LicensingException => {
                 AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
             case e : Exception => {
                 AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
         }
         throw new IllegalStateException()
     }
 
+}
+
+object OrderTag {
 }
 
 

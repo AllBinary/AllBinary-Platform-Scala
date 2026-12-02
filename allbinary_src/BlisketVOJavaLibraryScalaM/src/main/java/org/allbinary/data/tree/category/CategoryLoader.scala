@@ -16,6 +16,8 @@ import _root_.org.allbinary.logic.io.path.AbPath
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.org.w3c.dom.NodeList
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class CategoryLoader(param_categoryFactoryInterface : CategoryFactoryInterface) extends CategoryModifierTree(param_categoryFactoryInterface) with CategoryLoaderInterface {
 
@@ -24,7 +26,7 @@ class CategoryLoader(param_categoryFactoryInterface : CategoryFactoryInterface) 
     //Constructor
     {
         val categoryFactoryInterface : CategoryFactoryInterface = param_categoryFactoryInterface
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().CATEGORY)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
             this.logUtil_CategoryLoader.putF(this.commonStrings.START, this, "CategoryLoader(CategoryFactoryInterface categoryFactoryInterface)")
         }
     }
@@ -53,7 +55,7 @@ class CategoryLoader(param_categoryFactoryInterface : CategoryFactoryInterface) 
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     try {
                         categoryInterface.log()
                     } catch {
@@ -77,7 +79,7 @@ class CategoryLoader(param_categoryFactoryInterface : CategoryFactoryInterface) 
             return this.addProperties(categoryInterface, categoryNode.getChildNodes())
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_CategoryLoader.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e)
                 }
                 return null
@@ -94,7 +96,7 @@ class CategoryLoader(param_categoryFactoryInterface : CategoryFactoryInterface) 
             return this.addProperties(loadedCategoryInterface, categoryNode.getChildNodes())
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_CategoryLoader.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e)
                 }
                 return null
@@ -110,7 +112,7 @@ class CategoryLoader(param_categoryFactoryInterface : CategoryFactoryInterface) 
             return this.getAll(document)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_CategoryLoader.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e)
                 }
                 return null
@@ -127,7 +129,7 @@ class CategoryLoader(param_categoryFactoryInterface : CategoryFactoryInterface) 
             return this.addProperties(loadedCategoryInterface, categoryNode.getChildNodes())
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_CategoryLoader.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e)
                 }
                 return null
@@ -155,7 +157,7 @@ class CategoryLoader(param_categoryFactoryInterface : CategoryFactoryInterface) 
             return parentCategoryInterface
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_CategoryLoader.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e)
                 }
                 return null
@@ -184,7 +186,7 @@ class CategoryLoader(param_categoryFactoryInterface : CategoryFactoryInterface) 
             return loadedCategoryInterface
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_CategoryLoader.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e)
                 }
                 return null
@@ -193,6 +195,9 @@ class CategoryLoader(param_categoryFactoryInterface : CategoryFactoryInterface) 
         throw new IllegalStateException()
     }
 
+}
+
+object CategoryLoader {
 }
 
 

@@ -29,4 +29,7 @@ class AllBinaryEventCircularPool(param_max : Int) extends BaseCircularPool {
 
 }
 
+object AllBinaryEventCircularPool {
+}
+
 

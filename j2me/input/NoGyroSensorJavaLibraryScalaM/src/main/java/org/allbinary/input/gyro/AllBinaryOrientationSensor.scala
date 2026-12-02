@@ -24,6 +24,7 @@ class AllBinaryOrientationSensor() extends AllBinarySensor {
 }
 
 object AllBinaryOrientationSensor {
+    export AllBinarySensor.{*}
     val NULL_ALLBINARY_ORIENTATION_SENSOR : AllBinaryOrientationSensor = new AllBinaryOrientationSensor()
 
 }

@@ -32,4 +32,7 @@ class ShowTitleProgressBarRunnable(param_midletActivity : Activity, param_progre
 
 }
 
+object ShowTitleProgressBarRunnable {
+}
+
 

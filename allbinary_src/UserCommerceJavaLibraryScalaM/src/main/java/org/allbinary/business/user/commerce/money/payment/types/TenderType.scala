@@ -5,7 +5,7 @@ package org.allbinary.business.user.commerce.money.payment.types
 
 class TenderType(param_name : String) {
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -26,6 +26,9 @@ class TenderType(param_name : String) {
         return this.name
     }
 
+}
+
+object TenderType {
 }
 
 

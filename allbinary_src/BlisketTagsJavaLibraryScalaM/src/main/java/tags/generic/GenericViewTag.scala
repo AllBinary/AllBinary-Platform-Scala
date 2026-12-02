@@ -5,19 +5,21 @@ package tags.generic
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.io.InputOutputTypeData
 import _root_.tags.TransformTag
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class GenericViewTag() extends TransformTag {
 
     val logUtil_GenericViewTag : LogUtil = LogUtil.getInstance()
 
-    private var output : String = null
+    private var output : String = scala.compiletime.uninitialized
 
     //defines the storage name/location for results and/or data submission type
-    private var file : String = null
+    private var file : String = scala.compiletime.uninitialized
 
     //Constructor
     {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
             this.logUtil_GenericViewTag.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
         }
     }
@@ -32,6 +34,9 @@ class GenericViewTag() extends TransformTag {
         this.getPropertiesHashMap().put(InputOutputTypeData.getInstance().FILE, this.file)
     }
 
+}
+
+object GenericViewTag {
 }
 
 

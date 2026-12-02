@@ -31,6 +31,7 @@ class NullWriter extends Writer {
 }
 
 object NullWriter {
+    export Writer.{*}
     val NULL_WRITER : NullWriter = new NullWriter()
 
 }

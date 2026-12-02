@@ -14,9 +14,9 @@ class ShaderManager(param_GL_VERTEX_SHADER : Int, param_GL_FRAGMENT_SHADER : Int
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    var GL_VERTEX_SHADER : Int = 0
+    var GL_VERTEX_SHADER : Int = scala.compiletime.uninitialized
 
-    var GL_FRAGMENT_SHADER : Int = 0
+    var GL_FRAGMENT_SHADER : Int = scala.compiletime.uninitialized
 
     //Constructor
     {

@@ -16,6 +16,7 @@ class SWTRunnableProcessor private() extends SWTProcessor {
 }
 
 object SWTRunnableProcessor {
+    export SWTProcessor.{getInstance as _, *}
     private val instanceR : SWTRunnableProcessor = new SWTRunnableProcessor()
 
     /**      * @return the instance      */

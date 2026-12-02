@@ -8,6 +8,7 @@ import _root_.org.allbinary.layer.AllBinaryLayer
 import _root_.org.allbinary.util.BasicArrayList
 
 class RelativeLayerRelationship(param_layer : AllBinaryLayer, param_point : GPoint, param_typesAllowedList : BasicArrayList) extends RelativeRelationship(param_point, param_typesAllowedList) {
+    import _root_.org.allbinary.layer.relationship.RelativeLayerRelationship.*
 
     private var layer : AllBinaryLayer = AllBinaryLayer.NULL_ALLBINARY_LAYER
 
@@ -31,6 +32,10 @@ class RelativeLayerRelationship(param_layer : AllBinaryLayer, param_point : GPoi
         return this.layer.getZP() + super.getZ()
     }
 
+}
+
+object RelativeLayerRelationship {
+    export RelativeRelationship.{*}
 }
 
 

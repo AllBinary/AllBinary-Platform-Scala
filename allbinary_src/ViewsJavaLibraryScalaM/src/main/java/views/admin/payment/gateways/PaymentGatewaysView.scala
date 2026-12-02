@@ -17,12 +17,14 @@ import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.views.business.context.modules.storefront.HttpStoreComponentView
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class PaymentGatewaysView(param_transformInfoInterface : TransformInfoInterface, param_gatewayVector : BasicArrayList) extends HttpStoreComponentView(param_transformInfoInterface) with DomNodeInterface {
 
     val logUtil_PaymentGatewaysView : LogUtil = LogUtil.getInstance()
 
-    private var paymentGatewayVector : BasicArrayList = null
+    private var paymentGatewayVector : BasicArrayList = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -52,7 +54,7 @@ class PaymentGatewaysView(param_transformInfoInterface : TransformInfoInterface,
             return paymentGatewaysNode
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
                     this.logUtil_PaymentGatewaysView.put(this.commonStrings.FAILURE, this, "toXmlNode", e)
                 }
                 throw e
@@ -72,7 +74,7 @@ class PaymentGatewaysView(param_transformInfoInterface : TransformInfoInterface,
         } catch {
             case e : Exception => {
                 var error : String = "Failed to view payment gateways"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil_PaymentGatewaysView.put(this.commonStrings.EXCEPTION, this, "view()", e)
                 }
                 return error
@@ -81,6 +83,9 @@ class PaymentGatewaysView(param_transformInfoInterface : TransformInfoInterface,
         throw new IllegalStateException()
     }
 
+}
+
+object PaymentGatewaysView {
 }
 
 

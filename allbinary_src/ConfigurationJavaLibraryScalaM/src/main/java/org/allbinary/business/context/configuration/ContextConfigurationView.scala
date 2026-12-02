@@ -13,7 +13,7 @@ import _root_.org.w3c.dom.NodeList
 
 class ContextConfigurationView private () extends DomNodeInterface {
 
-    private var contextConfigurationInterface : ContextConfigurationInterface = null
+    private var contextConfigurationInterface : ContextConfigurationInterface = scala.compiletime.uninitialized
 
     def this(node : Node) = {
         this()
@@ -40,6 +40,9 @@ class ContextConfigurationView private () extends DomNodeInterface {
         return node
     }
 
+}
+
+object ContextConfigurationView {
 }
 
 

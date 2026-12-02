@@ -14,7 +14,7 @@ import _root_.org.allbinary.logic.io.path.PathUtil
 
 class FileTableMapping(param_file : AbFile) extends TableMappingInterface {
 
-    private var file : AbFile = null
+    private var file : AbFile = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -57,6 +57,9 @@ class FileTableMapping(param_file : AbFile) extends TableMappingInterface {
         return filePropertyHashMap
     }
 
+}
+
+object FileTableMapping {
 }
 
 

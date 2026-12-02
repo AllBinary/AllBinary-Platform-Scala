@@ -10,14 +10,16 @@ import _root_.org.allbinary.data.tree.dom.DomNodeInterface
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.views.business.context.modules.storefront.HttpStoreComponentView
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class StoreFrontStatisticsComponent(param_transformInfoInterface : TransformInfoInterface) extends HttpStoreComponentView(param_transformInfoInterface) {
 
     val logUtil_StoreFrontStatisticsComponent : LogUtil = LogUtil.getInstance()
 
-    var newStoreFrontInterface : StoreFrontInterface = null
+    var newStoreFrontInterface : StoreFrontInterface = scala.compiletime.uninitialized
 
-    private var domNodeInterface : DomNodeInterface = null
+    private var domNodeInterface : DomNodeInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -37,7 +39,7 @@ class StoreFrontStatisticsComponent(param_transformInfoInterface : TransformInfo
             return super.view()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil_StoreFrontStatisticsComponent.put(this.commonStrings.EXCEPTION, this, "view()", e)
                 }
                 throw e
@@ -46,6 +48,9 @@ class StoreFrontStatisticsComponent(param_transformInfoInterface : TransformInfo
         throw new IllegalStateException()
     }
 
+}
+
+object StoreFrontStatisticsComponent {
 }
 
 

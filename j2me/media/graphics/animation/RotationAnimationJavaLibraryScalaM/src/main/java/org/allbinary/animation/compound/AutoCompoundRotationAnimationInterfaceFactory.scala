@@ -25,4 +25,7 @@ class AutoCompoundRotationAnimationInterfaceFactory(param_basicAnimationInterfac
 
 }
 
+object AutoCompoundRotationAnimationInterfaceFactory {
+}
+
 

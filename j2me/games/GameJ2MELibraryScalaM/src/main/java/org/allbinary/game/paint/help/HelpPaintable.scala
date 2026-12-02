@@ -24,19 +24,19 @@ class HelpPaintable(param_title : String, param_backgroundBasicColor : BasicColo
 
     var anchor : Int = Anchor.TOP_LEFT
 
-    var title : String = null
+    var title : String = scala.compiletime.uninitialized
 
     var inputInfo : Array[String] = StringUtil.getInstance().getArrayInstance()
 
     //protected ColorFillPaintable colorFillPaintable;
-    var basicColor : BasicColor = null
+    var basicColor : BasicColor = scala.compiletime.uninitialized
 
     //private int color;
-    var titleBeginWidth : Int = 0
+    var titleBeginWidth : Int = scala.compiletime.uninitialized
 
     private var beginWidthArray : Array[Int] = NullUtil.getInstance().NULL_INT_ARRAY
 
-    private var charHeight : Int = 0
+    private var charHeight : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -88,6 +88,9 @@ class HelpPaintable(param_title : String, param_backgroundBasicColor : BasicColo
         }
     }
 
+}
+
+object HelpPaintable {
 }
 
 

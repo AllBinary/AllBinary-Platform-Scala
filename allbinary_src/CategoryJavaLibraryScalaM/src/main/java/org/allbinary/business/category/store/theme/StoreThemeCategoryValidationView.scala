@@ -31,4 +31,7 @@ class StoreThemeCategoryValidationView(param_categoryInterface : StoreThemeCateg
 
 }
 
+object StoreThemeCategoryValidationView {
+}
+
 

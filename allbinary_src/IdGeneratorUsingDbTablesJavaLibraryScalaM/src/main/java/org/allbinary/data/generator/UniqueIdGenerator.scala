@@ -10,6 +10,8 @@ import _root_.org.allbinary.data.tables.generator.IdGeneratorEntityFactory
 import _root_.org.allbinary.logic.StdUtil
 import _root_.org.allbinary.string.CommonStrings
 import _root_.org.allbinary.logic.communication.log.LogUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class UniqueIdGenerator() extends IdGeneratorInterface {
     import _root_.org.allbinary.data.generator.UniqueIdGenerator.{EXT as _, *}
@@ -17,9 +19,9 @@ class UniqueIdGenerator() extends IdGeneratorInterface {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var idGeneratorEntity : IdGeneratorEntity = null
+    private var idGeneratorEntity : IdGeneratorEntity = scala.compiletime.uninitialized
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -34,7 +36,7 @@ class UniqueIdGenerator() extends IdGeneratorInterface {
             this.idGeneratorEntity.insert(vector)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().IDLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().IDLOGGING)) {
                     val commonStrings : CommonStrings = CommonStrings.getInstance()
                     this.logUtil.put(commonStrings.EXCEPTION, this, "initialize", e)
                 }
@@ -54,7 +56,7 @@ class UniqueIdGenerator() extends IdGeneratorInterface {
             return idLong.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().IDLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().IDLOGGING)) {
                     val commonStrings : CommonStrings = CommonStrings.getInstance()
                     this.logUtil.put(commonStrings.EXCEPTION, this, "getNext", e)
                 }

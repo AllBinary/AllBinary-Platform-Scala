@@ -37,8 +37,15 @@ import _root_.org.allbinary.string.CommonStrings
 import _root_.org.allbinary.util.BasicArrayList
 import _root_.org.allbinary.util.BasicArrayListD
 import _root_.org.w3c.dom.Node
+import _root_.java.awt.GridLayout
+import _root_.java.awt.event.KeyEvent
+import _root_.java.awt.event.KeyListener
+import _root_.java.awt.event.MouseEvent
+import _root_.java.awt.event.MouseListener
+import _root_.java.awt.event.MouseMotionListener
+import _root_.javax.swing.JPanel
 
-class CanvasJPanel private () extends _root_.javax.swing.JPanel with _root_.java.awt.event.MouseListener with _root_.java.awt.event.MouseMotionListener with _root_.java.awt.event.KeyListener with MyGraphicItemEventListener {
+class CanvasJPanel private () extends JPanel with MouseListener with MouseMotionListener with KeyListener with MyGraphicItemEventListener {
     import _root_.org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel.{*}
 
     val logUtil : LogUtil = LogUtil.getInstance()
@@ -49,19 +56,19 @@ class CanvasJPanel private () extends _root_.javax.swing.JPanel with _root_.java
 
     private var selectedTool : GraphicItemInterface = null
 
-    private var graphicItemHashMap : HashMap[Object, Object] = null
+    private var graphicItemHashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
-    private var canvasDimension : IntegerDimension = null
+    private var canvasDimension : IntegerDimension = scala.compiletime.uninitialized
 
     private var angle : Double = 0
 
-    private var canvasTreeNode : DefaultMutableTreeNode = null
+    private var canvasTreeNode : DefaultMutableTreeNode = scala.compiletime.uninitialized
 
-    private var frameLabel : CanvasTreeLabel = null
+    private var frameLabel : CanvasTreeLabel = scala.compiletime.uninitialized
 
-    private var workAreaJTreeJPanel : WorkAreaJTreeJPanel = null
+    private var workAreaJTreeJPanel : WorkAreaJTreeJPanel = scala.compiletime.uninitialized
 
-    private var grid : Grid = null
+    private var grid : Grid = scala.compiletime.uninitialized
 
     def this(workAreaJTreeJPanel : WorkAreaJTreeJPanel, dimension : Dimension, x : Int, y : Int) = {
         this()
@@ -136,7 +143,7 @@ class CanvasJPanel private () extends _root_.javax.swing.JPanel with _root_.java
     }
 
     private def initComponents() : Unit = {
-        setLayout(new _root_.java.awt.GridLayout(1, 1))
+        setLayout(new GridLayout(1, 1))
     }
 
     //GEN-END:initComponents
@@ -442,7 +449,7 @@ class CanvasJPanel private () extends _root_.javax.swing.JPanel with _root_.java
         this.grid.isChanged = true
     }
 
-    def mouseClicked(mouseEvent : _root_.java.awt.event.MouseEvent) : Unit = {
+    def mouseClicked(mouseEvent : MouseEvent) : Unit = {
         StatusFactory.getInstance().setStatusNoLog(MouseStrings.getInstance().MOUSE_CLICKED_LABEL + this.logMouseEvent(mouseEvent))
         if ((this.getSelectedTool() != null) && this.getSelectedTool().isActive()) {
             var graphicItem : GraphicItemInterface = this.getSelectedTool()
@@ -464,15 +471,15 @@ class CanvasJPanel private () extends _root_.javax.swing.JPanel with _root_.java
         this.workAreaJTreeJPanel.repaint()
     }
 
-    def mouseEntered(mouseEvent : _root_.java.awt.event.MouseEvent) : Unit = {
+    def mouseEntered(mouseEvent : MouseEvent) : Unit = {
         StatusFactory.getInstance().setStatusNoLog(this.logMouseEvent(mouseEvent))
     }
 
-    def mouseExited(mouseEvent : _root_.java.awt.event.MouseEvent) : Unit = {
+    def mouseExited(mouseEvent : MouseEvent) : Unit = {
         StatusFactory.getInstance().setStatusNoLog(this.logMouseEvent(mouseEvent))
     }
 
-    def mousePressed(mouseEvent : _root_.java.awt.event.MouseEvent) : Unit = {
+    def mousePressed(mouseEvent : MouseEvent) : Unit = {
         StatusFactory.getInstance().setStatusNoLog(MouseStrings.getInstance().MOUSE_PRESSED_LABEL + this.logMouseEvent(mouseEvent))
         //&& this.getSelectedTool().isActive()
         if (this.getSelectedTool() != null) {
@@ -484,7 +491,7 @@ class CanvasJPanel private () extends _root_.javax.swing.JPanel with _root_.java
         this.repaint()
     }
 
-    def mouseReleased(mouseEvent : _root_.java.awt.event.MouseEvent) : Unit = {
+    def mouseReleased(mouseEvent : MouseEvent) : Unit = {
         StatusFactory.getInstance().setStatusNoLog(MouseStrings.getInstance().MOUSE_RELEASED_LABEL + this.logMouseEvent(mouseEvent))
         var graphicItem : GraphicItemInterface = this.getSelectedTool()
         //&& this.getSelectedTool().isActive()
@@ -496,7 +503,7 @@ class CanvasJPanel private () extends _root_.javax.swing.JPanel with _root_.java
         this.repaint()
     }
 
-    def mouseDragged(mouseEvent : _root_.java.awt.event.MouseEvent) : Unit = {
+    def mouseDragged(mouseEvent : MouseEvent) : Unit = {
         StatusFactory.getInstance().setStatusNoLog(MouseStrings.getInstance().MOUSE_DRAGGED_LABEL + this.logMouseEvent(mouseEvent))
         var graphicItem : GraphicItemInterface = this.getSelectedTool()
         //&& this.getSelectedTool().isActive()
@@ -508,7 +515,7 @@ class CanvasJPanel private () extends _root_.javax.swing.JPanel with _root_.java
         this.repaint()
     }
 
-    def mouseMoved(mouseEvent : _root_.java.awt.event.MouseEvent) : Unit = {
+    def mouseMoved(mouseEvent : MouseEvent) : Unit = {
         StatusFactory.getInstance().setStatusNoLog(MouseStrings.getInstance().MOUSE_MOVED_LABEL + this.logMouseEvent(mouseEvent))
         if ((this.getSelectedTool() != null) && this.getSelectedTool().isActive()) {
             var graphicItem : GraphicItemInterface = this.getSelectedTool()
@@ -519,7 +526,7 @@ class CanvasJPanel private () extends _root_.javax.swing.JPanel with _root_.java
         this.repaint()
     }
 
-    private def logMouseEvent(mouseEvent : _root_.java.awt.event.MouseEvent) : String = {
+    private def logMouseEvent(mouseEvent : MouseEvent) : String = {
         val stringBuffer : StringMaker = new StringMaker()
         stringBuffer.append(PositionStrings.getInstance().X_LABEL)
         stringBuffer.appendint(mouseEvent.getX() / this.getXPixelsPerWorkAreaPixel())
@@ -529,7 +536,7 @@ class CanvasJPanel private () extends _root_.javax.swing.JPanel with _root_.java
         return stringBuffer.toString()
     }
 
-    def keyPressed(keyEvent : _root_.java.awt.event.KeyEvent) : Unit = {
+    def keyPressed(keyEvent : KeyEvent) : Unit = {
         StatusFactory.getInstance().setStatus("Key Pressed")
         try {
             val graphicItemArray : Array[Object] = this.graphicItemHashMap.keySet().toArray()
@@ -541,13 +548,13 @@ class CanvasJPanel private () extends _root_.javax.swing.JPanel with _root_.java
                     var graphicItemInterface : GraphicItemInterface = this.graphicItemHashMap.get(graphicItemArray(index)).asInstanceOf[GraphicItemInterface]
                     var keyCode : Int = keyEvent.getKeyCode()
                     if (graphicItemInterface.isActive()) {
-                        if (keyCode == _root_.java.awt.event.KeyEvent.VK_UP) {
+                        if (keyCode == KeyEvent.VK_UP) {
                             graphicItemInterface.translate(0, -1)
-                        } else if (keyCode == _root_.java.awt.event.KeyEvent.VK_DOWN) {
+                        } else if (keyCode == KeyEvent.VK_DOWN) {
                             graphicItemInterface.translate(0, 1)
-                        } else if (keyCode == _root_.java.awt.event.KeyEvent.VK_LEFT) {
+                        } else if (keyCode == KeyEvent.VK_LEFT) {
                             graphicItemInterface.translate(-1, 0)
-                        } else if (keyCode == _root_.java.awt.event.KeyEvent.VK_RIGHT) {
+                        } else if (keyCode == KeyEvent.VK_RIGHT) {
                             graphicItemInterface.translate(1, 0)
                         }
                     }
@@ -571,10 +578,10 @@ class CanvasJPanel private () extends _root_.javax.swing.JPanel with _root_.java
         this.repaint()
     }
 
-    def keyReleased(keyEvent : _root_.java.awt.event.KeyEvent) : Unit = {
+    def keyReleased(keyEvent : KeyEvent) : Unit = {
     }
 
-    def keyTyped(keyEvent : _root_.java.awt.event.KeyEvent) : Unit = {
+    def keyTyped(keyEvent : KeyEvent) : Unit = {
     }
 
     def delete(evt : MyGraphicItemEvent) : Unit = {

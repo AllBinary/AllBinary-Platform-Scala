@@ -23,6 +23,8 @@ import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.servlet.BlisketServletUtil
 import _root_.org.allbinary.string.CommonSeps
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 /**  *  * @author user  *  */
 class DownloadFileServlet extends HttpServlet {
@@ -73,7 +75,7 @@ class DownloadFileServlet extends HttpServlet {
                     response.reset()
                     response.setBufferSize(this.DEFAULT_BUFFER_SIZE)
                     response.setContentType(contentType)
-                    response.setHeader("Content-Length", String.valueOf(file.length()))
+                    response.setHeader("Content-Length", String.valueOf(_root_.java.lang.Long.valueOf(file.length())))
                     var stringBuffer : StringMaker = new StringMaker()
                     stringBuffer.append("attachment; filename=\"")
                     stringBuffer.append(file.getName())
@@ -88,7 +90,7 @@ class DownloadFileServlet extends HttpServlet {
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "processRequest()", e)
                 }
                 response.sendError(HttpServletResponse.SC_NOT_FOUND)
@@ -100,18 +102,21 @@ class DownloadFileServlet extends HttpServlet {
         }
     }
 
-    override def doGet(request : HttpServletRequest, response : HttpServletResponse) : Unit = {
+    def doGet(request : HttpServletRequest, response : HttpServletResponse) : Unit = {
         this.processRequest(request, response)
     }
 
-    override def doPost(request : HttpServletRequest, response : HttpServletResponse) : Unit = {
+    def doPost(request : HttpServletRequest, response : HttpServletResponse) : Unit = {
         this.processRequest(request, response)
     }
 
-    override def getServletInfo() : String = {
+    def getServletInfo() : String = {
         return "Serves Up Cloud Files"
     }
 
+}
+
+object DownloadFileServlet {
 }
 
 

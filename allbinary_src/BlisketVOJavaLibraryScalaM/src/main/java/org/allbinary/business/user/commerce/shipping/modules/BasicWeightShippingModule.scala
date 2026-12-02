@@ -34,4 +34,7 @@ class BasicWeightShippingModule() extends ShippingInterface {
 
 }
 
+object BasicWeightShippingModule {
+}
+
 

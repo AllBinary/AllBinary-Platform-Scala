@@ -23,6 +23,8 @@ import _root_.org.allbinary.string.CommonStrings
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.org.w3c.dom.NodeList
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class SimpleStateTaxModule() extends TaxModuleInterface {
 
@@ -30,9 +32,9 @@ class SimpleStateTaxModule() extends TaxModuleInterface {
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var streetAddress : StreetAddress = null
+    private var streetAddress : StreetAddress = scala.compiletime.uninitialized
 
-    private var storeFrontInterface : StoreFrontInterface = null
+    private var storeFrontInterface : StoreFrontInterface = scala.compiletime.uninitialized
 
     private val ALL : String = CommonPhoneStrings.getInstance().STAR
 
@@ -40,7 +42,7 @@ class SimpleStateTaxModule() extends TaxModuleInterface {
 
     private val STATETAXFILE : String = "stateTaxation.xml"
 
-    private var document : Document = null
+    private var document : Document = scala.compiletime.uninitialized
 
     /*    public Float getTaxRate()    {       String state = this.streetAddress.getState();       String country = this.streetAddress.getCountry();            state = state.toUpperCase();       if(country.compareTo("USA")==0 &&          (state.compareTo("TX")==0 || state.compareTo("TEXAS")==0))       {          return new Float(.0825);       }       else return new Float(0);    }     */
     def getTaxRate(streetAddress : StreetAddress, storeFrontInterface : StoreFrontInterface) : _root_.java.lang.Float = {
@@ -49,7 +51,7 @@ class SimpleStateTaxModule() extends TaxModuleInterface {
         var fileAbPath : AbPath = new AbPath(((URLGLOBALS.getMainPath() + FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH) + this.storeFrontInterface.getName()) + this.STATETAXPATH, this.STATETAXFILE)
         var data : String = new CryptFileReader(TransformInfoObjectConfigData.getInstance().UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance().ENCRYPTED_EXTENSION).get(fileAbPath)
         this.document = DomDocumentHelper.create(data)
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAX)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAX)) {
             this.logUtil.putF("Tax Doc: " + XmlDocumentHelper.toString(this.document), this, "getTaxRate")
         }
         var state : String = this.streetAddress.getState()
@@ -86,7 +88,7 @@ class SimpleStateTaxModule() extends TaxModuleInterface {
             var fileAbPath : AbPath = new AbPath(((URLGLOBALS.getMainPath() + FREEBLISKET_PATH_GLOBALS.getInstance().XSLPATH) + this.storeFrontInterface.getName()) + this.STATETAXPATH, this.STATETAXFILE)
             var data : String = new CryptFileReader(TransformInfoObjectConfigData.getInstance().UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance().ENCRYPTED_EXTENSION).get(fileAbPath)
             this.document = DomDocumentHelper.create(data)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAX)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAX)) {
                 this.logUtil.putF("Tax Doc: " + XmlDocumentHelper.toString(this.document), this, this.commonStrings.IS_VALID)
             }
             var country : String = this.streetAddress.getCountry()
@@ -103,7 +105,7 @@ class SimpleStateTaxModule() extends TaxModuleInterface {
                     var taxNodeChildren : NodeList = node.getChildNodes()
                     /*          if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAX))          {             this.logUtil.putF("Number Of Tax Child Nodes: " + taxNodeChildren.getLength(), this, this.commonStrings.IS_VALID);          }          */
                     var streetAddressNode : Node = DomSearchHelper.getNode(StreetAddressData.NAME, taxNodeChildren)
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAX)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAX)) {
                         val stringBuffer : StringMaker = new StringMaker()
                         stringBuffer.append("StreetAddress Node: ")
                         stringBuffer.append(streetAddressNode.getNodeName())
@@ -130,7 +132,7 @@ class SimpleStateTaxModule() extends TaxModuleInterface {
             return _root_.java.lang.Boolean.FALSE
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil.put("Failed to validate", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -139,6 +141,9 @@ class SimpleStateTaxModule() extends TaxModuleInterface {
         throw new IllegalStateException()
     }
 
+}
+
+object SimpleStateTaxModule {
 }
 
 

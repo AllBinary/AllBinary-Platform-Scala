@@ -5,9 +5,9 @@ package org.allbinary.logic.communication.log.config.`type`
 
 class LogConfigType(param_name : String, param_description : String) {
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var description : String = null
+    private var description : String = scala.compiletime.uninitialized
 
     //public static BasicArrayList availableLogConfigTypes = new BasicArrayListD();
     //Constructor
@@ -34,6 +34,9 @@ class LogConfigType(param_name : String, param_description : String) {
         this.description = value
     }
 
+}
+
+object LogConfigType {
 }
 
 

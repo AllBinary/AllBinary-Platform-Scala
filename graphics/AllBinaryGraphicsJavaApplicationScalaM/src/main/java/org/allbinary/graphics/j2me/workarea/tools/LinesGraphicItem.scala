@@ -23,6 +23,8 @@ import _root_.org.allbinary.string.CommonStrings
 import _root_.org.allbinary.util.BasicArrayList
 import _root_.org.w3c.dom.Node
 import _root_.org.w3c.dom.NodeList
+import _root_.java.awt.event.KeyEvent
+import _root_.java.awt.event.MouseEvent
 
 class LinesGraphicItem() extends GraphicItemInterface {
     import _root_.org.allbinary.graphics.j2me.workarea.tools.LinesGraphicItem.{*}
@@ -33,13 +35,13 @@ class LinesGraphicItem() extends GraphicItemInterface {
 
     private val gameInputStrings : GameInputStrings = GameInputStrings.getInstance()
 
-    private var treeNode : DefaultMutableTreeNode = null
+    private var treeNode : DefaultMutableTreeNode = scala.compiletime.uninitialized
 
-    private var pointTreeNodeVector : BasicArrayList = null
+    private var pointTreeNodeVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var currentMousePoint : GPoint = null
+    private var currentMousePoint : GPoint = scala.compiletime.uninitialized
 
-    private var fulcrumPoint : GPoint = null
+    private var fulcrumPoint : GPoint = scala.compiletime.uninitialized
 
     private var active : Boolean = false
 
@@ -48,7 +50,7 @@ class LinesGraphicItem() extends GraphicItemInterface {
     //private int tempAngle = 0;
     private var color : Color = new Color(BasicColorFactory.getInstance().WHITE.intValue())
 
-    private var points : Points = null
+    private var points : Points = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -279,14 +281,14 @@ class LinesGraphicItem() extends GraphicItemInterface {
     }
 
     //event methods
-    def mouseClicked(mouseEvent : _root_.java.awt.event.MouseEvent, x : Int, y : Int) : Unit = {
+    def mouseClicked(mouseEvent : MouseEvent, x : Int, y : Int) : Unit = {
         try {
             var mousePoint : GPoint = PointFactory.getInstance().createXY(mouseEvent.getPoint().x, mouseEvent.getPoint().y)
-            if ((mouseEvent.getModifiers() & _root_.java.awt.event.MouseEvent.BUTTON1_MASK) == _root_.java.awt.event.MouseEvent.BUTTON1_MASK) {
+            if ((mouseEvent.getModifiers() & MouseEvent.BUTTON1_MASK) == MouseEvent.BUTTON1_MASK) {
                 var point : GPoint = PointFactory.getInstance().createXY(mousePoint.getX() / x, mousePoint.getY() / y)
                 StatusFactory.getInstance().setStatus("Line Point Added: " + point.toString())
                 this.addPoint(point)
-            } else if ((mouseEvent.getModifiers() & _root_.java.awt.event.MouseEvent.BUTTON3_MASK) == _root_.java.awt.event.MouseEvent.BUTTON3_MASK) {
+            } else if ((mouseEvent.getModifiers() & MouseEvent.BUTTON3_MASK) == MouseEvent.BUTTON3_MASK) {
                 StatusFactory.getInstance().setStatus("Line Point Removed")
                 this.removePoint()
             }
@@ -298,22 +300,22 @@ class LinesGraphicItem() extends GraphicItemInterface {
         }
     }
 
-    def mouseEntered(mouseEvent : _root_.java.awt.event.MouseEvent) : Unit = {
+    def mouseEntered(mouseEvent : MouseEvent) : Unit = {
     }
 
-    def mouseExited(mouseEvent : _root_.java.awt.event.MouseEvent) : Unit = {
+    def mouseExited(mouseEvent : MouseEvent) : Unit = {
     }
 
-    def mousePressed(mouseEvent : _root_.java.awt.event.MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Unit = {
+    def mousePressed(mouseEvent : MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Unit = {
     }
 
-    def mouseReleased(mouseEvent : _root_.java.awt.event.MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Unit = {
+    def mouseReleased(mouseEvent : MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Unit = {
     }
 
-    def mouseDragged(mouseEvent : _root_.java.awt.event.MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Unit = {
+    def mouseDragged(mouseEvent : MouseEvent, xPixelsPerCell : Int, yPixelsPerCell : Int) : Unit = {
     }
 
-    def mouseMoved(mouseEvent : _root_.java.awt.event.MouseEvent, x : Int, y : Int) : Unit = {
+    def mouseMoved(mouseEvent : MouseEvent, x : Int, y : Int) : Unit = {
         try {
             var mousePoint : GPoint = PointFactory.getInstance().createXY(mouseEvent.getPoint().x, mouseEvent.getPoint().y)
             var point : GPoint = PointFactory.getInstance().createXY(mousePoint.getX() / x, mousePoint.getY() / y)
@@ -325,19 +327,19 @@ class LinesGraphicItem() extends GraphicItemInterface {
         }
     }
 
-    def keyPressed(keyEvent : _root_.java.awt.event.KeyEvent) : Unit = {
+    def keyPressed(keyEvent : KeyEvent) : Unit = {
         try {
             var keyCode : Int = keyEvent.getKeyCode()
-            if (keyCode == _root_.java.awt.event.KeyEvent.VK_ESCAPE) {
+            if (keyCode == KeyEvent.VK_ESCAPE) {
                 StatusFactory.getInstance().setStatus("Deactivated")
                 this.deactivate()
-            } else if (keyCode == _root_.java.awt.event.KeyEvent.VK_UP) {
+            } else if (keyCode == KeyEvent.VK_UP) {
                 this.translate(0, -1)
-            } else if (keyCode == _root_.java.awt.event.KeyEvent.VK_DOWN) {
+            } else if (keyCode == KeyEvent.VK_DOWN) {
                 this.translate(0, 1)
-            } else if (keyCode == _root_.java.awt.event.KeyEvent.VK_LEFT) {
+            } else if (keyCode == KeyEvent.VK_LEFT) {
                 this.translate(-1, 0)
-            } else if (keyCode == _root_.java.awt.event.KeyEvent.VK_RIGHT) {
+            } else if (keyCode == KeyEvent.VK_RIGHT) {
                 this.translate(1, 0)
             }
         } catch {
@@ -347,10 +349,10 @@ class LinesGraphicItem() extends GraphicItemInterface {
         }
     }
 
-    def keyReleased(keyEvent : _root_.java.awt.event.KeyEvent) : Unit = {
+    def keyReleased(keyEvent : KeyEvent) : Unit = {
     }
 
-    def keyTyped(keyEvent : _root_.java.awt.event.KeyEvent) : Unit = {
+    def keyTyped(keyEvent : KeyEvent) : Unit = {
     }
 
 }

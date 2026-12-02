@@ -7,6 +7,7 @@ import _root_.org.allbinary.game.input.mapping.InputToGameKeyMapping
 import _root_.org.allbinary.game.input.mapping.PersistentInputMapping
 
 class NormalJ2MEDefaultGameInputMapping() extends PersistentInputMapping(GamePersistanceStrings.getInstance().DEFAULT_INPUT_MAPPING_RECORD_ID) {
+    import _root_.org.allbinary.game.input.NormalJ2MEDefaultGameInputMapping.*
 
     //Constructor
     {
@@ -42,6 +43,10 @@ class NormalJ2MEDefaultGameInputMapping() extends PersistentInputMapping(GamePer
         inputToGameKeyMapping.add(gameKeyFactory.KEY_NUM1, gameKeyFactory.FIRE)
     }
 
+}
+
+object NormalJ2MEDefaultGameInputMapping {
+    export PersistentInputMapping.{*}
 }
 
 

@@ -12,11 +12,11 @@ import _root_.org.allbinary.media.graphics.geography.map.drop.DropCellPositionHi
 
 class CustomMapGenerator(param_raceTrackGeographicMap : RaceTrackGeographicMap) extends CustomMapGeneratorBase {
 
-    private var customMapArray : Array[Array[Int]] = null
+    private var customMapArray : Array[Array[Int]] = scala.compiletime.uninitialized
 
-    private var raceTrackGeographicMap : RaceTrackGeographicMap = null
+    private var raceTrackGeographicMap : RaceTrackGeographicMap = scala.compiletime.uninitialized
 
-    private var geographicMapCellTypeFactory : GeographicMapCellTypeFactory = null
+    private var geographicMapCellTypeFactory : GeographicMapCellTypeFactory = scala.compiletime.uninitialized
 
     private val dropCellPositionHistory : DropCellPositionHistory = DropCellPositionHistory.getInstance()
 
@@ -76,6 +76,9 @@ class CustomMapGenerator(param_raceTrackGeographicMap : RaceTrackGeographicMap) 
         return this.customMapArray
     }
 
+}
+
+object CustomMapGenerator {
 }
 
 

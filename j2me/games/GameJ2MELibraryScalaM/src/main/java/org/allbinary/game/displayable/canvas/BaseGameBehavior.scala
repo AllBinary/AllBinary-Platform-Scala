@@ -74,6 +74,7 @@ class BaseGameBehavior extends DemoGameBehavior {
 }
 
 object BaseGameBehavior {
+    export DemoGameBehavior.{getInstance as _, *}
     //protected final LogUtil logUtil = LogUtil.getInstance();
     private val instanceC : BaseGameBehavior = new BaseGameBehavior()
 

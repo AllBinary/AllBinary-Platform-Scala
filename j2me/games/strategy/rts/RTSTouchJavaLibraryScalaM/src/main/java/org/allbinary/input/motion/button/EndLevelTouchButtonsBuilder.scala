@@ -31,4 +31,7 @@ class EndLevelTouchButtonsBuilder extends TouchButtonsListBuilder {
 
 }
 
+object EndLevelTouchButtonsBuilder {
+}
+
 

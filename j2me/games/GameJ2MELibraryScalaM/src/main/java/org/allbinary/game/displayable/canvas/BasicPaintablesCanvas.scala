@@ -10,10 +10,11 @@ import _root_.org.allbinary.game.paint.ColorFillPaintableFactory
 import _root_.org.allbinary.graphics.paint.Paintable
 
 class BasicPaintablesCanvas(param_cmdListener : CommandListener, param_name : String, param_allBinaryGameLayerManager : AllBinaryGameLayerManager, param_paintableArray : Array[Paintable]) extends GameCommandCanvas(param_cmdListener, param_name, param_allBinaryGameLayerManager.getBackgroundBasicColor(), param_allBinaryGameLayerManager.getForegroundBasicColor()) {
+    import _root_.org.allbinary.game.displayable.canvas.BasicPaintablesCanvas.*
 
-    private var paintableArray : Array[Paintable] = null
+    private var paintableArray : Array[Paintable] = scala.compiletime.uninitialized
 
-    private var colorFillPaintable : ColorFillBasePaintable = null
+    private var colorFillPaintable : ColorFillBasePaintable = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -40,6 +41,10 @@ class BasicPaintablesCanvas(param_cmdListener : CommandListener, param_name : St
         super.paint(graphics)
     }
 
+}
+
+object BasicPaintablesCanvas {
+    export GameCommandCanvas.{*}
 }
 
 

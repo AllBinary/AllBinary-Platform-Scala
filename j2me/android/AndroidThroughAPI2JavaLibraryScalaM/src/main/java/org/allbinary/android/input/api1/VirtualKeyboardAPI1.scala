@@ -29,6 +29,7 @@ class VirtualKeyboardAPI1(param_activity : Activity) extends VirtualKeyboard wit
 }
 
 object VirtualKeyboardAPI1 {
+    export VirtualKeyboard.{*}
     var MIN_API : Int = 1
 
     var MAX_API : Int = 2

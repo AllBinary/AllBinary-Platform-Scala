@@ -6,8 +6,9 @@ import _root_.javax.microedition.lcdui.Displayable
 import _root_.org.allbinary.canvas.Processor
 
 class ScreenRepaintProcessor(param_displayable : Displayable) extends Processor {
+    import _root_.org.allbinary.graphics.displayable.screen.ScreenRepaintProcessor.*
 
-    private var displayable : Displayable = null
+    private var displayable : Displayable = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -19,6 +20,10 @@ class ScreenRepaintProcessor(param_displayable : Displayable) extends Processor 
         ScreenRepaintUtil.repaint(this.displayable)
     }
 
+}
+
+object ScreenRepaintProcessor {
+    export Processor.{*}
 }
 
 

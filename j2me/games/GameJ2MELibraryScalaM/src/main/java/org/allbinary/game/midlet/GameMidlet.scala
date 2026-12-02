@@ -137,18 +137,18 @@ class GameMidlet(param_clientInformationFactory : ClientInformationFactory) exte
 
     private val fullScreenUtil : FullScreenUtil = FullScreenUtil.getInstance()
 
-    private var debugInterface : DebugInterface = null
+    private var debugInterface : DebugInterface = scala.compiletime.uninitialized
 
     private var allbinaryGameCanvasRunnableInterface : GameCanvasRunnableInterface = NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE
 
     private var thread : Thread = NullThread.NULL_THREAD
 
     //private CommandForm saveGameForm;
-    private var loadGameForm : CommandForm = null
+    private var loadGameForm : CommandForm = scala.compiletime.uninitialized
 
-    private var isFullScreen : Boolean = false
+    private var isFullScreen : Boolean = scala.compiletime.uninitialized
 
-    private var resized : Boolean = false
+    private var resized : Boolean = scala.compiletime.uninitialized
 
     private var startedBefore : Boolean = false
 
@@ -661,11 +661,11 @@ class GameMidlet(param_clientInformationFactory : ClientInformationFactory) exte
         return this.loadGameForm
     }
 
-    def setResized(resized : Boolean) : Unit = {
+    override def setResized(resized : Boolean) : Unit = {
         this.resized = resized
     }
 
-    def isResized() : Boolean = {
+    override def isResized() : Boolean = {
         return this.resized
     }
 
@@ -683,6 +683,9 @@ class GameMidlet(param_clientInformationFactory : ClientInformationFactory) exte
         return false
     }
 
+}
+
+object GameMidlet {
 }
 
 

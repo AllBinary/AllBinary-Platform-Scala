@@ -14,6 +14,8 @@ import _root_.org.allbinary.logic.visual.transform.template.customizer.bodies.Bo
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.org.w3c.dom.NodeList
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class GenericCssStyleValidation() extends Validation with DomNodeInterface {
 
@@ -35,17 +37,17 @@ class GenericCssStyleValidation() extends Validation with DomNodeInterface {
     override def isValid() : _root_.java.lang.Boolean = {
         try {
             var isValid : _root_.java.lang.Boolean = _root_.java.lang.Boolean.TRUE
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.IS_VALID)
             }
             /*          // CssValidation[] stylesArray = (CssValidation[]) this.styles.toArray(new CssValidation[0]);          // int size = stylesArray.length;          // for(int i = 0; i < size; i++)          // {          //    CssValidation style = stylesArray[i];          //    if(!StringValidationUtil.isValidNotRequired(style, BodyData.MIN, BodyData.MAX))          //    {          //       isValid = Boolean.FALSE;          //    }          // }          */
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("End: " + isValid, this, this.commonStrings.IS_VALID)
             }
             return isValid
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put("Failed to validate form", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -61,7 +63,7 @@ class GenericCssStyleValidation() extends Validation with DomNodeInterface {
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Validating Form"
@@ -83,6 +85,9 @@ class GenericCssStyleValidation() extends Validation with DomNodeInterface {
         return node
     }
 
+}
+
+object GenericCssStyleValidation {
 }
 
 

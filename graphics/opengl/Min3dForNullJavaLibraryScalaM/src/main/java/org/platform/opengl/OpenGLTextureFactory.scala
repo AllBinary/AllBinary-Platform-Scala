@@ -17,6 +17,7 @@ class OpenGLTextureFactory private() extends PlatformTextureBaseFactory {
 }
 
 object OpenGLTextureFactory {
+    export PlatformTextureBaseFactory.{*}
     private val instance : OpenGLTextureFactory = new OpenGLTextureFactory()
 
     def getInstance() : OpenGLTextureFactory = {

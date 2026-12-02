@@ -13,6 +13,7 @@ class NullLayer private() extends Layer(0, 0) {
 }
 
 object NullLayer {
+    export Layer.{*}
     private val instance : NullLayer = new NullLayer()
 
     def getInstance() : NullLayer = {

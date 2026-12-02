@@ -10,7 +10,7 @@ import _root_.org.allbinary.logic.string.StringUtil
 class TrueTypeFontUtilBase(param_scale : Int) {
 
     //Include special characters 2 times handles the Android Studio issue.
-    var shortPattern : String = null
+    var shortPattern : String = scala.compiletime.uninitialized
 
     private val patternAsBytes : Array[Byte] = Array[Byte](32, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 65, 66, 32, 32, 32, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 32, 32, 32, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 32, 32, 32, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 32, 32, 32, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 46, 63, 32, 32, 32, 33, 36, 37, 96, -62, -84, -62, -84, 34, -62, -93, -62, -93, 94, 38, 42, 40, 32, 32, 32, 41, 95, 43, 45, 61, 91, 93, 123, 125, 59, 39, 35, 58, 32, 32, 32, 64, 126, 44, 47, 60, 62, 92, 124, -62, -82, -62, -82, -62, -87, -62, -87)
 
@@ -29,19 +29,19 @@ class TrueTypeFontUtilBase(param_scale : Int) {
 
     var currentFont : Font = Font.getDefaultFont()
 
-    var scale : Int = 0
+    var scale : Int = scala.compiletime.uninitialized
 
-    var CELLS_PER_ROW : Int = 0
+    var CELLS_PER_ROW : Int = scala.compiletime.uninitialized
 
-    var fontSize : Int = 0
+    var fontSize : Int = scala.compiletime.uninitialized
 
-    var baseCharWidth : Int = 0
+    var baseCharWidth : Int = scala.compiletime.uninitialized
 
-    var cellSize : Int = 0
+    var cellSize : Int = scala.compiletime.uninitialized
 
-    var textureSize : Int = 0
+    var textureSize : Int = scala.compiletime.uninitialized
 
-    var actualCellsPerRow : Int = 0
+    var actualCellsPerRow : Int = scala.compiletime.uninitialized
 
     //public final int extraCellsPerRow = actualCellsPerRow - CELLS_PER_ROW;
     //Constructor
@@ -105,6 +105,9 @@ class TrueTypeFontUtilBase(param_scale : Int) {
         return ((this.scale - 1) * this.cellSize)
     }
 
+}
+
+object TrueTypeFontUtilBase {
 }
 
 

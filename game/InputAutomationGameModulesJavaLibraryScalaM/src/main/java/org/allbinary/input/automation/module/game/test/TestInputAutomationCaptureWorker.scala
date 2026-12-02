@@ -22,7 +22,7 @@ class TestInputAutomationCaptureWorker(param_inputAutomationActionInterface : In
     val logUtil_TestInputAutomationCaptureWorker : LogUtil = LogUtil.getInstance()
 
     //private TimeHelper timeHelper;
-    private var genericProfileActions : GenericProfileActions = null
+    private var genericProfileActions : GenericProfileActions = scala.compiletime.uninitialized
 
     private val MESSAGE : String = "GenericInputAutomationCaptureWorker"
 
@@ -84,6 +84,9 @@ class TestInputAutomationCaptureWorker(param_inputAutomationActionInterface : In
         this.genericProfileActions = genericProfileActions
     }
 
+}
+
+object TestInputAutomationCaptureWorker {
 }
 
 

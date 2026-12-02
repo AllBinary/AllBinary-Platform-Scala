@@ -9,6 +9,8 @@ import _root_.org.allbinary.logic.io.path.AbPath
 import _root_.org.allbinary.logic.io.path.AbPathData
 import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.logic.string.StringValidationUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 //Used to correct user input for paths
 class AbPathUtilOld private() {
@@ -35,7 +37,7 @@ class AbPathUtilOld private() {
         }
         var beginIndex : Int = filePath.length() - AbPathUtilOld.MIN
         var extension : String = filePath.substring(beginIndex + 1)
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("FileExtension: " + extension, this, "getExtension()")
         }
         return extension
@@ -56,7 +58,7 @@ class AbPathUtilOld private() {
         }
         var endIndex : Int = filePath.length() - AbPathUtilOld.MIN
         var pathWithoutExtension : String = filePath.substring(0, endIndex)
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("FileWithoutExtension: " + pathWithoutExtension, this, "getWithoutExtension()")
         }
         return pathWithoutExtension

@@ -8,9 +8,9 @@ import _root_.org.allbinary.util.BasicArrayListS
 class BasicGeographicMapExtractedPathCacheFactory private() extends BaseBasicArrayListCache {
     import _root_.org.allbinary.media.graphics.geography.pathfinding.BasicGeographicMapExtractedPathCacheFactory.{*}
 
-    private var maxConcurrentPaths : Int = 0
+    private var maxConcurrentPaths : Int = scala.compiletime.uninitialized
 
-    private var maxPaths : Int = 0
+    private var maxPaths : Int = scala.compiletime.uninitialized
 
     def init(maxConcurrentPaths : Int, maxPaths : Int) : Unit = {
         //maxPaths = 0;

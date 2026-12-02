@@ -38,4 +38,7 @@ class PlayerTopViewCharacterBehavior extends TopViewCharacterBehavior {
 
 }
 
+object PlayerTopViewCharacterBehavior {
+}
+
 

@@ -10,6 +10,7 @@ class ModifierOpenGLESImageProcessor extends OpenGLESImageProcessor {
 }
 
 object ModifierOpenGLESImageProcessor {
+    export OpenGLESImageProcessor.{getInstance as _, *}
     private val instanceC : ModifierOpenGLESImageProcessor = new ModifierOpenGLESImageProcessor()
 
     /**      * @return the instance      */

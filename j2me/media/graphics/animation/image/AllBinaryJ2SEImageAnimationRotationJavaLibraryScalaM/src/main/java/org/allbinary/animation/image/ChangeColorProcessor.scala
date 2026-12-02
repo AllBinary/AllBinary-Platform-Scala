@@ -17,6 +17,7 @@ class ChangeColorProcessor extends ModifierBaseProcessor {
 }
 
 object ChangeColorProcessor {
+    export ModifierBaseProcessor.{getInstance as _, *}
     private val instanceC : ChangeColorProcessor = new ChangeColorProcessor()
 
     /**      * @return the instance      */

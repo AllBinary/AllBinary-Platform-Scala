@@ -19,7 +19,7 @@ class InputAutomationModuleConfigurations() {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var hashMap : HashMap[Object, Object] = null
+    private var hashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -99,6 +99,9 @@ class InputAutomationModuleConfigurations() {
         this.hashMap = hashMap
     }
 
+}
+
+object InputAutomationModuleConfigurations {
 }
 
 

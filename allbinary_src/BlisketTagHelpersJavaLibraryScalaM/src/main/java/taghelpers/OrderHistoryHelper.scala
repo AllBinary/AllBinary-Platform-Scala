@@ -19,30 +19,32 @@ import _root_.org.allbinary.data.tables.user.commerce.inventory.order.OrderHisto
 import _root_.org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityInterface
 import _root_.org.allbinary.logic.communication.http.request.session.WeblisketSession
 import _root_.org.allbinary.logic.communication.log.LogUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class OrderHistoryHelper(param_propertiesHashMap : HashMap[Object, Object], param_pageContext : PageContext) extends TagHelper {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var weblisketSession : WeblisketSession = null
+    private var weblisketSession : WeblisketSession = scala.compiletime.uninitialized
 
-    private var storeFrontInterface : StoreFrontInterface = null
+    private var storeFrontInterface : StoreFrontInterface = scala.compiletime.uninitialized
 
-    private var propertiesHashMap : HashMap[Object, Object] = null
+    private var propertiesHashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
-    private var pageContext : PageContext = null
+    private var pageContext : PageContext = scala.compiletime.uninitialized
 
-    private var request : HttpServletRequest = null
+    private var request : HttpServletRequest = scala.compiletime.uninitialized
 
-    private var streetAddress : StreetAddress = null
+    private var streetAddress : StreetAddress = scala.compiletime.uninitialized
 
-    private var id : String = null
+    private var id : String = scala.compiletime.uninitialized
 
-    private var groupId : String = null
+    private var groupId : String = scala.compiletime.uninitialized
 
-    private var status : String = null
+    private var status : String = scala.compiletime.uninitialized
 
-    private var newStatus : String = null
+    private var newStatus : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -85,14 +87,14 @@ class OrderHistoryHelper(param_propertiesHashMap : HashMap[Object, Object], para
                 orderHistoryEntityInterface.setStatus(this.id, this.newStatus)
                 return ("Order " + this.id) + " has been cancelled.<br/>"
             }
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "setOrderStatus()")
             }
             return "Error Setting Order Status"
         } catch {
             case e : Exception => {
                 var error : String = "Failed to set order status"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "setOrderStatus()", e)
                 }
                 return (((error + "<br/>") + "Exception: ") + e) + "<br/>"
@@ -101,6 +103,9 @@ class OrderHistoryHelper(param_propertiesHashMap : HashMap[Object, Object], para
         throw new IllegalStateException()
     }
 
+}
+
+object OrderHistoryHelper {
 }
 
 

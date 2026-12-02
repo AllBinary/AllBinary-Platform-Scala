@@ -23,6 +23,8 @@ import _root_.org.allbinary.time.TimeUtil
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.views.business.context.modules.storefront.HttpStoreComponentView
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class DateRangeOrderHistoryView(param_transformInfoInterface : TransformInfoInterface) extends HttpStoreComponentView(param_transformInfoInterface) with ValidationComponentInterface with DomNodeInterface {
 
@@ -40,42 +42,42 @@ class DateRangeOrderHistoryView(param_transformInfoInterface : TransformInfoInte
     private val VIEWORDERSINLAST30DAYS : String = "30 Days"
 
     //private PageContext pageContext;
-    private var request : HttpServletRequest = null
+    private var request : HttpServletRequest = scala.compiletime.uninitialized
 
-    private var shipped : String = null
+    private var shipped : String = scala.compiletime.uninitialized
 
-    private var partiallyShipped : String = null
+    private var partiallyShipped : String = scala.compiletime.uninitialized
 
-    private var processing : String = null
+    private var processing : String = scala.compiletime.uninitialized
 
-    private var preprocessing : String = null
+    private var preprocessing : String = scala.compiletime.uninitialized
 
-    private var cancelled : String = null
+    private var cancelled : String = scala.compiletime.uninitialized
 
-    private var dateType : String = null
+    private var dateType : String = scala.compiletime.uninitialized
 
     //long string
-    private var toDate : String = null
+    private var toDate : String = scala.compiletime.uninitialized
 
-    private var fromDate : String = null
+    private var fromDate : String = scala.compiletime.uninitialized
 
-    private var fromYear : String = null
+    private var fromYear : String = scala.compiletime.uninitialized
 
-    private var fromMonth : String = null
+    private var fromMonth : String = scala.compiletime.uninitialized
 
-    private var fromDay : String = null
+    private var fromDay : String = scala.compiletime.uninitialized
 
-    private var fromHour : String = null
+    private var fromHour : String = scala.compiletime.uninitialized
 
-    private var toYear : String = null
+    private var toYear : String = scala.compiletime.uninitialized
 
-    private var toMonth : String = null
+    private var toMonth : String = scala.compiletime.uninitialized
 
-    private var toDay : String = null
+    private var toDay : String = scala.compiletime.uninitialized
 
-    private var toHour : String = null
+    private var toHour : String = scala.compiletime.uninitialized
 
-    private var command : String = null
+    private var command : String = scala.compiletime.uninitialized
 
     private val ON : String = "on"
 
@@ -116,7 +118,7 @@ class DateRangeOrderHistoryView(param_transformInfoInterface : TransformInfoInte
             return super.view()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil_DateRangeOrderHistoryView.put(this.commonStrings.EXCEPTION, this, "view()", e)
                 }
                 throw e
@@ -127,7 +129,7 @@ class DateRangeOrderHistoryView(param_transformInfoInterface : TransformInfoInte
 
     def toXmlNode(document : Document) : Node = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 var stringBuffer : StringMaker = new StringMaker()
                 stringBuffer.append("Attempt to View orders in (fromDate=")
                 stringBuffer.append(this.fromDate)
@@ -139,7 +141,7 @@ class DateRangeOrderHistoryView(param_transformInfoInterface : TransformInfoInte
             var node : Node = document.createElement(OrderData.ORDERS)
             /*             BasicArrayList orderHistoryVector = OrderHistoryEntityFactory.getInstance().getOrders(fromDate, toDate);                           iter = orderHistoryVector;             while(iter.hasNext())             {                OrderHistory orderHistory = (OrderHistory) iter.next();                node.appendChild(orderHistory.toXmlNode(document));             }              */
             if ((this.preprocessing != null) && (this.preprocessing.compareTo(this.ON) == 0)) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_DateRangeOrderHistoryView.putF("Adding Preprocessing Orders", this, "toXmlNode")
                 }
                 var orderHistoryVector : BasicArrayList = OrderHistoryEntityFactory.getInstance().getOrders(OrderHistoryData.PREPROCESSING, fromDate, toDate)
@@ -155,7 +157,7 @@ class DateRangeOrderHistoryView(param_transformInfoInterface : TransformInfoInte
                 }
             }
             if ((this.shipped != null) && (this.shipped.compareTo(this.ON) == 0)) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_DateRangeOrderHistoryView.putF("Adding Shipped Orders", this, "toXmlNode")
                 }
                 var orderHistoryVector : BasicArrayList = OrderHistoryEntityFactory.getInstance().getOrders(OrderHistoryData.SHIPPED, fromDate, toDate)
@@ -171,7 +173,7 @@ class DateRangeOrderHistoryView(param_transformInfoInterface : TransformInfoInte
                 }
             }
             if ((this.partiallyShipped != null) && (this.partiallyShipped.compareTo(this.ON) == 0)) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_DateRangeOrderHistoryView.putF("Adding Partially Shipped Orders", this, "toDomNode")
                 }
                 var orderHistoryVector : BasicArrayList = OrderHistoryEntityFactory.getInstance().getOrders(OrderHistoryData.PARTIALLYSHIPPED, fromDate, toDate)
@@ -187,7 +189,7 @@ class DateRangeOrderHistoryView(param_transformInfoInterface : TransformInfoInte
                 }
             }
             if ((this.processing != null) && (this.processing.compareTo(this.ON) == 0)) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_DateRangeOrderHistoryView.putF("Adding Processing Orders", this, "toXmlNode")
                 }
                 var orderHistoryVector : BasicArrayList = OrderHistoryEntityFactory.getInstance().getOrders(OrderHistoryData.PROCESSING, fromDate, toDate)
@@ -203,7 +205,7 @@ class DateRangeOrderHistoryView(param_transformInfoInterface : TransformInfoInte
                 }
             }
             if ((this.cancelled != null) && (this.cancelled.compareTo(this.ON) == 0)) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_DateRangeOrderHistoryView.putF("Adding Cancelled Orders", this, "view")
                 }
                 var orderHistoryVector : BasicArrayList = OrderHistoryEntityFactory.getInstance().getOrders(OrderHistoryData.CANCELLED, fromDate, toDate)
@@ -227,7 +229,7 @@ class DateRangeOrderHistoryView(param_transformInfoInterface : TransformInfoInte
             return node
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
                     this.logUtil_DateRangeOrderHistoryView.put(this.commonStrings.FAILURE, this, "toXmlNode", e)
                 }
                 return null
@@ -281,7 +283,7 @@ class DateRangeOrderHistoryView(param_transformInfoInterface : TransformInfoInte
                     isValid = _root_.java.lang.Boolean.FALSE
                 }
             }
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 var stringBuffer : StringMaker = new StringMaker()
                 stringBuffer.append("Attempt to View orders in (fromDate=")
                 stringBuffer.append(this.fromDate)
@@ -293,7 +295,7 @@ class DateRangeOrderHistoryView(param_transformInfoInterface : TransformInfoInte
             return isValid
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_DateRangeOrderHistoryView.put("Exception in validation", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -326,7 +328,7 @@ class DateRangeOrderHistoryView(param_transformInfoInterface : TransformInfoInte
             return result.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_DateRangeOrderHistoryView.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Getting Validation Info"
@@ -340,6 +342,9 @@ class DateRangeOrderHistoryView(param_transformInfoInterface : TransformInfoInte
         return super.getTransformInfoInterface()
     }
 
+}
+
+object DateRangeOrderHistoryView {
 }
 
 

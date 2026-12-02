@@ -37,4 +37,7 @@ class GraphicsPipeline(param_points : BasicArrayList) extends BasicGraphicsPipel
 
 }
 
+object GraphicsPipeline {
+}
+
 

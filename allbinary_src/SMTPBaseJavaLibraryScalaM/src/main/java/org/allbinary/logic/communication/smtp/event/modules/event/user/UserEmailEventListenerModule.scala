@@ -9,12 +9,14 @@ import _root_.org.allbinary.logic.communication.smtp.EmailInterface
 import _root_.org.allbinary.logic.communication.smtp.event.EmailEvent
 import _root_.org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface
 import _root_.org.allbinary.logic.communication.smtp.queue.EmailQueueFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class UserEmailEventListenerModule(param_userInterface : UserInterface) extends UserEmailEventListenerInterface {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var userInterface : UserInterface = null
+    private var userInterface : UserInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -32,7 +34,7 @@ class UserEmailEventListenerModule(param_userInterface : UserInterface) extends 
     }
 
     def onEmailSendRequest(emailEvent : EmailEvent) : Unit = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             this.logUtil.putF("Add Email To Que For Sending: " + emailEvent.toString(), this, "onEmailSendRequest")
         }
         var to : String = this.userInterface.getMainEmail()
@@ -40,6 +42,9 @@ class UserEmailEventListenerModule(param_userInterface : UserInterface) extends 
         EmailQueueFactory.getInstance().offer(email.getEmail().asInstanceOf[EmailInterface])
     }
 
+}
+
+object UserEmailEventListenerModule {
 }
 
 

@@ -10,7 +10,7 @@ import _root_.org.allbinary.input.motion.gesture.observer.MotionGestureEvent
 class MirrorMotionGestureEventUtil private() {
     import _root_.org.allbinary.input.motion.gesture.MirrorMotionGestureEventUtil.{*}
 
-    private var motionEventCircularPool : MotionEventCircularPool = null
+    private var motionEventCircularPool : MotionEventCircularPool = scala.compiletime.uninitialized
 
     //Constructor
     {

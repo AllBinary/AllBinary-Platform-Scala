@@ -21,6 +21,8 @@ import _root_.org.allbinary.logic.visual.transform.template.customizer.widgets.t
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.views.business.context.modules.storefront.customizer.CustomizerUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class PageValidationView(param_transformInfoInterface : TransformInfoInterface) extends PageView(param_transformInfoInterface) with ValidationComponentInterface {
 
@@ -29,7 +31,7 @@ class PageValidationView(param_transformInfoInterface : TransformInfoInterface) 
     //Constructor
     {
         val transformInfoInterface : TransformInfoInterface = param_transformInfoInterface
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil_PageValidationView.putF("View Name: " + transformInfoInterface.getName(), this, "PageViewValidation()")
         }
     }
@@ -37,7 +39,7 @@ class PageValidationView(param_transformInfoInterface : TransformInfoInterface) 
     def isValid() : _root_.java.lang.Boolean = {
         try {
             var isValid : _root_.java.lang.Boolean = _root_.java.lang.Boolean.TRUE
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil_PageValidationView.putF(this.commonStrings.START, this, this.commonStrings.IS_VALID)
             }
             //CustomizerUtils.insert(this.getTransformInfoInterface(),(DomNodeInterface) pageValidation);
@@ -46,7 +48,7 @@ class PageValidationView(param_transformInfoInterface : TransformInfoInterface) 
             var pageObjectConfigInterface : TransformInfoObjectConfigInterface = this.getTransformInfoInterface().getObjectConfigInterface()
             //BasicArrayList allViewsToBeModified = objectConfig.getComponents();
             var allViewsToBeModifiedVector : BasicArrayList = pageObjectConfigInterface.getGroupTransforms()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil_PageValidationView.putF("Views To Be Modified: " + allViewsToBeModifiedVector.size(), this, "get(transformInfoInterface)")
             }
             val size : Int = allViewsToBeModifiedVector.size()
@@ -56,7 +58,7 @@ class PageValidationView(param_transformInfoInterface : TransformInfoInterface) 
                 while (index < size) {
                     var transformInfoInterface : TransformInfo = allViewsToBeModifiedVector.get(index).asInstanceOf[TransformInfo]
                     var viewNameOfViewToBeModified : String = transformInfoInterface.getName()
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                         var stringBuffer : StringMaker = new StringMaker()
                         stringBuffer.append(this.getTransformInfoInterface().getName())
                         stringBuffer.append(" is modifying view: ")
@@ -65,7 +67,7 @@ class PageValidationView(param_transformInfoInterface : TransformInfoInterface) 
                     }
                     var httpTransformInfoInterface : TransformInfoHttpInterface = this.getTransformInfoInterface().asInstanceOf[TransformInfoHttpInterface]
                     var specifiedTransformInfoInterface : TransformInfoInterface = transformInfoEntityInterface.get(viewNameOfViewToBeModified, httpTransformInfoInterface.getPropertiesHashMap(), httpTransformInfoInterface.getPageContext())
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                         var stringBuffer : StringMaker = new StringMaker()
                         stringBuffer.append(this.getTransformInfoInterface().getName())
                         stringBuffer.append(" is adding data to view: ")
@@ -88,7 +90,7 @@ class PageValidationView(param_transformInfoInterface : TransformInfoInterface) 
                         var document : Document = DomDocumentHelper.create()
                         document.appendChild(pageValidation.toXmlNode(document))
                         var documentString : String = XmlDocumentHelper.toString(document)
-                        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                             var stringBuffer : StringMaker = new StringMaker()
                             stringBuffer.append(viewNameOfViewToBeModified)
                             stringBuffer.append(" is changing data in ")
@@ -106,7 +108,7 @@ class PageValidationView(param_transformInfoInterface : TransformInfoInterface) 
             return isValid
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_PageValidationView.put("Failed to validate", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -149,7 +151,7 @@ class PageValidationView(param_transformInfoInterface : TransformInfoInterface) 
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_PageValidationView.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "An auto generated page name was invalid."
@@ -171,6 +173,9 @@ class PageValidationView(param_transformInfoInterface : TransformInfoInterface) 
         return super.getTransformInfoInterface()
     }
 
+}
+
+object PageValidationView {
 }
 
 

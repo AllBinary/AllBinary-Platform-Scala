@@ -17,6 +17,8 @@ import _root_.org.allbinary.logic.communication.sql.AbSqlData
 import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class QuoteRequest private () {
 
@@ -24,19 +26,19 @@ class QuoteRequest private () {
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var id : String = null
+    private var id : String = scala.compiletime.uninitialized
 
-    private var userName : String = null
+    private var userName : String = scala.compiletime.uninitialized
 
-    private var projectInfo : String = null
+    private var projectInfo : String = scala.compiletime.uninitialized
 
-    private var userComments : String = null
+    private var userComments : String = scala.compiletime.uninitialized
 
-    private var budget : String = null
+    private var budget : String = scala.compiletime.uninitialized
 
-    private var timeFrame : String = null
+    private var timeFrame : String = scala.compiletime.uninitialized
 
-    private var comments : String = null
+    private var comments : String = scala.compiletime.uninitialized
 
     def this(userName : String, request : HttpServletRequest) = {
         this()
@@ -49,7 +51,7 @@ class QuoteRequest private () {
         this.setBudget(request.getParameter(quoteRequestData.BUDGET).asInstanceOf[String])
         this.setTimeFrame(request.getParameter(quoteRequestData.TIMEFRAME).asInstanceOf[String])
         this.setComments(request.getParameter(quoteRequestData.COMMENTS).asInstanceOf[String])
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
             this.logUtil.putF("Created with: " + this.toHashMap(), this, this.commonStrings.CONSTRUCTOR)
         }
     }
@@ -64,7 +66,7 @@ class QuoteRequest private () {
         this.setBudget(hashMap.get(quoteRequestData.BUDGET).asInstanceOf[String])
         this.setTimeFrame(hashMap.get(quoteRequestData.TIMEFRAME).asInstanceOf[String])
         this.setComments(hashMap.get(quoteRequestData.COMMENTS).asInstanceOf[String])
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
             this.logUtil.putF("Created with: " + this.toHashMap(), this, this.commonStrings.CONSTRUCTOR)
         }
     }
@@ -93,7 +95,7 @@ class QuoteRequest private () {
             return valid
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put("Failed to validate form", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -126,7 +128,7 @@ class QuoteRequest private () {
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Validating Form"
@@ -219,6 +221,9 @@ class QuoteRequest private () {
         return this.comments
     }
 
+}
+
+object QuoteRequest {
 }
 
 

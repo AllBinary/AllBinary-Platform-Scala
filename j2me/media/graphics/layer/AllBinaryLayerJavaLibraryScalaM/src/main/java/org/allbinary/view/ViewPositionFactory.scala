@@ -11,4 +11,7 @@ class ViewPositionFactory extends ViewPositionFactoryInterface {
 
 }
 
+object ViewPositionFactory {
+}
+
 

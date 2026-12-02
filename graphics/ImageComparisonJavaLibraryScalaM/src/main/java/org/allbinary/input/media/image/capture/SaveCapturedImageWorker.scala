@@ -14,12 +14,13 @@ import _root_.org.allbinary.string.CommonStrings
 import _root_.org.allbinary.time.TimeDelayHelper
 
 class SaveCapturedImageWorker() extends BasicEventHandler with CapturedImageWorkerResultsListener {
+    import _root_.org.allbinary.input.media.image.capture.SaveCapturedImageWorker.*
 
     val logUtil_SaveCapturedImageWorker : LogUtil = LogUtil.getInstance()
 
     val commonStrings_SaveCapturedImageWorker : CommonStrings = CommonStrings.getInstance()
 
-    private var running : Boolean = false
+    private var running : Boolean = scala.compiletime.uninitialized
 
     private var capturedImageWorkerResultsEventVector : BasicArrayList = new BasicArrayListD()
 
@@ -60,6 +61,10 @@ class SaveCapturedImageWorker() extends BasicEventHandler with CapturedImageWork
         }
     }
 
+}
+
+object SaveCapturedImageWorker {
+    export BasicEventHandler.{*}
 }
 
 

@@ -18,4 +18,7 @@ class BasicGeographicMapFactory {
 
 }
 
+object BasicGeographicMapFactory {
+}
+
 

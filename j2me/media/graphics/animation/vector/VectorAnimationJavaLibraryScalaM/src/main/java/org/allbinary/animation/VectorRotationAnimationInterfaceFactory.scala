@@ -13,7 +13,7 @@ class VectorRotationAnimationInterfaceFactory(param_currentPoints : Array[Array[
 
     private var basicColor : BasicColor = BasicColorFactory.getInstance().WHITE
 
-    var animationBehaviorFactory : AnimationBehaviorFactory = null
+    var animationBehaviorFactory : AnimationBehaviorFactory = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -40,6 +40,9 @@ class VectorRotationAnimationInterfaceFactory(param_currentPoints : Array[Array[
     override def setInitialScale(scaleProperties : ScaleProperties) : Unit = {
     }
 
+}
+
+object VectorRotationAnimationInterfaceFactory {
 }
 
 

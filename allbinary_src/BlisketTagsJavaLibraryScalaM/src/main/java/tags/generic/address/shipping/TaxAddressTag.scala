@@ -6,6 +6,7 @@ import _root_.javax.servlet.jsp.JspTagException
 import _root_.org.allbinary.logic.communication.http.request.AbResponseHandler
 import _root_.org.allbinary.logic.system.security.licensing.LicensingException
 import _root_.tags.StoreValidationTransformTag
+import _root_.org.allbinary.globals.GLOBALS2
 
 class TaxAddressTag() extends StoreValidationTransformTag {
 
@@ -14,10 +15,10 @@ class TaxAddressTag() extends StoreValidationTransformTag {
         try {
             //this.getPropertiesHashMap().put(StreetAddressData.INDEX,this.value);
             if (this.getCommand() != null) {
-                if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.VIEW) == 0) {
+                if (this.getCommand().compareTo(GLOBALS2.VIEW) == 0) {
                     this.setName("Basic Shipping Address View")
                     this.setObjectFile("views.generic.address.shipping.TaxValidationView")
-                } else if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.NEW) == 0) {
+                } else if (this.getCommand().compareTo(GLOBALS2.NEW) == 0) {
                     this.setName("Basic Shipping Address View")
                     this.setObjectFile("views.generic.address.shipping.NewValidationView")
                 } else if (this.getCommand().compareTo(this.commonStrings.INSERT) == 0) {
@@ -45,6 +46,9 @@ class TaxAddressTag() extends StoreValidationTransformTag {
         throw new IllegalStateException()
     }
 
+}
+
+object TaxAddressTag {
 }
 
 

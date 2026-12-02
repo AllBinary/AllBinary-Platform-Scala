@@ -11,21 +11,22 @@ import _root_.org.allbinary.layer.NamedInterface
 import _root_.org.allbinary.string.CommonStrings
 
 class AllBinaryTiledLayer(param_dataId : Integer, param_width : Int, param_height : Int, param_cellWidth : Int, param_cellHeight : Int) extends Layer(0, 0) with NamedInterface with PaintableInterface {
+    import _root_.org.allbinary.game.layer.AllBinaryTiledLayer.*
 
     //LayerInterface
-    private var cellWidth : Int = 0
+    private var cellWidth : Int = scala.compiletime.uninitialized
 
-    private var cellHeight : Int = 0
+    private var cellHeight : Int = scala.compiletime.uninitialized
 
-    private var halfWidth : Int = 0
+    private var halfWidth : Int = scala.compiletime.uninitialized
 
-    private var halfHeight : Int = 0
+    private var halfHeight : Int = scala.compiletime.uninitialized
 
-    private var halfCellWidth : Int = 0
+    private var halfCellWidth : Int = scala.compiletime.uninitialized
 
-    private var halfCellHeight : Int = 0
+    private var halfCellHeight : Int = scala.compiletime.uninitialized
 
-    private var dataId : Integer = null
+    private var dataId : Integer = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -182,6 +183,10 @@ class AllBinaryTiledLayer(param_dataId : Integer, param_width : Int, param_heigh
         return animationTileIndex
     }
 
+}
+
+object AllBinaryTiledLayer {
+    export Layer.{*}
 }
 
 

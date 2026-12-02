@@ -63,4 +63,7 @@ class TerrainPatrolAI(param_hashtable : ABHashtable[Object, Object], param_owner
 
 }
 
+object TerrainPatrolAI {
+}
+
 

@@ -7,7 +7,7 @@ import _root_.org.allbinary.logic.system.hardware.components.interfaces.Hardware
 
 class HardDriveController(param_data : String) extends HardwareComponentInterface with HardDriveControllerInterface {
 
-    private var data : String = null
+    private var data : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -23,6 +23,9 @@ class HardDriveController(param_data : String) extends HardwareComponentInterfac
         return this.data
     }
 
+}
+
+object HardDriveController {
 }
 
 

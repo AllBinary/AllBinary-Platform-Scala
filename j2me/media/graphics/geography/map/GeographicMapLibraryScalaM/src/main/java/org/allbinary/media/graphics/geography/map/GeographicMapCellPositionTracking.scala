@@ -57,4 +57,7 @@ class GeographicMapCellPositionTracking() {
 
 }
 
+object GeographicMapCellPositionTracking {
+}
+
 

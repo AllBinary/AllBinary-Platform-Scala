@@ -25,15 +25,15 @@ class StartIntermissionPaintable(param_gameCanvas : AllBinaryGameCanvas, param_s
 
     val basicSetColorUtil : BasicColorSetUtil = BasicColorSetUtil.getInstance()
 
-    var gameCanvas : AllBinaryGameCanvas = null
+    var gameCanvas : AllBinaryGameCanvas = scala.compiletime.uninitialized
 
-    var stringArray : Array[String] = null
+    var stringArray : Array[String] = scala.compiletime.uninitialized
 
-    var fontSize : Int = 0
+    var fontSize : Int = scala.compiletime.uninitialized
 
-    var font : Font = null
+    var font : Font = scala.compiletime.uninitialized
 
-    var lastWidth : Array[Int] = null
+    var lastWidth : Array[Int] = scala.compiletime.uninitialized
 
     private val updateMyFontProcessor : MyFontProcessor = new UpdateMyFontProcessor(this)
 
@@ -41,7 +41,7 @@ class StartIntermissionPaintable(param_gameCanvas : AllBinaryGameCanvas, param_s
 
     private var basicColor : BasicColor = BasicColorFactory.getInstance().BLACK
 
-    private var color : Int = 0
+    private var color : Int = scala.compiletime.uninitialized
 
     var lineYOffsetArray : Array[Int] = NullUtil.getInstance().NULL_INT_ARRAY
 
@@ -49,7 +49,7 @@ class StartIntermissionPaintable(param_gameCanvas : AllBinaryGameCanvas, param_s
 
     private var anchor : Int = Anchor.TOP_LEFT
 
-    var fontHeightP : Int = 0
+    var fontHeightP : Int = scala.compiletime.uninitialized
 
     private val BEGIN_LEVEL : String = "Begin Level "
 
@@ -121,6 +121,9 @@ class StartIntermissionPaintable(param_gameCanvas : AllBinaryGameCanvas, param_s
         return this.basicColor
     }
 
+}
+
+object StartIntermissionPaintable {
 }
 
 

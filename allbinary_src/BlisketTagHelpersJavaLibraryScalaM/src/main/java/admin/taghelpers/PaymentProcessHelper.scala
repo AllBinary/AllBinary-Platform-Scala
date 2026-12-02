@@ -10,7 +10,7 @@ import _root_.views.admin.payment.PaymentProcessorComponent
 
 class PaymentProcessHelper(param_propertiesHashMap : HashMap[Object, Object], param_pageContext : PageContext) extends TagHelper {
 
-    private var paymentProcessorComponent : PaymentProcessorComponent = null
+    private var paymentProcessorComponent : PaymentProcessorComponent = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -24,6 +24,9 @@ class PaymentProcessHelper(param_propertiesHashMap : HashMap[Object, Object], pa
         return this.paymentProcessorComponent.view()
     }
 
+}
+
+object PaymentProcessHelper {
 }
 
 

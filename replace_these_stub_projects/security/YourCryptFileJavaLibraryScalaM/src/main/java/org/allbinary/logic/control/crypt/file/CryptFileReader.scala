@@ -22,4 +22,7 @@ class CryptFileReader(param_decryptedExtension : String, param_encryptedExtensio
 
 }
 
+object CryptFileReader {
+}
+
 

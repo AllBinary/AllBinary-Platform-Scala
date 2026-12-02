@@ -13,10 +13,11 @@ import _root_.org.allbinary.layer.AllBinaryLayerManager
 import _root_.org.allbinary.math.AngleFactory
 
 class ArcedMultiBeamWeaponPart(param_animationInterface : Animation, param_sourceLayerInterface : AllBinaryLayer, param_weaponLayerCircularStaticPool : WeaponLayerCircularPool, param_total : Int, param_weaponProperties : WeaponProperties, param_scoreableInterface : ScoreableInterface, param_relativeRelationship : RelativeRelationship) extends BasicWeaponPart(param_animationInterface, param_sourceLayerInterface, param_weaponProperties, param_scoreableInterface, param_relativeRelationship) {
+    import _root_.org.allbinary.game.part.weapon.ArcedMultiBeamWeaponPart.*
 
-    private var weaponLayerCircularStaticPool : WeaponLayerCircularPool = null
+    private var weaponLayerCircularStaticPool : WeaponLayerCircularPool = scala.compiletime.uninitialized
 
-    private var total : Int = 0
+    private var total : Int = scala.compiletime.uninitialized
 
     private val TOTAL_ANGLE : Int = AngleFactory.getInstance().TOTAL_ANGLE.toInt
 
@@ -52,6 +53,10 @@ class ArcedMultiBeamWeaponPart(param_animationInterface : Animation, param_sourc
         }
     }
 
+}
+
+object ArcedMultiBeamWeaponPart {
+    export BasicWeaponPart.{*}
 }
 
 

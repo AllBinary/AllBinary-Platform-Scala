@@ -41,7 +41,7 @@ class ImageJ2MEScaleUtil private() {
                     var index2 : Int = width
                     while ({ index2 -= 1; index2 } >= 0) {
                         dx = (index2 * widthRatioFactor) >> 3
-                        scaledData({ val value_N67058 = scaledIndex; scaledIndex -= 1; value_N67058 }) = originalData((sourceWidth * dy) + dx)
+                        scaledData({ val value_N69589 = scaledIndex; scaledIndex -= 1; value_N69589 }) = originalData((sourceWidth * dy) + dx)
                     }
                 }
             }

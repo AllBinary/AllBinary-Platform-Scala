@@ -5,7 +5,7 @@ package org.allbinary.business.advertisement.search.website
 
 class BasicAdvertisementWebsite(param_websiteId : String) extends AdvertisementWebsiteInterface {
 
-    private var websiteId : String = null
+    private var websiteId : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -17,6 +17,9 @@ class BasicAdvertisementWebsite(param_websiteId : String) extends AdvertisementW
         return this.websiteId
     }
 
+}
+
+object BasicAdvertisementWebsite {
 }
 
 

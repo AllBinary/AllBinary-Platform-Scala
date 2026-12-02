@@ -33,6 +33,7 @@ class ViewPositionBase(param_x : Int, param_y : Int, param_z : Int) extends GPoi
 }
 
 object ViewPositionBase {
+    export GPoint.{*}
     val NULL_VIEW_POSITION : ViewPositionBase = new ViewPositionBase(0, 0, 0)
 
 }

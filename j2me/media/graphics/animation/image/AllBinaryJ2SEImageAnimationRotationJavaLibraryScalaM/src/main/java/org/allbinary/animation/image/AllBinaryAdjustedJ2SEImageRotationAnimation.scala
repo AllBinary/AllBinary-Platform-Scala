@@ -10,9 +10,9 @@ import _root_.org.allbinary.math.AngleInfo
 class AllBinaryAdjustedJ2SEImageRotationAnimation(param_originalImage : Image, param_image : Image, param_angleInfo : AngleInfo, param_totalAngle : Short, param_dx : Int, param_dy : Int, param_animationBehavior : AnimationBehavior) extends AllBinaryJ2SEImageRotationAnimation(param_originalImage, param_image, param_angleInfo, param_totalAngle, param_animationBehavior) {
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    private var dx : Int = 0
+    private var dx : Int = scala.compiletime.uninitialized
 
-    private var dy : Int = 0
+    private var dy : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -52,6 +52,9 @@ class AllBinaryAdjustedJ2SEImageRotationAnimation(param_originalImage : Image, p
         super.paintXY(graphics, x + this.dx, y + this.dy)
     }
 
+}
+
+object AllBinaryAdjustedJ2SEImageRotationAnimation {
 }
 
 

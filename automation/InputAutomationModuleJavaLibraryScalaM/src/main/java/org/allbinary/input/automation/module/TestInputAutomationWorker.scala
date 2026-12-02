@@ -11,17 +11,17 @@ import _root_.org.allbinary.media.image.comparison.motion.TestInputForMotionRect
 
 class TestInputAutomationWorker() {
 
-    private var captureWorker : ScreenCaptureImagesWorker = null
+    private var captureWorker : ScreenCaptureImagesWorker = scala.compiletime.uninitialized
 
-    private var imageComparisonWorker : ImageComparisonWorker = null
+    private var imageComparisonWorker : ImageComparisonWorker = scala.compiletime.uninitialized
 
-    private var motionRectanglesWorker : MotionRectanglesWorker = null
+    private var motionRectanglesWorker : MotionRectanglesWorker = scala.compiletime.uninitialized
 
-    private var changedPixelsImageComparisonResultsWorker : SaveImageComparisonWorker = null
+    private var changedPixelsImageComparisonResultsWorker : SaveImageComparisonWorker = scala.compiletime.uninitialized
 
-    private var saveMotionRectanglesAsImagesWorker : SaveMotionRectanglesResultsWorker = null
+    private var saveMotionRectanglesAsImagesWorker : SaveMotionRectanglesResultsWorker = scala.compiletime.uninitialized
 
-    private var moveMouseToFirstMotionRectanglesResultsWorker : TestInputForMotionRectanglesResultsWorker = null
+    private var moveMouseToFirstMotionRectanglesResultsWorker : TestInputForMotionRectanglesResultsWorker = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -37,6 +37,9 @@ class TestInputAutomationWorker() {
         this.captureWorker.addListenerInterface(this.imageComparisonWorker)
     }
 
+}
+
+object TestInputAutomationWorker {
 }
 
 

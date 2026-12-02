@@ -10,6 +10,8 @@ import _root_.org.allbinary.logic.communication.smtp.event.UserEmailEventListene
 import _root_.org.allbinary.logic.communication.smtp.event.UserEmailEventNameData
 import _root_.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class UserEmailEventsConfiguration() extends UserEmailEventsConfigurationInterface {
 
@@ -17,7 +19,7 @@ class UserEmailEventsConfiguration() extends UserEmailEventsConfigurationInterfa
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var emailEventHashMap : HashMap[Object, Object] = null
+    private var emailEventHashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -31,7 +33,7 @@ class UserEmailEventsConfiguration() extends UserEmailEventsConfigurationInterfa
 
     private def init() : Unit = {
         this.emailEventHashMap = StdUtil.getInstance().createHashMap().asInstanceOf[HashMap[Object, Object]]
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             this.logUtil.putF(this.commonStrings.CONSTRUCTOR, this, " Constructor")
         }
     }
@@ -41,7 +43,7 @@ class UserEmailEventsConfiguration() extends UserEmailEventsConfigurationInterfa
     }
 
     def addUserEmailEventConfiguration(userEmailEventConfigurationInterface : UserEmailEventConfigurationInterface) : Unit = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING)) {
             this.logUtil.putF("Adding: " + userEmailEventConfigurationInterface.log(), this, "addUserEmailEventConfiguration")
         }
         this.emailEventHashMap.put(userEmailEventConfigurationInterface.getName(), userEmailEventConfigurationInterface)
@@ -53,6 +55,9 @@ class UserEmailEventsConfiguration() extends UserEmailEventsConfigurationInterfa
         return UserEmailEventListenerFactory.getInstance(abeClientInformation, userEmailEventConfigurationInterface, userInterface)
     }
 
+}
+
+object UserEmailEventsConfiguration {
 }
 
 

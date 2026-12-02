@@ -21,4 +21,7 @@ class NullCompleteMotionGestureReceiver() extends CompleteMotionGestureListenerI
 
 }
 
+object NullCompleteMotionGestureReceiver {
+}
+
 

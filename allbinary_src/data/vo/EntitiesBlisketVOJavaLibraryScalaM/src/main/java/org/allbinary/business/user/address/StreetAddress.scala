@@ -16,24 +16,26 @@ import _root_.org.allbinary.logic.string.StringValidationUtil
 import _root_.org.allbinary.string.CommonStrings
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class StreetAddress() {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var id : String = null
+    private var id : String = scala.compiletime.uninitialized
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var street : String = null
+    private var street : String = scala.compiletime.uninitialized
 
-    private var city : String = null
+    private var city : String = scala.compiletime.uninitialized
 
-    private var state : String = null
+    private var state : String = scala.compiletime.uninitialized
 
-    private var code : String = null
+    private var code : String = scala.compiletime.uninitialized
 
-    private var country : String = null
+    private var country : String = scala.compiletime.uninitialized
 
     private var isDefault_StreetAddress : Boolean = false
 
@@ -109,7 +111,7 @@ class StreetAddress() {
     }
 
     private def log() : Unit = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
             this.logUtil.putF("Created Address: \n" + this.toHashMap(), this, "log")
         }
     }
@@ -233,7 +235,7 @@ class StreetAddress() {
             return node
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR)) {
                     val commonStrings : CommonStrings = CommonStrings.getInstance()
                     this.logUtil.put(commonStrings.EXCEPTION, this, "toValidationInfoNode", e)
                 }
@@ -277,6 +279,9 @@ class StreetAddress() {
         return node
     }
 
+}
+
+object StreetAddress {
 }
 
 

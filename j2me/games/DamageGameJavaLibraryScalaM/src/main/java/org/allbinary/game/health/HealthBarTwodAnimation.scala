@@ -22,4 +22,7 @@ class HealthBarTwodAnimation(param_layerInterface : AllBinaryLayer, param_locati
 
 }
 
+object HealthBarTwodAnimation {
+}
+
 

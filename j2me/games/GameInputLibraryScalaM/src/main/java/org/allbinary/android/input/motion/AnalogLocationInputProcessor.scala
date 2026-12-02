@@ -12,4 +12,7 @@ class AnalogLocationInputProcessor {
 
 }
 
+object AnalogLocationInputProcessor {
+}
+
 

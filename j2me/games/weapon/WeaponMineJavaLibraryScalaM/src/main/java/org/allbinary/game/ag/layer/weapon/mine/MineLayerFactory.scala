@@ -8,7 +8,7 @@ import _root_.org.allbinary.view.ViewPositionFactoryInterface
 
 class MineLayerFactory(param_viewPositionFactoryInterface : ViewPositionFactoryInterface) extends AllBinaryLayerFactoryInterface {
 
-    private var viewPositionFactoryInterface : ViewPositionFactoryInterface = null
+    private var viewPositionFactoryInterface : ViewPositionFactoryInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -20,6 +20,9 @@ class MineLayerFactory(param_viewPositionFactoryInterface : ViewPositionFactoryI
         return new MineLayer(this.viewPositionFactoryInterface.getInstance())
     }
 
+}
+
+object MineLayerFactory {
 }
 
 

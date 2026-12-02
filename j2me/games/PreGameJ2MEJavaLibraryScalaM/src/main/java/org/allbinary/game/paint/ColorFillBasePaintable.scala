@@ -12,7 +12,7 @@ class ColorFillBasePaintable(param_basicColor : BasicColor) extends Paintable wi
 
     var basicColor : BasicColor = BasicColorFactory.getInstance().WHITE
 
-    var colorP : Int = 0
+    var colorP : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -43,6 +43,9 @@ class ColorFillBasePaintable(param_basicColor : BasicColor) extends Paintable wi
     override def paint(graphics : Graphics) : Unit = {
     }
 
+}
+
+object ColorFillBasePaintable {
 }
 
 

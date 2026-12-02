@@ -26,9 +26,10 @@ import _root_.org.allbinary.util.BasicArrayListUtil
 
 /**  *  * @author user  */
 class NoCacheWaypoint(param_ownerLayer : PathFindingLayerInterface, param_sound : Sound) extends WaypointBase(param_sound) with BuildingEventListenerInterface {
+    import _root_.org.allbinary.game.layer.waypoint.NoCacheWaypoint.*
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    var ownerLayer : PathFindingLayerInterface = null
+    var ownerLayer : PathFindingLayerInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -60,11 +61,11 @@ class NoCacheWaypoint(param_ownerLayer : PathFindingLayerInterface, param_sound 
 
             {
                 var index : Int = endList.size() - 1
-                scala.util.boundary { (break_N77085 : scala.util.boundary.Label[Unit]) ?=>
+                scala.util.boundary { (break_N77890 : scala.util.boundary.Label[Unit]) ?=>
                     while (index >= 0) {
                         endGeographicMapCellPosition = endList.get(index).asInstanceOf[GeographicMapCellPosition]
                         if (startGeographicMapCellPosition ne endGeographicMapCellPosition) {
-                            scala.util.boundary.break()(using break_N77085)
+                            scala.util.boundary.break()(using break_N77890)
                         }
                         index -= 1
                     }
@@ -135,7 +136,7 @@ class NoCacheWaypoint(param_ownerLayer : PathFindingLayerInterface, param_sound 
             val unitWaypointBehavior : UnitWaypointBehavior = unitLayer.getWaypointBehavior().asInstanceOf[UnitWaypointBehavior]
 
             {
-                scala.util.boundary { (break_N78898 : scala.util.boundary.Label[Unit]) ?=>
+                scala.util.boundary { (break_N79703 : scala.util.boundary.Label[Unit]) ?=>
                     while (this.getConnectedWaypointList().size() > 0) {
                         val rtsLayer : CollidableDestroyableDamageableLayer = this.getConnectedWaypointList().get(0).asInstanceOf[CollidableDestroyableDamageableLayer]
                         if (rtsLayer.isDestroyed()) {
@@ -145,7 +146,7 @@ class NoCacheWaypoint(param_ownerLayer : PathFindingLayerInterface, param_sound 
                             unitLayer.handleCost(this.ownerLayer)
                             //this.logUtil.putF("Sending: " + unitLayer.getName(), this, "visit");
                             unitWaypointBehavior.insertWaypoint(0, rtsLayer)
-                            scala.util.boundary.break()(using break_N78898)
+                            scala.util.boundary.break()(using break_N79703)
                         }
                     }
                 }
@@ -153,6 +154,10 @@ class NoCacheWaypoint(param_ownerLayer : PathFindingLayerInterface, param_sound 
         }
     }
 
+}
+
+object NoCacheWaypoint {
+    export WaypointBase.{*}
 }
 
 

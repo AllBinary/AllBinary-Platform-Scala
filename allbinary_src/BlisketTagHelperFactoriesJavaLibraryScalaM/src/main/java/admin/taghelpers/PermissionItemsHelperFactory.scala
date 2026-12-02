@@ -6,6 +6,8 @@ import _root_.java.util.HashMap
 import _root_.javax.servlet.jsp.PageContext
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.system.security.licensing.LicensingException
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class PermissionItemsHelperFactory() extends TagHelperFactory {
 
@@ -16,7 +18,7 @@ class PermissionItemsHelperFactory() extends TagHelperFactory {
             return new PermissionItemsHelper(hashMap, pageContext)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.GET_INSTANCE, e)
                 }
                 return null
@@ -25,6 +27,9 @@ class PermissionItemsHelperFactory() extends TagHelperFactory {
         throw new IllegalStateException()
     }
 
+}
+
+object PermissionItemsHelperFactory {
 }
 
 

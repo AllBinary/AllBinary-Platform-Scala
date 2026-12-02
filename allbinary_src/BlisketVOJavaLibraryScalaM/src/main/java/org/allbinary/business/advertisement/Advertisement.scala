@@ -11,31 +11,31 @@ import _root_.org.allbinary.logic.control.contraints.display.browser.DisplayInBr
 /**  *  * @author user  */
 class Advertisement() extends AdvertisementInterface {
 
-    private var artist : String = null
+    private var artist : String = scala.compiletime.uninitialized
 
-    private var artistLink : String = null
+    private var artistLink : String = scala.compiletime.uninitialized
 
-    private var title : String = null
+    private var title : String = scala.compiletime.uninitialized
 
-    private var dateAdded : String = null
+    private var dateAdded : String = scala.compiletime.uninitialized
 
-    private var directory : String = null
+    private var directory : String = scala.compiletime.uninitialized
 
-    private var framedLink : String = null
+    private var framedLink : String = scala.compiletime.uninitialized
 
-    private var rank : Int = 0
+    private var rank : Int = scala.compiletime.uninitialized
 
-    private var listPrice : Money = null
+    private var listPrice : Money = scala.compiletime.uninitialized
 
-    private var ourPrice : Money = null
+    private var ourPrice : Money = scala.compiletime.uninitialized
 
-    private var image : AdvertisementImageInterface = null
+    private var image : AdvertisementImageInterface = scala.compiletime.uninitialized
 
-    private var product : AdvertisementProductInterface = null
+    private var product : AdvertisementProductInterface = scala.compiletime.uninitialized
 
-    private var thumbnail : AdvertisementThumbnailInterface = null
+    private var thumbnail : AdvertisementThumbnailInterface = scala.compiletime.uninitialized
 
-    private var displayInBrowserContraintsInterface : DisplayInBrowserContraintsInterface = null
+    private var displayInBrowserContraintsInterface : DisplayInBrowserContraintsInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -167,6 +167,9 @@ class Advertisement() extends AdvertisementInterface {
         return this.displayInBrowserContraintsInterface
     }
 
+}
+
+object Advertisement {
 }
 
 

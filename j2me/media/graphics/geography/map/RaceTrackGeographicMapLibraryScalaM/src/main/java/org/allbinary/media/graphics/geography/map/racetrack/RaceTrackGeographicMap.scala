@@ -10,7 +10,7 @@ import _root_.org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFa
 
 class RaceTrackGeographicMap(param_raceTrackInfo : RaceTrackInfo, param_raceTrackData : RaceTrackData, param_tiledLayerFactoryInterface : AllBinaryTiledLayerFactoryInterface, param_geographicMapCellPositionFactoryInterface : GeographicMapCellPositionFactoryInterface, param_geographicMapCellPositionBaseFactory : GeographicMapCellPositionBaseFactory, param_geographicMapCellTypeFactory : GeographicMapCellTypeFactory, param_customMapGeneratorBaseFactory : CustomMapGeneratorBaseFactory) extends BaseRaceTrackGeographicMap(param_raceTrackInfo, param_raceTrackData, param_tiledLayerFactoryInterface.getInstance(param_raceTrackInfo, param_raceTrackData), new BasicGeographicMapFactory().getInstance(param_raceTrackInfo, param_raceTrackData, param_tiledLayerFactoryInterface, param_geographicMapCellPositionFactoryInterface, param_geographicMapCellTypeFactory), param_geographicMapCellPositionFactoryInterface, param_geographicMapCellPositionBaseFactory, param_geographicMapCellTypeFactory) {
 
-    private var customMapGenerator : CustomMapGeneratorBase = null
+    private var customMapGenerator : CustomMapGeneratorBase = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -59,6 +59,9 @@ class RaceTrackGeographicMap(param_raceTrackInfo : RaceTrackInfo, param_raceTrac
         return true
     }
 
+}
+
+object RaceTrackGeographicMap {
 }
 
 

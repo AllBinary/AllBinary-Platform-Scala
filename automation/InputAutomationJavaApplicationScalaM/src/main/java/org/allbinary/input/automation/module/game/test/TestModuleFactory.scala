@@ -11,7 +11,7 @@ import _root_.org.allbinary.thread.RunnableInterface
 class TestModuleFactory() extends AbstractInputAutomationFactory(_root_.org.allbinary.input.automation.module.game.test.TestModuleFactory.NAME, new BlankModuleConfigurationJPanel()) {
     import _root_.org.allbinary.input.automation.module.game.test.TestModuleFactory.{*}
 
-    private var blankModuleConfigurationJPanel : BlankModuleConfigurationJPanel = null
+    private var blankModuleConfigurationJPanel : BlankModuleConfigurationJPanel = scala.compiletime.uninitialized
 
     override def getName() : String = {
         return TestModuleFactory.NAME

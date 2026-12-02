@@ -16,6 +16,7 @@ import _root_.org.allbinary.string.CommonStrings
 import _root_.org.allbinary.time.TimeDelayHelper
 
 class MotionRectanglesWorker(param_motionRectangleConstraintsInterface : MotionRectangleConstraintsInterface) extends BasicEventHandler with ImageComparisonResultsListener {
+    import _root_.org.allbinary.media.image.comparison.motion.MotionRectanglesWorker.*
 
     val logUtil_MotionRectanglesWorker : LogUtil = LogUtil.getInstance()
 
@@ -23,11 +24,11 @@ class MotionRectanglesWorker(param_motionRectangleConstraintsInterface : MotionR
 
     private val imageComparisonInfoVector : BasicArrayList = new BasicArrayListD()
 
-    private var motionRectangleConstraintsInterface : MotionRectangleConstraintsInterface = null
+    private var motionRectangleConstraintsInterface : MotionRectangleConstraintsInterface = scala.compiletime.uninitialized
 
-    private var index : Long = 0L
+    private var index : Long = scala.compiletime.uninitialized
 
-    private var running : Boolean = false
+    private var running : Boolean = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -82,6 +83,10 @@ class MotionRectanglesWorker(param_motionRectangleConstraintsInterface : MotionR
         }
     }
 
+}
+
+object MotionRectanglesWorker {
+    export BasicEventHandler.{*}
 }
 
 

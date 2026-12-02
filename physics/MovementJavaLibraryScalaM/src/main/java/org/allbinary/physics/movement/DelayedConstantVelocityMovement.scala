@@ -29,4 +29,7 @@ class DelayedConstantVelocityMovement(param_basicDecimal : BasicDecimal, param_v
 
 }
 
+object DelayedConstantVelocityMovement {
+}
+
 

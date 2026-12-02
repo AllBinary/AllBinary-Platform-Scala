@@ -52,4 +52,7 @@ final class TouchButtonInput(param_id : Int, param_name : String) extends Input(
 
 }
 
+object TouchButtonInput {
+}
+
 

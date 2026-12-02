@@ -7,19 +7,28 @@ import _root_.org.allbinary.business.advertisement.affiliate.sales.AffiliateSale
 import _root_.org.allbinary.business.user.modules.User
 import _root_.org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface
 
-class AffiliateUser private (super_1 : HashMap[Object, Object], constructor_ : Unit) extends User(super_1) {
+class AffiliateUser protected (jsel_ : Unit, jsel : String, jargs : Array[Any]) extends User((), if (jsel == "") "" else if (jsel == "HashMap|") "HashMap|" else "", if (jsel == "") { Array[Any]() } else if (jsel == "HashMap|") { val userHashMap : HashMap[Object, Object] = jargs(0).asInstanceOf[HashMap[Object, Object]]; Array[Any](userHashMap) } else null) {
 
     //Store Subscriber Info in another table or order
-    private var affiliateSales : AffiliateSales = null
+    private var affiliateSales : AffiliateSales = scala.compiletime.uninitialized
 
-    def this(userHashMap : HashMap[Object, Object]) = {
-        this(userHashMap, ())
-        this.affiliateSales = new AffiliateSales()
+    //Constructor
+    {
+        if (jsel == "") {
+            this.affiliateSales = new AffiliateSales()
+        }
+        if (jsel == "HashMap|") {
+            val userHashMap : HashMap[Object, Object] = jargs(0).asInstanceOf[HashMap[Object, Object]]
+            this.affiliateSales = new AffiliateSales()
+        }
     }
 
     def this() = {
-        this(null, ())
-        this.affiliateSales = new AffiliateSales()
+        this((), "", Array[Any]())
+    }
+
+    def this(userHashMap : HashMap[Object, Object]) = {
+        this((), "HashMap|", Array[Any](userHashMap))
     }
 
     override def validateSession(weblisketSession : WeblisketSessionInterface) : Unit = {
@@ -35,6 +44,9 @@ class AffiliateUser private (super_1 : HashMap[Object, Object], constructor_ : U
         return this.affiliateSales.isValid()
     }
 
+}
+
+object AffiliateUser {
 }
 
 

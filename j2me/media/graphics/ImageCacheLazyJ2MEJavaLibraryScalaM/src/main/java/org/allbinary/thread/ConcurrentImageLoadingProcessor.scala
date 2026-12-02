@@ -10,10 +10,11 @@ import _root_.org.allbinary.string.CommonStrings
 
 /**  *  * @author User  */
 class ConcurrentImageLoadingProcessor(param_imageCache : ImageCache) extends BaseImageLoadingProcessor {
+    import _root_.org.allbinary.thread.ConcurrentImageLoadingProcessor.*
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var runnable : ABRunnable = null
+    private var runnable : ABRunnable = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -23,7 +24,7 @@ class ConcurrentImageLoadingProcessor(param_imageCache : ImageCache) extends Bas
 
     class ImageCacheRunnable(param_imageCache : ImageCache) extends ABRunnable {
 
-        private[ImageCacheRunnable] var imageCache : ImageCache = null
+        private[ConcurrentImageLoadingProcessor] var imageCache : ImageCache = scala.compiletime.uninitialized
 
         //Constructor
         {
@@ -62,6 +63,10 @@ class ConcurrentImageLoadingProcessor(param_imageCache : ImageCache) extends Bas
         }
     }
 
+}
+
+object ConcurrentImageLoadingProcessor {
+    export BaseImageLoadingProcessor.{*}
 }
 
 

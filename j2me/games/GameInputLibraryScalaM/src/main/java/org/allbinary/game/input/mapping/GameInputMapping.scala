@@ -37,4 +37,7 @@ class GameInputMapping(param_name : String, param_gameKey : GameKey) {
 
 }
 
+object GameInputMapping {
+}
+
 

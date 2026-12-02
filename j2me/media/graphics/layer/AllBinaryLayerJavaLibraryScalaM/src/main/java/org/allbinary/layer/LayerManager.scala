@@ -20,7 +20,7 @@ class LayerManager(param_layerManagerLogging : LayerManagerLoggingBase) {
 
     private val tsUtil : TsUtil = TsUtil.getInstance()
 
-    private var layerManagerLogging : LayerManagerLoggingBase = null
+    private var layerManagerLogging : LayerManagerLoggingBase = scala.compiletime.uninitialized
 
     private val list : BasicArrayList = new BasicArrayListD()
 
@@ -131,6 +131,9 @@ class LayerManager(param_layerManagerLogging : LayerManagerLoggingBase) {
         }
     }
 
+}
+
+object LayerManager {
 }
 
 

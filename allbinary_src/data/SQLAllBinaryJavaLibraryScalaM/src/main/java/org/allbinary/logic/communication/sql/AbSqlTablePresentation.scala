@@ -13,4 +13,7 @@ class AbSqlTablePresentation(param_databaseConnectionInfoInterface : DbConnectio
 
 }
 
+object AbSqlTablePresentation {
+}
+
 

@@ -11,7 +11,7 @@ import _root_.org.allbinary.util.BasicArrayListD
 
 class HighScoresCanvasInputProcessor(param_highScoresCanvas : HighScoresCanvas) extends PlayerGameInput(new BasicArrayListD(), new BasicArrayListD(), -1) {
 
-    private var highScoresCanvas : HighScoresCanvas = null
+    private var highScoresCanvas : HighScoresCanvas = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -47,6 +47,9 @@ class HighScoresCanvasInputProcessor(param_highScoresCanvas : HighScoresCanvas) 
         return this.highScoresCanvas
     }
 
+}
+
+object HighScoresCanvasInputProcessor {
 }
 
 

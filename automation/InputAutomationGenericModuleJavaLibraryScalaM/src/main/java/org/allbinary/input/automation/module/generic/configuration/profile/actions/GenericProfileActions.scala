@@ -30,13 +30,13 @@ class GenericProfileActions private () extends DomNodeInterface with DomDocument
 
     private val commonFileStrings : CommonDataFileStrings = CommonDataFileStrings.getInstance()
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var genericProfileActionsJPanel : GenericProfileActionsJPanel = null
+    private var genericProfileActionsJPanel : GenericProfileActionsJPanel = scala.compiletime.uninitialized
 
-    private var actionsDefaultListModelHelper : DefaultListModelHelper = null
+    private var actionsDefaultListModelHelper : DefaultListModelHelper = scala.compiletime.uninitialized
 
-    private var hashMap : HashMap[Object, Object] = null
+    private var hashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
     def this(genericProfileActionsJPanel : GenericProfileActionsJPanel, abPath : AbPath, name : String) = {
         this()

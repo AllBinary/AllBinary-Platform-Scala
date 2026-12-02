@@ -7,12 +7,17 @@ import _root_.org.allbinary.logic.util.event.EventListenerInterface
 import _root_.org.allbinary.logic.util.event.handler.BasicEventHandler
 
 class CapitalEventHandler() extends BasicEventHandler {
+    import _root_.org.allbinary.game.layer.capital.event.CapitalEventHandler.*
 
     override def process(eventObject : AllBinaryEventObject, eventListenerInterface : EventListenerInterface) : Unit = {
         val capitalEventListenerInterface : CapitalEventListenerInterface = (eventListenerInterface.asInstanceOf[CapitalEventListenerInterface])
         capitalEventListenerInterface.onCapitalChangeEvent(eventObject.asInstanceOf[CapitalEvent])
     }
 
+}
+
+object CapitalEventHandler {
+    export BasicEventHandler.{*}
 }
 
 

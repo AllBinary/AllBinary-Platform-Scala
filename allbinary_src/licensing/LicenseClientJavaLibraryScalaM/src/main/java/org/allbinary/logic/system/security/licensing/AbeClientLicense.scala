@@ -13,15 +13,15 @@ import _root_.org.allbinary.util.BasicArrayListD
 class AbeClientLicense(param_hashtable : ABHashtable[Object, Object]) extends AbeLicenseInterface {
     import _root_.org.allbinary.logic.system.security.licensing.AbeClientLicense.{*}
 
-    private var hashtable : ABHashtable[Object, Object] = null
+    private var hashtable : ABHashtable[Object, Object] = scala.compiletime.uninitialized
 
-    private var id : String = null
+    private var id : String = scala.compiletime.uninitialized
 
-    private var servers : BasicArrayList = null
+    private var servers : BasicArrayList = scala.compiletime.uninitialized
 
-    private var special : String = null
+    private var special : String = scala.compiletime.uninitialized
 
-    private var licenseType : LicenseType = null
+    private var licenseType : LicenseType = scala.compiletime.uninitialized
 
     //Constructor
     {

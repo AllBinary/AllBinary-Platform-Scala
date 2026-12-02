@@ -29,7 +29,7 @@ class ImageModifierUtil {
 
     private val playnUtil : HTMLPlaynUtil = HTMLPlaynUtil.getInstance()
 
-    private var alphaArray : Array[Boolean] = null
+    private var alphaArray : Array[Boolean] = scala.compiletime.uninitialized
 
     def setColor(unusedOriginalImage : Image, image : Image, imageIndex : Int, basicColor : BasicColor) : Unit = {
     }
@@ -92,15 +92,15 @@ class ImageModifierUtil {
 
     class ImageCopyCallback(param_imageModifierUtil : ImageModifierUtil, param_imageArray : Array[Image], param_index : Int, param_image : Image, param_image3 : CoreImage) extends Callback {
 
-        private[ImageCopyCallback] var imageModifierUtil : ImageModifierUtil = null
+        private[ImageModifierUtil] var imageModifierUtil : ImageModifierUtil = scala.compiletime.uninitialized
 
-        private[ImageCopyCallback] var imageArray : Array[Image] = null
+        private[ImageModifierUtil] var imageArray : Array[Image] = scala.compiletime.uninitialized
 
-        private[ImageCopyCallback] var index : Int = 0
+        private[ImageModifierUtil] var index : Int = scala.compiletime.uninitialized
 
-        private[ImageCopyCallback] var image : Image = null
+        private[ImageModifierUtil] var image : Image = scala.compiletime.uninitialized
 
-        private[ImageCopyCallback] var image3 : CoreImage = null
+        private[ImageModifierUtil] var image3 : CoreImage = scala.compiletime.uninitialized
 
         //Constructor
         {
@@ -119,7 +119,7 @@ class ImageModifierUtil {
         override def onSuccess(resource : Object) : Unit = {
             val logUtil : LogUtil = LogUtil.getInstance()
             val resourceCallbackStrings : ResourceCallbackStrings = this.imageModifierUtil.resourceCallbackStrings
-            logUtil.putF(resourceCallbackStrings.DONE + this.image.getName(), this, resourceCallbackStrings.HANDLE_IMAGE)
+            logUtil.putF(String.valueOf(resourceCallbackStrings.DONE) + this.image.getName(), this, resourceCallbackStrings.HANDLE_IMAGE)
             this.imageModifierUtil.copy(this.imageArray, this.index, this.image, this.image3)
         }
 
@@ -135,7 +135,7 @@ class ImageModifierUtil {
         val image3 : CoreImage = (image.asInstanceOf[PlaynImage]).getImage().asInstanceOf[CoreImage]
         if (image3 != null) {
             //PreLogUtil.put("playnCoreImage: " + (image3 != null ? image3.toString() : StringUtil.getInstance().NULL_STRING), this, "handleImage");
-            if ((image3.isReady() || ((image3.width() + image3.height()) <= 0)) || (image.getName() == this.resourceCallbackStrings.FROM_DATA)) {
+            if ((image3.isReady() || ((image3.width() + image3.height()) <= 0)) || (image.getName() eq this.resourceCallbackStrings.FROM_DATA)) {
                 this.copy(imageArray, index, image, image3)
             } else {
                 val callback : Callback = new ImageCopyCallback(this, imageArray, index, image, image3)

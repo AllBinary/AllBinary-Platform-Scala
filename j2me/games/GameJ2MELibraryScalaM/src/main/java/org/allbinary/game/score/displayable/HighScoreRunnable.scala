@@ -11,7 +11,7 @@ import _root_.org.allbinary.thread.ARunnable
 
 class HighScoreRunnable(param_highScoresCanvas : HighScoresCanvas) extends ARunnable {
 
-    var highScoresCanvas : HighScoresCanvas = null
+    var highScoresCanvas : HighScoresCanvas = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -55,6 +55,9 @@ class HighScoreRunnable(param_highScoresCanvas : HighScoresCanvas) extends ARunn
         }
     }
 
+}
+
+object HighScoreRunnable {
 }
 
 

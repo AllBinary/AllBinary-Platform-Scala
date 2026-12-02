@@ -10,14 +10,16 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.system.security.licensing.LicensingException
 import _root_.taghelpers.ValidatedViewHelperFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class ValidationTransformTag() extends TransformTag(new ValidatedViewHelperFactory()) {
 
     val logUtil_ValidationTransformTag : LogUtil = LogUtil.getInstance()
 
-    private var xslFile : String = null
+    private var xslFile : String = scala.compiletime.uninitialized
 
-    private var logic : Boolean = false
+    private var logic : Boolean = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -41,7 +43,7 @@ class ValidationTransformTag() extends TransformTag(new ValidatedViewHelperFacto
             return result.booleanValue()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil_ValidationTransformTag.put(this.commonStrings.EXCEPTION, this, this.commonStrings.IS_VALID, e)
                 }
                 throw e
@@ -58,7 +60,7 @@ class ValidationTransformTag() extends TransformTag(new ValidatedViewHelperFacto
             return result
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil_ValidationTransformTag.put(this.commonStrings.EXCEPTION, this, "validationInfo()", e)
                 }
                 throw e
@@ -69,7 +71,7 @@ class ValidationTransformTag() extends TransformTag(new ValidatedViewHelperFacto
 
     override def doStartTag() : Int = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                 var stringBuffer : StringMaker = new StringMaker()
                 var request : HttpServletRequest = this.pageContext.getRequest().asInstanceOf[HttpServletRequest]
                 stringBuffer.append("ValidationViewTag Start For: ")
@@ -83,7 +85,7 @@ class ValidationTransformTag() extends TransformTag(new ValidatedViewHelperFacto
             this.setHelper()
             if (this.isValid()) {
                 super.doStartTag()
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                     var stringBuffer : StringMaker = new StringMaker()
                     stringBuffer.append("View File: ")
                     stringBuffer.append(this.getObjectFile())
@@ -92,14 +94,14 @@ class ValidationTransformTag() extends TransformTag(new ValidatedViewHelperFacto
                     this.logUtil_ValidationTransformTag.putF(stringBuffer.toString(), this, tagStrings.DO_START_TAG)
                 }
                 if (this.logic) {
-                    return _root_.javax.servlet.jsp.tagext.Tag.EVAL_BODY_INCLUDE
+                    return EVAL_BODY_INCLUDE
                 } else {
-                    return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                    return SKIP_BODY
                 }
             } else {
                 //super.doStartTag();
                 pageContext.getOut().print(this.validationInfo())
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                     var stringBuffer : StringMaker = new StringMaker()
                     stringBuffer.append("View File: ")
                     stringBuffer.append(this.getObjectFile())
@@ -109,32 +111,35 @@ class ValidationTransformTag() extends TransformTag(new ValidatedViewHelperFacto
                     this.logUtil_ValidationTransformTag.putF(stringBuffer.toString(), this, tagStrings.DO_START_TAG)
                 }
                 if (this.logic) {
-                    return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                    return SKIP_BODY
                 } else {
-                    return _root_.javax.servlet.jsp.tagext.Tag.EVAL_BODY_INCLUDE
+                    return EVAL_BODY_INCLUDE
                 }
             }
         } catch {
             case e : LicensingException => {
                 AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
             case e : Exception => {
                 AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
         }
         throw new IllegalStateException()
     }
 
     override def doEndTag() : Int = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
             this.logUtil_ValidationTransformTag.putF("Tag Ended", this, "doEndTag")
         }
         this.logic = true
         return super.doEndTag()
     }
 
+}
+
+object ValidationTransformTag {
 }
 
 

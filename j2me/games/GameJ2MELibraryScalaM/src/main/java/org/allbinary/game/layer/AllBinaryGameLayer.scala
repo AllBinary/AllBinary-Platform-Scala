@@ -109,6 +109,7 @@ class AllBinaryGameLayer(param_name : String, param_layerInfo : Rectangle, param
 }
 
 object AllBinaryGameLayer {
+    export AllBinaryLayer.{*}
     private def createPaintable() : Paintable = {
         if (SWTUtil.isSWT) {
             return new SWTBlackPaintable()

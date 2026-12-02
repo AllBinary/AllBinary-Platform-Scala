@@ -24,4 +24,7 @@ class SpecialDemoGameMidlet(param_clientInformationFactory : ClientInformationFa
 
 }
 
+object SpecialDemoGameMidlet {
+}
+
 

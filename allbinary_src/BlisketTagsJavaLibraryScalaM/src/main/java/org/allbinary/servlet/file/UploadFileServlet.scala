@@ -26,6 +26,8 @@ import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.servlet.BlisketServletUtil
 import _root_.org.allbinary.string.CommonStrings
 import _root_.org.apache.commons.fileupload.FileItem
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 /**  *  * @author user  *  */
 class UploadFileServlet extends HttpServlet {
@@ -35,9 +37,9 @@ class UploadFileServlet extends HttpServlet {
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
     //private final int DEFAULT_BUFFER_SIZE = 16384;
-    var requestHashMap : HashMap[Object, Object] = null
+    var requestHashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
-    private var fileName : String = null
+    private var fileName : String = scala.compiletime.uninitialized
 
     def processRequest(request : HttpServletRequest, response : HttpServletResponse) : Unit = {
         var isError : Boolean = false
@@ -73,7 +75,7 @@ class UploadFileServlet extends HttpServlet {
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "processRequest()", e)
                 }
                 isError = true
@@ -99,7 +101,7 @@ class UploadFileServlet extends HttpServlet {
                     filePath = filePath + this.fileName
                 }
                 val file : AbFile = AbFile.createAbFile(URLGLOBALS.getWebappPath() + filePath)
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
                     val stringBuffer : StringMaker = new StringMaker()
                     stringBuffer.append("Uploaded File: ")
                     stringBuffer.append(this.fileName)
@@ -124,18 +126,21 @@ class UploadFileServlet extends HttpServlet {
         }
     }
 
-    override def doGet(request : HttpServletRequest, response : HttpServletResponse) : Unit = {
+    def doGet(request : HttpServletRequest, response : HttpServletResponse) : Unit = {
         this.processRequest(request, response)
     }
 
-    override def doPost(request : HttpServletRequest, response : HttpServletResponse) : Unit = {
+    def doPost(request : HttpServletRequest, response : HttpServletResponse) : Unit = {
         this.processRequest(request, response)
     }
 
-    override def getServletInfo() : String = {
+    def getServletInfo() : String = {
         return "Upload Cloud Files"
     }
 
+}
+
+object UploadFileServlet {
 }
 
 

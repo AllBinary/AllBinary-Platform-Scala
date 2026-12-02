@@ -27,19 +27,20 @@ import _root_.org.allbinary.media.graphics.geography.map.event.GeographicMapCell
 import _root_.org.allbinary.view.ViewPositionBase
 
 class MiniMapLayer(param_geographicMapInterface : BasicGeographicMap, param_viewPosition : ViewPositionBase) extends AllBinaryLayer(StringUtil.getInstance().EMPTY_STRING, new Rectangle(PointFactory.getInstance().createXY(0, param_viewPosition.getY()), param_geographicMapInterface.getAllBinaryTiledLayer().getWidth(), param_geographicMapInterface.getAllBinaryTiledLayer().getHeight()), param_viewPosition) with GeographicMapCellPositionEventListenerInterface {
+    import _root_.org.allbinary.game.layer.geographic.map.MiniMapLayer.*
 
     //private final SimpleGeographicMap simpleGeographicMap;
-    var allBinaryTiledLayer : AllBinaryTiledLayer = null
+    var allBinaryTiledLayer : AllBinaryTiledLayer = scala.compiletime.uninitialized
 
-    private var geographicMapCellPositionFactory : BasicGeographicMapCellPositionFactory = null
+    private var geographicMapCellPositionFactory : BasicGeographicMapCellPositionFactory = scala.compiletime.uninitialized
 
-    private var list : BasicArrayList = null
+    private var list : BasicArrayList = scala.compiletime.uninitialized
 
-    private var basicColorList : BasicArrayList = null
+    private var basicColorList : BasicArrayList = scala.compiletime.uninitialized
 
-    private var positionList : BasicArrayList = null
+    private var positionList : BasicArrayList = scala.compiletime.uninitialized
 
-    private var animationInterface : CircleFilledAnimation = null
+    private var animationInterface : CircleFilledAnimation = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -85,12 +86,12 @@ class MiniMapLayer(param_geographicMapInterface : BasicGeographicMap, param_view
 
         {
             var index : Int = 0
-            scala.util.boundary { (break_N71544 : scala.util.boundary.Label[Unit]) ?=>
+            scala.util.boundary { (break_N72615 : scala.util.boundary.Label[Unit]) ?=>
                 while (index < size) {
                     nextColorCompositeInterface = this.list.get(index).asInstanceOf[ColorCompositeInterface]
                     if (nextColorCompositeInterface eq colorCompositeInterface) {
                         layerIndex = index
-                        scala.util.boundary.break()(using break_N71544)
+                        scala.util.boundary.break()(using break_N72615)
                     }
                     index += 1
                 }
@@ -137,6 +138,10 @@ class MiniMapLayer(param_geographicMapInterface : BasicGeographicMap, param_view
         this.paintDots(graphics)
     }
 
+}
+
+object MiniMapLayer {
+    export AllBinaryLayer.{*}
 }
 
 

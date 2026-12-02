@@ -25,6 +25,8 @@ import _root_.org.allbinary.string.CommonLabels
 import _root_.org.apache.commons.fileupload.FileItem
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class AddFileValidationView(param_transformInfoInterface : TransformInfoInterface) extends InventoryItemView(param_transformInfoInterface) with ValidationComponentInterface {
     import _root_.views.admin.inventory.AddFileValidationView.{*}
@@ -43,7 +45,7 @@ class AddFileValidationView(param_transformInfoInterface : TransformInfoInterfac
         try {
             var command : String = this.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND).asInstanceOf[String]
             if (StringValidationUtil.getInstance().isEmpty(command) || ((command.compareTo(AddFileValidationView.ADDPRODUCT) != 0) && (command.compareTo(NEXTSTEP) != 0))) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     var stringBuffer : StringMaker = new StringMaker()
                     stringBuffer.append("Invalid AdminCommand: ")
                     stringBuffer.append(command)
@@ -57,7 +59,7 @@ class AddFileValidationView(param_transformInfoInterface : TransformInfoInterfac
             }
             var basicItemValidation : BasicItemValidation = new BasicItemValidation(this.itemInterface)
             if (basicItemValidation.isValid() == _root_.java.lang.Boolean.FALSE) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_AddFileValidationView.putF(basicItemValidation.validationInfo(), this, this.commonStrings.IS_VALID)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -69,13 +71,13 @@ class AddFileValidationView(param_transformInfoInterface : TransformInfoInterfac
             //storeFrontInterface.getCategoryPath()
             var categoryFile : AbFile = AbFile.createAbFile(fullCategory)
             if (!categoryFile.isDirectory()) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_AddFileValidationView.putF("Category Does Not Exist: " + fullCategory, this, this.commonStrings.IS_VALID)
                 }
                 return _root_.java.lang.Boolean.FALSE
             }
             if (InventoryEntityFactory.getInstance().getInventoryEntityInstance().getItem(this.itemInterface.getId()) != null) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_AddFileValidationView.putF("Item Already Exists", this, this.commonStrings.IS_VALID)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -93,7 +95,7 @@ class AddFileValidationView(param_transformInfoInterface : TransformInfoInterfac
             return _root_.java.lang.Boolean.TRUE
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_AddFileValidationView.put("Exception in validation", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -124,7 +126,7 @@ class AddFileValidationView(param_transformInfoInterface : TransformInfoInterfac
             }
             var storeFrontInterface : StoreFrontInterface = StoreFrontFactory.getInstance(this.getWeblisketSession().getStoreName())
             var fullCategory : String = new StringMaker().append(URLGLOBALS.getWebappPath()).append(storeFrontInterface.getCurrentHostNamePath()).append(this.itemInterface.getCategory()).toString()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil_AddFileValidationView.putF("Category: " + fullCategory, this, "validationInfo()")
             }
             var categoryFile : AbFile = AbFile.createAbFile(fullCategory)
@@ -139,7 +141,7 @@ class AddFileValidationView(param_transformInfoInterface : TransformInfoInterfac
                 }
             } catch {
                 case e : MoneyException => {
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                         this.logUtil_AddFileValidationView.putF("Existing Item With MoneyException", this, "validationInfo()")
                     }
                 }
@@ -155,7 +157,7 @@ class AddFileValidationView(param_transformInfoInterface : TransformInfoInterfac
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_AddFileValidationView.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Getting Validation Info"
@@ -179,7 +181,7 @@ class AddFileValidationView(param_transformInfoInterface : TransformInfoInterfac
                     }
                 }
             } else {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     val stringBuffer : StringMaker = new StringMaker()
                     stringBuffer.append("File Size To Large: ")
                     stringBuffer.appendlong(size)
@@ -191,7 +193,7 @@ class AddFileValidationView(param_transformInfoInterface : TransformInfoInterfac
             }
             this.processImageFiles()
         } else {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 val stringBuffer : StringMaker = new StringMaker()
                 stringBuffer.append("File Size To Small: ")
                 stringBuffer.appendlong(size)
@@ -250,6 +252,7 @@ class AddFileValidationView(param_transformInfoInterface : TransformInfoInterfac
 }
 
 object AddFileValidationView {
+    export InventoryItemView.{*}
     private val ADDPRODUCT : String = "Add Product"
 
     private val NEXTSTEP : String = CommonLabels.getInstance().NEXT + " Step"

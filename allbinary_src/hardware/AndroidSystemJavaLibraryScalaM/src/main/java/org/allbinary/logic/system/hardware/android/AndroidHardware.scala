@@ -111,4 +111,7 @@ class AndroidHardware() extends HardwareInterface {
 
 }
 
+object AndroidHardware {
+}
+
 

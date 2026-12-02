@@ -10,6 +10,8 @@ import _root_.org.allbinary.logic.system.security.licensing.AbeClientInformation
 import _root_.org.allbinary.logic.visual.transform.generator.TransformGeneratorUtil
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfo
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class StoreCustomizerComponentUtil private() {
     import _root_.views.business.context.modules.storefront.customizer.StoreCustomizerComponentUtil.{*}
@@ -18,7 +20,7 @@ class StoreCustomizerComponentUtil private() {
 
     //generateModifiedViews
     def generate(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface) : String = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("Generating Modified Views For: " + transformInfoInterface.getName(), this, "generateModifiedViews()")
         }
         val customizerUtil : CustomizerUtil = CustomizerUtil.getInstance()
@@ -30,7 +32,7 @@ class StoreCustomizerComponentUtil private() {
             while (index < size) {
                 var nextTransformInfoInterface : TransformInfo = allCustomizedViews.get(index).asInstanceOf[TransformInfo]
                 var allViewsToBeModified : BasicArrayList = customizerUtil.getTransformInfoObjectConfigComponentNodesToCustomize(transformInfoInterface, nextTransformInfoInterface)
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil.putF("View or component that was modified by a Customizer: " + nextTransformInfoInterface.getName(), this, "generateModifiedViews()")
                 }
                 this.generate(abeClientInformation, transformInfoInterface, allViewsToBeModified)
@@ -49,7 +51,7 @@ class StoreCustomizerComponentUtil private() {
             while (index < size) {
                 var nextTransformInfoInterface : TransformInfo = allViewsToBeModifiedVector.get(index).asInstanceOf[TransformInfo]
                 var specifiedTransformInfoInterface : TransformInfoInterface = customizerUtil.getTransformInfoInterfaceToCustomize(transformInfoInterface, nextTransformInfoInterface)
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil.putF("Retrieved: " + specifiedTransformInfoInterface.getName(), this, "generateModifiedViews()")
                 }
                 //generate views with the new data

@@ -26,4 +26,7 @@ class BaseDropCellPositionGenerator extends DropCellPositionGeneratorInterface {
 
 }
 
+object BaseDropCellPositionGenerator {
+}
+
 

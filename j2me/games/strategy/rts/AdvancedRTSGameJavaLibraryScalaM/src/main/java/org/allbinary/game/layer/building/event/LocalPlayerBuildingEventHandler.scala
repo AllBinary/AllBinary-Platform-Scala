@@ -18,6 +18,7 @@ class LocalPlayerBuildingEventHandler private() extends BasicEventHandler {
 }
 
 object LocalPlayerBuildingEventHandler {
+    export BasicEventHandler.{*}
     private var eventHandler : LocalPlayerBuildingEventHandler = new LocalPlayerBuildingEventHandler()
 
     def getInstance() : LocalPlayerBuildingEventHandler = {

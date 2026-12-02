@@ -6,7 +6,7 @@ import _root_.org.allbinary.input.automation.module.configuration.InputAutomatio
 
 class InputAutomationConfigurationModuleChangeEvent(param_inputAutomationModuleConfiguration : InputAutomationModuleConfiguration) {
 
-    private var inputAutomationModuleConfiguration : InputAutomationModuleConfiguration = null
+    private var inputAutomationModuleConfiguration : InputAutomationModuleConfiguration = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -22,6 +22,9 @@ class InputAutomationConfigurationModuleChangeEvent(param_inputAutomationModuleC
         this.inputAutomationModuleConfiguration = inputAutomationModuleConfiguration
     }
 
+}
+
+object InputAutomationConfigurationModuleChangeEvent {
 }
 
 

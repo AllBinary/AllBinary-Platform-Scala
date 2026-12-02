@@ -9,6 +9,7 @@ import _root_.org.allbinary.physics.movement.Movement
 import _root_.org.allbinary.view.ViewPositionBase
 
 class DamageWeaponLayer(param_name : String, param_remoteInfo : RemoteInfo, param_movement : Movement, param_animationInterface : Animation, param_destroyedAnimationInterface : Animation, param_rectangle : Rectangle, param_viewPosition : ViewPositionBase, param_username : String, param_actorSessionId : Int, param_id : Int, param_multiPlayerType : Int) extends WeaponLayer(param_name, param_remoteInfo, param_multiPlayerType, param_movement, param_animationInterface, param_destroyedAnimationInterface, param_rectangle, param_viewPosition) {
+    import _root_.org.allbinary.game.layer.weapon.DamageWeaponLayer.*
 
     //    }
     //Constructor
@@ -27,6 +28,10 @@ class DamageWeaponLayer(param_name : String, param_remoteInfo : RemoteInfo, para
         this.setCollidableInferface(new CollidableDamageWeaponBehavior(true))
     }
 
+}
+
+object DamageWeaponLayer {
+    export WeaponLayer.{*}
 }
 
 

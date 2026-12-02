@@ -22,4 +22,7 @@ class GameRunnable() extends Runnable {
 
 }
 
+object GameRunnable {
+}
+
 

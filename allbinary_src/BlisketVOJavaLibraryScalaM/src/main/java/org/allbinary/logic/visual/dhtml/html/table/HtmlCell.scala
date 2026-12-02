@@ -17,15 +17,15 @@ class HtmlCell(param_before : String, param_width : String, param_height : Strin
 
     private val WIDTH : String = "width"
 
-    private var height : String = null
+    private var height : String = scala.compiletime.uninitialized
 
-    private var width : String = null
+    private var width : String = scala.compiletime.uninitialized
 
-    private var before : String = null
+    private var before : String = scala.compiletime.uninitialized
 
-    private var body : String = null
+    private var body : String = scala.compiletime.uninitialized
 
-    private var after : String = null
+    private var after : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -75,6 +75,9 @@ class HtmlCell(param_before : String, param_width : String, param_height : Strin
         return result
     }
 
+}
+
+object HtmlCell {
 }
 
 

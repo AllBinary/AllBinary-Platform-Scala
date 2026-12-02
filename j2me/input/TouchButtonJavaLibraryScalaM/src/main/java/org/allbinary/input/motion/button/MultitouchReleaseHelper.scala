@@ -36,4 +36,7 @@ class MultitouchReleaseHelper(param_touchButtonRecognizer : TouchButtonRecognize
 
 }
 
+object MultitouchReleaseHelper {
+}
+
 

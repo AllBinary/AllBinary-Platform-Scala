@@ -18,4 +18,7 @@ class SpecialRightGameInputInterfaceProcessor(param_collidableDestroyableDamagea
 
 }
 
+object SpecialRightGameInputInterfaceProcessor {
+}
+
 

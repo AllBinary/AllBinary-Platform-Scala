@@ -76,4 +76,7 @@ class DeleteCloud() {
 
 }
 
+object DeleteCloud {
+}
+
 

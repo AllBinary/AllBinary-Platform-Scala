@@ -13,11 +13,11 @@ class ExitRunnable(param_midlet : AllBinaryMidlet, param_processor : Processor, 
 
     private val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var midlet : AllBinaryMidlet = null
+    private var midlet : AllBinaryMidlet = scala.compiletime.uninitialized
 
-    private var processor : Processor = null
+    private var processor : Processor = scala.compiletime.uninitialized
 
-    private var isProgress : Boolean = false
+    private var isProgress : Boolean = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -53,6 +53,9 @@ class ExitRunnable(param_midlet : AllBinaryMidlet, param_processor : Processor, 
         }
     }
 
+}
+
+object ExitRunnable {
 }
 
 

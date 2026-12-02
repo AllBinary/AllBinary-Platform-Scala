@@ -12,8 +12,9 @@ import _root_.org.allbinary.graphics.font.UpdateMyFontProcessor
 import _root_.org.allbinary.graphics.form.item.ABCustomItem
 
 class ScrollCurrentSelectionForm(param_title : String, param_items : Array[ABCustomItem], param_formPaintableFactory : ItemPaintableFactory, param_border : Int, param_adjustedExtraBorder : Int, param_moveForSmallScreen : Boolean, param_backgroundBasicColor : BasicColor, param_foregroundBasicColor : BasicColor) extends ScrollSelectionForm(param_title, param_items, param_formPaintableFactory, param_border, param_adjustedExtraBorder, param_backgroundBasicColor, param_foregroundBasicColor) with UpdateMyFontInterface {
+    import _root_.org.allbinary.graphics.form.ScrollCurrentSelectionForm.*
 
-    private var moveForSmallScreen : Boolean = false
+    private var moveForSmallScreen : Boolean = scala.compiletime.uninitialized
 
     val updateMyFontProcessor : MyFontProcessor = new UpdateMyFontProcessor(this)
 
@@ -23,9 +24,9 @@ class ScrollCurrentSelectionForm(param_title : String, param_items : Array[ABCus
 
     private var preItemIndexDx : ItemIndexDx = ItemIndexDx.getInstance()
 
-    private var dx : Int = 0
+    private var dx : Int = scala.compiletime.uninitialized
 
-    private var dy : Int = 0
+    private var dy : Int = scala.compiletime.uninitialized
 
     private var maxWidth : Int = 0
 
@@ -197,6 +198,10 @@ class ScrollCurrentSelectionForm(param_title : String, param_items : Array[ABCus
         }
     }
 
+}
+
+object ScrollCurrentSelectionForm {
+    export ScrollSelectionForm.{*}
 }
 
 

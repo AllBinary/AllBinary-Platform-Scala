@@ -11,18 +11,18 @@ class HudTimer(param_maxTime : Int) {
 
     private var startTime : Long = -1
 
-    private var hundredthTime : Long = 0L
+    private var hundredthTime : Long = scala.compiletime.uninitialized
 
-    private var maxTime : Long = 0L
+    private var maxTime : Long = scala.compiletime.uninitialized
 
-    private var modifier : Long = 0L
+    private var modifier : Long = scala.compiletime.uninitialized
 
     // PrimitiveLongUtil.NUMBER_STRING_ARRAY[0];
     private var hundrethsString : Array[Char] = PrimitiveLongSingleton.getInstance().ZERO
 
     private var totalDigits : Int = 1
 
-    private var primitiveLongUtil : PrimitiveLongUtil = null
+    private var primitiveLongUtil : PrimitiveLongUtil = scala.compiletime.uninitialized
 
     private val MAX : Array[Char] = Array[Char]('L', 'O', 'L')
 
@@ -81,6 +81,9 @@ class HudTimer(param_maxTime : Int) {
         return this.totalDigits
     }
 
+}
+
+object HudTimer {
 }
 
 

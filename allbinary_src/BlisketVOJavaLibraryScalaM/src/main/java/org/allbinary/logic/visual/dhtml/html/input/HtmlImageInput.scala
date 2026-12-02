@@ -8,4 +8,7 @@ class HtmlImageInput() {
 
 }
 
+object HtmlImageInput {
+}
+
 

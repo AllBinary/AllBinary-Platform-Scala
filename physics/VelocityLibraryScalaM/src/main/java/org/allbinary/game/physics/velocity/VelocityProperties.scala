@@ -8,9 +8,9 @@ class VelocityProperties(param_maxForwardVelocity : Int, param_maxReverseVelocit
     def NULL_VELOCITY_PROPERTIES : VelocityProperties = _root_.org.allbinary.game.physics.velocity.VelocityProperties.NULL_VELOCITY_PROPERTIES
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    private var maxForwardVelocity : Int = 0
+    private var maxForwardVelocity : Int = scala.compiletime.uninitialized
 
-    private var maxReverseVelocity : Int = 0
+    private var maxReverseVelocity : Int = scala.compiletime.uninitialized
 
     //Constructor
     {

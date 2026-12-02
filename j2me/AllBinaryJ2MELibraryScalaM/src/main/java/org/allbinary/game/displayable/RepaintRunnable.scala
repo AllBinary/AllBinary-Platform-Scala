@@ -11,7 +11,7 @@ import _root_.org.allbinary.thread.ARunnable
 /**  * Repaints the canvas and updates the display info on its own thread for RepaintBehavior.onChangeRepaint and  * AlwaysRepaintBehavior.repaint.  */
 class RepaintRunnable(param_canvas : Canvas) extends ARunnable {
 
-    private var canvas : Canvas = null
+    private var canvas : Canvas = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -33,6 +33,9 @@ class RepaintRunnable(param_canvas : Canvas) extends ARunnable {
         }
     }
 
+}
+
+object RepaintRunnable {
 }
 
 

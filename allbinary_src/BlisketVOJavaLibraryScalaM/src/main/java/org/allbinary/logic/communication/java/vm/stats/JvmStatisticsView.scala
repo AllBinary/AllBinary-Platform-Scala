@@ -18,4 +18,7 @@ class JvmStatisticsView() extends JvmStatisticsMapping() with DomNodeInterface {
 
 }
 
+object JvmStatisticsView {
+}
+
 

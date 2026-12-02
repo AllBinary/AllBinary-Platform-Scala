@@ -28,9 +28,9 @@ class RaceTrackRandomDropCellPositionGenerator private() extends RaceTrackDropCe
 
     private val columnArray : Array[Int] = Array[Int](0, 0, 0, 1, 1, 1, 2, 2, 2)
 
-    private var cellWidth : Int = 0
+    private var cellWidth : Int = scala.compiletime.uninitialized
 
-    private var cellHeight : Int = 0
+    private var cellHeight : Int = scala.compiletime.uninitialized
 
     override def update(allBinaryGameLayerManager : AllBinaryGameLayerManager, geographicMapInterface : BasicGeographicMap) : Unit = {
         super.update(allBinaryGameLayerManager, geographicMapInterface)

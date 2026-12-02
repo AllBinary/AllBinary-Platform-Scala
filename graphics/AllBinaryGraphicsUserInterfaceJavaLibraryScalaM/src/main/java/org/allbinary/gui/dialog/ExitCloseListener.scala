@@ -11,4 +11,7 @@ class ExitCloseListener() extends CloseJDialogListenerInterface {
 
 }
 
+object ExitCloseListener {
+}
+
 

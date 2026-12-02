@@ -8,4 +8,7 @@ class HtmlResetInput() {
 
 }
 
+object HtmlResetInput {
+}
+
 

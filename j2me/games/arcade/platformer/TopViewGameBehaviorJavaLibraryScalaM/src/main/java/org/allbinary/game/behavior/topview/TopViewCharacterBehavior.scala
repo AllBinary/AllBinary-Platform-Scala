@@ -37,4 +37,7 @@ class TopViewCharacterBehavior {
 
 }
 
+object TopViewCharacterBehavior {
+}
+
 

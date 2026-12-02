@@ -10,16 +10,16 @@ class GameKeyEvent(param_anyType : Object, param_sourceId : Int, param_originalK
     import _root_.org.allbinary.game.input.event.GameKeyEvent.{NONE as _, *}
     def NONE : GameKeyEvent = _root_.org.allbinary.game.input.event.GameKeyEvent.NONE
 
-    private var sourceId : Int = 0
+    private var sourceId : Int = scala.compiletime.uninitialized
 
     //input info
-    private var repeated : Boolean = false
+    private var repeated : Boolean = scala.compiletime.uninitialized
 
-    private var key : Int = 0
+    private var key : Int = scala.compiletime.uninitialized
 
-    private var gameActionKey : Int = 0
+    private var gameActionKey : Int = scala.compiletime.uninitialized
 
-    private var originalKey : Int = 0
+    private var originalKey : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -85,6 +85,7 @@ class GameKeyEvent(param_anyType : Object, param_sourceId : Int, param_originalK
 }
 
 object GameKeyEvent {
+    export AllBinaryEventObject.{*}
     def createEvent(anyType : Object, sourceId : Int, key : Int) : GameKeyEvent = {
         return new GameKeyEvent(anyType, sourceId, 0, 0, key, false)
     }

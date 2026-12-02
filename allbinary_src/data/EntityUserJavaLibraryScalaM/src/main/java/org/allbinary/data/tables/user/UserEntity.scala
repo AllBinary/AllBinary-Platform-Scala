@@ -23,6 +23,8 @@ import _root_.org.allbinary.logic.communication.sql.AbSqlBean
 import _root_.org.allbinary.logic.control.crypt.SuperCrypt
 import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.string.CommonSeps
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class UserEntity() extends AbSqlBean(new UserDbInitInfo()) with UserEntityInterface {
 
@@ -52,12 +54,12 @@ class UserEntity() extends AbSqlBean(new UserDbInitInfo()) with UserEntityInterf
     override def insert(values : BasicArrayList) : Unit = {
         try {
             super.insert(values)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_UserEntity.putF(this.commonStrings.SUCCESS, this, INSERT)
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_UserEntity.put(this.commonStrings.FAILURE, this, INSERT, e)
                 }
             }
@@ -148,12 +150,12 @@ class UserEntity() extends AbSqlBean(new UserDbInitInfo()) with UserEntityInterf
     override def deleteWhere(key : String, value : String) : Unit = {
         try {
             super.deleteWhere(key, value)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_UserEntity.putF(this.commonStrings.SUCCESS, this, "deleteWhere")
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_UserEntity.put(this.commonStrings.FAILURE, this, "deleteWhere", e)
                 }
             }
@@ -169,13 +171,13 @@ class UserEntity() extends AbSqlBean(new UserDbInitInfo()) with UserEntityInterf
             if ((encryption != null) && (encryption.compareTo(this.stringUtil.EMPTY_STRING) != 0)) {
                 isUserNameAndPasswordCorrect = result.compareTo(new SuperCrypt(new Integer(encryption).intValue()).encrypt(password))
             } else {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_UserEntity.putF(("Command Success but login failed for user: " + userName) + " because user did not exist", this, "login")
                 }
                 return GLOBALS2.LOGINFAILED
             }
             if (isUserNameAndPasswordCorrect == 0) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     var stringBuffer : StringMaker = new StringMaker()
                     stringBuffer.append(this.COMMAND_SUCCESS_FOR_USER)
                     stringBuffer.append(userName)
@@ -187,7 +189,7 @@ class UserEntity() extends AbSqlBean(new UserDbInitInfo()) with UserEntityInterf
                 }
                 return GLOBALS2.LOGINSUCCESS
             } else {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     var stringBuffer : StringMaker = new StringMaker()
                     stringBuffer.append(this.COMMAND_SUCCESS_BUT_LOGIN_FAILED)
                     stringBuffer.append(userName)
@@ -202,7 +204,7 @@ class UserEntity() extends AbSqlBean(new UserDbInitInfo()) with UserEntityInterf
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_UserEntity.put(this.commonStrings.FAILURE, this, "login", e)
                 }
                 return "Error"
@@ -237,6 +239,9 @@ class UserEntity() extends AbSqlBean(new UserDbInitInfo()) with UserEntityInterf
         return super.dropTable()
     }
 
+}
+
+object UserEntity {
 }
 
 

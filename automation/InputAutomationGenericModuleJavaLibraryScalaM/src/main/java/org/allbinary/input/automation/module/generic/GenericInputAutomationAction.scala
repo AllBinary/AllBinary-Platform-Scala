@@ -16,4 +16,7 @@ class GenericInputAutomationAction() extends InputAutomationActionInterface {
 
 }
 
+object GenericInputAutomationAction {
+}
+
 

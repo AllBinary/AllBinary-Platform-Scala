@@ -42,6 +42,8 @@ import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 import _root_.org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class OrderHistoryEntity() extends AbSqlBean(new HistoryDbInitInfo()) with OrderHistoryEntityInterface {
 
@@ -144,12 +146,12 @@ class OrderHistoryEntity() extends AbSqlBean(new HistoryDbInitInfo()) with Order
             vector.add(order.getStoreComments())
             vector.add(order.getStoreCancelComments())
             this.insert(vector)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_OrderHistoryEntity.putF(this.commonStrings.SUCCESS, this, INSERT)
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_OrderHistoryEntity.put("Command Failed: " + vector, this, INSERT, e)
                 }
             }
@@ -159,12 +161,12 @@ class OrderHistoryEntity() extends AbSqlBean(new HistoryDbInitInfo()) with Order
     override def insert(values : BasicArrayList) : Unit = {
         try {
             super.insert(values)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_OrderHistoryEntity.putF(this.commonStrings.SUCCESS, this, INSERT)
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_OrderHistoryEntity.put(this.commonStrings.FAILURE, this, INSERT, e)
                 }
             }
@@ -185,7 +187,7 @@ class OrderHistoryEntity() extends AbSqlBean(new HistoryDbInitInfo()) with Order
             super.updateWhere(OrderData.ID, orderId, updateHashMap)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_OrderHistoryEntity.put(this.commonStrings.FAILURE, this, "setStatus", e)
                 }
             }
@@ -202,7 +204,7 @@ class OrderHistoryEntity() extends AbSqlBean(new HistoryDbInitInfo()) with Order
             super.updateWhere(OrderData.ID, orderId, updateHashMap)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_OrderHistoryEntity.put(this.commonStrings.FAILURE, this, "setPaymentMethod", e)
                 }
             }
@@ -402,6 +404,9 @@ class OrderHistoryEntity() extends AbSqlBean(new HistoryDbInitInfo()) with Order
         }
     }
 
+}
+
+object OrderHistoryEntity {
 }
 
 

@@ -24,19 +24,22 @@ import _root_.org.w3c.dom.Node
 import _root_.views.business.context.modules.storefront.HttpStoreComponentView
 import _root_.views.business.context.modules.storefront.customizer.template.objectConfig.InsertTemplateCustomizerTransformInfoObjectConfig
 import _root_.views.business.context.modules.storefront.customizer.template.objectConfig.NoTemplateTransformInfoObjectConfig
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
+import _root_.views.ValidationOnlyTempUtil
 
 //Sets Template Type
 class InsertCustomizerValidationView(param_transformInfoInterface : TransformInfoInterface) extends HttpStoreComponentView(param_transformInfoInterface) with ValidationComponentInterface {
 
     val logUtil_InsertCustomizerValidationView : LogUtil = LogUtil.getInstance()
 
-    private var viewName : String = null
+    private var viewName : String = scala.compiletime.uninitialized
 
     //private Integer total;
     //Constructor
     {
         val transformInfoInterface : TransformInfoInterface = param_transformInfoInterface
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil_InsertCustomizerValidationView.putF("View Name: " + transformInfoInterface.getName(), this, this.commonStrings.CONSTRUCTOR)
         }
         var requestHashMap : HashMap[Object, Object] = new RequestParams(this.getPageContext()).toHashMap().asInstanceOf[HashMap[Object, Object]]
@@ -45,7 +48,7 @@ class InsertCustomizerValidationView(param_transformInfoInterface : TransformInf
 
     def isValid() : _root_.java.lang.Boolean = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil_InsertCustomizerValidationView.putF("Started Validation", this, this.commonStrings.IS_VALID)
             }
             var isValid : _root_.java.lang.Boolean = _root_.java.lang.Boolean.TRUE
@@ -57,7 +60,7 @@ class InsertCustomizerValidationView(param_transformInfoInterface : TransformInf
                 //Iterate throught components specified in objectConfig
                 val componentVector : BasicArrayList = objectConfig.getGroupTransforms()
                 val size : Int = componentVector.size()
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     var stringBuffer : StringMaker = new StringMaker()
                     stringBuffer.append("Pointing ")
                     stringBuffer.appendint(componentVector.size())
@@ -70,7 +73,7 @@ class InsertCustomizerValidationView(param_transformInfoInterface : TransformInf
                     while (index < size) {
                         var transformInfo : TransformInfo = componentVector.get(index).asInstanceOf[TransformInfo]
                         var transformInfoName : String = transformInfo.getName()
-                        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                             this.logUtil_InsertCustomizerValidationView.putF("Setting Template Component with ViewName: " + transformInfoName, this, this.commonStrings.IS_VALID)
                         }
                         var componentInterface : TransformInterface = TransformFactory.getInstance().getInstance(this.abeClientInformation, transformInfoName, this.getTransformInfoInterface())
@@ -98,7 +101,7 @@ class InsertCustomizerValidationView(param_transformInfoInterface : TransformInf
                             newViewNameStringBuffer.append(GeneratorTransformInfoData.NAME)
                         }
                         val newViewName : String = newViewNameStringBuffer.toString()
-                        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                             var stringBuffer : StringMaker = new StringMaker()
                             stringBuffer.append("Template Component: ")
                             stringBuffer.append(transformInfoName)
@@ -107,7 +110,7 @@ class InsertCustomizerValidationView(param_transformInfoInterface : TransformInf
                             this.logUtil_InsertCustomizerValidationView.putF(stringBuffer.toString(), this, this.commonStrings.IS_VALID)
                         }
                         templateViewObjectConfig.set(newViewName)
-                        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                             var stringBuffer : StringMaker = new StringMaker()
                             stringBuffer.append("Template Component: ")
                             stringBuffer.append(transformInfoName)
@@ -125,7 +128,7 @@ class InsertCustomizerValidationView(param_transformInfoInterface : TransformInf
             return isValid
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_InsertCustomizerValidationView.put("Failed to validate", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -141,7 +144,7 @@ class InsertCustomizerValidationView(param_transformInfoInterface : TransformInf
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_InsertCustomizerValidationView.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Getting Validation Info"
@@ -159,7 +162,7 @@ class InsertCustomizerValidationView(param_transformInfoInterface : TransformInf
     }
 
     override def view() : String = {
-        return views.ValidationOnlyTempUtil.getInstance().view(this)
+        return ValidationOnlyTempUtil.getInstance().view(this)
     }
 
     //Needed for polyglot do not remove
@@ -167,6 +170,9 @@ class InsertCustomizerValidationView(param_transformInfoInterface : TransformInf
         return super.getTransformInfoInterface()
     }
 
+}
+
+object InsertCustomizerValidationView {
 }
 
 

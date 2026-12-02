@@ -7,27 +7,27 @@ import _root_.org.allbinary.logic.math.SmallIntegerSingletonFactory
 class NumberInSameGroupSequence private() {
     import _root_.org.allbinary.game.ag.ai.NumberInSameGroupSequence.{*}
 
-    var NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO : Integer = null
+    var NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO : Integer = scala.compiletime.uninitialized
 
-    var NUMBER_ON_SAME_TEAM_SEQUENCE_ONE : Integer = null
+    var NUMBER_ON_SAME_TEAM_SEQUENCE_ONE : Integer = scala.compiletime.uninitialized
 
-    var NUMBER_ON_SAME_TEAM_SEQUENCE_TWO : Integer = null
+    var NUMBER_ON_SAME_TEAM_SEQUENCE_TWO : Integer = scala.compiletime.uninitialized
 
-    var NUMBER_ON_SAME_TEAM_SEQUENCE_THREE : Integer = null
+    var NUMBER_ON_SAME_TEAM_SEQUENCE_THREE : Integer = scala.compiletime.uninitialized
 
-    var NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR : Integer = null
+    var NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR : Integer = scala.compiletime.uninitialized
 
-    var NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE : Integer = null
+    var NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE : Integer = scala.compiletime.uninitialized
 
-    var NUMBER_ON_SAME_TEAM_SEQUENCE_SIX : Integer = null
+    var NUMBER_ON_SAME_TEAM_SEQUENCE_SIX : Integer = scala.compiletime.uninitialized
 
-    var NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN : Integer = null
+    var NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN : Integer = scala.compiletime.uninitialized
 
-    var NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT : Integer = null
+    var NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT : Integer = scala.compiletime.uninitialized
 
-    var NUMBER_ON_SAME_TEAM_SEQUENCE_NINE : Integer = null
+    var NUMBER_ON_SAME_TEAM_SEQUENCE_NINE : Integer = scala.compiletime.uninitialized
 
-    var NUMBER_ON_SAME_TEAM_SEQUENCE : Array[Integer] = null
+    var NUMBER_ON_SAME_TEAM_SEQUENCE : Array[Integer] = scala.compiletime.uninitialized
 
     //Constructor
     {

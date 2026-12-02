@@ -27,4 +27,7 @@ class PreGameScrollSelectionForm(param_title : String, param_items : Array[ABCus
 
 }
 
+object PreGameScrollSelectionForm {
+}
+
 

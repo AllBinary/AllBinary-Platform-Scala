@@ -10,7 +10,7 @@ import _root_.org.allbinary.logic.StdUtil
 
 class EmailServerConfigurationMapping(param_emailServerConfigurationInterface : EmailServerConfigurationInterface) extends TableMappingInterface {
 
-    private var emailServerConfigurationInterface : EmailServerConfigurationInterface = null
+    private var emailServerConfigurationInterface : EmailServerConfigurationInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -36,6 +36,9 @@ class EmailServerConfigurationMapping(param_emailServerConfigurationInterface : 
         return vector
     }
 
+}
+
+object EmailServerConfigurationMapping {
 }
 
 

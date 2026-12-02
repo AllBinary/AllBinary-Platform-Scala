@@ -13,12 +13,14 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonSeps
 import _root_.tags.HelperTag
 import _root_.views.admin.inventory.download.DownloadableInventoryItemView
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class DownloadItemsRequestHelper(param_hashMap : HashMap[Object, Object], param_pageContext : PageContext) extends ModifyTable {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var downloadableItem : DownloadableItem = null
+    private var downloadableItem : DownloadableItem = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -35,14 +37,14 @@ class DownloadItemsRequestHelper(param_hashMap : HashMap[Object, Object], param_
             var vector : BasicArrayList = this.downloadableItem.toVector()
             DownloadItemsEntityFactory.getInstance().getDownloadItemsEntityInstance().insert(vector)
             var success : String = ("Successfully inserted " + this.downloadableItem.getId()) + " into downloaditems table"
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "insert()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = ("Failed to insert " + this.downloadableItem.getId()) + " into downloaditems table"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "inserts()", e)
                 }
                 return error
@@ -55,14 +57,14 @@ class DownloadItemsRequestHelper(param_hashMap : HashMap[Object, Object], param_
         try {
             DownloadItemsEntityFactory.getInstance().getDownloadItemsEntityInstance().delete(this.downloadableItem.getId())
             var success : String = "Successfully deleted"
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "delete()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to delete"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "delete()", e)
                 }
                 return error
@@ -76,14 +78,14 @@ class DownloadItemsRequestHelper(param_hashMap : HashMap[Object, Object], param_
             var success : String = "Update Successful"
             var values : HashMap[Object, Object] = this.downloadableItem.toHashMap().asInstanceOf[HashMap[Object, Object]]
             DownloadItemsEntityFactory.getInstance().getDownloadItemsEntityInstance().update(values)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF((this.downloadableItem.getId() + CommonSeps.getInstance().SPACE) + success, this, "update()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to update: " + this.downloadableItem.getId()
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "update()", e)
                 }
                 return error
@@ -92,6 +94,9 @@ class DownloadItemsRequestHelper(param_hashMap : HashMap[Object, Object], param_
         throw new IllegalStateException()
     }
 
+}
+
+object DownloadItemsRequestHelper {
 }
 
 

@@ -49,4 +49,7 @@ class AnyRandomDropCellPositionGenerator extends BaseDropCellPositionGenerator {
 
 }
 
+object AnyRandomDropCellPositionGenerator {
+}
+
 

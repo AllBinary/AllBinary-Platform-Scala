@@ -7,9 +7,9 @@ import _root_.org.allbinary.game.layer.RTSInterface
 /**  *  * @author user  */
 class HealthTechnology(param_maxLevel : Int) extends RTSInterface {
 
-    private var level : Int = 0
+    private var level : Int = scala.compiletime.uninitialized
 
-    private var maxLevel : Int = 0
+    private var maxLevel : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -71,6 +71,9 @@ class HealthTechnology(param_maxLevel : Int) extends RTSInterface {
         return false
     }
 
+}
+
+object HealthTechnology {
 }
 
 

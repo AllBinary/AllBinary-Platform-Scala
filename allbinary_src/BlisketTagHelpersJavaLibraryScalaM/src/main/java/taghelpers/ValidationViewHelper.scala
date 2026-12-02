@@ -8,33 +8,35 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.control.validate.ValidationComponentInterface
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class ValidationViewHelper(param_hashMap : HashMap[Object, Object], param_pageContext : PageContext) extends ViewHelper(param_hashMap, param_pageContext) with ValidationComponentInterface {
 
     val logUtil_ValidationViewHelper : LogUtil = LogUtil.getInstance()
 
-    private var viewInterface : ValidationComponentInterface = null
+    private var viewInterface : ValidationComponentInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
         val hashMap : HashMap[Object, Object] = param_hashMap
         val pageContext : PageContext = param_pageContext
         this.viewInterface = this.getViewObject().asInstanceOf[ValidationComponentInterface]
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
             this.logUtil_ValidationViewHelper.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
         }
     }
 
     def isValid() : _root_.java.lang.Boolean = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                 this.logUtil_ValidationViewHelper.putF("Started", this, this.commonStrings.IS_VALID)
             }
             return this.viewInterface.isValid()
         } catch {
             case e : Exception => {
                 //error += "Unknown";
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil_ValidationViewHelper.put(this.commonStrings.EXCEPTION, this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -49,7 +51,7 @@ class ValidationViewHelper(param_hashMap : HashMap[Object, Object], param_pageCo
         } catch {
             case e : Exception => {
                 //error += "Unknown";
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil_ValidationViewHelper.put(this.commonStrings.EXCEPTION, this, "validationInfo()", e)
                 }
                 return "Unknown Validation Error"
@@ -64,7 +66,7 @@ class ValidationViewHelper(param_hashMap : HashMap[Object, Object], param_pageCo
         } catch {
             case e : Exception => {
                 //error += "Unknown";
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil_ValidationViewHelper.put(this.commonStrings.EXCEPTION, this, "toValidationInfoDoc()", e)
                 }
                 return null
@@ -79,7 +81,7 @@ class ValidationViewHelper(param_hashMap : HashMap[Object, Object], param_pageCo
         } catch {
             case e : Exception => {
                 //error += "Unknown";
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil_ValidationViewHelper.put(this.commonStrings.EXCEPTION, this, "toValidationInfoNode()", e)
                 }
                 return null
@@ -88,6 +90,9 @@ class ValidationViewHelper(param_hashMap : HashMap[Object, Object], param_pageCo
         throw new IllegalStateException()
     }
 
+}
+
+object ValidationViewHelper {
 }
 
 

@@ -6,7 +6,7 @@ import _root_.org.allbinary.input.automation.robot.InputRobotInterface
 
 class InputAutomationRobotInterfaceWrapper(param_inputRobotInterface : InputRobotInterface) {
 
-    private var inputRobotInterface : InputRobotInterface = null
+    private var inputRobotInterface : InputRobotInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -22,6 +22,9 @@ class InputAutomationRobotInterfaceWrapper(param_inputRobotInterface : InputRobo
         this.inputRobotInterface = inputRobotInterface
     }
 
+}
+
+object InputAutomationRobotInterfaceWrapper {
 }
 
 

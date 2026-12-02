@@ -10,15 +10,15 @@ import _root_.org.w3c.dom.Node
 
 class TableSearchRequest(param_keywords : String, param_searchParams : SearchParams, param_xslFile : String, param_contentType : String) {
 
-    private var xslFile : String = null
+    private var xslFile : String = scala.compiletime.uninitialized
 
-    private var pageName : String = null
+    private var pageName : String = scala.compiletime.uninitialized
 
-    private var contentType : String = null
+    private var contentType : String = scala.compiletime.uninitialized
 
-    private var keywords : String = null
+    private var keywords : String = scala.compiletime.uninitialized
 
-    private var searchParams : SearchParams = null
+    private var searchParams : SearchParams = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -78,6 +78,9 @@ class TableSearchRequest(param_keywords : String, param_searchParams : SearchPar
         return ModDomHelper.createNameValueNodes(document, SearchData.FILENAME, this.getFileBaseName())
     }
 
+}
+
+object TableSearchRequest {
 }
 
 

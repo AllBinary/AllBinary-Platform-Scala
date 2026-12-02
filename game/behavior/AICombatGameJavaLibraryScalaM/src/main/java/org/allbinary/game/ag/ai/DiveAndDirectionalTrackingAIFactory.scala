@@ -26,4 +26,7 @@ class DiveAndDirectionalTrackingAIFactory extends ArtificialIntelligenceInterfac
 
 }
 
+object DiveAndDirectionalTrackingAIFactory {
+}
+
 

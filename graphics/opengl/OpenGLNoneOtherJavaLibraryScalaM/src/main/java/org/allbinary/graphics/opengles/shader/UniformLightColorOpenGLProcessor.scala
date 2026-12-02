@@ -18,4 +18,7 @@ class UniformLightColorOpenGLProcessor(param_shaderComposite : ShaderComposite, 
 
 }
 
+object UniformLightColorOpenGLProcessor {
+}
+
 

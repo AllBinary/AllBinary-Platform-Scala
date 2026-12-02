@@ -37,7 +37,7 @@ class FormInputProcessor(param_allBinaryGameCanvas : AllBinaryGameCanvas) extend
 
     private val platformKeyFactory : PlatformKeyFactory = PlatformKeyFactory.getInstance()
 
-    private var allBinaryGameCanvas : AllBinaryGameCanvas = null
+    private var allBinaryGameCanvas : AllBinaryGameCanvas = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -78,6 +78,9 @@ class FormInputProcessor(param_allBinaryGameCanvas : AllBinaryGameCanvas) extend
         }
     }
 
+}
+
+object FormInputProcessor {
 }
 
 

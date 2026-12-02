@@ -7,6 +7,7 @@ import _root_.org.allbinary.globals.URLGLOBALS
 import _root_.org.allbinary.logic.string.StringMaker
 
 class OrderItemIdGenerator() extends UniqueIdGenerator {
+    import _root_.org.allbinary.data.generator.OrderItemIdGenerator.*
 
     private val IDFILE : String = "orderitemId.unq"
 
@@ -20,6 +21,10 @@ class OrderItemIdGenerator() extends UniqueIdGenerator {
         super.setFile(stringBuffer.toString(), this.IDFILE)
     }
 
+}
+
+object OrderItemIdGenerator {
+    export UniqueIdGenerator.{*}
 }
 
 

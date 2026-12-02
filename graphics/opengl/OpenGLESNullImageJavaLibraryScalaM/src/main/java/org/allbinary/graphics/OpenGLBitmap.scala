@@ -5,8 +5,9 @@ import _root_.org.allbinary.platform.graphics.PlatformBitmapBase
 
 /**  *  * @author User  */
 class OpenGLBitmap(param_bitmap : Object) extends PlatformBitmapBase {
+    import _root_.org.allbinary.graphics.OpenGLBitmap.*
 
-    var bitmap : Object = null
+    var bitmap : Object = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -23,6 +24,10 @@ class OpenGLBitmap(param_bitmap : Object) extends PlatformBitmapBase {
     def recycle() : Unit = {
     }
 
+}
+
+object OpenGLBitmap {
+    export PlatformBitmapBase.{*}
 }
 
 

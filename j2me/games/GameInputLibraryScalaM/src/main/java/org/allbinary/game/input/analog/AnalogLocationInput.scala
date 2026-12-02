@@ -7,15 +7,15 @@ class AnalogLocationInput(param_playerId : Int) {
     import _root_.org.allbinary.game.input.analog.AnalogLocationInput.{NULL_ANALOG_LOCATION_INPUT as _, *}
     def NULL_ANALOG_LOCATION_INPUT : AnalogLocationInput = _root_.org.allbinary.game.input.analog.AnalogLocationInput.NULL_ANALOG_LOCATION_INPUT
 
-    private var playerId : Int = 0
+    private var playerId : Int = scala.compiletime.uninitialized
 
-    private var customGPoint : CustomGPoint = null
+    private var customGPoint : CustomGPoint = scala.compiletime.uninitialized
 
-    private var rz : Int = 0
+    private var rz : Int = scala.compiletime.uninitialized
 
-    private var rightTrigger : Int = 0
+    private var rightTrigger : Int = scala.compiletime.uninitialized
 
-    private var leftTrigger : Int = 0
+    private var leftTrigger : Int = scala.compiletime.uninitialized
 
     //Constructor
     {

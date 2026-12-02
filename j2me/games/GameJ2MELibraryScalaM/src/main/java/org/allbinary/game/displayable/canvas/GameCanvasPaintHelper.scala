@@ -7,7 +7,7 @@ import _root_.org.allbinary.graphics.paint.ProcessPaintable
 
 class GameCanvasPaintHelper(param_gameCanvas : AllBinaryGameCanvas) extends ProcessPaintable {
 
-    private var gameCanvas : AllBinaryGameCanvas = null
+    private var gameCanvas : AllBinaryGameCanvas = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -22,6 +22,9 @@ class GameCanvasPaintHelper(param_gameCanvas : AllBinaryGameCanvas) extends Proc
         this.gameCanvas.draw(graphics)
     }
 
+}
+
+object GameCanvasPaintHelper {
 }
 
 

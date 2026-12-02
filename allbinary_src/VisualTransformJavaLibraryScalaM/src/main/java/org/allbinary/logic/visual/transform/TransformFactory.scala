@@ -15,6 +15,8 @@ import _root_.org.allbinary.logic.visual.transform.info.TransformInfoHttpInterfa
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoObjectFactory
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class TransformFactory private() {
     import _root_.org.allbinary.logic.visual.transform.TransformFactory.{*}
@@ -26,7 +28,7 @@ class TransformFactory private() {
     //another views info and do not use request info
     def getInstance(abeClientInformation : AbeClientInformationInterface, viewName : String, ownerTransformInfoInterface : TransformInfoInterface) : TransformInterface = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
                 this.logUtil.putF("Creating Transform: " + viewName, this, this.commonStrings.GET_INSTANCE)
             }
             var ownerTransformInfoHttpInterface : TransformInfoHttpInterface = ownerTransformInfoInterface.asInstanceOf[TransformInfoHttpInterface]
@@ -38,14 +40,14 @@ class TransformFactory private() {
             transformInfoInterface.setChild()
             val anyType : Object = TransformInfoObjectFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface)
             /*          if(!(object instanceof TransformInterface))          {             throw new Exception("View Object Not Instance Of TransformInterface but is: " + ClassUtil.viewAll(object,CommonSeps.getInstance().NEW_LINE));          }          else              */
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
                 this.logUtil.putF("Created Transform: " + viewName, this, this.commonStrings.GET_INSTANCE)
             }
             return anyType.asInstanceOf[TransformInterface]
         } catch {
             case e : Exception => {
                 //String error = "Failed To Get Instance: " + viewName + "->TransformFactory";
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
                     this.logUtil.put(commonStrings.EXCEPTION, this, this.commonStrings.GET_INSTANCE, e)
                 }
                 throw e
@@ -58,7 +60,7 @@ class TransformFactory private() {
     def getInstance(abeClientInformation : AbeClientInformationInterface, propertiesHashMap : HashMap[Object, Object], pageContext : PageContext) : TransformInterface = {
         try {
             val transformInfoData : TransformInfoData = TransformInfoData.getInstance()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
                 this.logUtil.putF("Creating Transform: " + propertiesHashMap.get(transformInfoData.NAME), this, this.commonStrings.GET_INSTANCE)
             }
             val transformInfoEntity : TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
@@ -70,13 +72,13 @@ class TransformFactory private() {
             }
             val anyType : Object = TransformInfoObjectFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface)
             /*          if(!(object instanceof TransformInterface))           {             throw new Exception("View Object Not Instance Of TransformInterface but is: " +                 ClassUtil.viewAll(object,CommonSeps.getInstance().NEW_LINE));          }          else              */
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
                 this.logUtil.putF("Created Transform: " + propertiesHashMap.get(transformInfoData.NAME), this, this.commonStrings.GET_INSTANCE)
             }
             return anyType.asInstanceOf[TransformInterface]
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
                     var stringBuffer : StringMaker = new StringMaker()
                     stringBuffer.append("Failed To Get Instance: ")
                     stringBuffer.append(propertiesHashMap.get(TransformInfoData.getInstance().NAME).asInstanceOf[String])
@@ -92,19 +94,19 @@ class TransformFactory private() {
     //create a root instance from a root TransformInfoInterface
     def getInstance(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface) : TransformInterface = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
                 this.logUtil.putF("Creating Transform: " + transformInfoInterface.getName(), this, "getInstance(TransformInfoInterface)")
             }
             val anyType : Object = TransformInfoObjectFactory.getInstance().getInstance(abeClientInformation, transformInfoInterface)
             /*          if(!(object instanceof TransformInterface))           {             throw new Exception("View Object Not Instance Of TransformInterface but is: " + ClassUtil.viewAll(object,CommonSeps.getInstance().NEW_LINE));          }          else              */
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
                 this.logUtil.putF("Created Transform: " + transformInfoInterface.getName(), this, "getInstance(TransformInfoInterface)")
             }
             return anyType.asInstanceOf[TransformInterface]
         } catch {
             case e : Exception => {
                 //String error = "Failed To Get Instance: " + transformInfoInterface.getName();
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR)) {
                     this.logUtil.put(commonStrings.EXCEPTION, this, "getInstance(TransformInfoInterface)", e)
                 }
                 throw e

@@ -12,4 +12,7 @@ class TileMapPlacementVisitor {
 
 }
 
+object TileMapPlacementVisitor {
+}
+
 

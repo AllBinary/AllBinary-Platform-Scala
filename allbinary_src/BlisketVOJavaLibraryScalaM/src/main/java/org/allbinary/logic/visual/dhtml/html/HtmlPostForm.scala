@@ -13,4 +13,7 @@ class HtmlPostForm(param_action : String) extends HtmlForm(param_action) {
 
 }
 
+object HtmlPostForm {
+}
+
 

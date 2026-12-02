@@ -6,14 +6,18 @@ import _root_.java.util.HashMap
 import _root_.org.allbinary.business.user.modules.User
 import _root_.org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface
 
-class WorkflowEditorWebStoreAdminUser private (super_1 : HashMap[Object, Object], constructor_ : Unit) extends User(super_1) {
+class WorkflowEditorWebStoreAdminUser protected (jsel_ : Unit, jsel : String, jargs : Array[Any]) extends User((), if (jsel == "") "" else if (jsel == "HashMap|") "HashMap|" else "", if (jsel == "") { Array[Any]() } else if (jsel == "HashMap|") { val userHashMap : HashMap[Object, Object] = jargs(0).asInstanceOf[HashMap[Object, Object]]; Array[Any](userHashMap) } else null) {
 
-    def this(userHashMap : HashMap[Object, Object]) = {
-        this(userHashMap, ())
+    //Constructor
+    {
     }
 
     def this() = {
-        this(null, ())
+        this((), "", Array[Any]())
+    }
+
+    def this(userHashMap : HashMap[Object, Object]) = {
+        this((), "HashMap|", Array[Any](userHashMap))
     }
 
     override def validateSession(weblisketSession : WeblisketSessionInterface) : Unit = {
@@ -25,6 +29,9 @@ class WorkflowEditorWebStoreAdminUser private (super_1 : HashMap[Object, Object]
         weblisketSession.setStoreName(this.getPermissions())
     }
 
+}
+
+object WorkflowEditorWebStoreAdminUser {
 }
 
 

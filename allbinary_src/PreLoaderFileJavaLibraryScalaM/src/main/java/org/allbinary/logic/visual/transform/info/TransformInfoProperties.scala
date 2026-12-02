@@ -5,17 +5,17 @@ package org.allbinary.logic.visual.transform.info
 
 class TransformInfoProperties(param_name : String, param_label : String, param_description : String, param_objectFileName : String, param_objectConfigFileName : String, param_templateFileName : String) {
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var label : String = null
+    private var label : String = scala.compiletime.uninitialized
 
-    private var description : String = null
+    private var description : String = scala.compiletime.uninitialized
 
-    private var objectFileName : String = null
+    private var objectFileName : String = scala.compiletime.uninitialized
 
-    private var objectConfigFileName : String = null
+    private var objectConfigFileName : String = scala.compiletime.uninitialized
 
-    private var templateFileName : String = null
+    private var templateFileName : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -77,6 +77,9 @@ class TransformInfoProperties(param_name : String, param_label : String, param_d
         return this.objectConfigFileName
     }
 
+}
+
+object TransformInfoProperties {
 }
 
 

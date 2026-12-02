@@ -4,6 +4,8 @@ package org.allbinary.data.tables.advertisement.sales
 
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class AffiliateSalesEntityFactory private() {
     import _root_.org.allbinary.data.tables.advertisement.sales.AffiliateSalesEntityFactory.{*}
@@ -20,7 +22,7 @@ object AffiliateSalesEntityFactory {
             return (new AffiliateSalesEntity()).asInstanceOf[AffiliateSalesEntityInterface]
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                     val commonStrings : CommonStrings = CommonStrings.getInstance()
                     logUtil.put(commonStrings.EXCEPTION, "AffiliateEntityFactory", commonStrings.GET_INSTANCE, e)
                 }

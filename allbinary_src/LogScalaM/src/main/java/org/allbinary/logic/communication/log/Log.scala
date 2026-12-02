@@ -9,13 +9,13 @@ class Log(param_specialMessage : String, param_anyType : Object, param_functionN
 
     private val logFormatUtil : LogFormatUtil = LogFormatUtil.getInstance()
 
-    private var specialMessage : String = null
+    private var specialMessage : String = scala.compiletime.uninitialized
 
-    private var anyType : Object = null
+    private var anyType : Object = scala.compiletime.uninitialized
 
-    private var functionName : String = null
+    private var functionName : String = scala.compiletime.uninitialized
 
-    private var exception : Object = null
+    private var exception : Object = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -54,6 +54,9 @@ class Log(param_specialMessage : String, param_anyType : Object, param_functionN
         return this.logFormatUtil.get(className, this.functionName, this.specialMessage, this.exception)
     }
 
+}
+
+object Log {
 }
 
 

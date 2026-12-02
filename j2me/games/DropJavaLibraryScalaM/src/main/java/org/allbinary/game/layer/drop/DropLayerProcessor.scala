@@ -32,6 +32,7 @@ class DropLayerProcessor private() extends BasicLayerProcessor {
 }
 
 object DropLayerProcessor {
+    export BasicLayerProcessor.{*}
     private val LAYER_PROCESSOR : BasicLayerProcessor = new DropLayerProcessor()
 
     def getInstance() : BasicLayerProcessor = {

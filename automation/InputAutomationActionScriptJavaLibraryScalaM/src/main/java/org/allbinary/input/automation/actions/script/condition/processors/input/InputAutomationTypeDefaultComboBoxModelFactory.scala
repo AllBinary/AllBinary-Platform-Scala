@@ -13,7 +13,7 @@ class InputAutomationTypeDefaultComboBoxModelFactory private() {
 
 object InputAutomationTypeDefaultComboBoxModelFactory {
     def getInstance() : DefaultComboBoxModel[Object] = {
-        var defaultComboBoxModel : DefaultComboBoxModel[Object] = new DefaultComboBoxModel[Object]()
+        var defaultComboBoxModel : DefaultComboBoxModel[Object] = new DefaultComboBoxModel()
         var set : Set[Object] = InputRobotFactory.getInstance().get().keySet().asInstanceOf[Set[Object]]
         val nameArray : Array[Object] = set.toArray()
         val size : Int = nameArray.length

@@ -33,9 +33,9 @@ class VectorCenterGenerator() {
 
     private var dy : Int = 0
 
-    private var width : Int = 0
+    private var width : Int = scala.compiletime.uninitialized
 
-    private var height : Int = 0
+    private var height : Int = scala.compiletime.uninitialized
 
     def calculate(hashMap : HashMap[Object, Object]) : Unit = {
         val graphicItemArray : Array[Object] = hashMap.keySet().toArray()

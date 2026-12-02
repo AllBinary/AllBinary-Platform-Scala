@@ -10,14 +10,16 @@ import _root_.org.allbinary.logic.communication.http.request.AbResponseHandler
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.system.security.licensing.LicensingException
 import _root_.tags.CustomTagSupport
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class CustomLoaderTag() extends CustomTagSupport {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var command : String = null
+    private var command : String = scala.compiletime.uninitialized
 
-    private var webappPath : String = null
+    private var webappPath : String = scala.compiletime.uninitialized
 
     def setCommand(command : String) : Unit = {
         this.command = command
@@ -34,7 +36,7 @@ class CustomLoaderTag() extends CustomTagSupport {
             URLGLOBALS.init(urlGlobals)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "setCustomLoaderWebappPath()", e)
                 }
             }
@@ -42,9 +44,9 @@ class CustomLoaderTag() extends CustomTagSupport {
     }
 
     //         String webappPath = (String) method.invoke(object,null);
-    override def doStartTag() : Int = {
+    def doStartTag() : Int = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                 this.logUtil.putF(this.commonStrings.START, this, tagStrings.DO_START_TAG)
             }
             if (this.command != null) {
@@ -52,20 +54,23 @@ class CustomLoaderTag() extends CustomTagSupport {
                     this.setCustomLoaderWebappPath()
                 }
             }
-            return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+            return SKIP_BODY
         } catch {
             case e : LicensingException => {
                 AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
             case e : Exception => {
                 AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
         }
         throw new IllegalStateException()
     }
 
+}
+
+object CustomLoaderTag {
 }
 
 

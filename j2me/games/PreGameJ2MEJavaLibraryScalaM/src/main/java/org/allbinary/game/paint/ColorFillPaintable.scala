@@ -23,4 +23,7 @@ class ColorFillPaintable(param_basicColor : BasicColor) extends ColorFillBasePai
 
 }
 
+object ColorFillPaintable {
+}
+
 

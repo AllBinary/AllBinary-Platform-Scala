@@ -10,12 +10,12 @@ class ProfilingRefreshHelper private() extends AndroidGameStatistics {
 
     private var firstTime : Boolean = true
 
-    private var bestFrameProcessingTime : Int = 0
+    private var bestFrameProcessingTime : Int = scala.compiletime.uninitialized
 
     // private long averageFrameProcessingTime;
-    private var worstFrameProcessingTime : Int = 0
+    private var worstFrameProcessingTime : Int = scala.compiletime.uninitialized
 
-    private var frameProcessingTimeElapsed : Long = 0L
+    private var frameProcessingTimeElapsed : Long = scala.compiletime.uninitialized
 
     override def initView(view : View) : Unit = {
         super.initView(view)

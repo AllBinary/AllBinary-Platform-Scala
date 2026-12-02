@@ -18,4 +18,7 @@ class CompositeSound(param_resource : String) extends Sound(param_resource) {
 
 }
 
+object CompositeSound {
+}
+
 

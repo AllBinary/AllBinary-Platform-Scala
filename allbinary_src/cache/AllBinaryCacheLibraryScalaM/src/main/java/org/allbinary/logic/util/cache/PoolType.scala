@@ -5,7 +5,7 @@ package org.allbinary.logic.util.cache
 
 class PoolType(param_cacheType : CacheType) {
 
-    private var cacheType : CacheType = null
+    private var cacheType : CacheType = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -22,6 +22,9 @@ class PoolType(param_cacheType : CacheType) {
         return POOL_TYPE + this.getCacheType().toString()
     }
 
+}
+
+object PoolType {
 }
 
 

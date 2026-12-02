@@ -6,8 +6,9 @@ import _root_.javax.microedition.midlet.MIDlet
 import _root_.org.allbinary.canvas.Processor
 
 class MidletExitProcessor(param_midlet : MIDlet) extends Processor {
+    import _root_.org.allbinary.midlet.MidletExitProcessor.*
 
-    private var midlet : MIDlet = null
+    private var midlet : MIDlet = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -18,6 +19,10 @@ class MidletExitProcessor(param_midlet : MIDlet) extends Processor {
     override def process() : Unit = {
     }
 
+}
+
+object MidletExitProcessor {
+    export Processor.{*}
 }
 
 

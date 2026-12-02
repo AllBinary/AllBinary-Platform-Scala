@@ -13,12 +13,14 @@ import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.views.business.context.HttpContextView
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class UsersView(param_transformInfoInterface : TransformInfoInterface) extends HttpContextView(param_transformInfoInterface) with DomNodeInterface {
 
     val logUtil_UsersView : LogUtil = LogUtil.getInstance()
 
-    var userVector : BasicArrayList = null
+    var userVector : BasicArrayList = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -46,7 +48,7 @@ class UsersView(param_transformInfoInterface : TransformInfoInterface) extends H
             return usersNode
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XSLLOGGINGERROR)) {
                     this.logUtil_UsersView.put(this.commonStrings.FAILURE, this, "toXmlNode", e)
                 }
                 return null
@@ -65,7 +67,7 @@ class UsersView(param_transformInfoInterface : TransformInfoInterface) extends H
             return super.view()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil_UsersView.put(this.commonStrings.EXCEPTION, this, "view()", e)
                 }
                 throw e
@@ -74,6 +76,9 @@ class UsersView(param_transformInfoInterface : TransformInfoInterface) extends H
         throw new IllegalStateException()
     }
 
+}
+
+object UsersView {
 }
 
 

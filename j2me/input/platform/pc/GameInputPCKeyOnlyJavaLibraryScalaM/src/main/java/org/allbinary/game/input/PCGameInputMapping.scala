@@ -7,6 +7,7 @@ import _root_.org.allbinary.game.input.mapping.PersistentInputMapping
 import _root_.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 
 class PCGameInputMapping() extends PersistentInputMapping(GamePersistanceStrings.getInstance().SAVED_INPUT_CONFIGURATION_RECORD_ID) {
+    import _root_.org.allbinary.game.input.PCGameInputMapping.*
 
     override def init(abeClientInformation : AbeClientInformationInterface) : Unit = {
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.INIT)
@@ -31,6 +32,10 @@ class PCGameInputMapping() extends PersistentInputMapping(GamePersistanceStrings
         return false
     }
 
+}
+
+object PCGameInputMapping {
+    export PersistentInputMapping.{*}
 }
 
 

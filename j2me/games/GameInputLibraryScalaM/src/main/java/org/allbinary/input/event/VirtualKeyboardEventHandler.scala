@@ -44,6 +44,7 @@ class VirtualKeyboardEventHandler private() extends BasicEventHandler {
 }
 
 object VirtualKeyboardEventHandler {
+    export BasicEventHandler.{*}
     private val gameKeyEventHandler : VirtualKeyboardEventHandler = new VirtualKeyboardEventHandler()
 
     def getInstance() : VirtualKeyboardEventHandler = {

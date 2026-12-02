@@ -6,9 +6,10 @@ import _root_.org.allbinary.media.graphics.geography.map.BasicGeographicMap
 import _root_.org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
 
 class PathFindingNodeCostInfoFactory(param_max : Int) extends PathFindingNodeCostInfoFactoryBase {
+    import _root_.org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactory.*
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    private var pathFindingNodeCostInfoAdjacencyList : Array[Array[PathFindingNodeCostInfo]] = null
+    private var pathFindingNodeCostInfoAdjacencyList : Array[Array[PathFindingNodeCostInfo]] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -44,6 +45,10 @@ class PathFindingNodeCostInfoFactory(param_max : Int) extends PathFindingNodeCos
         return this.getInstance(comingFromGeographicMapCellPosition, geographicMapCellPosition).totalCostP
     }
 
+}
+
+object PathFindingNodeCostInfoFactory {
+    export PathFindingNodeCostInfoFactoryBase.{*}
 }
 
 

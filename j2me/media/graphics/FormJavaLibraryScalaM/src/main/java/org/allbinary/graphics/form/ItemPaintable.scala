@@ -11,4 +11,7 @@ class ItemPaintable {
 
 }
 
+object ItemPaintable {
+}
+
 

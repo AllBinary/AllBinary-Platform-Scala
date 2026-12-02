@@ -26,4 +26,7 @@ class LifeLayerCircularStaticPool(param_allbinaryLayerFactoryInterface : AllBina
 
 }
 
+object LifeLayerCircularStaticPool {
+}
+
 

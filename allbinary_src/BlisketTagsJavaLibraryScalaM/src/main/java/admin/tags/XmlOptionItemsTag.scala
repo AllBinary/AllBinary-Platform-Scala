@@ -15,4 +15,7 @@ class XmlOptionItemsTag() extends TableTag {
 
 }
 
+object XmlOptionItemsTag {
+}
+
 

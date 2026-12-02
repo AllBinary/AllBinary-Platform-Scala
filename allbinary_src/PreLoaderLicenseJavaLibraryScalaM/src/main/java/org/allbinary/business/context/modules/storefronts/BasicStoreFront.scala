@@ -10,64 +10,65 @@ import _root_.org.allbinary.logic.string.tokens.Tokenizer
 import _root_.org.allbinary.string.CommonSeps
 import _root_.org.allbinary.util.BasicArrayList
 import _root_.org.allbinary.util.BasicArrayListD
+import _root_.org.allbinary.globals.URLGLOBALS
 
 class BasicStoreFront() extends BasicStoreFrontInterface {
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var userName : String = null
+    private var userName : String = scala.compiletime.uninitialized
 
-    private var basketName : String = null
+    private var basketName : String = scala.compiletime.uninitialized
 
-    private var homeHostName : String = null
+    private var homeHostName : String = scala.compiletime.uninitialized
 
-    private var homeHostNamePath : String = null
+    private var homeHostNamePath : String = scala.compiletime.uninitialized
 
-    private var hostName : String = null
+    private var hostName : String = scala.compiletime.uninitialized
 
-    private var hostNamePath : String = null
+    private var hostNamePath : String = scala.compiletime.uninitialized
 
-    private var testHomeHostName : String = null
+    private var testHomeHostName : String = scala.compiletime.uninitialized
 
-    private var testHomeHostNamePath : String = null
+    private var testHomeHostNamePath : String = scala.compiletime.uninitialized
 
-    private var testHostName : String = null
+    private var testHostName : String = scala.compiletime.uninitialized
 
-    private var testHostNamePath : String = null
+    private var testHostNamePath : String = scala.compiletime.uninitialized
 
-    private var imagePath : String = null
+    private var imagePath : String = scala.compiletime.uninitialized
 
-    private var staticPath : String = null
+    private var staticPath : String = scala.compiletime.uninitialized
 
-    private var categoryPath : String = null
+    private var categoryPath : String = scala.compiletime.uninitialized
 
-    private var inventoryControl : String = null
+    private var inventoryControl : String = scala.compiletime.uninitialized
 
-    private var subStores : String = null
+    private var subStores : String = scala.compiletime.uninitialized
 
-    private var tagLocation : String = null
+    private var tagLocation : String = scala.compiletime.uninitialized
 
-    private var packageLocation : String = null
+    private var packageLocation : String = scala.compiletime.uninitialized
 
-    private var ftp : String = null
+    private var ftp : String = scala.compiletime.uninitialized
 
-    private var ftpPath : String = null
+    private var ftpPath : String = scala.compiletime.uninitialized
 
-    private var ftpUserName : String = null
+    private var ftpUserName : String = scala.compiletime.uninitialized
 
-    private var ftpPassword : String = null
+    private var ftpPassword : String = scala.compiletime.uninitialized
 
-    private var testFtp : String = null
+    private var testFtp : String = scala.compiletime.uninitialized
 
-    private var testFtpPath : String = null
+    private var testFtpPath : String = scala.compiletime.uninitialized
 
-    private var testFtpUserName : String = null
+    private var testFtpUserName : String = scala.compiletime.uninitialized
 
-    private var testFtpPassword : String = null
+    private var testFtpPassword : String = scala.compiletime.uninitialized
 
-    private var timeCreated : String = null
+    private var timeCreated : String = scala.compiletime.uninitialized
 
-    private var lastModified : String = null
+    private var lastModified : String = scala.compiletime.uninitialized
 
     def this(storeHashMap : HashMap[Object, Object]) = {
         this()
@@ -105,13 +106,13 @@ class BasicStoreFront() extends BasicStoreFrontInterface {
     //these files should be copied to the real server + staticpages path probably with ftp
     def getTestHtmlPath() : String = {
         //in testing mode return the test location else return the working location
-        return String.valueOf(_root_.org.allbinary.globals.URLGLOBALS.getTestHtmlPath()) + this.getCurrentHostNamePath()
+        return URLGLOBALS.getTestHtmlPath() + this.getCurrentHostNamePath()
     }
 
     def getCurrentHostName() : String = {
         var location : String = null
         //in testing mode return the test location else return the working location
-        if (_root_.org.allbinary.globals.URLGLOBALS.isTestingMode()) {
+        if (URLGLOBALS.isTestingMode()) {
             location = this.getTestHostName()
         } else {
             location = this.getHostName()
@@ -122,7 +123,7 @@ class BasicStoreFront() extends BasicStoreFrontInterface {
     def getCurrentHostNamePath() : String = {
         var location : String = null
         //in testing mode return the test location else return the working location
-        if (_root_.org.allbinary.globals.URLGLOBALS.isTestingMode()) {
+        if (URLGLOBALS.isTestingMode()) {
             location = this.getTestHostNamePath()
         } else {
             location = this.getHostNamePath()
@@ -133,7 +134,7 @@ class BasicStoreFront() extends BasicStoreFrontInterface {
     def getCurrentHomeHostName() : String = {
         var location : String = null
         //in testing mode return the test location else return the working location
-        if (_root_.org.allbinary.globals.URLGLOBALS.isTestingMode()) {
+        if (URLGLOBALS.isTestingMode()) {
             location = this.getTestHomeHostName()
         } else {
             location = this.getHomeHostName()
@@ -144,7 +145,7 @@ class BasicStoreFront() extends BasicStoreFrontInterface {
     def getCurrentHomeHostNamePath() : String = {
         var location : String = null
         //in testing mode return the test location else return the working location
-        if (_root_.org.allbinary.globals.URLGLOBALS.isTestingMode()) {
+        if (URLGLOBALS.isTestingMode()) {
             location = this.getTestHomeHostNamePath()
         } else {
             location = this.getHomeHostNamePath()
@@ -270,6 +271,9 @@ class BasicStoreFront() extends BasicStoreFrontInterface {
         return this.lastModified
     }
 
+}
+
+object BasicStoreFront {
 }
 
 

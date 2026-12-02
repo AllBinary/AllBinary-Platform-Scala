@@ -35,4 +35,7 @@ class UpgradableWideRTSLayerPaintable(param_upgradableRTSLayerHudPaintable : Upg
 
 }
 
+object UpgradableWideRTSLayerPaintable {
+}
+
 

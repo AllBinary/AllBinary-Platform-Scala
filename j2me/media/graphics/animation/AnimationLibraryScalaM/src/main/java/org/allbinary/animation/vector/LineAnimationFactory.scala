@@ -10,7 +10,7 @@ import _root_.org.allbinary.media.ScaleProperties
 /**  *  * @author user  */
 class LineAnimationFactory(param_basicColor : BasicColor) extends AnimationInterfaceFactoryInterface {
 
-    private var basicColor : BasicColor = null
+    private var basicColor : BasicColor = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -25,6 +25,9 @@ class LineAnimationFactory(param_basicColor : BasicColor) extends AnimationInter
     override def setInitialScale(scaleProperties : ScaleProperties) : Unit = {
     }
 
+}
+
+object LineAnimationFactory {
 }
 
 

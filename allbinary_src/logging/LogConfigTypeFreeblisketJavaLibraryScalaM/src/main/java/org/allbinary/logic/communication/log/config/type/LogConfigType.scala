@@ -11,9 +11,9 @@ class LogConfigType(param_name : String, param_description : String) {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var description : String = null
+    private var description : String = scala.compiletime.uninitialized
 
     //Constructor
     {

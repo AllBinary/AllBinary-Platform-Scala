@@ -6,9 +6,9 @@ import _root_.org.allbinary.game.physics.velocity.VelocityProperties
 
 class VehicleProperties(param_velocityProperties : VelocityProperties, param_vehicleFrictionProperties : VehicleFrictionProperties) {
 
-    private var velocityProperties : VelocityProperties = null
+    private var velocityProperties : VelocityProperties = scala.compiletime.uninitialized
 
-    private var vehicleFrictionProperties : VehicleFrictionProperties = null
+    private var vehicleFrictionProperties : VehicleFrictionProperties = scala.compiletime.uninitialized
 
     //private final int TAIL_SPIN_SPEED = 10 * 1000 * 1000;
     //Constructor
@@ -31,6 +31,9 @@ class VehicleProperties(param_velocityProperties : VelocityProperties, param_veh
         return this.velocityProperties
     }
 
+}
+
+object VehicleProperties {
 }
 
 

@@ -13,9 +13,9 @@ class SaveHighScoreRunnable(param_isLast : Boolean, param_textBox : HighScoreTex
     private val progressCanvas : ProgressCanvas = ProgressCanvasFactory.getInstance()
 
     //Fields instead of the captured locals so the class does not need the enclosing method, such as in C#
-    private var isLast : Boolean = false
+    private var isLast : Boolean = scala.compiletime.uninitialized
 
-    private var textBox : HighScoreTextBox = null
+    private var textBox : HighScoreTextBox = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -43,6 +43,9 @@ class SaveHighScoreRunnable(param_isLast : Boolean, param_textBox : HighScoreTex
         }
     }
 
+}
+
+object SaveHighScoreRunnable {
 }
 
 

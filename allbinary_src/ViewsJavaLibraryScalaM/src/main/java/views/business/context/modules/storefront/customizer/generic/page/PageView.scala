@@ -5,6 +5,8 @@ package views.business.context.modules.storefront.customizer.generic.page
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.views.business.context.modules.storefront.HttpStoreComponentView
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 //implements DomNodeInterface
 class PageView(param_transformInfoInterface : TransformInfoInterface) extends HttpStoreComponentView(param_transformInfoInterface) {
@@ -14,7 +16,7 @@ class PageView(param_transformInfoInterface : TransformInfoInterface) extends Ht
     //Constructor
     {
         val transformInfoInterface : TransformInfoInterface = param_transformInfoInterface
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil_PageView.putF("View Name: " + transformInfoInterface.getName(), this, this.commonStrings.CONSTRUCTOR)
         }
     }
@@ -26,7 +28,7 @@ class PageView(param_transformInfoInterface : TransformInfoInterface) extends Ht
             return super.view()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil_PageView.put(this.commonStrings.EXCEPTION, this, "view()", e)
                 }
                 throw e
@@ -35,6 +37,9 @@ class PageView(param_transformInfoInterface : TransformInfoInterface) extends Ht
         throw new IllegalStateException()
     }
 
+}
+
+object PageView {
 }
 
 

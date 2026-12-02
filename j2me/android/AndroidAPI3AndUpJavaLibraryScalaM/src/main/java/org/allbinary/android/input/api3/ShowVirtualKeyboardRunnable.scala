@@ -15,7 +15,7 @@ class ShowVirtualKeyboardRunnable(param_activity : Activity) extends Runnable {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var activity : Activity = null
+    private var activity : Activity = scala.compiletime.uninitialized
 
     //private int index = 3;
     //Constructor
@@ -42,6 +42,9 @@ class ShowVirtualKeyboardRunnable(param_activity : Activity) extends Runnable {
         }
     }
 
+}
+
+object ShowVirtualKeyboardRunnable {
 }
 
 

@@ -26,7 +26,7 @@ class TouchButtonRecognizer() {
     val currentlyPressedTouchButtonSingleton : CurrentlyPressedTouchButtonSingleton = CurrentlyPressedTouchButtonSingleton.getInstance()
 
     //CurrentlyPressedTouchButtonSingletonDebug.getInstance();
-    private var releaseHelper : ReleaseHelper = null
+    private var releaseHelper : ReleaseHelper = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -121,6 +121,9 @@ class TouchButtonRecognizer() {
         return false
     }
 
+}
+
+object TouchButtonRecognizer {
 }
 
 

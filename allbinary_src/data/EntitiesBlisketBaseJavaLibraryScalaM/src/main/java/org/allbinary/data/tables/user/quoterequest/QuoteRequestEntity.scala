@@ -14,6 +14,8 @@ import _root_.org.allbinary.logic.StdUtil
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.communication.sql.AbSqlBean
 import _root_.org.allbinary.logic.string.StringMaker
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class QuoteRequestEntity() extends AbSqlBean(new UserDbInitInfo()) with QuoteRequestEntityInterface {
 
@@ -29,12 +31,12 @@ class QuoteRequestEntity() extends AbSqlBean(new UserDbInitInfo()) with QuoteReq
     override def insert(values : BasicArrayList) : Unit = {
         try {
             super.insert(values)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_QuoteRequestEntity.putF(this.commonStrings.SUCCESS, this, INSERT)
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_QuoteRequestEntity.put(this.commonStrings.FAILURE, this, INSERT, e)
                 }
             }
@@ -47,7 +49,7 @@ class QuoteRequestEntity() extends AbSqlBean(new UserDbInitInfo()) with QuoteReq
         row.put(QuoteRequestData.getInstance().ID, Integer.toString(id))
         var quoteRequestHashMap : HashMap[Object, Object] = super.getRow(row).asInstanceOf[HashMap[Object, Object]]
         if (quoteRequestHashMap != null) {
-            return new _root_.org.allbinary.business.user.quoterequest.QuoteRequest(quoteRequestHashMap)
+            return new QuoteRequest(quoteRequestHashMap)
         } else {
             return null
         }
@@ -61,12 +63,12 @@ class QuoteRequestEntity() extends AbSqlBean(new UserDbInitInfo()) with QuoteReq
     override def deleteWhere(key : String, value : String) : Unit = {
         try {
             super.deleteWhere(key, value)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_QuoteRequestEntity.putF(this.commonStrings.SUCCESS, this, "deleteWhere")
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_QuoteRequestEntity.put(this.commonStrings.FAILURE, this, "deleteWhere", e)
                 }
             }
@@ -115,6 +117,9 @@ class QuoteRequestEntity() extends AbSqlBean(new UserDbInitInfo()) with QuoteReq
         super.updateWhere(UserData.USERNAME, userName, updatedValues)
     }
 
+}
+
+object QuoteRequestEntity {
 }
 
 

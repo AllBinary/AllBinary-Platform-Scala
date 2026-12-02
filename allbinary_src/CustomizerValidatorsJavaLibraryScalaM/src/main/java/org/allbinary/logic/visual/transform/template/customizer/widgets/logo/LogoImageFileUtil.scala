@@ -13,9 +13,9 @@ class LogoImageFileUtil(param_imageAbPath : AbPath, param_imageFile : String) {
 
     private val directory : Directory = Directory.getInstance()
 
-    private var fileName : String = null
+    private var fileName : String = scala.compiletime.uninitialized
 
-    private var imageFileAbPath : AbPath = null
+    private var imageFileAbPath : AbPath = scala.compiletime.uninitialized
 
     //Save to default file type
     //Constructor
@@ -38,6 +38,9 @@ class LogoImageFileUtil(param_imageAbPath : AbPath, param_imageFile : String) {
         FileUtil.getInstance().write(new ByteArrayInputStream(fileItem.get()), originalImageFile)
     }
 
+}
+
+object LogoImageFileUtil {
 }
 
 

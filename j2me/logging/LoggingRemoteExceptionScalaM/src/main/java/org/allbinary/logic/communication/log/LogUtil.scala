@@ -23,7 +23,7 @@ class LogUtil private() {
 
     private var timeDelayHelper : TimeDelayHelper = new TimeDelayHelper(200000)
 
-    var abeClientInformation : AbeClientInformationInterface = null
+    var abeClientInformation : AbeClientInformationInterface = scala.compiletime.uninitialized
 
     private val stringBuffer : StringMaker = new StringMaker()
 

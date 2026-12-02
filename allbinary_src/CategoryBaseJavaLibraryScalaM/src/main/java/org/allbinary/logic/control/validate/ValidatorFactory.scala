@@ -7,4 +7,7 @@ class ValidatorFactory private() {
 
 }
 
+object ValidatorFactory {
+}
+
 

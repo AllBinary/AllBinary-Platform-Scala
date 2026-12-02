@@ -24,6 +24,8 @@ import _root_.org.allbinary.string.CommonStrings
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.org.w3c.dom.NodeList
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class TaxFactory private() {
     import _root_.org.allbinary.business.user.commerce.money.tax.TaxFactory.{*}
@@ -63,12 +65,12 @@ class TaxFactory private() {
                         val className : String = DomNodeHelper.getTextNodeValue(classNameNode)
                         return AbeFactory.getInstance().getInstance(abeClientInformation, className).asInstanceOf[TaxModuleInterface]
                     } else {
-                        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAX)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAX)) {
                             this.logUtil.putF("Class Node Null", this, this.commonStrings.GET_INSTANCE)
                         }
                     }
                 } else {
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAX)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAX)) {
                         this.logUtil.putF("Tax Name Node Node Children", this, this.commonStrings.GET_INSTANCE)
                     }
                 }

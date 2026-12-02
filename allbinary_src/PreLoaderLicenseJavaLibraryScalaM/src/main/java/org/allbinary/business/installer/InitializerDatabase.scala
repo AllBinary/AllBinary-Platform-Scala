@@ -14,6 +14,8 @@ import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.logic.string.StringValidationUtil
 import _root_.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class InitializerDatabase private () {
     import _root_.org.allbinary.business.installer.InitializerDatabase.{*}
@@ -21,19 +23,19 @@ class InitializerDatabase private () {
     val logUtil : LogUtil = LogUtil.getInstance()
 
     //private HttpServletRequest request;
-    private var adminDbUserName : String = null
+    private var adminDbUserName : String = scala.compiletime.uninitialized
 
-    private var adminDbPassword : String = null
+    private var adminDbPassword : String = scala.compiletime.uninitialized
 
-    private var adminJdbcDriver : String = null
+    private var adminJdbcDriver : String = scala.compiletime.uninitialized
 
-    private var adminSchema : String = null
+    private var adminSchema : String = scala.compiletime.uninitialized
 
-    private var adminServer : String = null
+    private var adminServer : String = scala.compiletime.uninitialized
 
-    private var adminPort : String = null
+    private var adminPort : String = scala.compiletime.uninitialized
 
-    private var initDb : DynamicInitDb = null
+    private var initDb : DynamicInitDb = scala.compiletime.uninitialized
 
     def this(abeClientInformation : AbeClientInformationInterface, map : Map[Object, Object]) = {
         this()
@@ -99,7 +101,7 @@ class InitializerDatabase private () {
             return true
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().PRELOADERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR)) {
                     val commonStrings : CommonStrings = CommonStrings.getInstance()
                     this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.IS_VALID, e)
                 }

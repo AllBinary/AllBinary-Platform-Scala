@@ -5,12 +5,17 @@ package org.allbinary.graphics.opengles
 import _root_.org.allbinary.game.configuration.feature.Feature
 
 class OpenGLFeature(param_name : String) extends Feature(param_name) {
+    import _root_.org.allbinary.graphics.opengles.OpenGLFeature.*
 
     //Constructor
     {
         val name : String = param_name
     }
 
+}
+
+object OpenGLFeature {
+    export Feature.{*}
 }
 
 

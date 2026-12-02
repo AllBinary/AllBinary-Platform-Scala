@@ -22,9 +22,9 @@ class Features private() {
 
     private val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var list : BasicArrayList = null
+    private var list : BasicArrayList = scala.compiletime.uninitialized
 
-    private var defaultList : BasicArrayList = null
+    private var defaultList : BasicArrayList = scala.compiletime.uninitialized
 
     //Constructor
     {

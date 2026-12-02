@@ -24,6 +24,8 @@ import _root_.org.allbinary.string.CommonStrings
 import _root_.org.apache.commons.fileupload.FileItem
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class UpdateFileValidationView(param_transformInfoInterface : TransformInfoInterface) extends InventoryItemView(param_transformInfoInterface) with ValidationComponentInterface {
     import _root_.views.admin.inventory.UpdateFileValidationView.{*}
@@ -40,13 +42,13 @@ class UpdateFileValidationView(param_transformInfoInterface : TransformInfoInter
         try {
             var command : String = this.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND).asInstanceOf[String]
             if ((command == null) || (command.compareTo(UpdateFileValidationView.UPDATEPRODUCT) != 0)) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_UpdateFileValidationView.putF("Invalid AdminCommand=" + command, this, this.commonStrings.IS_VALID)
                 }
                 return _root_.java.lang.Boolean.FALSE
             }
             if (new BasicItemValidation(this.itemInterface).isValid() == _root_.java.lang.Boolean.FALSE) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_UpdateFileValidationView.putF("BasicItem is not valid", this, this.commonStrings.IS_VALID)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -60,7 +62,7 @@ class UpdateFileValidationView(param_transformInfoInterface : TransformInfoInter
             var fullCategory : String = stringBuffer.toString()
             var categoryFile : AbFile = AbFile.createAbFile(fullCategory)
             if (!categoryFile.isDirectory()) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_UpdateFileValidationView.putF("Category Does Not Exist: " + fullCategory, this, this.commonStrings.IS_VALID)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -82,7 +84,7 @@ class UpdateFileValidationView(param_transformInfoInterface : TransformInfoInter
             return _root_.java.lang.Boolean.TRUE
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_UpdateFileValidationView.put("Exception in validation", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -108,7 +110,7 @@ class UpdateFileValidationView(param_transformInfoInterface : TransformInfoInter
         stringBuffer.append(new BasicItemValidation(this.itemInterface).validationInfo())
         var storeFrontInterface : StoreFrontInterface = StoreFrontFactory.getInstance(this.getWeblisketSession().getStoreName())
         var fullCategory : String = (URLGLOBALS.getWebappPath().asInstanceOf[String] + storeFrontInterface.getCurrentHostNamePath()) + this.itemInterface.getCategory()
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil_UpdateFileValidationView.putF("Category: " + fullCategory, this, "validationInfo()")
         }
         try {
@@ -117,7 +119,7 @@ class UpdateFileValidationView(param_transformInfoInterface : TransformInfoInter
             }
         } catch {
             case e : MoneyException => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_UpdateFileValidationView.putF("Existing Item With MoneyException", this, "validationInfo()")
                 }
             }
@@ -142,7 +144,7 @@ class UpdateFileValidationView(param_transformInfoInterface : TransformInfoInter
                     return _root_.java.lang.Boolean.FALSE
                 }
             } else {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     var stringBuffer : StringMaker = new StringMaker()
                     stringBuffer.append("File Size To Large: ")
                     stringBuffer.appendlong(size)
@@ -188,6 +190,7 @@ class UpdateFileValidationView(param_transformInfoInterface : TransformInfoInter
 }
 
 object UpdateFileValidationView {
+    export InventoryItemView.{*}
     private val UPDATEPRODUCT : String = CommonStrings.getInstance().UPDATE
 
 }

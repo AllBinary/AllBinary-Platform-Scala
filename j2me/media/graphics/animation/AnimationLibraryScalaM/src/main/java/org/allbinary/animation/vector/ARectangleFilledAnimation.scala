@@ -6,9 +6,9 @@ import _root_.org.allbinary.graphics.color.BasicColorFactory
 
 class ARectangleFilledAnimation() extends RectangleFilledAnimation(0, 0, BasicColorFactory.getInstance().BLACK) {
 
-    var x : Int = 0
+    var x : Int = scala.compiletime.uninitialized
 
-    var y : Int = 0
+    var y : Int = scala.compiletime.uninitialized
 
     override def nextFrame() : Unit = {
     }
@@ -17,6 +17,9 @@ class ARectangleFilledAnimation() extends RectangleFilledAnimation(0, 0, BasicCo
         super.paintXY(graphics, this.x, this.y)
     }
 
+}
+
+object ARectangleFilledAnimation {
 }
 
 

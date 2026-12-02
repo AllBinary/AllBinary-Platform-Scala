@@ -10,7 +10,7 @@ import _root_.org.w3c.dom.Node
 
 class StoreFrontAdvertisementsStatisticsView(param_storeFrontAdvertisementsStatisticsInterface : StoreFrontAdvertisementsStatisticsInterface) extends DomNodeInterface {
 
-    private var storeFrontAdvertisementsStatisticsInterface : StoreFrontAdvertisementsStatisticsInterface = null
+    private var storeFrontAdvertisementsStatisticsInterface : StoreFrontAdvertisementsStatisticsInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -24,6 +24,9 @@ class StoreFrontAdvertisementsStatisticsView(param_storeFrontAdvertisementsStati
         return node
     }
 
+}
+
+object StoreFrontAdvertisementsStatisticsView {
 }
 
 

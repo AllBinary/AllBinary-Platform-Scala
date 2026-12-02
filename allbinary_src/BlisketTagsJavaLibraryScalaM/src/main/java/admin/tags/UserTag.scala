@@ -10,9 +10,9 @@ import _root_.org.allbinary.logic.communication.http.request.AbResponseHandler
 
 class UserTag() extends TableTag {
 
-    private var role : String = null
+    private var role : String = scala.compiletime.uninitialized
 
-    private var enable : String = null
+    private var enable : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -35,16 +35,19 @@ class UserTag() extends TableTag {
             if (this.isEnabled()) {
                 return super.doStartTag()
             }
-            return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+            return SKIP_BODY
         } catch {
             case e : Exception => {
                 AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
         }
         throw new IllegalStateException()
     }
 
+}
+
+object UserTag {
 }
 
 

@@ -5,8 +5,9 @@ package org.allbinary.media.image.search
 import _root_.org.allbinary.logic.util.event.AllBinaryEventObject
 
 class ImageComparisonSearchResultsEvent(param_anyType : Object, param_imageComparisonSearch : ImageComparisonSearch) extends AllBinaryEventObject(param_anyType) {
+    import _root_.org.allbinary.media.image.search.ImageComparisonSearchResultsEvent.*
 
-    private var imageComparisonSearch : ImageComparisonSearch = null
+    private var imageComparisonSearch : ImageComparisonSearch = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -23,6 +24,10 @@ class ImageComparisonSearchResultsEvent(param_anyType : Object, param_imageCompa
         this.imageComparisonSearch = imageComparisonSearch
     }
 
+}
+
+object ImageComparisonSearchResultsEvent {
+    export AllBinaryEventObject.{*}
 }
 
 

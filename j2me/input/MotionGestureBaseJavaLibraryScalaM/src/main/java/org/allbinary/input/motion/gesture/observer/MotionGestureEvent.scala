@@ -17,7 +17,7 @@ class MotionGestureEvent(param_source : Object, param_id : Int, param_motionGest
 
     private var motionGesture : MotionGestureInput = TouchMotionGestureFactory.getInstance().NO_MOTION
 
-    private var id : Int = 0
+    private var id : Int = scala.compiletime.uninitialized
 
     private var previousPoint : GPoint = PointFactory.getInstance().ZERO_ZERO
 
@@ -82,6 +82,7 @@ class MotionGestureEvent(param_source : Object, param_id : Int, param_motionGest
 }
 
 object MotionGestureEvent {
+    export AllBinaryEventObject.{*}
     private val PREVIOUS : String = " Previous: "
 
     private val HASHCODE : String = " hashcode: "

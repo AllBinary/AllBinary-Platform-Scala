@@ -11,6 +11,7 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
 
 class Replace private () {
     import _root_.org.allbinary.logic.string.regex.replace.Replace.{*}
@@ -26,7 +27,7 @@ class Replace private () {
 
     private val FOUND_KEY : String = "found key total: "
 
-    private var hashMap : HashMap[Object, Object] = null
+    private var hashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
     def this(key : String, value : String) = {
         this()
@@ -73,7 +74,7 @@ class Replace private () {
                 var begin2 : Int = 0
 
                 {
-                    scala.util.boundary { (break_N73103 : scala.util.boundary.Label[Unit]) ?=>
+                    scala.util.boundary { (break_N71783 : scala.util.boundary.Label[Unit]) ?=>
                         while (index < replace.length()) {
                             val begin : Int = replace.indexOf(keys(0), index)
                             if (begin != -1) {
@@ -105,10 +106,10 @@ class Replace private () {
                                 }
                                 totalNumberOfReplaces += 1
                                 if ((total != Integer.MIN_VALUE) && (totalNumberOfReplaces >= total)) {
-                                    scala.util.boundary.break()(using break_N73103)
+                                    scala.util.boundary.break()(using break_N71783)
                                 }
                             } else {
-                                scala.util.boundary.break()(using break_N73103)
+                                scala.util.boundary.break()(using break_N71783)
                             }
                         }
                     }
@@ -118,7 +119,7 @@ class Replace private () {
         }
         //}
         if (totalNumberOfReplaces > 0) {
-            if (LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().REPLACE)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().REPLACE)) {
                 this.logUtil.putF("Total Number Of Replaces: " + totalNumberOfReplaces, this, this.ALL)
             }
         }
@@ -144,7 +145,7 @@ class Replace private () {
                 var index : Int = 0
 
                 {
-                    scala.util.boundary { (break_N75030 : scala.util.boundary.Label[Unit]) ?=>
+                    scala.util.boundary { (break_N73654 : scala.util.boundary.Label[Unit]) ?=>
                         while (index < replace.length()) {
                             newStringBuffer.delete(0, newStringBuffer.length())
                             val begin : Int = replace.indexOf(key, index)
@@ -160,7 +161,7 @@ class Replace private () {
                                     totalNumberOfReplaces += 1
                                 }
                             } else {
-                                scala.util.boundary.break()(using break_N75030)
+                                scala.util.boundary.break()(using break_N73654)
                             }
                         }
                     }
@@ -169,7 +170,7 @@ class Replace private () {
             }
         }
         //}
-        if (LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().REPLACE)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().REPLACE)) {
             this.logUtil.putF("Total Number Of Replaces: " + totalNumberOfReplaces, this, this.ALL)
         }
         return replace

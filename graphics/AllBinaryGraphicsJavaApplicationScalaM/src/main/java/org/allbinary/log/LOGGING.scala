@@ -28,7 +28,7 @@ class LOGGING private(param_value : String) {
     def TEXTEVENT : LOGGING = _root_.org.allbinary.log.LOGGING.TEXTEVENT
     def WINDOWEVENT : LOGGING = _root_.org.allbinary.log.LOGGING.WINDOWEVENT
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
     //Constructor
     {

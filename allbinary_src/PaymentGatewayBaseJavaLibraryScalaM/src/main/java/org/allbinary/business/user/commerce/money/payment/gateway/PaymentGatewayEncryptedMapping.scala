@@ -9,7 +9,7 @@ import _root_.org.allbinary.data.tables.TableMappingInterface
 
 class PaymentGatewayEncryptedMapping(param_paymentGatewayInterface : PaymentGatewayInterface) extends TableMappingInterface {
 
-    private var paymentGatewayInterface : PaymentGatewayInterface = null
+    private var paymentGatewayInterface : PaymentGatewayInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -19,7 +19,7 @@ class PaymentGatewayEncryptedMapping(param_paymentGatewayInterface : PaymentGate
 
     //This is used to update db entries
     def toHashMap() : HashMap[Object, Object] = {
-        return this.paymentGatewayInterface.toHashMap(true)
+        return this.paymentGatewayInterface.toHashMap(true).asInstanceOf[HashMap[Object, Object]]
     }
 
     //This is used for db updates
@@ -31,6 +31,9 @@ class PaymentGatewayEncryptedMapping(param_paymentGatewayInterface : PaymentGate
         return this.paymentGatewayInterface.getKey().asInstanceOf[Object]
     }
 
+}
+
+object PaymentGatewayEncryptedMapping {
 }
 
 

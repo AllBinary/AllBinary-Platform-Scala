@@ -8,23 +8,23 @@ import _root_.org.allbinary.string.CommonSeps
 
 class DbConnectionInfo() extends DatabaseConnectionInfoInterface {
 
-    private var jdbcDriver : String = null
+    private var jdbcDriver : String = scala.compiletime.uninitialized
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var userName : String = null
+    private var userName : String = scala.compiletime.uninitialized
 
-    private var password : String = null
+    private var password : String = scala.compiletime.uninitialized
 
-    private var schema : String = null
+    private var schema : String = scala.compiletime.uninitialized
 
-    private var server : String = null
+    private var server : String = scala.compiletime.uninitialized
 
-    private var port : String = null
+    private var port : String = scala.compiletime.uninitialized
 
-    private var url : String = null
+    private var url : String = scala.compiletime.uninitialized
 
-    private var host : String = null
+    private var host : String = scala.compiletime.uninitialized
 
     private val SCHEMA_SEP : String = "://"
 
@@ -135,6 +135,9 @@ class DbConnectionInfo() extends DatabaseConnectionInfoInterface {
         return this.PASSWORD_KEY
     }
 
+}
+
+object DbConnectionInfo {
 }
 
 

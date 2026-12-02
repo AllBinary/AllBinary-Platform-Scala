@@ -62,14 +62,14 @@ class WorkWaypoint(param_ownerLayer : PathFindingLayerInterface) extends Waypoin
                 var rtsLayer : RTSLayer = null
 
                 {
-                    scala.util.boundary { (break_N78185 : scala.util.boundary.Label[Unit]) ?=>
+                    scala.util.boundary { (break_N78029 : scala.util.boundary.Label[Unit]) ?=>
                         while (this.getConnectedWaypointList().size() > 0) {
                             rtsLayer = this.getConnectedWaypointList().get(0).asInstanceOf[RTSLayer]
                             if (rtsLayer.isDestroyed()) {
                                 this.getConnectedWaypointList().remove(rtsLayer)
                             } else {
                                 unitWaypointBehavior.insertWaypoint(0, rtsLayer)
-                                scala.util.boundary.break()(using break_N78185)
+                                scala.util.boundary.break()(using break_N78029)
                             }
                         }
                     }

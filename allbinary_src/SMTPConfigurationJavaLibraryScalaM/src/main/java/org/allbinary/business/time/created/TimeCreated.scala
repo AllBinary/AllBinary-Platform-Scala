@@ -16,4 +16,7 @@ class TimeCreated private (super_1 : Long, constructor_ : Unit) extends Time(sup
 
 }
 
+object TimeCreated {
+}
+
 

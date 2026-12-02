@@ -9,6 +9,7 @@ import _root_.org.allbinary.layer.AllBinaryLayer
 import _root_.org.allbinary.layer.AllBinaryLayerManager
 
 class ScrollOverAtHalfAI(param_ownerLayerInterface : AllBinaryLayer, param_gameInput : GameInput) extends BasicAI(param_ownerLayerInterface, param_gameInput) {
+    import _root_.org.allbinary.game.ag.ai.ScrollOverAtHalfAI.*
 
     //Constructor
     {
@@ -37,6 +38,10 @@ class ScrollOverAtHalfAI(param_ownerLayerInterface : AllBinaryLayer, param_gameI
         }
     }
 
+}
+
+object ScrollOverAtHalfAI {
+    export BasicAI.{*}
 }
 
 

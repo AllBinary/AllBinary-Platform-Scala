@@ -7,7 +7,7 @@ import _root_.org.allbinary.graphics.paint.Paintable
 
 class MultipleScrollSelectionFormRectPaintable(param_multipleScrollSelectionForm : MultipleScrollSelectionHorizontalForm) extends Paintable {
 
-    private var multipleScrollSelectionForm : MultipleScrollSelectionHorizontalForm = null
+    private var multipleScrollSelectionForm : MultipleScrollSelectionHorizontalForm = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -19,6 +19,9 @@ class MultipleScrollSelectionFormRectPaintable(param_multipleScrollSelectionForm
         this.multipleScrollSelectionForm.fillRect(graphics)
     }
 
+}
+
+object MultipleScrollSelectionFormRectPaintable {
 }
 
 

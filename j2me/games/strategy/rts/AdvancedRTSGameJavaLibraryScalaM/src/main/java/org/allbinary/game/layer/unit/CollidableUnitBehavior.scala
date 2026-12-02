@@ -157,4 +157,7 @@ class CollidableUnitBehavior(param_collidable : Boolean) extends CollidableRTSBe
 
 }
 
+object CollidableUnitBehavior {
+}
+
 

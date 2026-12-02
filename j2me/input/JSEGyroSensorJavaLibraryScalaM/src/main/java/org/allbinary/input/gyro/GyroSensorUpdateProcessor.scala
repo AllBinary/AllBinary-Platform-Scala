@@ -5,10 +5,15 @@ package org.allbinary.input.gyro
 import _root_.org.allbinary.canvas.Processor
 
 class GyroSensorUpdateProcessor extends Processor {
+    import _root_.org.allbinary.input.gyro.GyroSensorUpdateProcessor.*
 
     override def process() : Unit = {
     }
 
+}
+
+object GyroSensorUpdateProcessor {
+    export Processor.{*}
 }
 
 

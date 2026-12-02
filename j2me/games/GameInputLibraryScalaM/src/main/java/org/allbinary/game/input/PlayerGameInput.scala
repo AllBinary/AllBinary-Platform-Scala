@@ -16,7 +16,7 @@ class PlayerGameInput(param_gameKeyEventList : BasicArrayList, param_removalGame
 
     val gameInputStrings : GameInputStrings = GameInputStrings.getInstance()
 
-    private var playerInputId : Int = 0
+    private var playerInputId : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -65,6 +65,9 @@ class PlayerGameInput(param_gameKeyEventList : BasicArrayList, param_removalGame
         return this.playerInputId
     }
 
+}
+
+object PlayerGameInput {
 }
 
 

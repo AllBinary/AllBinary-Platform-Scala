@@ -12,11 +12,11 @@ import _root_.org.allbinary.logic.StdUtil
 
 class PaymentType private () {
 
-    private var basicPaymentType : BasicPaymentType = null
+    private var basicPaymentType : BasicPaymentType = scala.compiletime.uninitialized
 
-    private var paymentTransactionInterfaceFactoryInterface : PaymentTransactionInterfaceFactoryInterface = null
+    private var paymentTransactionInterfaceFactoryInterface : PaymentTransactionInterfaceFactoryInterface = scala.compiletime.uninitialized
 
-    private var paymentProcessorInterfaceFactoryInterface : PaymentProcessorInterfaceFactoryInterface = null
+    private var paymentProcessorInterfaceFactoryInterface : PaymentProcessorInterfaceFactoryInterface = scala.compiletime.uninitialized
 
     def this(basicPaymentType : BasicPaymentType, paymentTransactionInterfaceFactoryInterface : PaymentTransactionInterfaceFactoryInterface, paymentProcessorInterfaceFactoryInterface : PaymentProcessorInterfaceFactoryInterface) = {
         this()
@@ -76,6 +76,9 @@ class PaymentType private () {
         return this.basicPaymentType
     }
 
+}
+
+object PaymentType {
 }
 
 

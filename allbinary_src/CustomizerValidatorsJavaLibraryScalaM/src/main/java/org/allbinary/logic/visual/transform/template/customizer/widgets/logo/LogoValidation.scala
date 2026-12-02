@@ -18,18 +18,20 @@ import _root_.org.allbinary.logic.string.StringValidationUtil
 import _root_.org.apache.commons.fileupload.FileItem
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class LogoValidation() extends Validation with DomNodeInterface {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var logoFileItem : FileItem = null
+    private var logoFileItem : FileItem = scala.compiletime.uninitialized
 
-    private var logoAbPath : AbPath = null
+    private var logoAbPath : AbPath = scala.compiletime.uninitialized
 
-    private var logoFile : String = null
+    private var logoFile : String = scala.compiletime.uninitialized
 
-    private var isFile : Boolean = false
+    private var isFile : Boolean = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -57,7 +59,7 @@ class LogoValidation() extends Validation with DomNodeInterface {
         if (this.logoFileItem != null) {
             this.logoFile = HttpRequestUtil.getInstance().generateFileName(this.logoFileItem.getName())
         }
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             var stringBuffer : StringMaker = new StringMaker()
             stringBuffer.append("HashMap: ")
             stringBuffer.append(hashMap.toString())
@@ -71,17 +73,17 @@ class LogoValidation() extends Validation with DomNodeInterface {
         try {
             var valid : _root_.java.lang.Boolean = _root_.java.lang.Boolean.TRUE
             var fileData : FileData = FileData.getInstance()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("LogoValidation", this, this.commonStrings.IS_VALID)
             }
             if (!StringValidationUtil.getInstance().isValidRequired(this.logoAbPath.toString(), 0, 512)) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil.putF("logoPath is invalid: " + this.logoAbPath.toString(), this, this.commonStrings.IS_VALID)
                 }
                 return _root_.java.lang.Boolean.FALSE
             }
             if (!StringValidationUtil.getInstance().isValidRequired(this.logoFile, fileData.MINLEN, fileData.MAXLEN)) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil.putF("logoFile is invalid: " + this.logoFile, this, this.commonStrings.IS_VALID)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -92,19 +94,19 @@ class LogoValidation() extends Validation with DomNodeInterface {
                     return _root_.java.lang.Boolean.FALSE
                 }
                 if ((this.logoFileItem.getSize() > fileData.MAXIMAGEFILESIZE) || (this.logoFileItem.getSize() < fileData.MINIMAGEFILESIZE)) {
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                         this.logUtil.putF((("Image File Is Not The Right Size. " + fileData.MINIMAGEFILESIZE) + "< > ") + fileData.MAXIMAGEFILESIZE, this, this.commonStrings.IS_VALID)
                     }
                     return _root_.java.lang.Boolean.FALSE
                 }
             }
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("Logo Validation: " + valid, this, this.commonStrings.IS_VALID)
             }
             return valid
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put("Failed to validate form", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -120,7 +122,7 @@ class LogoValidation() extends Validation with DomNodeInterface {
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Validating Form"
@@ -157,7 +159,7 @@ class LogoValidation() extends Validation with DomNodeInterface {
     }
 
     def processLogoFile() : Unit = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             var stringBuffer : StringMaker = new StringMaker()
             stringBuffer.append("Processing logoFile: ")
             stringBuffer.append(this.logoAbPath.toString())
@@ -168,6 +170,9 @@ class LogoValidation() extends Validation with DomNodeInterface {
         new LogoImageFileUtil(this.logoAbPath, this.logoFile).saveFiles(this.logoFileItem)
     }
 
+}
+
+object LogoValidation {
 }
 
 

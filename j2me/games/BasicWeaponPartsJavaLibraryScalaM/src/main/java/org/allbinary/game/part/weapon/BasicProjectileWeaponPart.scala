@@ -15,7 +15,7 @@ import _root_.org.allbinary.layer.AllBinaryLayerManager
 class BasicProjectileWeaponPart(param_animationInterface : Animation, param_sourceLayerInterface : AllBinaryLayer, param_weaponLayerCircularStaticPool : WeaponLayerCircularPool, param_weaponProperties : WeaponProperties, param_scoreableInterface : ScoreableInterface, param_relativeRelationship : RelativeRelationship) extends BasicWeaponPart(param_animationInterface, param_sourceLayerInterface, param_weaponProperties, param_scoreableInterface, param_relativeRelationship) {
     import _root_.org.allbinary.game.part.weapon.BasicProjectileWeaponPart.{*}
 
-    private var weaponLayerCircularStaticPool : WeaponLayerCircularPool = null
+    private var weaponLayerCircularStaticPool : WeaponLayerCircularPool = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -36,6 +36,7 @@ class BasicProjectileWeaponPart(param_animationInterface : Animation, param_sour
 }
 
 object BasicProjectileWeaponPart {
+    export BasicWeaponPart.{*}
     def createBasicProjectileWeaponPart(animationInterface : Animation, weaponLayerCircularStaticPool : WeaponLayerCircularPool) : BasicProjectileWeaponPart = {
         return new BasicProjectileWeaponPart(animationInterface, AllBinaryLayer.NULL_ALLBINARY_LAYER, weaponLayerCircularStaticPool, WeaponProperties.NULL_WEAPON_PROPERTIES, NoScoreable.getInstance(), RelativeRelationship.NULL_RELATIVE_RELATIONSHIP)
     }

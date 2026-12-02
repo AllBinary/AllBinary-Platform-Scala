@@ -10,13 +10,13 @@ import _root_.org.allbinary.util.ABHashtable
 class InputProbability(param_likelyhoodIntegerArray : Array[Array[Integer]], param_repeatLikelyhoodIntegerArray : Array[Integer], param_max : Int, param_timeDelayHelper : TimeDelayHelper) {
     import _root_.org.allbinary.game.ag.ai.InputProbability.{*}
 
-    private var likelyhoodIntegerArray : Array[Array[Integer]] = null
+    private var likelyhoodIntegerArray : Array[Array[Integer]] = scala.compiletime.uninitialized
 
-    private var repeatLikelyhoodIntegerArray : Array[Integer] = null
+    private var repeatLikelyhoodIntegerArray : Array[Integer] = scala.compiletime.uninitialized
 
-    private var max : Int = 0
+    private var max : Int = scala.compiletime.uninitialized
 
-    private var timeDelayHelper : TimeDelayHelper = null
+    private var timeDelayHelper : TimeDelayHelper = scala.compiletime.uninitialized
 
     //Constructor
     {

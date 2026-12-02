@@ -11,17 +11,18 @@ import _root_.javax.crypto.SecretKeyFactory
 import _root_.org.allbinary.init.crypt.jcehelper.CryptInterface
 import _root_.org.allbinary.logic.communication.log.PreLogUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.com.sun.crypto.provider.SunJCE
 
 class AbBasicCrypt(param_algorithm : String, param_key : String) extends CryptInterface {
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    private var cipher : Cipher = null
+    private var cipher : Cipher = scala.compiletime.uninitialized
 
-    private var secretKey : SecretKey = null
+    private var secretKey : SecretKey = scala.compiletime.uninitialized
 
-    private var algorithm : String = null
+    private var algorithm : String = scala.compiletime.uninitialized
 
-    private var key : Array[Byte] = null
+    private var key : Array[Byte] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -42,7 +43,7 @@ class AbBasicCrypt(param_algorithm : String, param_key : String) extends CryptIn
 
     private def init() : Unit = {
         try {
-            var sunJce : Provider = new _root_.com.sun.crypto.provider.SunJCE()
+            var sunJce : Provider = new SunJCE()
             Security.addProvider(sunJce)
             var keySpec : KeySpec = KeySpecFactory.getInstance().getInstance(this.algorithm, this.key)
             var keyFactory : SecretKeyFactory = SecretKeyFactory.getInstance(this.algorithm)
@@ -131,6 +132,9 @@ class AbBasicCrypt(param_algorithm : String, param_key : String) extends CryptIn
         throw new IllegalStateException()
     }
 
+}
+
+object AbBasicCrypt {
 }
 
 

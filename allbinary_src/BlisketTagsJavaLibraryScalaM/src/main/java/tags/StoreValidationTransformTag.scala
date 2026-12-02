@@ -6,12 +6,14 @@ import _root_.javax.servlet.jsp.JspTagException
 import _root_.org.allbinary.business.context.modules.storefront.StoreFrontData
 import _root_.org.allbinary.logic.communication.http.request.AbResponseHandler
 import _root_.org.allbinary.logic.communication.log.LogUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class StoreValidationTransformTag() extends ValidationTransformTag() {
 
     val logUtil_StoreValidationTransformTag : LogUtil = LogUtil.getInstance()
 
-    private var storeName : String = null
+    private var storeName : String = scala.compiletime.uninitialized
 
     override def setStoreName(value : String) : Unit = {
         this.storeName = value
@@ -20,7 +22,7 @@ class StoreValidationTransformTag() extends ValidationTransformTag() {
 
     override def doStartTag() : Int = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                 this.logUtil_StoreValidationTransformTag.putF("Tag Start", this, tagStrings.DO_START_TAG)
             }
             return super.doStartTag()
@@ -33,6 +35,9 @@ class StoreValidationTransformTag() extends ValidationTransformTag() {
         throw new IllegalStateException()
     }
 
+}
+
+object StoreValidationTransformTag {
 }
 
 

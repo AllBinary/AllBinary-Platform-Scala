@@ -12,13 +12,14 @@ import _root_.org.allbinary.layer.AllBinaryLayer
 import _root_.org.allbinary.layer.AllBinaryLayerManager
 
 class BoundBounceAI(param_ownerLayerInterface : AllBinaryLayer, param_gameInput : GameInput, param_layerBounds : LayerBounds, param_boundsVisitorInterface : BoundsVisitorInterface) extends BasicAI(param_ownerLayerInterface, param_gameInput) {
+    import _root_.org.allbinary.game.ag.ai.BoundBounceAI.*
 
     var currentRelativeAngle : Int = 0
 
     //private int currentSpeed;
-    private var layerBounds : LayerBounds = null
+    private var layerBounds : LayerBounds = scala.compiletime.uninitialized
 
-    private var boundsVisitorInterface : BoundsVisitorInterface = null
+    private var boundsVisitorInterface : BoundsVisitorInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -39,6 +40,10 @@ class BoundBounceAI(param_ownerLayerInterface : AllBinaryLayer, param_gameInput 
         this.layerBounds.visit(this.boundsVisitorInterface)
     }
 
+}
+
+object BoundBounceAI {
+    export BasicAI.{*}
 }
 
 

@@ -18,4 +18,7 @@ class SpecialLeftGameInputInterfaceProcessor(param_collidableDestroyableDamageab
 
 }
 
+object SpecialLeftGameInputInterfaceProcessor {
+}
+
 

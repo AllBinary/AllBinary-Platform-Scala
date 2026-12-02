@@ -3,9 +3,15 @@
 package org.allbinary.opengles
 
 import _root_.com.jogamp.opengl.glu.GLU
+import _root_.com.jogamp.opengl.GL
+import _root_.com.jogamp.opengl.GL2
+import _root_.java.nio.Buffer
+import _root_.java.nio.FloatBuffer
+import _root_.java.nio.IntBuffer
+import _root_.javax.microedition.khronos.opengles.GL10
 
 //JOGLEToKhronosGL10
-class JOGL10(param_gl : _root_.com.jogamp.opengl.GL, param_gl2 : _root_.com.jogamp.opengl.GL2) extends _root_.javax.microedition.khronos.opengles.GL10 {
+class JOGL10(param_gl : GL, param_gl2 : GL2) extends GL10 {
 
     //private final StringMaker stringBuilder = new StringMaker();
     val RED : String = "red: "
@@ -31,27 +37,27 @@ class JOGL10(param_gl : _root_.com.jogamp.opengl.GL, param_gl2 : _root_.com.joga
     val TARGET : String = "target: "
 
     //private final com.jogamp.opengl.GL2 gl2;
-    private var gl10 : _root_.com.jogamp.opengl.GL2 = null
+    private var gl10 : GL2 = scala.compiletime.uninitialized
 
-    var glu : GLU = null
+    var glu : GLU = scala.compiletime.uninitialized
 
-    var GL_LINE : Int = 0
+    var GL_LINE : Int = scala.compiletime.uninitialized
 
-    var GL_QUAD_STRIP : Int = 0
+    var GL_QUAD_STRIP : Int = scala.compiletime.uninitialized
 
     //    private final com.jogamp.opengl.GL4 gl4;
     //Constructor
     {
-        val gl : _root_.com.jogamp.opengl.GL = param_gl
-        val gl2 : _root_.com.jogamp.opengl.GL2 = param_gl2
+        val gl : GL = param_gl
+        val gl2 : GL2 = param_gl2
         //this.gl10 = gl2es1;
         this.gl10 = gl2
         this.glu = GLU.createGLU(this.gl10)
-        this.GL_LINE = _root_.com.jogamp.opengl.GL2.GL_LINE
-        this.GL_QUAD_STRIP = _root_.com.jogamp.opengl.GL2.GL_QUAD_STRIP
+        this.GL_LINE = GL2.GL_LINE
+        this.GL_QUAD_STRIP = GL2.GL_QUAD_STRIP
     }
 
-    def getJOGLGL() : _root_.com.jogamp.opengl.GL2 = {
+    def getJOGLGL() : GL2 = {
         //return this.gl2;
         return this.gl10
     }
@@ -116,17 +122,17 @@ class JOGL10(param_gl : _root_.com.jogamp.opengl.GL, param_gl2 : _root_.com.joga
         this.gl10.glColorMask(red, green, blue, alpha)
     }
 
-    def glColorPointer(size : Int, `type` : Int, stride : Int, pointer : _root_.java.nio.Buffer) : Unit = {
+    def glColorPointer(size : Int, `type` : Int, stride : Int, pointer : Buffer) : Unit = {
         //PreLogUtil.put(stringBuilder.append("size: ").append(size).append(" type: ").append(type).append(" stride: ").append(stride).append(" pointer: ").append(pointer).toString(), this, "GL10.glColorPointer");
         this.gl10.glColorPointer(size, `type`, stride, pointer)
     }
 
-    def glCompressedTexImage2D(target : Int, level : Int, internalformat : Int, width : Int, height : Int, border : Int, imageSize : Int, data : _root_.java.nio.Buffer) : Unit = {
+    def glCompressedTexImage2D(target : Int, level : Int, internalformat : Int, width : Int, height : Int, border : Int, imageSize : Int, data : Buffer) : Unit = {
         //PreLogUtil.put(stringBuilder.append("target: ").append(target).append(" level: ").append(level).append(" internalformat: ").append(internalformat).toString(), this, "GL10.glCompressedTexImage2D");
         this.gl10.glCompressedTexImage2D(target, level, internalformat, width, height, border, imageSize, data)
     }
 
-    def glCompressedTexSubImage2D(target : Int, level : Int, xoffset : Int, yoffset : Int, width : Int, height : Int, format : Int, imageSize : Int, data : _root_.java.nio.Buffer) : Unit = {
+    def glCompressedTexSubImage2D(target : Int, level : Int, xoffset : Int, yoffset : Int, width : Int, height : Int, format : Int, imageSize : Int, data : Buffer) : Unit = {
         //PreLogUtil.put(stringBuilder.append("target: ").append(target).append(" level: ").append(level).append(" xoffset: ").append(xoffset).append(" yoffset: ").append(yoffset).toString(), this, "GL10.glCompressedTexSubImage2D");
         this.gl10.glCompressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, imageSize, data)
     }
@@ -151,7 +157,7 @@ class JOGL10(param_gl : _root_.com.jogamp.opengl.GL, param_gl2 : _root_.com.joga
         this.gl10.glDeleteTextures(n, textures, offset)
     }
 
-    def glDeleteTextures(n : Int, textures : _root_.java.nio.IntBuffer) : Unit = {
+    def glDeleteTextures(n : Int, textures : IntBuffer) : Unit = {
         //PreLogUtil.put(stringBuilder.append("n: ").append(n).append(" textures: ").append(textures).toString(), this, "GL10.glDeleteTextures");
         this.gl10.glDeleteTextures(n, textures)
     }
@@ -187,7 +193,7 @@ class JOGL10(param_gl : _root_.com.jogamp.opengl.GL, param_gl2 : _root_.com.joga
         this.gl10.glDrawArrays(mode, first, count)
     }
 
-    def glDrawElements(mode : Int, count : Int, `type` : Int, indices : _root_.java.nio.Buffer) : Unit = {
+    def glDrawElements(mode : Int, count : Int, `type` : Int, indices : Buffer) : Unit = {
         //PreLogUtil.put(stringBuilder.append("mode: ").append(mode).append(" count: ").append(count).append(" type: ").append(type).append(" indices: ").append(indices).toString(), this, "GL10.glDrawElements");
         this.gl10.glDrawElements(mode, count, `type`, indices)
     }
@@ -222,7 +228,7 @@ class JOGL10(param_gl : _root_.com.jogamp.opengl.GL, param_gl2 : _root_.com.joga
         this.gl10.glFogfv(pname, params, offset)
     }
 
-    def glFogfv(pname : Int, params : _root_.java.nio.FloatBuffer) : Unit = {
+    def glFogfv(pname : Int, params : FloatBuffer) : Unit = {
         //PreLogUtil.put(stringBuilder.append(PNAME).append(pname).append(PARAMS).append(params).toString(), this, "GL10.glFogfv");
         this.gl10.glFogfv(pname, params)
     }
@@ -244,7 +250,7 @@ class JOGL10(param_gl : _root_.com.jogamp.opengl.GL, param_gl2 : _root_.com.joga
         this.gl10.glGenTextures(n, textures, offset)
     }
 
-    def glGenTextures(n : Int, textures : _root_.java.nio.IntBuffer) : Unit = {
+    def glGenTextures(n : Int, textures : IntBuffer) : Unit = {
         //PreLogUtil.put(stringBuilder.append("n: ").append(n).append(" textures: ").append(textures).toString(), this, "GL10.glGenTextures");
         this.gl10.glGenTextures(n, textures)
     }
@@ -258,7 +264,7 @@ class JOGL10(param_gl : _root_.com.jogamp.opengl.GL, param_gl2 : _root_.com.joga
         this.gl10.glGetIntegerv(pname, params, offset)
     }
 
-    def glGetIntegerv(pname : Int, params : _root_.java.nio.IntBuffer) : Unit = {
+    def glGetIntegerv(pname : Int, params : IntBuffer) : Unit = {
         //PreLogUtil.put(stringBuilder.append(PNAME).append(pname).append(PARAMS).append(params).toString(), this, "GL10.glGetIntegerv");
         this.gl10.glGetIntegerv(pname, params)
     }
@@ -282,7 +288,7 @@ class JOGL10(param_gl : _root_.com.jogamp.opengl.GL, param_gl2 : _root_.com.joga
         this.gl10.glLightModelfv(pname, params, offset)
     }
 
-    def glLightModelfv(pname : Int, params : _root_.java.nio.FloatBuffer) : Unit = {
+    def glLightModelfv(pname : Int, params : FloatBuffer) : Unit = {
         //PreLogUtil.put(stringBuilder.append(PNAME).append(pname).append(PARAMS).append(params).toString(), this, "GL10.glLightModelfv");
         this.gl10.glLightModelfv(pname, params)
     }
@@ -298,7 +304,7 @@ class JOGL10(param_gl : _root_.com.jogamp.opengl.GL, param_gl2 : _root_.com.joga
         this.gl10.glLightfv(light, pname, params, offset)
     }
 
-    def glLightfv(light : Int, pname : Int, params : _root_.java.nio.FloatBuffer) : Unit = {
+    def glLightfv(light : Int, pname : Int, params : FloatBuffer) : Unit = {
         //PreLogUtil.put(stringBuilder.append(LIGHT).append(light).append(PNAME).append(pname).append(PARAMS).append(params).toString(), this, "GL10.glLightfv");
         this.gl10.glLightfv(light, pname, params)
     }
@@ -320,7 +326,7 @@ class JOGL10(param_gl : _root_.com.jogamp.opengl.GL, param_gl2 : _root_.com.joga
         this.gl10.glLoadMatrixf(m, offset)
     }
 
-    def glLoadMatrixf(m : _root_.java.nio.FloatBuffer) : Unit = {
+    def glLoadMatrixf(m : FloatBuffer) : Unit = {
         //PreLogUtil.put("m: " + m, this, "GL10.glLoadMatrixf");
         this.gl10.glLoadMatrixf(m)
     }
@@ -341,7 +347,7 @@ class JOGL10(param_gl : _root_.com.jogamp.opengl.GL, param_gl2 : _root_.com.joga
         this.gl10.glMaterialfv(face, pname, params, offset)
     }
 
-    def glMaterialfv(face : Int, pname : Int, params : _root_.java.nio.FloatBuffer) : Unit = {
+    def glMaterialfv(face : Int, pname : Int, params : FloatBuffer) : Unit = {
         //PreLogUtil.put(stringBuilder.append(FACE).append(face).append(PNAME).append(pname).append(PARAMS).append(params).toString(), this, "GL10.glMaterialfv");
         this.gl10.glMaterialfv(face, pname, params)
     }
@@ -357,7 +363,7 @@ class JOGL10(param_gl : _root_.com.jogamp.opengl.GL, param_gl2 : _root_.com.joga
         this.gl10.glMultMatrixf(m, offset)
     }
 
-    def glMultMatrixf(m : _root_.java.nio.FloatBuffer) : Unit = {
+    def glMultMatrixf(m : FloatBuffer) : Unit = {
         //PreLogUtil.put("m: " + m, this, "GL10.glMultMatrixf");
         this.gl10.glMultMatrixf(m)
     }
@@ -375,7 +381,7 @@ class JOGL10(param_gl : _root_.com.jogamp.opengl.GL, param_gl2 : _root_.com.joga
     }
 
     //    }
-    def glNormalPointer(`type` : Int, stride : Int, pointer : _root_.java.nio.Buffer) : Unit = {
+    def glNormalPointer(`type` : Int, stride : Int, pointer : Buffer) : Unit = {
         //PreLogUtil.put(stringBuilder.append("type: ").append(type).append(" stride: ").append(stride).toString(), this, "GL10.glNormalPointer");
         this.gl10.glNormalPointer(`type`, stride, pointer)
     }
@@ -413,7 +419,7 @@ class JOGL10(param_gl : _root_.com.jogamp.opengl.GL, param_gl2 : _root_.com.joga
         this.gl10.glPushMatrix()
     }
 
-    def glReadPixels(x : Int, y : Int, width : Int, height : Int, format : Int, `type` : Int, pixels : _root_.java.nio.Buffer) : Unit = {
+    def glReadPixels(x : Int, y : Int, width : Int, height : Int, format : Int, `type` : Int, pixels : Buffer) : Unit = {
         //PreLogUtil.put(stringBuilder.append("x: ").append(x).append(" y: ").append(y).append(commonLabels.W).append(width).append(commonLabels.H).append(height).toString(), this, "GL10.glReadPixels");
         this.gl10.glReadPixels(x, y, width, height, format, `type`, pixels)
     }
@@ -469,7 +475,7 @@ class JOGL10(param_gl : _root_.com.jogamp.opengl.GL, param_gl2 : _root_.com.joga
         this.gl10.glStencilOp(fail, zfail, zpass)
     }
 
-    def glTexCoordPointer(size : Int, `type` : Int, stride : Int, pointer : _root_.java.nio.Buffer) : Unit = {
+    def glTexCoordPointer(size : Int, `type` : Int, stride : Int, pointer : Buffer) : Unit = {
         //PreLogUtil.put(stringBuilder.append("size: ").append(size).append(" type: ").append(type).append(" stride: ").append(stride).toString(), this, "GL10.glTexCoordPointer");
         this.gl10.glTexCoordPointer(size, `type`, stride, pointer)
     }
@@ -484,13 +490,13 @@ class JOGL10(param_gl : _root_.com.jogamp.opengl.GL, param_gl2 : _root_.com.joga
         this.gl10.glTexEnvfv(target, pname, params, offset)
     }
 
-    def glTexEnvfv(target : Int, pname : Int, params : _root_.java.nio.FloatBuffer) : Unit = {
+    def glTexEnvfv(target : Int, pname : Int, params : FloatBuffer) : Unit = {
         //PreLogUtil.put(stringBuilder.append(TARGET).append(target).append(_PNAME).append(pname).append(PARAMS).append(params).toString(), this, "GL10.glTexEnvf");
         this.gl10.glTexEnvfv(target, pname, params)
     }
 
     //    }
-    def glTexImage2D(target : Int, level : Int, internalformat : Int, width : Int, height : Int, border : Int, format : Int, `type` : Int, pixels : _root_.java.nio.Buffer) : Unit = {
+    def glTexImage2D(target : Int, level : Int, internalformat : Int, width : Int, height : Int, border : Int, format : Int, `type` : Int, pixels : Buffer) : Unit = {
         //PreLogUtil.put(stringBuilder.append(TARGET).append(target).append(" level: ").append(level).append(" internalformat: ").append(internalformat).toString(), this, "GL10.glTexImage2D");
         this.gl10.glTexImage2D(target, level, internalformat, width, height, border, format, `type`, pixels)
     }
@@ -506,7 +512,7 @@ class JOGL10(param_gl : _root_.com.jogamp.opengl.GL, param_gl2 : _root_.com.joga
     }
 
     //    }
-    def glTexSubImage2D(target : Int, level : Int, xoffset : Int, yoffset : Int, width : Int, height : Int, format : Int, `type` : Int, pixels : _root_.java.nio.Buffer) : Unit = {
+    def glTexSubImage2D(target : Int, level : Int, xoffset : Int, yoffset : Int, width : Int, height : Int, format : Int, `type` : Int, pixels : Buffer) : Unit = {
         //PreLogUtil.put(stringBuilder.append(TARGET).append(target).append(" level: ").append(level).append(" xoffset: ").append(xoffset).toString(), this, "GL10.glTexSubImage2D");
         this.gl10.glTexSubImage2D(target, level, xoffset, yoffset, width, height, format, `type`, pixels)
     }
@@ -517,7 +523,7 @@ class JOGL10(param_gl : _root_.com.jogamp.opengl.GL, param_gl2 : _root_.com.joga
     }
 
     //    }
-    def glVertexPointer(size : Int, `type` : Int, stride : Int, pointer : _root_.java.nio.Buffer) : Unit = {
+    def glVertexPointer(size : Int, `type` : Int, stride : Int, pointer : Buffer) : Unit = {
         //PreLogUtil.put(stringBuilder.append("size: ").append(size).append(" type: ").append(type).append(" stride: ").append(stride).toString(), this, "GL10.glVertexPointer");
         this.gl10.glVertexPointer(size, `type`, stride, pointer)
     }
@@ -546,6 +552,9 @@ class JOGL10(param_gl : _root_.com.jogamp.opengl.GL, param_gl2 : _root_.com.joga
         this.gl10.glPolygonMode(i, i1)
     }
 
+}
+
+object JOGL10 {
 }
 
 

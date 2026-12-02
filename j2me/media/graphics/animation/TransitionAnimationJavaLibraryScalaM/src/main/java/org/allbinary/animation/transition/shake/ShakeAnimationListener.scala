@@ -23,4 +23,7 @@ class ShakeAnimationListener {
 
 }
 
+object ShakeAnimationListener {
+}
+
 

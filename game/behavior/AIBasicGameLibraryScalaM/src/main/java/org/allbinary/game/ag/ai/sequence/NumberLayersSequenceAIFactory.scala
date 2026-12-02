@@ -14,4 +14,7 @@ class NumberLayersSequenceAIFactory {
 
 }
 
+object NumberLayersSequenceAIFactory {
+}
+
 

@@ -6,8 +6,9 @@ import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.util.event.AllBinaryEventObject
 
 class CapitalEvent(param_anyType : Object) extends AllBinaryEventObject(param_anyType) {
+    import _root_.org.allbinary.game.layer.capital.event.CapitalEvent.*
 
-    private var value : Int = 0
+    private var value : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -31,6 +32,10 @@ class CapitalEvent(param_anyType : Object) extends AllBinaryEventObject(param_an
         this.value = value
     }
 
+}
+
+object CapitalEvent {
+    export AllBinaryEventObject.{*}
 }
 
 

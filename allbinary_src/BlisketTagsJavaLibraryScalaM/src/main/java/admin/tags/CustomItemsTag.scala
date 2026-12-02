@@ -15,4 +15,7 @@ class CustomItemsTag() extends TableTag {
 
 }
 
+object CustomItemsTag {
+}
+
 

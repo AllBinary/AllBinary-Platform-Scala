@@ -10,6 +10,8 @@ import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class EditValidationView(param_transformInfoInterface : TransformInfoInterface) extends UserView(param_transformInfoInterface) with ValidationComponentInterface {
 
@@ -23,20 +25,20 @@ class EditValidationView(param_transformInfoInterface : TransformInfoInterface) 
     def isValid() : _root_.java.lang.Boolean = {
         try {
             if (UserName.getInstance().isValid(this.getWeblisketSession().getUserName()) == _root_.java.lang.Boolean.FALSE) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_EditValidationView.putF("Failed to validate username", this, this.commonStrings.IS_VALID)
                 }
                 return _root_.java.lang.Boolean.FALSE
             }
             this.user = UserEntityFactory.getInstance().getUser(this.getWeblisketSession().getUserName())
             if (this.user == null) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_EditValidationView.putF("User does not exist", this, this.commonStrings.IS_VALID)
                 }
                 return _root_.java.lang.Boolean.FALSE
             }
             if (this.user.isValid() == _root_.java.lang.Boolean.FALSE) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_EditValidationView.putF("User exists but is invalid - Probably manually modified", this, this.commonStrings.IS_VALID)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -44,7 +46,7 @@ class EditValidationView(param_transformInfoInterface : TransformInfoInterface) 
             return _root_.java.lang.Boolean.TRUE
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_EditValidationView.put("Failed to validate", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -57,19 +59,19 @@ class EditValidationView(param_transformInfoInterface : TransformInfoInterface) 
         try {
             var stringBuffer : StringMaker = new StringMaker()
             if (UserName.getInstance().isValid(this.getWeblisketSession().getUserName()) == _root_.java.lang.Boolean.FALSE) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_EditValidationView.putF("Failed to validate username", this, "validationInfo()")
                 }
                 stringBuffer.append("Session User Name is not valid - Your session data has been logged!")
             }
             if (this.user == null) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_EditValidationView.putF("User does not exist", this, this.commonStrings.IS_VALID)
                 }
                 stringBuffer.append("User profile does not exist - Your session data has been logged!")
             }
             if (this.user.isValid() == _root_.java.lang.Boolean.FALSE) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                     this.logUtil_EditValidationView.putF("User exists but is invalid - Probably manually modified", this, this.commonStrings.IS_VALID)
                 }
                 stringBuffer.append(this.user.validationInfo())
@@ -77,7 +79,7 @@ class EditValidationView(param_transformInfoInterface : TransformInfoInterface) 
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_EditValidationView.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Getting Validation Info"
@@ -99,6 +101,9 @@ class EditValidationView(param_transformInfoInterface : TransformInfoInterface) 
         return super.getTransformInfoInterface()
     }
 
+}
+
+object EditValidationView {
 }
 
 

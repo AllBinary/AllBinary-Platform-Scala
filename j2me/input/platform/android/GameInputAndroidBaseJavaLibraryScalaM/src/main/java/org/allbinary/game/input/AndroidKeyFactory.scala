@@ -313,4 +313,7 @@ class AndroidKeyFactory extends ActivityFractureUtil {
 
 }
 
+object AndroidKeyFactory {
+}
+
 

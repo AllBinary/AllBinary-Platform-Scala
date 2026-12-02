@@ -5,9 +5,9 @@ package org.allbinary.logic.visual.dhtml.html.head.meta
 
 class HtmlMetaAttributeData(param_id : Int, param_value : String) {
 
-    private var id : Int = 0
+    private var id : Int = scala.compiletime.uninitialized
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -30,6 +30,9 @@ class HtmlMetaAttributeData(param_id : Int, param_value : String) {
         return this.name
     }
 
+}
+
+object HtmlMetaAttributeData {
 }
 
 

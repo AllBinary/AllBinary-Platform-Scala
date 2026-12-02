@@ -17,7 +17,7 @@ class TimedFireAI(param_delay : Int, param_ownerLayerInterface : AllBinaryLayer,
 
     val maxFireDelayTimeHelper : TimeDelayHelper = new TimeDelayHelper(0)
 
-    private var delay : Int = 0
+    private var delay : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -38,6 +38,7 @@ class TimedFireAI(param_delay : Int, param_ownerLayerInterface : AllBinaryLayer,
 }
 
 object TimedFireAI {
+    export BasicAI.{*}
     val TIME : Integer = SmallIntegerSingletonFactory.getInstance().getAt(1)
 
 }

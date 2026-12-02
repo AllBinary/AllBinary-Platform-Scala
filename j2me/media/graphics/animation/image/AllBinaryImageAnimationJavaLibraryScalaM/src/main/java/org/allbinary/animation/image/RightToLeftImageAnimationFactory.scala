@@ -9,6 +9,7 @@ import _root_.org.allbinary.logic.math.PrimitiveIntUtil
 
 /**  *  * @author user  */
 class RightToLeftImageAnimationFactory(param_image : Image, param_dx : Int, param_dy : Int, param_animationBehaviorFactory : AnimationBehaviorFactory) extends BaseImageAnimationFactory(param_image, PrimitiveIntUtil.getArrayInstance(), param_image.getWidth(), param_image.getHeight(), param_dx, param_dy, param_animationBehaviorFactory) {
+    import _root_.org.allbinary.animation.image.RightToLeftImageAnimationFactory.*
 
     //    }
     //Constructor
@@ -31,6 +32,10 @@ class RightToLeftImageAnimationFactory(param_image : Image, param_dx : Int, para
         throw new IllegalStateException()
     }
 
+}
+
+object RightToLeftImageAnimationFactory {
+    export BaseImageAnimationFactory.{*}
 }
 
 

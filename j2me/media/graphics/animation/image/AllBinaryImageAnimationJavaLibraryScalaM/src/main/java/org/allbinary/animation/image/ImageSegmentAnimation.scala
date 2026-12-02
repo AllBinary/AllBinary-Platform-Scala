@@ -10,18 +10,18 @@ import _root_.org.allbinary.util.CircularIndexUtil
 /**  *  * @author user  */
 class ImageSegmentAnimation(param_image : Image, param_sequenceArray : Array[Int], param_animationBehavior : AnimationBehavior) extends ImageAnimation(param_image, param_animationBehavior) {
 
-    private var startX : Int = 0
+    private var startX : Int = scala.compiletime.uninitialized
 
-    private var startY : Int = 0
+    private var startY : Int = scala.compiletime.uninitialized
 
-    private var drawWidth : Int = 0
+    private var drawWidth : Int = scala.compiletime.uninitialized
 
-    private var drawHeight : Int = 0
+    private var drawHeight : Int = scala.compiletime.uninitialized
 
-    private var circularIndexUtil : CircularIndexUtil = null
+    private var circularIndexUtil : CircularIndexUtil = scala.compiletime.uninitialized
 
     //private int diff;
-    private var sequenceArray : Array[Int] = null
+    private var sequenceArray : Array[Int] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -108,6 +108,9 @@ class ImageSegmentAnimation(param_image : Image, param_sequenceArray : Array[Int
         this.drawHeight = drawHeight
     }
 
+}
+
+object ImageSegmentAnimation {
 }
 
 

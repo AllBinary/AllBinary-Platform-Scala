@@ -29,4 +29,7 @@ class ImageFileFilter extends FileFilter {
 
 }
 
+object ImageFileFilter {
+}
+
 

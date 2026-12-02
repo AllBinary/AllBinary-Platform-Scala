@@ -95,4 +95,7 @@ class FeaturedResourceFactory() {
 
 }
 
+object FeaturedResourceFactory {
+}
+
 

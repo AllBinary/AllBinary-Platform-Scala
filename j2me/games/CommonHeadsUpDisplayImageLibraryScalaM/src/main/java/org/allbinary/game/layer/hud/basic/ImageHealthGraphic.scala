@@ -11,7 +11,7 @@ import _root_.org.allbinary.image.ImageCacheFactory
 
 class ImageHealthGraphic(param_animationInterface : AnimationInterface, param_healthInterface : HealthInterface, param_location : Int, param_direction : Int) extends HealthGraphic(param_animationInterface, param_healthInterface, param_location, param_direction) {
 
-    private var image : Array[Image] = null
+    private var image : Array[Image] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -50,6 +50,9 @@ class ImageHealthGraphic(param_animationInterface : AnimationInterface, param_he
         graphics.drawImage(this.image(max), x, y, Anchor.TOP_LEFT)
     }
 
+}
+
+object ImageHealthGraphic {
 }
 
 

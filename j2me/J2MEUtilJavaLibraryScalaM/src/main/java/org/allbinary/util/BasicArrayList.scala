@@ -18,7 +18,7 @@ class BasicArrayList(param_objectArray : Array[Object]) {
 
     @JsProperty
     @transient
-    var objectArray : Array[Object] = null
+    var objectArray : Array[Object] = scala.compiletime.uninitialized
 
     private var currentIndex : Int = 0
 
@@ -48,7 +48,7 @@ class BasicArrayList(param_objectArray : Array[Object]) {
     @JsMethod
     def add(anyType : Object) : Boolean = {
         this.ensureCapacity(this.currentIndex + 1)
-        this.objectArray({ val value_N68433 = this.currentIndex; this.currentIndex += 1; value_N68433 }) = anyType
+        this.objectArray({ val value_N68203 = this.currentIndex; this.currentIndex += 1; value_N68203 }) = anyType
         return true
     }
 
@@ -136,7 +136,7 @@ class BasicArrayList(param_objectArray : Array[Object]) {
         {
             var index : Int = 0
             while (index < listSize) {
-                this.objectArray({ val value_N70394 = this.currentIndex; this.currentIndex += 1; value_N70394 }) = list.objectArray(index)
+                this.objectArray({ val value_N70164 = this.currentIndex; this.currentIndex += 1; value_N70164 }) = list.objectArray(index)
                 index += 1
             }
         }

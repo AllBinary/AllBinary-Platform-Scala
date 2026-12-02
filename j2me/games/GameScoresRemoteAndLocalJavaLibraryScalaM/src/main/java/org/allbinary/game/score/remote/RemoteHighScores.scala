@@ -25,11 +25,11 @@ class RemoteHighScores private(param_abeClientInformation : AbeClientInformation
 
     private val enumerationUtil : EnumerationUtil = EnumerationUtil.getInstance()
 
-    private var abeClientInformation : AbeClientInformationInterface = null
+    private var abeClientInformation : AbeClientInformationInterface = scala.compiletime.uninitialized
 
-    private var softwareInformation : SoftwareInformation = null
+    private var softwareInformation : SoftwareInformation = scala.compiletime.uninitialized
 
-    private var ascending : _root_.java.lang.Boolean = null
+    private var ascending : _root_.java.lang.Boolean = scala.compiletime.uninitialized
 
     val ASCENDING : String = "ASCENDING"
 

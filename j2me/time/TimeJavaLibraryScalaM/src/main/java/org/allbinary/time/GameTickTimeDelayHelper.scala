@@ -6,11 +6,11 @@ package org.allbinary.time
 /**  *  * @author User  */
 class GameTickTimeDelayHelper(param_startTime : Long) {
 
-    var timeDelta : Long = 0L
+    var timeDelta : Long = scala.compiletime.uninitialized
 
-    var startTime : Long = 0L
+    var startTime : Long = scala.compiletime.uninitialized
 
-    var lastStartTime : Long = 0L
+    var lastStartTime : Long = scala.compiletime.uninitialized
 
     //    }
     //Constructor
@@ -37,6 +37,9 @@ class GameTickTimeDelayHelper(param_startTime : Long) {
         return this.startTime - this.lastStartTime
     }
 
+}
+
+object GameTickTimeDelayHelper {
 }
 
 

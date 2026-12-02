@@ -8,4 +8,7 @@ class BaseMusicService {
 
 }
 
+object BaseMusicService {
+}
+
 

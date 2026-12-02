@@ -38,6 +38,7 @@ class SaveGameForm private(param_commandListener : CommandListener, param_title 
 }
 
 object SaveGameForm {
+    export CommandForm.{*}
     private var FORM : CommandForm = CommandForm.getNullCommandForm()
 
     def createForm(commandListener : CommandListener, title : String, backgrounBasicColor : BasicColor, foregroundBasicColor : BasicColor) : CommandForm = {

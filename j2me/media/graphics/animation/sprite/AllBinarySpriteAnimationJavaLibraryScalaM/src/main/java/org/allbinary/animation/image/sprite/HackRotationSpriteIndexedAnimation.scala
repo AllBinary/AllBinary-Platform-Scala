@@ -13,9 +13,9 @@ import _root_.org.allbinary.util.CircularIndexUtil
 
 class HackRotationSpriteIndexedAnimation(param_sprite : Sprite, param_image : Image, param_angleInfo : AngleInfo, param_animationBehavior : AnimationBehavior) extends RotationAnimation(param_angleInfo, CircularIndexUtil.createInstance(360 / param_angleInfo.getAngleIncrementInfo().getAngleIncrement()), param_animationBehavior) {
 
-    var sprite : Sprite = null
+    var sprite : Sprite = scala.compiletime.uninitialized
 
-    private var image : Image = null
+    private var image : Image = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -74,6 +74,9 @@ class HackRotationSpriteIndexedAnimation(param_sprite : Sprite, param_image : Im
         return PrimitiveIntUtil.getArrayInstance()
     }
 
+}
+
+object HackRotationSpriteIndexedAnimation {
 }
 
 

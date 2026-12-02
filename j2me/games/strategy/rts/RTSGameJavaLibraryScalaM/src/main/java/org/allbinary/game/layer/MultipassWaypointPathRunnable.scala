@@ -44,7 +44,7 @@ class MultipassWaypointPathRunnable() extends WaypointPathRunnableBase {
 
     class FirstRunnable(param_multipassWaypointPathRunnable : MultipassWaypointPathRunnable) extends ARunnable {
 
-        private[FirstRunnable] var multipassWaypointPathRunnable : MultipassWaypointPathRunnable = null
+        private[MultipassWaypointPathRunnable] var multipassWaypointPathRunnable : MultipassWaypointPathRunnable = scala.compiletime.uninitialized
 
         //Constructor
         {
@@ -61,7 +61,7 @@ class MultipassWaypointPathRunnable() extends WaypointPathRunnableBase {
     //    private boolean first = true;
     class SecondRunnable(param_multipassWaypointPathRunnable : MultipassWaypointPathRunnable) extends ARunnable {
 
-        private[SecondRunnable] var multipassWaypointPathRunnable : MultipassWaypointPathRunnable = null
+        private[MultipassWaypointPathRunnable] var multipassWaypointPathRunnable : MultipassWaypointPathRunnable = scala.compiletime.uninitialized
 
         //Constructor
         {
@@ -77,7 +77,7 @@ class MultipassWaypointPathRunnable() extends WaypointPathRunnableBase {
 
     class EndRunnable(param_multipassWaypointPathRunnable : MultipassWaypointPathRunnable) extends ARunnable {
 
-        private[EndRunnable] var multipassWaypointPathRunnable : MultipassWaypointPathRunnable = null
+        private[MultipassWaypointPathRunnable] var multipassWaypointPathRunnable : MultipassWaypointPathRunnable = scala.compiletime.uninitialized
 
         //Constructor
         {
@@ -201,6 +201,9 @@ class MultipassWaypointPathRunnable() extends WaypointPathRunnableBase {
         this.finish()
     }
 
+}
+
+object MultipassWaypointPathRunnable {
 }
 
 

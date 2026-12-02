@@ -29,9 +29,9 @@ class GenericInputAutomationWorker(param_inputAutomationActionInterface : InputA
     //private TimeHelper timeHelper;
     private var lastFrame : _root_.java.lang.Long = new _root_.java.lang.Long(-1)
 
-    private var frame : _root_.java.lang.Long = null
+    private var frame : _root_.java.lang.Long = scala.compiletime.uninitialized
 
-    private var genericProfile : GenericProfile = null
+    private var genericProfile : GenericProfile = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -121,6 +121,9 @@ class GenericInputAutomationWorker(param_inputAutomationActionInterface : InputA
         this.frame = frame
     }
 
+}
+
+object GenericInputAutomationWorker {
 }
 
 

@@ -7,8 +7,9 @@ import _root_.org.allbinary.logic.util.visitor.Visitor
 import _root_.org.allbinary.string.CommonSeps
 
 class IntPermutationVisitor(param_data : Array[Int]) extends Visitor {
+    import _root_.org.allbinary.logic.math.permutations.IntPermutationVisitor.*
 
-    var data : Array[Int] = null
+    var data : Array[Int] = scala.compiletime.uninitialized
 
     private var stringBuilder : StringMaker = new StringMaker()
 
@@ -45,6 +46,10 @@ class IntPermutationVisitor(param_data : Array[Int]) extends Visitor {
         System.out.println(stringBuilder.toString())
     }
 
+}
+
+object IntPermutationVisitor {
+    export Visitor.{*}
 }
 
 

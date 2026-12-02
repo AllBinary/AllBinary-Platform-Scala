@@ -19,7 +19,7 @@ class GameFeatureItemCommandListener(param_gameOptionsForm : GameOptionsForm) ex
     val logUtil : LogUtil = LogUtil.getInstance()
 
     /*private static final GameFeatureItemCommandListener gameFeatureItemStateListener = new GameFeatureItemCommandListener();      public static GameFeatureItemCommandListener getInstance()     {         return gameFeatureItemStateListener;     }     */
-    private var gameOptionsForm : GameOptionsForm = null
+    private var gameOptionsForm : GameOptionsForm = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -42,6 +42,9 @@ class GameFeatureItemCommandListener(param_gameOptionsForm : GameOptionsForm) ex
         }
     }
 
+}
+
+object GameFeatureItemCommandListener {
 }
 
 

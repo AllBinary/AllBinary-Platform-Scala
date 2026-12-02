@@ -6,12 +6,15 @@ package org.allbinary.media.graphics.geography.pathfinding
 /**  *  * @author User  */
 class MultipassState {
 
-    var step : Int = 0
+    var step : Int = scala.compiletime.uninitialized
 
-    var iteration : Int = 0
+    var iteration : Int = scala.compiletime.uninitialized
 
-    var iteration2 : Int = 0
+    var iteration2 : Int = scala.compiletime.uninitialized
 
+}
+
+object MultipassState {
 }
 
 

@@ -18,12 +18,14 @@ import _root_.org.allbinary.string.CommonStrings
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.org.w3c.dom.NodeList
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class TransformInfoPropertiesDocument(param_filePath : String) {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var document : Document = null
+    private var document : Document = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -39,7 +41,7 @@ class TransformInfoPropertiesDocument(param_filePath : String) {
             val transformInfosNode : Node = this.document.getElementsByTagName(TransformInfosData.getInstance().NAME).item(0)
             val transformInfosChildNodeList : NodeList = transformInfosNode.getChildNodes()
             val transformInfoNodeVector : BasicArrayList = DomSearchHelper.getAllNodes(TransformInfoData.getInstance().NAME, transformInfosChildNodeList)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("Size: " + transformInfoNodeVector.size(), this, "toTransformInfoPropertiesHashMap()")
             }
             val size : Int = transformInfoNodeVector.size()
@@ -59,7 +61,7 @@ class TransformInfoPropertiesDocument(param_filePath : String) {
             return transformInfoPropertiesHashMap
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     val commonStrings : CommonStrings = CommonStrings.getInstance()
                     this.logUtil.put(commonStrings.EXCEPTION, this, "toTransformInfoPropertiesHashMap()", e)
                 }
@@ -69,6 +71,9 @@ class TransformInfoPropertiesDocument(param_filePath : String) {
         throw new IllegalStateException()
     }
 
+}
+
+object TransformInfoPropertiesDocument {
 }
 
 

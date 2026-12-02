@@ -17,9 +17,9 @@ class PickupBehavior(param_ownerLayerInterface : CollidableCompositeLayer, param
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var countedIndex : Int = 0
+    private var countedIndex : Int = scala.compiletime.uninitialized
 
-    private var ownerLayerInterface : CollidableCompositeLayer = null
+    private var ownerLayerInterface : CollidableCompositeLayer = scala.compiletime.uninitialized
 
     //Constructor
     {

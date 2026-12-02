@@ -18,4 +18,7 @@ class Special3GameInputProcessor(param_collidableDestroyableDamageableLayer : Co
 
 }
 
+object Special3GameInputProcessor {
+}
+
 

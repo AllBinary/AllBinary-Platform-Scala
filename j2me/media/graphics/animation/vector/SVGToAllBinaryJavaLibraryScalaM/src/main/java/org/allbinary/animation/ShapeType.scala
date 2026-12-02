@@ -6,7 +6,7 @@ package org.allbinary.animation
 /**  *  * @author User  */
 final class ShapeType(param_name : String) {
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -18,6 +18,9 @@ final class ShapeType(param_name : String) {
         return this.name
     }
 
+}
+
+object ShapeType {
 }
 
 

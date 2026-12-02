@@ -59,6 +59,7 @@ class AllBinarySpriteRotationAnimationFactory(param_image : Image, param_sequenc
 }
 
 object AllBinarySpriteRotationAnimationFactory {
+    export BaseImageAnimationFactory.{*}
     //
     def createWHDY(image : Image, dx : Int, dy : Int, animationBehaviorFactory : AnimationBehaviorFactory) : AllBinarySpriteRotationAnimationFactory = {
         val spriteRotationAnimationFactory : AllBinarySpriteRotationAnimationFactory = new AllBinarySpriteRotationAnimationFactory(image, PrimitiveIntUtil.getArrayInstance(), (image.getHeight() >> 2), (image.getHeight() >> 2), 0, 0, animationBehaviorFactory)

@@ -46,19 +46,19 @@ class WaypointRTSFormInput(param_groupInterface : Array[Group], param_isPrimaryW
 
     private val WAYPOINT_EVENT : RTSLayerEvent = new RTSLayerEvent(NullRTSLayer.NULL_RTS_LAYER)
 
-    var dragToSpotGameNotificationEvent : GameNotificationEvent = null
+    var dragToSpotGameNotificationEvent : GameNotificationEvent = scala.compiletime.uninitialized
 
-    var spotTakenGameNotificationEvent : GameNotificationEvent = null
+    var spotTakenGameNotificationEvent : GameNotificationEvent = scala.compiletime.uninitialized
 
-    var buildingCollisionGameNotificationEvent : GameNotificationEvent = null
+    var buildingCollisionGameNotificationEvent : GameNotificationEvent = scala.compiletime.uninitialized
 
-    var roadCollisionGameNotificationEvent : GameNotificationEvent = null
+    var roadCollisionGameNotificationEvent : GameNotificationEvent = scala.compiletime.uninitialized
 
-    var newWaypointGameNotificationEvent : GameNotificationEvent = null
+    var newWaypointGameNotificationEvent : GameNotificationEvent = scala.compiletime.uninitialized
 
-    var noMoneyGameNotificationEvent : GameNotificationEvent = null
+    var noMoneyGameNotificationEvent : GameNotificationEvent = scala.compiletime.uninitialized
 
-    private var isPrimaryWaypointCreator : Boolean = false
+    private var isPrimaryWaypointCreator : Boolean = scala.compiletime.uninitialized
 
     private var stickyAssociatedRtsLayer : PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
 
@@ -227,6 +227,9 @@ class WaypointRTSFormInput(param_groupInterface : Array[Group], param_isPrimaryW
         WaypointEventHandlerFactory.getInstance(layerInterface.getGroupInterface()(0)).fireEvent(this.WAYPOINT_EVENT)
     }
 
+}
+
+object WaypointRTSFormInput {
 }
 
 

@@ -14,7 +14,7 @@ class Driver(param_turnSpeed : Integer, param_trackPathSelectionSkill : Integer,
 
     private var trackPathSelectionSkill : Integer = SmallIntegerSingletonFactory.getInstance().getAt(0)
 
-    private var aggression : Aggression = null
+    private var aggression : Aggression = scala.compiletime.uninitialized
 
     //Constructor
     {

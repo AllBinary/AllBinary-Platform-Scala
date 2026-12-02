@@ -14,19 +14,19 @@ class AngleIncrementInfo(param_angleIncrement : Short) {
     import _root_.org.allbinary.math.AngleIncrementInfo.{*}
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    private var angleIncrement : Short = 0
+    private var angleIncrement : Short = scala.compiletime.uninitialized
 
     @JsProperty
-    var DOWN_FRAME : Integer = null
+    var DOWN_FRAME : Integer = scala.compiletime.uninitialized
 
     @JsProperty
-    var UP_FRAME : Integer = null
+    var UP_FRAME : Integer = scala.compiletime.uninitialized
 
     @JsProperty
-    var LEFT_FRAME : Integer = null
+    var LEFT_FRAME : Integer = scala.compiletime.uninitialized
 
     @JsProperty
-    var RIGHT_FRAME : Integer = null
+    var RIGHT_FRAME : Integer = scala.compiletime.uninitialized
 
     private val frameUtil : FrameUtil = FrameUtil.getInstance()
 

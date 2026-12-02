@@ -24,15 +24,15 @@ class ScrollMapPlayerGameInput(param_geographicMapInterface : BasicGeographicMap
 
     private val border : Int = 150
 
-    private var inputList : BasicArrayList = null
+    private var inputList : BasicArrayList = scala.compiletime.uninitialized
 
     val isSingleKeyProcessing : Boolean = Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_REPEAT_PRESS) || Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_PRESS)
 
-    private var geographicMapInterface : BasicGeographicMap = null
+    private var geographicMapInterface : BasicGeographicMap = scala.compiletime.uninitialized
 
-    private var maxBottom : Int = 0
+    private var maxBottom : Int = scala.compiletime.uninitialized
 
-    private var maxRight : Int = 0
+    private var maxRight : Int = scala.compiletime.uninitialized
 
     private val scrollMapEvent : ScrollMapEvent = new ScrollMapEvent(this)
 
@@ -225,6 +225,9 @@ class ScrollMapPlayerGameInput(param_geographicMapInterface : BasicGeographicMap
         throw new IllegalStateException()
     }
 
+}
+
+object ScrollMapPlayerGameInput {
 }
 
 

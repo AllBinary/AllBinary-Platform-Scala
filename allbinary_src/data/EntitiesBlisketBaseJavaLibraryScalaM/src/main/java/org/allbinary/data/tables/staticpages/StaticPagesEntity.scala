@@ -14,6 +14,8 @@ import _root_.org.allbinary.logic.communication.sql.AbSqlBean
 import _root_.org.allbinary.logic.control.search.SearchData
 import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.string.CommonSeps
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class StaticPagesEntity() extends AbSqlBean(new StaticPagesDbInitInfo()) with StaticPagesEntityInterface {
 
@@ -31,12 +33,12 @@ class StaticPagesEntity() extends AbSqlBean(new StaticPagesDbInitInfo()) with St
     override def insert(values : BasicArrayList) : Unit = {
         try {
             super.insert(values)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                 this.logUtil_StaticPagesEntity.putF(this.commonStrings.SUCCESS, this, INSERT)
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_StaticPagesEntity.put(this.commonStrings.FAILURE, this, INSERT, e)
                 }
             }
@@ -77,6 +79,9 @@ class StaticPagesEntity() extends AbSqlBean(new StaticPagesDbInitInfo()) with St
         return super.createTable(this.createTableStatement())
     }
 
+}
+
+object StaticPagesEntity {
 }
 
 

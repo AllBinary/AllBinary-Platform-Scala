@@ -12,11 +12,11 @@ import _root_.org.allbinary.logic.communication.smtp.configuration.user.UserEmai
 class UserConfiguration() extends UserConfigurationInterface {
 
     //private FtpConfigurationInterface ftpConfigurationInterface;
-    private var userEmailConfigurationInterface : UserEmailConfigurationInterface = null
+    private var userEmailConfigurationInterface : UserEmailConfigurationInterface = scala.compiletime.uninitialized
 
-    private var timeCreated : TimeCreated = null
+    private var timeCreated : TimeCreated = scala.compiletime.uninitialized
 
-    private var timeLastModified : TimeLastModified = null
+    private var timeLastModified : TimeLastModified = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -58,6 +58,9 @@ class UserConfiguration() extends UserConfigurationInterface {
         this.timeLastModified = timeLastModified
     }
 
+}
+
+object UserConfiguration {
 }
 
 

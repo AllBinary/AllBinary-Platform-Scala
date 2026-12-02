@@ -68,4 +68,7 @@ class BaseChangedGameFeatureListener extends GameFeatureListenerInterface {
 
 }
 
+object BaseChangedGameFeatureListener {
+}
+
 

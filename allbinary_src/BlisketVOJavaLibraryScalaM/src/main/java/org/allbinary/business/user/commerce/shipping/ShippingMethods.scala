@@ -9,6 +9,8 @@ import _root_.org.allbinary.business.user.commerce.shipping.modules.ShippingInte
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class ShippingMethods(param_abeClientInformation : AbeClientInformationInterface, param_storeFrontInterface : StoreFrontInterface) extends ShippingMethodsInterface {
 
@@ -16,9 +18,9 @@ class ShippingMethods(param_abeClientInformation : AbeClientInformationInterface
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var shippingVector : BasicArrayList = null
+    private var shippingVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var defaultShippingMethodInterface : ShippingInterface = null
+    private var defaultShippingMethodInterface : ShippingInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -47,7 +49,7 @@ class ShippingMethods(param_abeClientInformation : AbeClientInformationInterface
             }
         }
         var error : String = "Error Finding Shipping: " + name
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SHIPPINGERROR)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SHIPPINGERROR)) {
             this.logUtil.putF(this.commonStrings.EXCEPTION, this, "getShippingInterface(String name)")
         }
         throw new Exception(error)
@@ -57,6 +59,9 @@ class ShippingMethods(param_abeClientInformation : AbeClientInformationInterface
         return this.defaultShippingMethodInterface
     }
 
+}
+
+object ShippingMethods {
 }
 
 

@@ -22,20 +22,21 @@ import _root_.org.allbinary.thread.ThreadObjectUtil
 import _root_.org.allbinary.time.TimeDelayHelper
 
 class MapSelectionGameInputProcessor(param_gameCanvas : AllBinaryGameCanvas, param_raceTrackGeographicMapInterfaceFactoryInterface : MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface, param_mapSelectorPaintable : PreGameSelectorPaintable, param_lockedIndex : Int) extends Processor with GameInputProcessorInterface with PlayerGameInputCompositeInterface {
+    import _root_.org.allbinary.game.input.MapSelectionGameInputProcessor.*
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var gameCanvas : AllBinaryGameCanvas = null
+    private var gameCanvas : AllBinaryGameCanvas = scala.compiletime.uninitialized
 
-    private var raceTrackGeographicMapInterfaceFactoryInterface : MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface = null
+    private var raceTrackGeographicMapInterfaceFactoryInterface : MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface = scala.compiletime.uninitialized
 
-    private var preGameSelectorPaintable : PreGameSelectorPaintable = null
+    private var preGameSelectorPaintable : PreGameSelectorPaintable = scala.compiletime.uninitialized
 
     private val inputTimeHelper : TimeDelayHelper = new TimeDelayHelper(650)
 
-    private var playerGameInput : PlayerGameInput = null
+    private var playerGameInput : PlayerGameInput = scala.compiletime.uninitialized
 
-    private var lockedIndex : Int = 0
+    private var lockedIndex : Int = scala.compiletime.uninitialized
 
     private val abRunnable : ABRunnable = new MapSelectionRunnable(this)
 
@@ -54,7 +55,7 @@ class MapSelectionGameInputProcessor(param_gameCanvas : AllBinaryGameCanvas, par
 
     class MapSelectionRunnable(param_inputProcessor : MapSelectionGameInputProcessor) extends ABRunnable {
 
-        private[MapSelectionRunnable] var inputProcessor : MapSelectionGameInputProcessor = null
+        private[MapSelectionGameInputProcessor] var inputProcessor : MapSelectionGameInputProcessor = scala.compiletime.uninitialized
 
         //Constructor
         {
@@ -95,7 +96,7 @@ class MapSelectionGameInputProcessor(param_gameCanvas : AllBinaryGameCanvas, par
 
         {
             var index : Int = 0
-            scala.util.boundary { (break_N80413 : scala.util.boundary.Label[Unit]) ?=>
+            scala.util.boundary { (break_N82231 : scala.util.boundary.Label[Unit]) ?=>
                 while (index < size) {
                     var anyType : Object = list.get(index)
                     var key : Int = GameKeyEventUtil.getKey(anyType)
@@ -103,7 +104,7 @@ class MapSelectionGameInputProcessor(param_gameCanvas : AllBinaryGameCanvas, par
                         if (this.inputTimeHelper.isTimeTNT()) {
                             SecondaryPlayerQueueFactory.getInstance().add(SelectSound.getInstance())
                             this.preGameSelectorPaintable.getPreGameSelectionForm().processInputKey(key)
-                            scala.util.boundary.break()(using break_N80413)
+                            scala.util.boundary.break()(using break_N82231)
                         }
                     } else if (key == Canvas.KEY_NUM0) {
                         var selectedIndex : Int = this.preGameSelectorPaintable.getPreGameSelectionForm().getSelectedIndex()
@@ -114,7 +115,7 @@ class MapSelectionGameInputProcessor(param_gameCanvas : AllBinaryGameCanvas, par
                                 //Better to mix this in with the UI thread that is already running.
                                 ThreadObjectUtil.getInstance().processThread(abRunnable)
                             }
-                            scala.util.boundary.break()(using break_N80413)
+                            scala.util.boundary.break()(using break_N82231)
                         } else {
                             LockedFeatureNotificationUtil.getInstance().fire()
                         }
@@ -140,6 +141,10 @@ class MapSelectionGameInputProcessor(param_gameCanvas : AllBinaryGameCanvas, par
         return this.playerGameInput
     }
 
+}
+
+object MapSelectionGameInputProcessor {
+    export Processor.{*}
 }
 
 

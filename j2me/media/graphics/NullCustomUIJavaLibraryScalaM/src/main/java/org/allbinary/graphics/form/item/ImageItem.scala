@@ -6,4 +6,7 @@ class ImageItem {
 
 }
 
+object ImageItem {
+}
+
 

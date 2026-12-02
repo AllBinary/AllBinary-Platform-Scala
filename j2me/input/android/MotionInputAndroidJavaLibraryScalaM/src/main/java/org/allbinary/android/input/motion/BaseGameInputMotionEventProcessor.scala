@@ -13,7 +13,7 @@ class BaseGameInputMotionEventProcessor() extends MotionEventProcessor {
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
     //private AndroidMotionEventsToMotionGestureListener motionEventsToMotionGestureListener;
-    private var gameMotionGestureListener : GameMotionGestureListener = null
+    private var gameMotionGestureListener : GameMotionGestureListener = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -30,6 +30,9 @@ class BaseGameInputMotionEventProcessor() extends MotionEventProcessor {
         motionGesturesHandler.addListenerInterface(this.gameMotionGestureListener)
     }
 
+}
+
+object BaseGameInputMotionEventProcessor {
 }
 
 

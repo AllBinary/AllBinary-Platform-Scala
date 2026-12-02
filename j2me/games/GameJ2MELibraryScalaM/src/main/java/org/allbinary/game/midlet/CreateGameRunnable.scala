@@ -15,11 +15,11 @@ class CreateGameRunnable(param_demoGameMidlet : DemoGameMidlet, param_hashtable 
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var demoGameMidlet : DemoGameMidlet = null
+    private var demoGameMidlet : DemoGameMidlet = scala.compiletime.uninitialized
 
-    private var hashtable : ABHashtable[Object, Object] = null
+    private var hashtable : ABHashtable[Object, Object] = scala.compiletime.uninitialized
 
-    private var startGameMidletEvent : DemoGameMidletEvent = null
+    private var startGameMidletEvent : DemoGameMidletEvent = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -51,6 +51,9 @@ class CreateGameRunnable(param_demoGameMidlet : DemoGameMidlet, param_hashtable 
         }
     }
 
+}
+
+object CreateGameRunnable {
 }
 
 

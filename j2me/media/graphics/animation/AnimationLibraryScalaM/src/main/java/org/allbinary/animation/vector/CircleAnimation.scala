@@ -12,9 +12,9 @@ class CircleAnimation(param_width : Int, param_height : Int, param_basicColor : 
 
     val TOTAL_ANGLE : Int = AngleFactory.getInstance().TOTAL_ANGLE.toInt
 
-    var width : Int = 0
+    var width : Int = scala.compiletime.uninitialized
 
-    var height : Int = 0
+    var height : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -44,6 +44,9 @@ class CircleAnimation(param_width : Int, param_height : Int, param_basicColor : 
         super.setBasicColorP(basicColor)
     }
 
+}
+
+object CircleAnimation {
 }
 
 

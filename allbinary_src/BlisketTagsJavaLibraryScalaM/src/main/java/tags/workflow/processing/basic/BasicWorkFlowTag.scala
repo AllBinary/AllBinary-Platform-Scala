@@ -7,6 +7,8 @@ import _root_.org.allbinary.business.DynamicObjectData
 import _root_.org.allbinary.logic.communication.http.request.AbResponseHandler
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.tags.StoreWorkFlowTag
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 //and remove the hidden fields
 class BasicWorkFlowTag() extends StoreWorkFlowTag {
@@ -15,14 +17,14 @@ class BasicWorkFlowTag() extends StoreWorkFlowTag {
 
     //Constructor
     {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
             this.logUtil_BasicWorkFlowTag.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
         }
     }
 
     override def doStartTag() : Int = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().JSPTAG)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG)) {
                 this.logUtil_BasicWorkFlowTag.putF(this.commonStrings.START, this, tagStrings.DO_START_TAG)
             }
             //Temporary should be replaced by view in xml of workflow
@@ -31,12 +33,15 @@ class BasicWorkFlowTag() extends StoreWorkFlowTag {
         } catch {
             case e : Exception => {
                 AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
         }
         throw new IllegalStateException()
     }
 
+}
+
+object BasicWorkFlowTag {
 }
 
 

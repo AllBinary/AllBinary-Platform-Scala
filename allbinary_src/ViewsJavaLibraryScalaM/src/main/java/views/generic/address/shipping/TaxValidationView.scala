@@ -61,4 +61,7 @@ class TaxValidationView(param_transformInfoInterface : TransformInfoInterface) e
 
 }
 
+object TaxValidationView {
+}
+
 

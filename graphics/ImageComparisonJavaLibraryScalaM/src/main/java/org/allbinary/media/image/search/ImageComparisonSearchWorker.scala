@@ -17,18 +17,19 @@ import _root_.org.allbinary.string.CommonStrings
 import _root_.org.allbinary.time.TimeDelayHelper
 
 class ImageComparisonSearchWorker(param_imageSearchConstraintsInterface : ImageComparisonSearchConstraintsInterface) extends BasicEventHandler with ImageComparisonResultsListener {
+    import _root_.org.allbinary.media.image.search.ImageComparisonSearchWorker.*
 
     val logUtil_ImageComparisonSearchWorker : LogUtil = LogUtil.getInstance()
 
     val commonStrings_ImageComparisonSearchWorker : CommonStrings = CommonStrings.getInstance()
 
-    private var imageComparisonInfoVector : BasicArrayList = null
+    private var imageComparisonInfoVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var index : Long = 0L
+    private var index : Long = scala.compiletime.uninitialized
 
-    private var running : Boolean = false
+    private var running : Boolean = scala.compiletime.uninitialized
 
-    private var imageSearchConstraintsInterface : ImageComparisonSearchConstraintsInterface = null
+    private var imageSearchConstraintsInterface : ImageComparisonSearchConstraintsInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -76,6 +77,10 @@ class ImageComparisonSearchWorker(param_imageSearchConstraintsInterface : ImageC
         }
     }
 
+}
+
+object ImageComparisonSearchWorker {
+    export BasicEventHandler.{*}
 }
 
 

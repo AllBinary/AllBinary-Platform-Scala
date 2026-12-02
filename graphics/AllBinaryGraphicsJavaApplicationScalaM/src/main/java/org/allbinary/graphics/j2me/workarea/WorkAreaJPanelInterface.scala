@@ -3,8 +3,9 @@
 package org.allbinary.graphics.j2me.workarea
 
 import _root_.org.w3c.dom.Document
+import _root_.java.awt.event.KeyListener
 
-trait WorkAreaJPanelInterface extends _root_.java.awt.event.KeyListener {
+trait WorkAreaJPanelInterface extends KeyListener {
 
     def getName() : String
 

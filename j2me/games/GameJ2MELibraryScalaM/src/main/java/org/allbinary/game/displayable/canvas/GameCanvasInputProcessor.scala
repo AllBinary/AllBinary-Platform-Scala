@@ -22,7 +22,7 @@ class GameCanvasInputProcessor(param_allBinaryGameCanvas : AllBinaryGameCanvas) 
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var allBinaryGameCanvas : AllBinaryGameCanvas = null
+    private var allBinaryGameCanvas : AllBinaryGameCanvas = scala.compiletime.uninitialized
 
     private val downGameKeyEventHandler : DownGameKeyEventHandler = DownGameKeyEventHandler.getInstance()
 
@@ -92,6 +92,9 @@ class GameCanvasInputProcessor(param_allBinaryGameCanvas : AllBinaryGameCanvas) 
         }
     }
 
+}
+
+object GameCanvasInputProcessor {
 }
 
 

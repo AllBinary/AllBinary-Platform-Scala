@@ -18,6 +18,8 @@ import _root_.org.allbinary.logic.visual.transform.info.TransformInfoHttpComposi
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class HttpComponentView(param_transformInfoInterface : TransformInfoInterface) extends TransformInfoHttpComposite(param_transformInfoInterface) with TransformInterface {
 
@@ -25,16 +27,16 @@ class HttpComponentView(param_transformInfoInterface : TransformInfoInterface) e
 
     val abeClientInformation : AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
 
-    private var domNodeInterfaceVector : BasicArrayList = null
+    private var domNodeInterfaceVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var transformDocumentInterface : TransformDocumentInterface = null
+    private var transformDocumentInterface : TransformDocumentInterface = scala.compiletime.uninitialized
 
     var NO_TYPE : Int = 0
 
     //Constructor
     {
         val transformInfoInterface : TransformInfoInterface = param_transformInfoInterface
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil_HttpComponentView.putF("View Name: " + transformInfoInterface.getName(), this, this.commonStrings.CONSTRUCTOR)
         }
         this.domNodeInterfaceVector = new BasicArrayListD()
@@ -72,7 +74,7 @@ class HttpComponentView(param_transformInfoInterface : TransformInfoInterface) e
             return this.getTransformDocumentInterface().getDoc()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_HttpComponentView.put(this.commonStrings.EXCEPTION, this, "toXmlDoc()", e)
                 }
                 throw e
@@ -101,7 +103,7 @@ class HttpComponentView(param_transformInfoInterface : TransformInfoInterface) e
             return result
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil_HttpComponentView.put(this.commonStrings.EXCEPTION, this, "view()", e)
                 }
                 throw e
@@ -115,6 +117,9 @@ class HttpComponentView(param_transformInfoInterface : TransformInfoInterface) e
         return super.getTransformInfoInterface()
     }
 
+}
+
+object HttpComponentView {
 }
 
 

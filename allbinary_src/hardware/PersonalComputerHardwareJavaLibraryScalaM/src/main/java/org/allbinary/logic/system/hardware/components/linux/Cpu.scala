@@ -28,7 +28,7 @@ class Cpu() extends CpuInterface with HardwareComponentInterface {
 
     private val CPUFILE : String = "/proc/cpuinfo"
 
-    private var cpuHashMap : HashMap[Object, Object] = null
+    private var cpuHashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -181,6 +181,9 @@ class Cpu() extends CpuInterface with HardwareComponentInterface {
         return stringMaker.toString()
     }
 
+}
+
+object Cpu {
 }
 
 

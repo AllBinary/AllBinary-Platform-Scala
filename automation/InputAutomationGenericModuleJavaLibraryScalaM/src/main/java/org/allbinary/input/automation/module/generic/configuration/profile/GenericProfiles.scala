@@ -29,11 +29,11 @@ class GenericProfiles(param_fileName : String) extends DomNodeInterface with Dom
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var hashMap : HashMap[Object, Object] = null
+    private var hashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
-    private var profilesDefaultListModelHelper : DefaultListModelHelper = null
+    private var profilesDefaultListModelHelper : DefaultListModelHelper = scala.compiletime.uninitialized
 
-    private var fileName : String = null
+    private var fileName : String = scala.compiletime.uninitialized
 
     //Constructor
     {

@@ -35,7 +35,7 @@ class SelectedRTSLayersPlayerGameInput(param_towerInfoPaintable : RTSLayerInfoPa
 
     val inputProcessorArray : Array[GameInputProcessor] = new Array[GameInputProcessor](InputFactory.getInstance().MAX)
 
-    private var list : BasicArrayList = null
+    private var list : BasicArrayList = scala.compiletime.uninitialized
 
     val isSingleKeyProcessing : Boolean = Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_REPEAT_PRESS) || Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_PRESS)
 
@@ -45,15 +45,15 @@ class SelectedRTSLayersPlayerGameInput(param_towerInfoPaintable : RTSLayerInfoPa
 
     private var paintSelectedRTSLayersList : BasicArrayList = BasicArrayListUtil.getInstance().getImmutableInstance()
 
-    private var rtsPlayerLayerInterface : RTSPlayerLayerInterface = null
+    private var rtsPlayerLayerInterface : RTSPlayerLayerInterface = scala.compiletime.uninitialized
 
-    private var selectRTSLayerVisitorInterface : Visitor = null
+    private var selectRTSLayerVisitorInterface : Visitor = scala.compiletime.uninitialized
 
-    private var upgradeGameNotificationEvent : GameNotificationEvent = null
+    private var upgradeGameNotificationEvent : GameNotificationEvent = scala.compiletime.uninitialized
 
-    private var noMoneyGameNotificationEvent : GameNotificationEvent = null
+    private var noMoneyGameNotificationEvent : GameNotificationEvent = scala.compiletime.uninitialized
 
-    private var downgradeGameNotificationEvent : GameNotificationEvent = null
+    private var downgradeGameNotificationEvent : GameNotificationEvent = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -306,6 +306,9 @@ class SelectedRTSLayersPlayerGameInput(param_towerInfoPaintable : RTSLayerInfoPa
         return this.preSelectedRTSLayersList
     }
 
+}
+
+object SelectedRTSLayersPlayerGameInput {
 }
 
 

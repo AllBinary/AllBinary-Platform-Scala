@@ -22,11 +22,11 @@ class NumberOnOwnGroupSequenceAIFactory {
 
         {
             var index : Int = 0
-            scala.util.boundary { (break_N69884 : scala.util.boundary.Label[Unit]) ?=>
+            scala.util.boundary { (break_N69955 : scala.util.boundary.Label[Unit]) ?=>
                 while (index < integerArray.length) {
                     var integerCanBeNull : Object = hashtable.get(integerArray(index).asInstanceOf[Object])
                     if (integerCanBeNull == null) {
-                        scala.util.boundary.break()(using break_N69884)
+                        scala.util.boundary.break()(using break_N69955)
                     }
                     list.add(integerCanBeNull)
                     index += 1
@@ -59,6 +59,9 @@ class NumberOnOwnGroupSequenceAIFactory {
         return new NumberOnOwnGroupSequenceAI(numberOnSameTeam, artificialIntelligenceInterface, ownerLayerInterface, gameInput)
     }
 
+}
+
+object NumberOnOwnGroupSequenceAIFactory {
 }
 
 

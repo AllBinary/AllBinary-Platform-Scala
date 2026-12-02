@@ -14,21 +14,23 @@ import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.views.business.context.modules.storefront.customizer.CustomizerUtil
 import _root_.views.business.context.modules.storefront.customizer.StoreCustomizerComponentUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class InsertThemeValidationView(param_transformInfoInterface : TransformInfoInterface) extends ThemeCustomizerView(param_transformInfoInterface) with ValidationComponentInterface {
 
     val logUtil_InsertThemeValidationView : LogUtil = LogUtil.getInstance()
 
-    private var requestHashMap : HashMap[Object, Object] = null
+    private var requestHashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
     //Constructor
     {
         val transformInfoInterface : TransformInfoInterface = param_transformInfoInterface
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil_InsertThemeValidationView.putF(this.commonStrings.CONSTRUCTOR, this, "started")
         }
         this.requestHashMap = new NameSpaceRequestParams(this.getPageContext()).toHashMap().asInstanceOf[HashMap[Object, Object]]
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil_InsertThemeValidationView.putF(this.commonStrings.CONSTRUCTOR, this, "begin loading theme")
         }
     }
@@ -40,7 +42,7 @@ class InsertThemeValidationView(param_transformInfoInterface : TransformInfoInte
     def isValid() : _root_.java.lang.Boolean = {
         try {
             var isValid : _root_.java.lang.Boolean = _root_.java.lang.Boolean.TRUE
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil_InsertThemeValidationView.putF("Started Validation", this, this.commonStrings.IS_VALID)
             }
             var themeValidation : ThemeValidation = new ThemeValidation(this.getTransformInfoInterface(), this.requestHashMap)
@@ -56,7 +58,7 @@ class InsertThemeValidationView(param_transformInfoInterface : TransformInfoInte
             return isValid
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_InsertThemeValidationView.put("Failed to validate", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -72,7 +74,7 @@ class InsertThemeValidationView(param_transformInfoInterface : TransformInfoInte
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_InsertThemeValidationView.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Getting Validation Info"
@@ -94,7 +96,7 @@ class InsertThemeValidationView(param_transformInfoInterface : TransformInfoInte
             return StoreCustomizerComponentUtil.getInstance().generate(this.abeClientInformation, this.getTransformInfoInterface())
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil_InsertThemeValidationView.put(this.commonStrings.EXCEPTION, this, "view()", e)
                 }
                 throw e
@@ -108,6 +110,9 @@ class InsertThemeValidationView(param_transformInfoInterface : TransformInfoInte
         return super.getTransformInfoInterface()
     }
 
+}
+
+object InsertThemeValidationView {
 }
 
 

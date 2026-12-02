@@ -37,21 +37,21 @@ class UnitWaypointBehavior(param_associatedAdvancedRTSGameLayer : UnitLayer, par
 
     private var sensorAction : SensorAction = SensorActionFactory.getInstance().ATTACK
 
-    private var completeTimeDelayHelper : TimeDelayHelper = null
+    private var completeTimeDelayHelper : TimeDelayHelper = scala.compiletime.uninitialized
 
-    var currentGeographicMapCellHistoryP : GeographicMapCellHistory = null
+    var currentGeographicMapCellHistoryP : GeographicMapCellHistory = scala.compiletime.uninitialized
 
     private var lastPathGeographicMapCellPosition : GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
 
     private var currentPathGeographicMapCellPosition : GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
 
-    private var FAKE_WAYPOINT_LAYER : CollidableDestroyableDamageableLayer = null
+    private var FAKE_WAYPOINT_LAYER : CollidableDestroyableDamageableLayer = scala.compiletime.uninitialized
 
-    var targetList : BasicArrayList = null
+    var targetList : BasicArrayList = scala.compiletime.uninitialized
 
-    private var possibleTargetList : BasicArrayList = null
+    private var possibleTargetList : BasicArrayList = scala.compiletime.uninitialized
 
-    var associatedAdvancedRTSGameLayer : UnitLayer = null
+    var associatedAdvancedRTSGameLayer : UnitLayer = scala.compiletime.uninitialized
 
     private var moving : Boolean = false
 
@@ -63,7 +63,7 @@ class UnitWaypointBehavior(param_associatedAdvancedRTSGameLayer : UnitLayer, par
 
     var currentTargetLayerInterfaceP : CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer.getNullInstance()
 
-    private var trackingWaypoint : Boolean = false
+    private var trackingWaypoint : Boolean = scala.compiletime.uninitialized
 
     private val repeatedToLong : TimeDelayHelper = new TimeDelayHelper(22000)
 
@@ -306,6 +306,9 @@ class UnitWaypointBehavior(param_associatedAdvancedRTSGameLayer : UnitLayer, par
         this.trackingWaypoint = trackingWaypoint
     }
 
+}
+
+object UnitWaypointBehavior {
 }
 
 

@@ -19,10 +19,11 @@ import _root_.org.allbinary.business.user.role.UserRoleB
 import _root_.org.allbinary.business.user.role.UserRoleData
 import _root_.org.allbinary.logic.java.bool.BooleanFactory
 import _root_.org.allbinary.logic.string.StringValidationUtil
+import _root_.org.allbinary.globals.GLOBALS2
 
 class WeblisketSession(param_hashMap : HashMap[Object, Object], param_httpServletRequest : HttpServletRequest) extends WeblisketSessionInterface {
 
-    private var session : HttpSession = null
+    private var session : HttpSession = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -80,7 +81,7 @@ class WeblisketSession(param_hashMap : HashMap[Object, Object], param_httpServle
     }
 
     def getWebAppPath() : String = {
-        return this.session.getAttribute(_root_.org.allbinary.globals.GLOBALS2.WEBAPPPATH).asInstanceOf[String]
+        return this.session.getAttribute(GLOBALS2.WEBAPPPATH).asInstanceOf[String]
     }
 
     def getUserName() : String = {
@@ -168,6 +169,9 @@ class WeblisketSession(param_hashMap : HashMap[Object, Object], param_httpServle
         }
     }
 
+}
+
+object WeblisketSession {
 }
 
 

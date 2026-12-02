@@ -9,11 +9,11 @@ import _root_.org.allbinary.graphics.displayable.DisplayInfoSingleton
 class CommonButtons private() {
     import _root_.org.allbinary.input.motion.button.CommonButtons.{*}
 
-    var STANDARD_BUTTON_SIZE : Int = 0
+    var STANDARD_BUTTON_SIZE : Int = scala.compiletime.uninitialized
 
-    var NORMAL_BUTTON : Rectangle = null
+    var NORMAL_BUTTON : Rectangle = scala.compiletime.uninitialized
 
-    var LARGE_BUTTON : Rectangle = null
+    var LARGE_BUTTON : Rectangle = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -21,7 +21,7 @@ class CommonButtons private() {
         var commonButtonSize : Int = 128
 
         {
-            scala.util.boundary { (break_N67514 : scala.util.boundary.Label[Unit]) ?=>
+            scala.util.boundary { (break_N67840 : scala.util.boundary.Label[Unit]) ?=>
                 while (commonButtonSize > 64) {
                     var totalColumns : Int = displayInfo.getLastWidth() / commonButtonSize
                     var totalRows : Int = displayInfo.getLastHeight() / commonButtonSize
@@ -31,7 +31,7 @@ class CommonButtons private() {
                     }
                     //PreLogUtil.put("width:" + displayInfo.getLastWidth() + " h:"  + displayInfo.getLastHeight()  + "max:" + max, this, "CommonButtons");
                     if (max > 9) {
-                        scala.util.boundary.break()(using break_N67514)
+                        scala.util.boundary.break()(using break_N67840)
                     }
                     commonButtonSize = commonButtonSize >> 1
                 }

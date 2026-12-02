@@ -5,9 +5,9 @@ package org.allbinary.media.image
 
 class ImageUnifierCell(param_width : Integer, param_height : Integer) {
 
-    private var width : Integer = null
+    private var width : Integer = scala.compiletime.uninitialized
 
-    private var height : Integer = null
+    private var height : Integer = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -33,6 +33,9 @@ class ImageUnifierCell(param_width : Integer, param_height : Integer) {
         this.height = height
     }
 
+}
+
+object ImageUnifierCell {
 }
 
 

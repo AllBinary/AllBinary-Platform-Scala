@@ -22,6 +22,8 @@ import _root_.org.allbinary.logic.communication.smtp.email.NewPasswordEmail
 import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 import _root_.org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class AuthenticationRequestHelper private () extends TagHelper {
 
@@ -29,9 +31,9 @@ class AuthenticationRequestHelper private () extends TagHelper {
 
     private val abeClientInformation : AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
 
-    private var weblisketSession : WeblisketSession = null
+    private var weblisketSession : WeblisketSession = scala.compiletime.uninitialized
 
-    private var request : HttpServletRequest = null
+    private var request : HttpServletRequest = scala.compiletime.uninitialized
 
     def this(hashMap : HashMap[Object, Object], pageContext : PageContext) = {
         this()
@@ -64,7 +66,7 @@ class AuthenticationRequestHelper private () extends TagHelper {
         try {
             var userName : String = this.request.getParameter(WeblisketSessionData.REMOVABLEUSERNAME)
             var email : String = this.request.getParameter(UserData.MAINEMAIL)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                 this.logUtil.putF("Generating New Password For: " + userName, this, "newPassword()")
             }
             /*          //Add back in if adding restriction based on role          UserRole role = this.weblisketSession.getRole();          if(role == null)          {             if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPER))             {                this.logUtil.putF("Trying role from request for: " + userName, this, "newPassword()");             }             String roleString = this.request.getParameter(UserRoleData.NAME);             if(role != null)             {                role = UserRole.getRole(roleString);             }          }           */
@@ -72,7 +74,7 @@ class AuthenticationRequestHelper private () extends TagHelper {
             var userInterface : UserInterface = userEntityInterface.getUser(userName)
             if (userInterface.getMainEmail().compareTo(email) != 0) {
                 if ((userInterface.getSecondaryEmail() != null) && (userInterface.getSecondaryEmail().compareTo(email) != 0)) {
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                         this.logUtil.putF("Requested Email Is Not In User Profile", this, "newPassword()")
                     }
                     return _root_.java.lang.Boolean.FALSE
@@ -85,13 +87,13 @@ class AuthenticationRequestHelper private () extends TagHelper {
             UserEntityFactory.getInstance().update(userName, newPasswordHashMap)
             //Send Communication with new password
             new NewPasswordEmail(this.abeClientInformation, userInterface, newPassword).process()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                 this.logUtil.putF("Generated New Password For: " + userName, this, "newPassword()")
             }
             return _root_.java.lang.Boolean.TRUE
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "newPassword()", e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -106,19 +108,19 @@ class AuthenticationRequestHelper private () extends TagHelper {
             var passwordString : String = this.request.getParameter(WeblisketSessionData.REMOVABLEPASSWORD)
             var newPassword : String = this.request.getParameter(WeblisketSessionData.REMOVABLENEWPASSWORD)
             var newReenteredPassword : String = this.request.getParameter(WeblisketSessionData.REMOVABLEREENTERNEWPASSWORD)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                 this.logUtil.putF("Changing Password For User: " + userName, this, "changePassword()")
             }
             /*          //Add back in if adding restriction based on role          UserRole role = this.weblisketSession.getRole();          if(role == null)          {             if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().TAGHELPER))             {                this.logUtil.putF("Trying role from request for: " + userName, this, "newPassword()");             }             String roleString = this.request.getParameter(UserRoleData.NAME);             if(role != null)             {                role = UserRole.getRole(roleString);             }          }           */
             var password : Password = new Password(newPassword)
             if (!password.isValid().booleanValue()) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                     this.logUtil.putF("New Password Is Not Valid", this, "changePassword()")
                 }
                 return _root_.java.lang.Boolean.FALSE
             }
             if (newPassword.compareTo(newReenteredPassword) != 0) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                     this.logUtil.putF("New Password Fields Do Not Match", this, "changePassword()")
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -128,7 +130,7 @@ class AuthenticationRequestHelper private () extends TagHelper {
             var userInterface : UserInterface = userEntityInterface.getUser(userName)
             var login : String = userEntityInterface.login(userName, passwordString)
             if (login.compareTo(GLOBALS2.LOGINSUCCESS) == 0) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                     this.logUtil.putF("Authentication Successful", this, "changePassword()")
                 }
                 var newPasswordHashMap : HashMap[Object, Object] = password.toHashMap(null).asInstanceOf[HashMap[Object, Object]]
@@ -137,13 +139,13 @@ class AuthenticationRequestHelper private () extends TagHelper {
                 new NewPasswordEmail(this.abeClientInformation, userInterface, newPassword).process()
                 return _root_.java.lang.Boolean.TRUE
             }
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                 this.logUtil.putF("Authentication Failed", this, "changePassword()")
             }
             return _root_.java.lang.Boolean.FALSE
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil.put("Authentication Failed", this, "changePassword()", e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -158,7 +160,7 @@ class AuthenticationRequestHelper private () extends TagHelper {
             var userEntityInterface : UserEntityInterface = UserEntityFactory.getInstance()
             var userInterface : UserInterface = userEntityInterface.getUser(userName)
             if (userInterface.getRole() == null) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                     this.logUtil.putF((("Role is null: " + userInterface.getRole()) + " Valid Roles: ") + roles.toString(), this, "isRoleValid()")
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -180,7 +182,7 @@ class AuthenticationRequestHelper private () extends TagHelper {
                     index += 1
                 }
             }
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPER)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER)) {
                 var stringBuffer : StringMaker = new StringMaker()
                 stringBuffer.append("Role is not valid: ")
                 stringBuffer.append(userInterface.getRole().toString())
@@ -192,7 +194,7 @@ class AuthenticationRequestHelper private () extends TagHelper {
             return _root_.java.lang.Boolean.FALSE
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "isRoleValid()", e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -201,6 +203,9 @@ class AuthenticationRequestHelper private () extends TagHelper {
         throw new IllegalStateException()
     }
 
+}
+
+object AuthenticationRequestHelper {
 }
 
 

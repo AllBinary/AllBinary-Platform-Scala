@@ -25,4 +25,7 @@ class UspsShippingModule() extends ShippingInterface {
 
 }
 
+object UspsShippingModule {
+}
+
 

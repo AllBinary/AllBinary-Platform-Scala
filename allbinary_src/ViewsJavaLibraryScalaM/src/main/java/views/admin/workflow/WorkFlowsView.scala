@@ -14,12 +14,14 @@ import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.views.business.context.modules.storefront.HttpStoreComponentView
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class WorkFlowsView(param_transformInfoInterface : TransformInfoInterface) extends HttpStoreComponentView(param_transformInfoInterface) with DomNodeInterface {
 
     val logUtil_WorkFlowsView : LogUtil = LogUtil.getInstance()
 
-    private var workFlowsVector : BasicArrayList = null
+    private var workFlowsVector : BasicArrayList = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -37,7 +39,7 @@ class WorkFlowsView(param_transformInfoInterface : TransformInfoInterface) exten
             return super.view()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil_WorkFlowsView.put(this.commonStrings.EXCEPTION, this, "view()", e)
                 }
                 throw e
@@ -61,7 +63,7 @@ class WorkFlowsView(param_transformInfoInterface : TransformInfoInterface) exten
             return node
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_WorkFlowsView.put(this.commonStrings.EXCEPTION, this, "toXmlNode()", e)
                 }
                 return null
@@ -70,6 +72,9 @@ class WorkFlowsView(param_transformInfoInterface : TransformInfoInterface) exten
         throw new IllegalStateException()
     }
 
+}
+
+object WorkFlowsView {
 }
 
 

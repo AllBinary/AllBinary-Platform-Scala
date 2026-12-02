@@ -35,4 +35,7 @@ class ABStack[E] extends Stack[E] {
 
 }
 
+object ABStack {
+}
+
 

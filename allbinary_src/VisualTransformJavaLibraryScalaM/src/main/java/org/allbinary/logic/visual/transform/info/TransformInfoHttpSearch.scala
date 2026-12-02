@@ -47,4 +47,7 @@ class TransformInfoHttpSearch(param_searchRequest : SearchRequest) extends Trans
 
 }
 
+object TransformInfoHttpSearch {
+}
+
 

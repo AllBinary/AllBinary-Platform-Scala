@@ -6,6 +6,7 @@ import _root_.javax.microedition.lcdui.Graphics
 import _root_.org.allbinary.graphics.color.BasicColorFactory
 
 class ColorLessVectorAnimation(param_currentPoints : Array[Array[Array[Int]]], param_animationBehavior : AnimationBehavior) extends VectorAnimation(param_currentPoints, BasicColorFactory.getInstance().WHITE, param_animationBehavior) {
+    import _root_.org.allbinary.animation.ColorLessVectorAnimation.*
 
     //Constructor
     {
@@ -18,6 +19,10 @@ class ColorLessVectorAnimation(param_currentPoints : Array[Array[Array[Int]]], p
         this.paintVectors(graphics, x, y)
     }
 
+}
+
+object ColorLessVectorAnimation {
+    export VectorAnimation.{*}
 }
 
 

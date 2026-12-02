@@ -5,7 +5,7 @@ package org.allbinary.graphics.j2me.workarea.canvas
 
 class CanvasTreeLabel(param_str : String) {
 
-    private var label : String = null
+    private var label : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -17,6 +17,9 @@ class CanvasTreeLabel(param_str : String) {
         return this.label
     }
 
+}
+
+object CanvasTreeLabel {
 }
 
 

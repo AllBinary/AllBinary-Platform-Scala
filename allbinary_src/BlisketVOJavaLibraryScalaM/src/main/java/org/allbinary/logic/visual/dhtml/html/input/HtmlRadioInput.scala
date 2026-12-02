@@ -22,4 +22,7 @@ class HtmlRadioInput(param_before : String, param_name : String, param_value : S
 
 }
 
+object HtmlRadioInput {
+}
+
 

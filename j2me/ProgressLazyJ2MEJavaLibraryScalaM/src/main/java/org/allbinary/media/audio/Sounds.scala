@@ -19,7 +19,7 @@ class Sounds(param_soundsFactoryInterface : SoundsFactoryInterface) {
 
     private val soundStrings : SoundStrings = SoundStrings.getInstance()
 
-    private var soundsFactoryInterface : SoundsFactoryInterface = null
+    private var soundsFactoryInterface : SoundsFactoryInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -103,6 +103,9 @@ class Sounds(param_soundsFactoryInterface : SoundsFactoryInterface) {
         }
     }
 
+}
+
+object Sounds {
 }
 
 

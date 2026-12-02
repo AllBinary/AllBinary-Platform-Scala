@@ -10,18 +10,20 @@ import _root_.org.allbinary.business.context.modules.storefront.StoreFrontInterf
 import _root_.org.allbinary.business.user.commerce.inventory.basket.BasketInterface
 import _root_.org.allbinary.logic.communication.http.request.session.WeblisketSession
 import _root_.org.allbinary.logic.communication.log.LogUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class BasketHelper(param_hashMap : HashMap[Object, Object], param_pageContext : PageContext) extends TagHelper {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var weblisketSession : WeblisketSession = null
+    private var weblisketSession : WeblisketSession = scala.compiletime.uninitialized
 
-    private var storeFrontInterface : StoreFrontInterface = null
+    private var storeFrontInterface : StoreFrontInterface = scala.compiletime.uninitialized
 
-    private var propertiesHashMap : HashMap[Object, Object] = null
+    private var propertiesHashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
-    private var pageContext : PageContext = null
+    private var pageContext : PageContext = scala.compiletime.uninitialized
 
     private val MAX : Int = 200
 
@@ -48,7 +50,7 @@ class BasketHelper(param_hashMap : HashMap[Object, Object], param_pageContext : 
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "isBasketEmpty()", e)
                 }
                 return _root_.java.lang.Boolean.TRUE
@@ -57,6 +59,9 @@ class BasketHelper(param_hashMap : HashMap[Object, Object], param_pageContext : 
         throw new IllegalStateException()
     }
 
+}
+
+object BasketHelper {
 }
 
 

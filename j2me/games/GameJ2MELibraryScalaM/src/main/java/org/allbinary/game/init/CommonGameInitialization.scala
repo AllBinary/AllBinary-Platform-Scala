@@ -14,6 +14,7 @@ import _root_.org.allbinary.math.AngleFactory
 import _root_.org.allbinary.string.CommonStrings
 
 class CommonGameInitialization(param_resourceInitializationArray : Array[ResourceInitialization], param_portion : Int) extends BaseGameInitialization(param_resourceInitializationArray, param_portion) {
+    import _root_.org.allbinary.game.init.CommonGameInitialization.*
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
     val commonStrings : CommonStrings = CommonStrings.getInstance()
@@ -47,6 +48,10 @@ class CommonGameInitialization(param_resourceInitializationArray : Array[Resourc
         throw new Exception(this.commonStrings.NOT_IMPLEMENTED)
     }
 
+}
+
+object CommonGameInitialization {
+    export BaseGameInitialization.{*}
 }
 
 

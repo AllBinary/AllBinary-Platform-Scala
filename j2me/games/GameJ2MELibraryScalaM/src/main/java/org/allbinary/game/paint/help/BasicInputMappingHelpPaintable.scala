@@ -16,7 +16,7 @@ import _root_.org.allbinary.util.BasicArrayList
 
 class BasicInputMappingHelpPaintable(param_gameInputMappingArray : Array[GameInputMapping], param_basicColor : BasicColor) extends HelpPaintable("Help Screen", BasicColorFactory.getInstance().BLACK, param_basicColor) {
 
-    private var gameInputMappingArray : Array[GameInputMapping] = null
+    private var gameInputMappingArray : Array[GameInputMapping] = scala.compiletime.uninitialized
 
     private val NONE : GameKey = GameKeyFactory.getInstance().NONE
 
@@ -83,6 +83,9 @@ class BasicInputMappingHelpPaintable(param_gameInputMappingArray : Array[GameInp
         return stringBuffer.toString()
     }
 
+}
+
+object BasicInputMappingHelpPaintable {
 }
 
 

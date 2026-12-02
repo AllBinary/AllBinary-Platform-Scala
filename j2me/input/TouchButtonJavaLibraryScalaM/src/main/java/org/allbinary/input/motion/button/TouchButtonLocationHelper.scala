@@ -8,17 +8,17 @@ import _root_.org.allbinary.logic.string.StringMaker
 class TouchButtonLocationHelper() {
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    private var totalColumns : Int = 0
+    private var totalColumns : Int = scala.compiletime.uninitialized
 
-    private var totalRows : Int = 0
+    private var totalRows : Int = scala.compiletime.uninitialized
 
-    private var columnsRemainder : Int = 0
+    private var columnsRemainder : Int = scala.compiletime.uninitialized
 
-    private var rowsRemainder : Int = 0
+    private var rowsRemainder : Int = scala.compiletime.uninitialized
 
-    private var columnsRemainderHalf : Int = 0
+    private var columnsRemainderHalf : Int = scala.compiletime.uninitialized
 
-    private var rowsRemainderHalf : Int = 0
+    private var rowsRemainderHalf : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -74,6 +74,9 @@ class TouchButtonLocationHelper() {
         return stringBuffer.toString()
     }
 
+}
+
+object TouchButtonLocationHelper {
 }
 
 

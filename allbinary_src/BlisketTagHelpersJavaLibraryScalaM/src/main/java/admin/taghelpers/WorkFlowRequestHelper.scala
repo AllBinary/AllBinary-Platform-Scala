@@ -12,6 +12,8 @@ import _root_.org.allbinary.logic.control.workflow.WorkFlowInterface
 import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 import _root_.org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class WorkFlowRequestHelper(param_hashMap : HashMap[Object, Object], param_pageContext : PageContext) extends ModifyTable {
 
@@ -19,7 +21,7 @@ class WorkFlowRequestHelper(param_hashMap : HashMap[Object, Object], param_pageC
 
     private val abeClientInformation : AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
 
-    private var workFlowInterface : WorkFlowInterface = null
+    private var workFlowInterface : WorkFlowInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -35,7 +37,7 @@ class WorkFlowRequestHelper(param_hashMap : HashMap[Object, Object], param_pageC
             //this.workFlowInterface.getStoreName());
             var success : String = ((("Successfully Removed the workflow with " + WorkFlowData.getInstance().NAME) + "= ") + this.workFlowInterface.getName()) + " from "
             //this.workFlowInterface.getStoreName());
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "delete()")
             }
             return success
@@ -44,14 +46,14 @@ class WorkFlowRequestHelper(param_hashMap : HashMap[Object, Object], param_pageC
                 try {
                     var error : String = ((("Failed to remove workflow with " + WorkFlowData.getInstance().NAME) + "= ") + this.workFlowInterface.getName()) + " from "
                     //this.workFlowInterface.getStoreName();
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                         this.logUtil.put(this.commonStrings.EXCEPTION, this, "delete()", e)
                     }
                     throw new Exception(e)
                 } catch {
                     case e2 : Exception => {
                         var error : String = "Failed to get data from workflowinterface to set error string"
-                        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                             this.logUtil.put(this.commonStrings.EXCEPTION, this, "delete()", e2)
                         }
                         return error
@@ -66,14 +68,14 @@ class WorkFlowRequestHelper(param_hashMap : HashMap[Object, Object], param_pageC
         try {
             //WorkFlowEntityFactory.getInstance().create2().insert(values);
             var success : String = "New User Successfully added to the Users Table"
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "add()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to add User"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "add()", e)
                 }
                 return error
@@ -86,14 +88,14 @@ class WorkFlowRequestHelper(param_hashMap : HashMap[Object, Object], param_pageC
         try {
             //WorkFlowEntityFactory.getInstance().create2().update(values);
             var success : String = "Updated WorkFlow Successfully"
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "update()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to update WorkFlow"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "update()", e)
                 }
                 return error
@@ -102,6 +104,9 @@ class WorkFlowRequestHelper(param_hashMap : HashMap[Object, Object], param_pageC
         throw new IllegalStateException()
     }
 
+}
+
+object WorkFlowRequestHelper {
 }
 
 

@@ -9,6 +9,7 @@ import _root_.org.allbinary.input.motion.button.BasicTouchInputFactory
 import _root_.org.allbinary.input.motion.gesture.TouchMotionGestureFactory
 
 class MotionLaptopDefaultGameInputMapping() extends PersistentInputMapping(GamePersistanceStrings.getInstance().DEFAULT_INPUT_MAPPING_RECORD_ID) {
+    import _root_.org.allbinary.game.input.MotionLaptopDefaultGameInputMapping.*
 
     //Constructor
     {
@@ -93,6 +94,10 @@ class MotionLaptopDefaultGameInputMapping() extends PersistentInputMapping(GameP
         inputToGameKeyMapping.add(gameKeyFactory.LEVEL_UP, pcKeyFactory.PERIOD)
     }
 
+}
+
+object MotionLaptopDefaultGameInputMapping {
+    export PersistentInputMapping.{*}
 }
 
 

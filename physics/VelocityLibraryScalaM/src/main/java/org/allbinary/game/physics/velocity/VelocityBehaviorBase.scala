@@ -17,4 +17,7 @@ class VelocityBehaviorBase {
 
 }
 
+object VelocityBehaviorBase {
+}
+
 

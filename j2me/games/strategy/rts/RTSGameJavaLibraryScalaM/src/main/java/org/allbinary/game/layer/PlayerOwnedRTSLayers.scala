@@ -19,4 +19,7 @@ class PlayerOwnedRTSLayers {
 
 }
 
+object PlayerOwnedRTSLayers {
+}
+
 

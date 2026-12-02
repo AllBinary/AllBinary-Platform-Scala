@@ -9,11 +9,11 @@ import _root_.org.allbinary.logic.math.ScaleFactorFactory
 
 class PreciseConstantVelocityMovement(param_basicDecimal : BasicDecimal, param_velocityProperties : BasicVelocityProperties) extends BasicConstantVelocityMovement(param_basicDecimal, param_velocityProperties) {
 
-    private var accumulatedX : Int = 0
+    private var accumulatedX : Int = scala.compiletime.uninitialized
 
-    private var accumulatedY : Int = 0
+    private var accumulatedY : Int = scala.compiletime.uninitialized
 
-    private var accumulatedZ : Int = 0
+    private var accumulatedZ : Int = scala.compiletime.uninitialized
 
     private val factorValue : Int = ScaleFactorFactory.getInstance().DEFAULT_SCALE_VALUE
 
@@ -44,6 +44,9 @@ class PreciseConstantVelocityMovement(param_basicDecimal : BasicDecimal, param_v
         }
     }
 
+}
+
+object PreciseConstantVelocityMovement {
 }
 
 

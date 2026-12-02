@@ -17,6 +17,8 @@ import _root_.org.allbinary.logic.StdUtil
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.string.CommonSeps
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class CustomItemsRequestHelper(param_hashMap : HashMap[Object, Object], param_pageContext : PageContext) extends ModifyTable {
 
@@ -24,17 +26,17 @@ class CustomItemsRequestHelper(param_hashMap : HashMap[Object, Object], param_pa
 
     val basicItemData : BasicItemData = BasicItemData.getInstance()
 
-    private var request : HttpServletRequest = null
+    private var request : HttpServletRequest = scala.compiletime.uninitialized
 
-    private var id : String = null
+    private var id : String = scala.compiletime.uninitialized
 
-    private var className : String = null
+    private var className : String = scala.compiletime.uninitialized
 
-    private var packageName : String = null
+    private var packageName : String = scala.compiletime.uninitialized
 
-    private var timeEntered : String = null
+    private var timeEntered : String = scala.compiletime.uninitialized
 
-    private var lastModified : String = null
+    private var lastModified : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -75,14 +77,14 @@ class CustomItemsRequestHelper(param_hashMap : HashMap[Object, Object], param_pa
             values.add(time)
             CustomItemsEntityFactory.getInstance().getCustomItemsEntityInstance().insert(values)
             var success : String = ("Successfully inserted " + this.id) + " into items table"
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "insert()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = ("Failed to insert " + this.id) + " into items table"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "inserts()", e)
                 }
                 return error
@@ -95,14 +97,14 @@ class CustomItemsRequestHelper(param_hashMap : HashMap[Object, Object], param_pa
         try {
             CustomItemsEntityFactory.getInstance().getCustomItemsEntityInstance().delete(this.id)
             var success : String = "Successfully deleted"
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "delete()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to delete"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "delete()", e)
                 }
                 return error
@@ -116,14 +118,14 @@ class CustomItemsRequestHelper(param_hashMap : HashMap[Object, Object], param_pa
             var success : String = "Update Pricing Successful"
             var values : HashMap[Object, Object] = this.getHashMap().asInstanceOf[HashMap[Object, Object]]
             CustomItemsEntityFactory.getInstance().getCustomItemsEntityInstance().update(values)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(new StringMaker().append(this.id).append(CommonSeps.getInstance().SPACE).append(success).toString(), this, "update()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to update: " + this.id
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "update()", e)
                 }
                 return error
@@ -132,6 +134,9 @@ class CustomItemsRequestHelper(param_hashMap : HashMap[Object, Object], param_pa
         throw new IllegalStateException()
     }
 
+}
+
+object CustomItemsRequestHelper {
 }
 
 

@@ -9,6 +9,8 @@ import _root_.org.allbinary.logic.system.os.GenericOperatingSystem
 import _root_.org.allbinary.logic.system.os.OperatingSystemFactory
 import _root_.org.allbinary.logic.system.os.OperatingSystems
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class RuntimeEnvironmentVariables() {
 
@@ -60,7 +62,7 @@ class RuntimeEnvironmentVariables() {
             return environmentVariables
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().OSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "get()", e)
                 }
                 return null
@@ -74,7 +76,7 @@ class RuntimeEnvironmentVariables() {
             return System.getProperty("java.io.tmpdir")
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().OSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "getTempDir()", e)
                 }
                 return null
@@ -88,7 +90,7 @@ class RuntimeEnvironmentVariables() {
             return System.getProperty("java.library.path")
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().OSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "getLibraryPath()", e)
                 }
                 return null
@@ -102,7 +104,7 @@ class RuntimeEnvironmentVariables() {
             return System.getProperty("java.class.path")
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().OSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "getClassPath()", e)
                 }
                 return null
@@ -117,7 +119,7 @@ class RuntimeEnvironmentVariables() {
             System.setProperty("java.library.path", (libPath + ":") + existingPath)
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().OSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "updateLibraryPath()", e)
                 }
             }
@@ -129,7 +131,7 @@ class RuntimeEnvironmentVariables() {
             return System.getProperty("user.home")
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().OSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "getUserHome()", e)
                 }
                 return null
@@ -143,7 +145,7 @@ class RuntimeEnvironmentVariables() {
             return System.getProperty("user.dir")
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().OSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "getUserDir()", e)
                 }
                 return null
@@ -156,7 +158,7 @@ class RuntimeEnvironmentVariables() {
         try {
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().OSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "get()", e)
                 }
             }
@@ -183,13 +185,16 @@ class RuntimeEnvironmentVariables() {
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().OSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().OSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "setVariable()", e)
                 }
             }
         }
     }
 
+}
+
+object RuntimeEnvironmentVariables {
 }
 
 

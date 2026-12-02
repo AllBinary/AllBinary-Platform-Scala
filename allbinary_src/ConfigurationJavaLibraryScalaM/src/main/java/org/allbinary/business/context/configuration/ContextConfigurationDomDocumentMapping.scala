@@ -10,7 +10,7 @@ import _root_.org.w3c.dom.Node
 
 class ContextConfigurationDomDocumentMapping(param_contextConfigurationInterface : ContextConfigurationInterface) extends DomDocumentMappingInterface {
 
-    private var contextConfigurationInterface : ContextConfigurationInterface = null
+    private var contextConfigurationInterface : ContextConfigurationInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -29,6 +29,9 @@ class ContextConfigurationDomDocumentMapping(param_contextConfigurationInterface
         return XmlDocumentHelper.toString(this.toXmlDoc())
     }
 
+}
+
+object ContextConfigurationDomDocumentMapping {
 }
 
 

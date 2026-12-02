@@ -11,4 +11,7 @@ class OpenGLESGraphicsFactory {
 
 }
 
+object OpenGLESGraphicsFactory {
+}
+
 

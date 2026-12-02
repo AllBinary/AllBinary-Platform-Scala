@@ -15,9 +15,9 @@ import _root_.org.allbinary.logic.StdUtil
 
 class StoreFrontUsersStatistics(param_storeFrontInterface : StoreFrontInterface) extends StoreFrontUsersStatisticsInterface {
 
-    private var totalNumberOfUsers : _root_.java.lang.Long = null
+    private var totalNumberOfUsers : _root_.java.lang.Long = scala.compiletime.uninitialized
 
-    private var totalUsersByRoleHashMap : HashMap[Object, Object] = null
+    private var totalUsersByRoleHashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -86,6 +86,9 @@ class StoreFrontUsersStatistics(param_storeFrontInterface : StoreFrontInterface)
         return null
     }
 
+}
+
+object StoreFrontUsersStatistics {
 }
 
 

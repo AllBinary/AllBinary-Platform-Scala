@@ -12,7 +12,7 @@ class ImmediateCommandFormInputProcessor(param_gameKeyEventList : BasicArrayList
 
     private val timeHelper : TimeDelayHelper = new TimeDelayHelper(25)
 
-    var gameCommandCanvas : GameCommandCanvas = null
+    var gameCommandCanvas : GameCommandCanvas = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -83,6 +83,9 @@ class ImmediateCommandFormInputProcessor(param_gameKeyEventList : BasicArrayList
         }
     }
 
+}
+
+object ImmediateCommandFormInputProcessor {
 }
 
 

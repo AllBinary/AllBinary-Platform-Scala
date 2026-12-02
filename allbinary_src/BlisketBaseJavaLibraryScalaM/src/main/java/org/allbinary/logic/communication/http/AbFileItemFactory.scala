@@ -8,4 +8,7 @@ class AbFileItemFactory() extends DefaultFileItemFactory() {
 
 }
 
+object AbFileItemFactory {
+}
+
 

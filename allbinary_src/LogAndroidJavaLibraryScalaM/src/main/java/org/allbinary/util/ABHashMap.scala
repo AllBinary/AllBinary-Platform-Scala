@@ -9,4 +9,7 @@ class ABHashMap[K, V] extends HashMap[K, V] {
 
 }
 
+object ABHashMap {
+}
+
 

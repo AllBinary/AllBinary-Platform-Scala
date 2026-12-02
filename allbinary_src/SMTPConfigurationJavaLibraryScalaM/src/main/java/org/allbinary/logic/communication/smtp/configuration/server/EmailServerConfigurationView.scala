@@ -12,7 +12,7 @@ import _root_.org.w3c.dom.NodeList
 
 class EmailServerConfigurationView private () extends DomNodeInterface {
 
-    private var emailServerConfigurationInterface : EmailServerConfigurationInterface = null
+    private var emailServerConfigurationInterface : EmailServerConfigurationInterface = scala.compiletime.uninitialized
 
     def this(node : Node) = {
         this()
@@ -39,6 +39,9 @@ class EmailServerConfigurationView private () extends DomNodeInterface {
         return node
     }
 
+}
+
+object EmailServerConfigurationView {
 }
 
 

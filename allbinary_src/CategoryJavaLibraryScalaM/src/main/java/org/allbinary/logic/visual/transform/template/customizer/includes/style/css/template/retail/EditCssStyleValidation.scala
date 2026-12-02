@@ -11,18 +11,22 @@ import _root_.org.allbinary.logic.visual.dhtml.style.color.ColorsView
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 
-class EditCssStyleValidation private (super_1 : Document, constructor_ : Unit) extends CssStyleValidation(super_1) with ValidationInterface with DomNodeInterface {
+class EditCssStyleValidation protected (jsel_ : Unit, jsel : String, jargs : Array[Any]) extends CssStyleValidation((), if (jsel == "") "" else if (jsel == "Document|") "Document|" else if (jsel == "HashMap|") "HashMap|" else "", if (jsel == "") { Array[Any]() } else if (jsel == "Document|") { val document : Document = jargs(0).asInstanceOf[Document]; Array[Any](document) } else if (jsel == "HashMap|") { val hashMap : HashMap[Object, Object] = jargs(0).asInstanceOf[HashMap[Object, Object]]; Array[Any](hashMap) } else null) with ValidationInterface with DomNodeInterface {
 
-    def this(document : Document) = {
-        this(document, ())
-    }
-
-    def this(hashMap : HashMap[Object, Object]) = {
-        this(hashMap, ())
+    //Constructor
+    {
     }
 
     def this() = {
-        this(null, ())
+        this((), "", Array[Any]())
+    }
+
+    def this(document : Document) = {
+        this((), "Document|", Array[Any](document))
+    }
+
+    def this(hashMap : HashMap[Object, Object]) = {
+        this((), "HashMap|", Array[Any](hashMap))
     }
 
     override def isValid() : _root_.java.lang.Boolean = {
@@ -59,6 +63,9 @@ class EditCssStyleValidation private (super_1 : Document, constructor_ : Unit) e
         return node
     }
 
+}
+
+object EditCssStyleValidation {
 }
 
 

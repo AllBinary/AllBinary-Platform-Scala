@@ -17,7 +17,7 @@ class SaveImageComparisonWorker() extends ImageComparisonResultsListener {
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var running : Boolean = false
+    private var running : Boolean = scala.compiletime.uninitialized
 
     private val imageComparisonInfoVector : BasicArrayList = new BasicArrayListD()
 
@@ -58,6 +58,9 @@ class SaveImageComparisonWorker() extends ImageComparisonResultsListener {
         }
     }
 
+}
+
+object SaveImageComparisonWorker {
 }
 
 

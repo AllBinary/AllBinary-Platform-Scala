@@ -12,11 +12,11 @@ import _root_.org.allbinary.string.CommonSeps
 class PixelDelta(param_point : GPoint, param_colorDelta : ColorDelta) extends CacheableInterface {
     import _root_.org.allbinary.media.image.comparison.pixel.PixelDelta.{*}
 
-    private var point : GPoint = null
+    private var point : GPoint = scala.compiletime.uninitialized
 
-    private var colorDelta : ColorDelta = null
+    private var colorDelta : ColorDelta = scala.compiletime.uninitialized
 
-    private var key : Object = null
+    private var key : Object = scala.compiletime.uninitialized
 
     //Constructor
     {

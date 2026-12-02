@@ -21,4 +21,7 @@ class TrueTypeFontUtilBase(param_scale : Int) {
 
 }
 
+object TrueTypeFontUtilBase {
+}
+
 

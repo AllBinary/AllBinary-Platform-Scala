@@ -11,12 +11,14 @@ import _root_.org.allbinary.data.tables.transform.info.TransformInfoEntityBuilde
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoHttpStoreNoManipulation
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class TransformInfoRequestHelper(param_propertiesHashMap : HashMap[Object, Object], param_pageContext : PageContext) extends ModifyTable {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var transformInfoInterface : TransformInfoHttpInterface = null
+    private var transformInfoInterface : TransformInfoHttpInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -31,14 +33,14 @@ class TransformInfoRequestHelper(param_propertiesHashMap : HashMap[Object, Objec
             var success : String = "Updated Successfully"
             var hashMapData : HashMap[Object, Object] = this.transformInfoInterface.toHashMap().asInstanceOf[HashMap[Object, Object]]
             TransformInfoEntityBuilder.getInstance().update(hashMapData)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "update()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to update storefronts table"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "update()", e)
                 }
                 return error
@@ -52,14 +54,14 @@ class TransformInfoRequestHelper(param_propertiesHashMap : HashMap[Object, Objec
             var success : String = "Added TransformInfo Successfully"
             var values : BasicArrayList = this.transformInfoInterface.toVector()
             TransformInfoEntityBuilder.getInstance().insert(values)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "insert()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to add storefronts table"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "insert()", e)
                 }
                 return error
@@ -72,14 +74,14 @@ class TransformInfoRequestHelper(param_propertiesHashMap : HashMap[Object, Objec
         try {
             var success : String = "Delete Successfully"
             TransformInfoEntityBuilder.getInstance().delete(this.transformInfoInterface.getKey().asInstanceOf[String])
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "delete()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to delete storefronts table"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "delete()", e)
                 }
                 return error
@@ -88,6 +90,9 @@ class TransformInfoRequestHelper(param_propertiesHashMap : HashMap[Object, Objec
         throw new IllegalStateException()
     }
 
+}
+
+object TransformInfoRequestHelper {
 }
 
 

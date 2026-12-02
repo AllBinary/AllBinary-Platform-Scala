@@ -18,4 +18,7 @@ class SpecialAnalogRightTriggerGameInputProcessor(param_collidableDestroyableDam
 
 }
 
+object SpecialAnalogRightTriggerGameInputProcessor {
+}
+
 

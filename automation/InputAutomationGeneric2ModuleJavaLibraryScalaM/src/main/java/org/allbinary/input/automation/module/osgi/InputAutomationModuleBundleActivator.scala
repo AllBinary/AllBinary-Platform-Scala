@@ -21,9 +21,9 @@ class InputAutomationModuleBundleActivator() extends BundleActivator {
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var inputAutomationModuleInterface : Array[InputAutomationModuleFactoryInterface] = null
+    private var inputAutomationModuleInterface : Array[InputAutomationModuleFactoryInterface] = scala.compiletime.uninitialized
 
-    private var serviceFactory : ServiceFactory = null
+    private var serviceFactory : ServiceFactory = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -124,6 +124,9 @@ class InputAutomationModuleBundleActivator() extends BundleActivator {
         this.serviceFactory = serviceObject
     }
 
+}
+
+object InputAutomationModuleBundleActivator {
 }
 
 

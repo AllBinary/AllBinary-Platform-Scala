@@ -6,6 +6,7 @@ import _root_.org.allbinary.thread.ARunnable
 import _root_.org.allbinary.image.gui.ImageToolJFrame
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.java.awt.EventQueue
 
 class ImageTool() {
     import _root_.org.allbinary.image.ImageTool.{*}
@@ -16,7 +17,7 @@ class ImageTool() {
 
 object ImageTool {
     def main(args : Array[String]) : Unit = {
-        _root_.java.awt.EventQueue.invokeLater(new ARunnable {
+        EventQueue.invokeLater(new ARunnable {
                 override def run() : Unit = {
                     val logUtil : LogUtil = LogUtil.getInstance()
                     val commonStrings : CommonStrings = CommonStrings.getInstance()

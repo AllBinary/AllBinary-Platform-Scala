@@ -17,6 +17,8 @@ import _root_.org.allbinary.logic.visual.transform.template.TransformTemplateInt
 import _root_.org.allbinary.string.CommonSeps
 import _root_.org.w3c.dom.Document
 import _root_.views.business.context.modules.storefront.HttpStoreComponentView
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class OverrideObjectConfigRootContextView(param_transformInfoInterface : TransformInfoInterface) extends HttpStoreComponentView(param_transformInfoInterface) {
 
@@ -25,7 +27,7 @@ class OverrideObjectConfigRootContextView(param_transformInfoInterface : Transfo
     //Constructor
     {
         val transformInfoInterface : TransformInfoInterface = param_transformInfoInterface
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil_OverrideObjectConfigRootContextView.putF("View Name: " + transformInfoInterface.getName(), this, "OverrideObjectRootContextView()")
         }
     }
@@ -33,7 +35,7 @@ class OverrideObjectConfigRootContextView(param_transformInfoInterface : Transfo
     //Used for Payment Gateway specific Pages
     override def view() : String = {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil_OverrideObjectConfigRootContextView.putF("View Name: " + this.getTransformInfoInterface().getName(), this, "view()")
             }
             var rootTransformInfoInterface : TransformInfoInterface = (new TransformInfoHttp(this.getTransformInfoInterface().asInstanceOf[TransformInfoHttp])).asInstanceOf[TransformInfoInterface]
@@ -50,7 +52,7 @@ class OverrideObjectConfigRootContextView(param_transformInfoInterface : Transfo
                 throw new Exception("Override Currently Not Supported")
             }
             var overrideObjectConfigDocument : Document = this.getTransformInfoInterface().getObjectConfigInterface().toXmlDoc()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil_OverrideObjectConfigRootContextView.putF("Retrieved OverrideObjectConfig: " + XmlDocumentHelper.toString(overrideObjectConfigDocument), this, "view()")
             }
             val transformFactory : TransformFactory = TransformFactory.getInstance()
@@ -60,13 +62,13 @@ class OverrideObjectConfigRootContextView(param_transformInfoInterface : Transfo
             var componentInterface : TransformInterface = transformFactory.getInstance(this.abeClientInformation, transformTemplateInterface.getName(), rootComponentInterface.getTransformInfoInterface())
             var transformInfoObjectConfigInterface : TransformInfoObjectConfigInterface = TransformInfoObjectConfigAndManipulatorFactory.getInstance().getInstance(this.abeClientInformation, componentInterface.getTransformInfoInterface(), overrideObjectConfigDocument)
             componentInterface.getTransformInfoInterface().setObjectConfigInterface(transformInfoObjectConfigInterface)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil_OverrideObjectConfigRootContextView.putF("Set OverrideObjectConfig: " + componentInterface.getTransformInfoInterface().getObjectConfigInterface().toString(), this, "view()")
             }
             return componentInterface.view()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR)) {
                     this.logUtil_OverrideObjectConfigRootContextView.put(this.commonStrings.EXCEPTION, this, "view()", e)
                 }
                 throw e
@@ -75,6 +77,9 @@ class OverrideObjectConfigRootContextView(param_transformInfoInterface : Transfo
         throw new IllegalStateException()
     }
 
+}
+
+object OverrideObjectConfigRootContextView {
 }
 
 

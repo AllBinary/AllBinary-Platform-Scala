@@ -39,6 +39,7 @@ class Unit1DecalGameResources private() extends BasicGameResources {
 }
 
 object Unit1DecalGameResources {
+    export BasicGameResources.{*}
     private var instance : Object = NullUtil.getInstance().NULL_OBJECT
 
     def getInstance() : BasicGameResources = {

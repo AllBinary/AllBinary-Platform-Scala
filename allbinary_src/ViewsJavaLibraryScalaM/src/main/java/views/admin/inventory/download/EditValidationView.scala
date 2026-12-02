@@ -22,8 +22,9 @@ import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 
 class EditValidationView(param_transformInfoInterface : TransformInfoInterface) extends DownloadableInventoryItemView(param_transformInfoInterface, StringUtil.getInstance().EMPTY_STRING) with ValidationComponentInterface {
+    import _root_.views.admin.inventory.download.EditValidationView.*
 
-    private var downloadItemId : String = null
+    private var downloadItemId : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -31,7 +32,7 @@ class EditValidationView(param_transformInfoInterface : TransformInfoInterface) 
         this.getFormData()
     }
 
-    override def getFormData() : Unit = {
+    def getFormData() : Unit = {
         var hashMap : HashMap[Object, Object] = new RequestParams(request).toHashMap().asInstanceOf[HashMap[Object, Object]]
         if (hashMap == null) {
             throw new Exception("No Request Params Found")
@@ -95,6 +96,10 @@ class EditValidationView(param_transformInfoInterface : TransformInfoInterface) 
         return super.getTransformInfoInterface()
     }
 
+}
+
+object EditValidationView {
+    export DownloadableInventoryItemView.{*}
 }
 
 

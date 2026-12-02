@@ -28,9 +28,9 @@ class GeographicMapCellHistory() extends UpdateMyFontInterface {
 
     private val booleanFactory : BooleanFactory = BooleanFactory.getInstance()
 
-    private var list : BasicArrayList = null
+    private var list : BasicArrayList = scala.compiletime.uninitialized
 
-    private var visitedList : BasicArrayList = null
+    private var visitedList : BasicArrayList = scala.compiletime.uninitialized
 
     private val MISSED_INFO : String = "Missed"
 
@@ -38,7 +38,7 @@ class GeographicMapCellHistory() extends UpdateMyFontInterface {
 
     private var myFontProcessor : MyFontProcessor = new UpdateMyFontProcessor(this)
 
-    private var totalVisited : Int = 0
+    private var totalVisited : Int = scala.compiletime.uninitialized
 
     private var halfWidth : Int = 0
 

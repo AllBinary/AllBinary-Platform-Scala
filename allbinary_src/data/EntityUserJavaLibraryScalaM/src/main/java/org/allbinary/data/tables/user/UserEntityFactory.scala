@@ -4,6 +4,8 @@ package org.allbinary.data.tables.user
 
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class UserEntityFactory private() {
     import _root_.org.allbinary.data.tables.user.UserEntityFactory.{*}
@@ -15,11 +17,11 @@ object UserEntityFactory {
         val logUtil : LogUtil = LogUtil.getInstance()
         try {
             //return (UserEntityInterface) InterfaceCastProxy.newInstance(object);
-            return (new _root_.org.allbinary.data.tables.user.UserEntity()).asInstanceOf[UserEntity]
+            return (new UserEntity()).asInstanceOf[UserEntity]
         } catch {
             case e : Exception => {
                 val commonStrings : CommonStrings = CommonStrings.getInstance()
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().ENTITYFACTORYERROR)) {
                     logUtil.put(commonStrings.EXCEPTION, "UserEntityFactory", commonStrings.GET_INSTANCE, e)
                 }
                 return null

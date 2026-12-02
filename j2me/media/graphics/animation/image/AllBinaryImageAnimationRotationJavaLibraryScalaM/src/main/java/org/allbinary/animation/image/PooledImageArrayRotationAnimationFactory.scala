@@ -19,7 +19,7 @@ class PooledImageArrayRotationAnimationFactory(param_image : Image, param_width 
     // private int height;
     private var allBinaryImageRotationAnimationInfo : Object = NullUtil.getInstance().NULL_OBJECT
 
-    private var animationBehaviorFactory : AnimationBehaviorFactory = null
+    private var animationBehaviorFactory : AnimationBehaviorFactory = scala.compiletime.uninitialized
 
     //    }
     //Constructor

@@ -9,4 +9,7 @@ class CheckType() {
 
 }
 
+object CheckType {
+}
+
 

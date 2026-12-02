@@ -22,8 +22,8 @@ class ImageRotationUtil private() {
         var originalImage2 : Image = originalImage
         if (this.features.isFeature(OpenGLFeatureFactory.getInstance().OPENGL)) {
             if (image.getType() >= OpenGLESImage.TYPE) {
-                val openGLESImage : OpenGLESImage = (image.asInstanceOf[OpenGLESImage])
-                //originalImage2 = openGLESImage.openGLBitmap.getImage();
+                val openGLESImage : OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(image)
+                //originalImage2 = SwtOpenGLESImageBridge.getBitmapImage(openGLESImage);
                 openGLESImage.openGLESImageProperties.angle = totalAngle
                 //                }
                 return

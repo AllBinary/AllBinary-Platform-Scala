@@ -13,8 +13,9 @@ import _root_.org.allbinary.util.BasicArrayList
 import _root_.org.allbinary.logic.util.visitor.Visitor
 
 class SelectAdvancedRTSLayerVisitor(param_selectedRTSLayersPlayerGameInput : SelectedRTSLayersPlayerGameInput) extends Visitor {
+    import _root_.org.allbinary.game.input.SelectAdvancedRTSLayerVisitor.*
 
-    private var selectedRTSLayersPlayerGameInput : SelectedRTSLayersPlayerGameInput = null
+    private var selectedRTSLayersPlayerGameInput : SelectedRTSLayersPlayerGameInput = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -47,6 +48,10 @@ class SelectAdvancedRTSLayerVisitor(param_selectedRTSLayersPlayerGameInput : Sel
         return NullUtil.getInstance().NULL_OBJECT
     }
 
+}
+
+object SelectAdvancedRTSLayerVisitor {
+    export Visitor.{*}
 }
 
 

@@ -17,11 +17,11 @@ import _root_.org.allbinary.string.CommonLabels
 class SpriteIndexedAnimation(param_sprite : Sprite, param_image : Image, param_basicColorArray : Array[BasicColor], param_animationBehavior : AnimationBehavior) extends IndexedAnimation(param_animationBehavior) with ColorCompositeInterface {
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
-    var sprite : Sprite = null
+    var sprite : Sprite = scala.compiletime.uninitialized
 
-    var image : Image = null
+    var image : Image = scala.compiletime.uninitialized
 
-    private var basicColorArray : Array[BasicColor] = null
+    private var basicColorArray : Array[BasicColor] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -45,12 +45,12 @@ class SpriteIndexedAnimation(param_sprite : Sprite, param_image : Image, param_b
 
         {
             var index : Int = 0
-            scala.util.boundary { (break_N68175 : scala.util.boundary.Label[Unit]) ?=>
+            scala.util.boundary { (break_N71784 : scala.util.boundary.Label[Unit]) ?=>
                 while (index < this.basicColorArray.length) {
                     if (basicColor eq this.basicColorArray(index)) {
                         //  "BasicColor: " + basicColor.getName() + "==" + this.basicColorArray[index].getName() + commonLabels.INDEX_LABEL + index, this, "setBasicColor");
                         this.setFrame(index)
-                        scala.util.boundary.break()(using break_N68175)
+                        scala.util.boundary.break()(using break_N71784)
                     }
                     index += 1
                 }
@@ -131,6 +131,9 @@ class SpriteIndexedAnimation(param_sprite : Sprite, param_image : Image, param_b
     override def finalize() : Unit = {
     }
 
+}
+
+object SpriteIndexedAnimation {
 }
 
 

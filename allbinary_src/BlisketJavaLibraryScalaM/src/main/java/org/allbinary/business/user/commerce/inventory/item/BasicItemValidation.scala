@@ -9,6 +9,8 @@ import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.string.StringValidationUtil
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class BasicItemValidation(param_itemInterface : ItemInterface) extends Validation {
 
@@ -18,7 +20,7 @@ class BasicItemValidation(param_itemInterface : ItemInterface) extends Validatio
 
     private val MAXPRICE : Int = 14
 
-    private var itemInterface : ItemInterface = null
+    private var itemInterface : ItemInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -101,7 +103,7 @@ class BasicItemValidation(param_itemInterface : ItemInterface) extends Validatio
             return _root_.java.lang.Boolean.TRUE
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put("Failed to validate form", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -187,7 +189,7 @@ class BasicItemValidation(param_itemInterface : ItemInterface) extends Validatio
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Validating Form"
@@ -204,6 +206,9 @@ class BasicItemValidation(param_itemInterface : ItemInterface) extends Validatio
         return null
     }
 
+}
+
+object BasicItemValidation {
 }
 
 

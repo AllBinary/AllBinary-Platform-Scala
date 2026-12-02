@@ -7,9 +7,9 @@ import _root_.org.allbinary.logic.util.cache.CacheableInterface
 
 class MotionRectanglesResultsFrameCacheable(param_motionRectangles : MotionRectangles, param_frame : _root_.java.lang.Long) extends CacheableInterface {
 
-    private var motionRectangles : MotionRectangles = null
+    private var motionRectangles : MotionRectangles = scala.compiletime.uninitialized
 
-    private var frame : _root_.java.lang.Long = null
+    private var frame : _root_.java.lang.Long = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -39,6 +39,9 @@ class MotionRectanglesResultsFrameCacheable(param_motionRectangles : MotionRecta
         return stringBuffer.toString()
     }
 
+}
+
+object MotionRectanglesResultsFrameCacheable {
 }
 
 

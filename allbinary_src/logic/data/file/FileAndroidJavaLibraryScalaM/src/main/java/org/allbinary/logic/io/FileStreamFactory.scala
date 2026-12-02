@@ -9,7 +9,7 @@ import _root_.org.allbinary.logic.NullUtil
 class FileStreamFactory private(param_context : Context) {
     import _root_.org.allbinary.logic.io.FileStreamFactory.{*}
 
-    private var context : Object = null
+    private var context : Object = scala.compiletime.uninitialized
 
     //Constructor
     {

@@ -24,15 +24,15 @@ import _root_.org.w3c.dom.NodeList
 
 class LogConfig private () {
 
-    private var isEnabled_LogConfig : Boolean = false
+    private var isEnabled_LogConfig : Boolean = scala.compiletime.uninitialized
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var description : String = null
+    private var description : String = scala.compiletime.uninitialized
 
-    private var path : String = null
+    private var path : String = scala.compiletime.uninitialized
 
-    private var fileName : String = null
+    private var fileName : String = scala.compiletime.uninitialized
 
     def this(aName : String, aDescription : String, aPath : String, aFileName : String) = {
         this()
@@ -130,6 +130,9 @@ class LogConfig private () {
         return logKeyVector
     }
 
+}
+
+object LogConfig {
 }
 
 

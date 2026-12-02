@@ -11,6 +11,8 @@ import _root_.org.allbinary.logic.visual.media.MediaData
 import _root_.org.allbinary.logic.visual.media.MediaIOUtil
 import _root_.org.allbinary.logic.visual.media.MediaTypeData
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class UploadMediaSingleton private() {
     import _root_.org.allbinary.logic.communication.http.file.upload.media.UploadMediaSingleton.{*}
@@ -19,9 +21,9 @@ class UploadMediaSingleton private() {
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var readerFileTypesHashMap : HashMap[Object, Object] = null
+    private var readerFileTypesHashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
-    private var writerFileTypesHashMap : HashMap[Object, Object] = null
+    private var writerFileTypesHashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -63,7 +65,7 @@ class UploadMediaSingleton private() {
                 index += 1
             }
         }
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST)) {
             var stringBuffer : StringMaker = new StringMaker()
             stringBuffer.append("Supported Media Readers: ")
             stringBuffer.append(this.readerFileTypesHashMap.toString())

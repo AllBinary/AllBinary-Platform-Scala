@@ -6,9 +6,9 @@ import _root_.org.allbinary.logic.string.StringMaker
 
 class CacheType(param_vendor : String, param_type : String) {
 
-    private var vendor : String = null
+    private var vendor : String = scala.compiletime.uninitialized
 
-    private var `type` : String = null
+    private var `type` : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -35,6 +35,9 @@ class CacheType(param_vendor : String, param_type : String) {
         return stringBuffer.toString()
     }
 
+}
+
+object CacheType {
 }
 
 

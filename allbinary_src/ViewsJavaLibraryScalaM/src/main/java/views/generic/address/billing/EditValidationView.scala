@@ -11,7 +11,7 @@ import _root_.org.w3c.dom.Node
 
 class EditValidationView(param_transformInfoInterface : TransformInfoInterface) extends BillingAddressView(param_transformInfoInterface) with ValidationComponentInterface {
 
-    private var value : String = null
+    private var value : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -48,6 +48,9 @@ class EditValidationView(param_transformInfoInterface : TransformInfoInterface) 
         return super.getTransformInfoInterface()
     }
 
+}
+
+object EditValidationView {
 }
 
 

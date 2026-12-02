@@ -5,6 +5,8 @@ package views.generic.shipping
 import _root_.org.allbinary.globals.MESSAGES
 import _root_.org.allbinary.logic.control.validate.ValidationComponentInterface
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
+import _root_.org.w3c.dom.Document
+import _root_.org.w3c.dom.Node
 
 class ValidationView(param_transformInfoInterface : TransformInfoInterface) extends ShippingMethodsView(param_transformInfoInterface) with ValidationComponentInterface {
 
@@ -17,11 +19,11 @@ class ValidationView(param_transformInfoInterface : TransformInfoInterface) exte
         return _root_.java.lang.Boolean.TRUE
     }
 
-    def toValidationInfoDoc() : _root_.org.w3c.dom.Document = {
+    def toValidationInfoDoc() : Document = {
         return null
     }
 
-    def toValidationInfoNode(document : _root_.org.w3c.dom.Document) : _root_.org.w3c.dom.Node = {
+    def toValidationInfoNode(document : Document) : Node = {
         return null
     }
 
@@ -34,6 +36,9 @@ class ValidationView(param_transformInfoInterface : TransformInfoInterface) exte
         return super.getTransformInfoInterface()
     }
 
+}
+
+object ValidationView {
 }
 
 

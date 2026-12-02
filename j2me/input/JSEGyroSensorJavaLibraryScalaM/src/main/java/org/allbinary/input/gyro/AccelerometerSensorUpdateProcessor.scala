@@ -10,6 +10,7 @@ import _root_.org.allbinary.game.input.motion.action.SingleKeyPressGameKeyFromMo
 import _root_.org.allbinary.input.accelerometer.AccelerometerSensorFactory
 
 class AccelerometerSensorUpdateProcessor extends Processor {
+    import _root_.org.allbinary.input.gyro.AccelerometerSensorUpdateProcessor.*
 
     override def process() : Unit = {
         var sensorFeatureFactory : SensorFeatureFactory = SensorFeatureFactory.getInstance()
@@ -25,6 +26,10 @@ class AccelerometerSensorUpdateProcessor extends Processor {
         }
     }
 
+}
+
+object AccelerometerSensorUpdateProcessor {
+    export Processor.{*}
 }
 
 

@@ -242,6 +242,7 @@ class Waypoint2SelectedLogHelper extends Waypoint2LogHelper {
 }
 
 object Waypoint2SelectedLogHelper {
+    export Waypoint2LogHelper.{getInstance as _, *}
     private val instanceC : Waypoint2SelectedLogHelper = new Waypoint2SelectedLogHelper()
 
     /**      * @return the instance      */

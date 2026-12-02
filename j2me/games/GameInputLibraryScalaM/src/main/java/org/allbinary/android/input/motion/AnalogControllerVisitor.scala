@@ -11,4 +11,7 @@ class AnalogControllerVisitor {
 
 }
 
+object AnalogControllerVisitor {
+}
+
 

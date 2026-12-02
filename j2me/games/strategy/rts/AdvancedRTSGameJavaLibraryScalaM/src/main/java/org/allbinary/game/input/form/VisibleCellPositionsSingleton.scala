@@ -32,7 +32,7 @@ class VisibleCellPositionsSingleton private() extends BuildingEventListenerInter
 
     private var paintSimpleTiledLayer : SimpleTiledLayer = this.ALL_VISIBLE_TILEDLAYER
 
-    private var currentIndex : Int = 0
+    private var currentIndex : Int = scala.compiletime.uninitialized
 
     //Constructor
     {

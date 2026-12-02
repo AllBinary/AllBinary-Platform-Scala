@@ -13,15 +13,15 @@ class CustomTextAnimation(param_text : String, param_fontSize : Int, param_anima
 
     val fontDebugFactory : FontDebugFactory = FontDebugFactory.getInstance()
 
-    var fontSize : Int = 0
+    var fontSize : Int = scala.compiletime.uninitialized
 
-    var font : Font = null
+    var font : Font = scala.compiletime.uninitialized
 
     private var lastText : String = StringUtil.getInstance().INIT_STRING
 
     var hasChanged : Boolean = true
 
-    private var textWidth : Int = 0
+    private var textWidth : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -81,6 +81,9 @@ class CustomTextAnimation(param_text : String, param_fontSize : Int, param_anima
         return this.font.getHeight()
     }
 
+}
+
+object CustomTextAnimation {
 }
 
 

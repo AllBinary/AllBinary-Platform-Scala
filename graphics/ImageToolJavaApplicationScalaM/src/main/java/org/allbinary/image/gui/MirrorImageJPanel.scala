@@ -13,8 +13,17 @@ import _root_.org.allbinary.media.image.ImageProcessorInputCompositeInterface
 import _root_.org.allbinary.media.image.ImageStrings
 import _root_.org.allbinary.media.image.MirrorImageUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.java.awt.event.ActionEvent
+import _root_.java.awt.event.ActionListener
+import _root_.javax.swing.ButtonGroup
+import _root_.javax.swing.JButton
+import _root_.javax.swing.JCheckBox
+import _root_.javax.swing.JLabel
+import _root_.javax.swing.JLayeredPane
+import _root_.javax.swing.JPanel
+import _root_.javax.swing.JRadioButton
 
-class MirrorImageJPanel(param_imageProcessorInput : ImageProcessorInput) extends _root_.javax.swing.JPanel() with ImageProcessorInputCompositeInterface {
+class MirrorImageJPanel(param_imageProcessorInput : ImageProcessorInput) extends JPanel() with ImageProcessorInputCompositeInterface {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
@@ -22,32 +31,32 @@ class MirrorImageJPanel(param_imageProcessorInput : ImageProcessorInput) extends
 
     private val imageStrings : ImageStrings = ImageStrings.getInstance()
 
-    private var imageProcessorInput : ImageProcessorInput = null
+    private var imageProcessorInput : ImageProcessorInput = scala.compiletime.uninitialized
 
-    private var result : BufferedImage = null
+    private var result : BufferedImage = scala.compiletime.uninitialized
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private var buttonGroup : _root_.javax.swing.ButtonGroup = null
+    private var buttonGroup : ButtonGroup = scala.compiletime.uninitialized
 
-    private var generateJButton : _root_.javax.swing.JButton = null
+    private var generateJButton : JButton = scala.compiletime.uninitialized
 
-    private var horizontalJCheckBox : _root_.javax.swing.JCheckBox = null
+    private var horizontalJCheckBox : JCheckBox = scala.compiletime.uninitialized
 
-    private var jLabel2 : _root_.javax.swing.JLabel = null
+    private var jLabel2 : JLabel = scala.compiletime.uninitialized
 
-    private var jLayeredPane1 : _root_.javax.swing.JLayeredPane = null
+    private var jLayeredPane1 : JLayeredPane = scala.compiletime.uninitialized
 
-    private var jPanel1 : _root_.javax.swing.JPanel = null
+    private var jPanel1 : JPanel = scala.compiletime.uninitialized
 
-    private var jPanel2 : _root_.javax.swing.JPanel = null
+    private var jPanel2 : JPanel = scala.compiletime.uninitialized
 
-    private var jPanel3 : _root_.javax.swing.JPanel = null
+    private var jPanel3 : JPanel = scala.compiletime.uninitialized
 
-    private var renameJRadioButton : _root_.javax.swing.JRadioButton = null
+    private var renameJRadioButton : JRadioButton = scala.compiletime.uninitialized
 
-    private var verticleJCheckBox : _root_.javax.swing.JCheckBox = null
+    private var verticleJCheckBox : JCheckBox = scala.compiletime.uninitialized
 
-    private var writeOverOriginalJRadioButton : _root_.javax.swing.JRadioButton = null
+    private var writeOverOriginalJRadioButton : JRadioButton = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -98,9 +107,9 @@ class MirrorImageJPanel(param_imageProcessorInput : ImageProcessorInput) extends
 
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private def initComponents() : Unit = {
-        jLayeredPane1 = new _root_.javax.swing.JLayeredPane()
-        this.buttonGroup = new _root_.javax.swing.ButtonGroup()
-        this.jPanel1 = new _root_.javax.swing.JPanel {
+        jLayeredPane1 = new JLayeredPane()
+        this.buttonGroup = new ButtonGroup()
+        this.jPanel1 = new JPanel {
                 override def paint(graphics : Graphics) : Unit = {
                     if (MirrorImageJPanel.this.result != null) {
                         graphics.drawImage(MirrorImageJPanel.this.result, 0, 0, MirrorImageJPanel.this.result.getWidth(null), MirrorImageJPanel.this.result.getHeight(null), null)
@@ -108,14 +117,14 @@ class MirrorImageJPanel(param_imageProcessorInput : ImageProcessorInput) extends
                 }
 
             }
-        this.jPanel2 = new _root_.javax.swing.JPanel()
-        this.horizontalJCheckBox = new _root_.javax.swing.JCheckBox()
-        this.verticleJCheckBox = new _root_.javax.swing.JCheckBox()
-        this.generateJButton = new _root_.javax.swing.JButton()
-        this.renameJRadioButton = new _root_.javax.swing.JRadioButton()
-        this.writeOverOriginalJRadioButton = new _root_.javax.swing.JRadioButton()
-        this.jPanel3 = new _root_.javax.swing.JPanel()
-        this.jLabel2 = new _root_.javax.swing.JLabel()
+        this.jPanel2 = new JPanel()
+        this.horizontalJCheckBox = new JCheckBox()
+        this.verticleJCheckBox = new JCheckBox()
+        this.generateJButton = new JButton()
+        this.renameJRadioButton = new JRadioButton()
+        this.writeOverOriginalJRadioButton = new JRadioButton()
+        this.jPanel3 = new JPanel()
+        this.jLabel2 = new JLabel()
         var jPanel1Layout : _root_.org.jdesktop.layout.GroupLayout = new _root_.org.jdesktop.layout.GroupLayout(this.jPanel1)
         this.jPanel1.setLayout(jPanel1Layout)
         jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(_root_.org.jdesktop.layout.GroupLayout.LEADING).add(0, 522, _root_.java.lang.Short.MAX_VALUE))
@@ -126,15 +135,15 @@ class MirrorImageJPanel(param_imageProcessorInput : ImageProcessorInput) extends
         this.verticleJCheckBox.setText("Verticle")
         this.verticleJCheckBox.setEnabled(false)
         this.generateJButton.setText("Generate")
-        this.generateJButton.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.generateJButton.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     generateJButtonActionPerformed(evt)
                 }
 
             })
         this.renameJRadioButton.setText("Save As filename_mirror")
-        this.renameJRadioButton.addActionListener(new _root_.java.awt.event.ActionListener {
-                override def actionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+        this.renameJRadioButton.addActionListener(new ActionListener {
+                override def actionPerformed(evt : ActionEvent) : Unit = {
                     renameJRadioButtonActionPerformed(evt)
                 }
 
@@ -156,13 +165,13 @@ class MirrorImageJPanel(param_imageProcessorInput : ImageProcessorInput) extends
     }
 
     // </editor-fold>//GEN-END:initComponents
-    private def generateJButtonActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def generateJButtonActionPerformed(evt : ActionEvent) : Unit = {
         //GEN-FIRST:event_generateJButtonActionPerformed
         this.process()
     }
 
     //GEN-LAST:event_generateJButtonActionPerformed
-    private def renameJRadioButtonActionPerformed(evt : _root_.java.awt.event.ActionEvent) : Unit = {
+    private def renameJRadioButtonActionPerformed(evt : ActionEvent) : Unit = {
     }
 
     // End of variables declaration//GEN-END:variables
@@ -174,6 +183,9 @@ class MirrorImageJPanel(param_imageProcessorInput : ImageProcessorInput) extends
         this.imageProcessorInput = imageProcessorInput
     }
 
+}
+
+object MirrorImageJPanel {
 }
 
 

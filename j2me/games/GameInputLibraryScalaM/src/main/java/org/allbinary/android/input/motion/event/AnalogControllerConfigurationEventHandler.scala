@@ -57,6 +57,7 @@ class AnalogControllerConfigurationEventHandler private() extends BasicEventHand
 }
 
 object AnalogControllerConfigurationEventHandler {
+    export BasicEventHandler.{*}
     private val instance : AnalogControllerConfigurationEventHandler = new AnalogControllerConfigurationEventHandler()
 
     def getInstance() : AnalogControllerConfigurationEventHandler = {

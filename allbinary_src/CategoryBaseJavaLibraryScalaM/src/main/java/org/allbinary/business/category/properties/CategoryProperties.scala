@@ -19,6 +19,8 @@ import _root_.org.allbinary.util.BasicArrayList
 import _root_.org.allbinary.util.BasicArrayListD
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 /*  *Nothing more than a parent category reference to a category on the fs.  *i.e. unloaded category.  */
 class CategoryProperties private () extends CategoryPropertiesInterface {
@@ -26,7 +28,7 @@ class CategoryProperties private () extends CategoryPropertiesInterface {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var category : String = null
+    private var category : String = scala.compiletime.uninitialized
 
     def this(name : String) = {
         this()
@@ -69,11 +71,11 @@ class CategoryProperties private () extends CategoryPropertiesInterface {
             var depthIndex : Int = 0
 
             {
-                scala.util.boundary { (break_N73775 : scala.util.boundary.Label[Unit]) ?=>
+                scala.util.boundary { (break_N72352 : scala.util.boundary.Label[Unit]) ?=>
                     while (nextParentCategoryInterface != null) {
                         //ignore the root if it is the real root to stop from using the root category value
                         if (nextParentCategoryInterface.getProperties().isRealRoot()) {
-                            scala.util.boundary.break()(using break_N73775)
+                            scala.util.boundary.break()(using break_N72352)
                         }
                         //if a root that is also not the real root bu an offset then add the path
                         if (nextParentCategoryInterface.getProperties().isRoot()) {
@@ -84,7 +86,7 @@ class CategoryProperties private () extends CategoryPropertiesInterface {
                         }
                         //at root
                         if (nextParentCategoryInterface eq nextParentCategoryInterface.getHierarchy().getParent()) {
-                            scala.util.boundary.break()(using break_N73775)
+                            scala.util.boundary.break()(using break_N72352)
                         }
                         nextParentCategoryInterface = nextParentCategoryInterface.getHierarchy().getParent()
                         depthIndex += 1
@@ -108,7 +110,7 @@ class CategoryProperties private () extends CategoryPropertiesInterface {
             }
         }
         pathStringBuffer.append(abPathData.SEPARATOR)
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().CATEGORY)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
             this.logUtil.putF("path = " + pathStringBuffer.toString(), this, "getPath")
         }
         return new AbPath(pathStringBuffer.toString(), StringUtil.getInstance().EMPTY_STRING)

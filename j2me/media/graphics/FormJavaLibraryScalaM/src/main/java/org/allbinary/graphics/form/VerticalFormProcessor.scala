@@ -5,8 +5,9 @@ package org.allbinary.graphics.form
 import _root_.org.allbinary.canvas.Processor
 
 class VerticalFormProcessor(param_scrollCurrentSelectionForm : ScrollCurrentSelectionForm) extends Processor {
+    import _root_.org.allbinary.graphics.form.VerticalFormProcessor.*
 
-    private var scrollCurrentSelectionForm : ScrollCurrentSelectionForm = null
+    private var scrollCurrentSelectionForm : ScrollCurrentSelectionForm = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -19,6 +20,10 @@ class VerticalFormProcessor(param_scrollCurrentSelectionForm : ScrollCurrentSele
         this.scrollCurrentSelectionForm.processor = Processor.getInstance()
     }
 
+}
+
+object VerticalFormProcessor {
+    export Processor.{*}
 }
 
 

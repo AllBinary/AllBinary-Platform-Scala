@@ -15,7 +15,7 @@ object FinalPositionRaceTrackFactory {
     private var index : Int = FinalPositionRaceTrackFactory.FIRST_POSITION
 
     def getInstance() : Int = this.synchronized {
-        return { val value_N65741 = FinalPositionRaceTrackFactory.index; FinalPositionRaceTrackFactory.index += 1; value_N65741 }
+        return { val value_N65742 = FinalPositionRaceTrackFactory.index; FinalPositionRaceTrackFactory.index += 1; value_N65742 }
     }
 
     def reset() : Unit = this.synchronized {

@@ -32,13 +32,13 @@ class PressStartMenuPaintable() extends Paintable with UpdateMyFontInterface {
 
     private var timeDelayHelper : TimeDelayHelper = new TimeDelayHelper(1100)
 
-    private var flash : Boolean = false
+    private var flash : Boolean = scala.compiletime.uninitialized
 
     private var anchor : Int = Anchor.TOP_LEFT
 
-    private var beginWidth : Int = 0
+    private var beginWidth : Int = scala.compiletime.uninitialized
 
-    private var line : Int = 0
+    private var line : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -80,6 +80,9 @@ class PressStartMenuPaintable() extends Paintable with UpdateMyFontInterface {
         return this.flash
     }
 
+}
+
+object PressStartMenuPaintable {
 }
 
 

@@ -19,11 +19,11 @@ class InputAutomationServiceConsumer(param_registryName : String, param_bundleCo
 
     val osgiServiceUtil : OSGIServiceUtil = OSGIServiceUtil.getInstance()
 
-    private var registryName : String = null
+    private var registryName : String = scala.compiletime.uninitialized
 
-    private var bundleContext : BundleContext = null
+    private var bundleContext : BundleContext = scala.compiletime.uninitialized
 
-    private var osgiServiceVisitorInterface : OSGIServiceVisitorInterface = null
+    private var osgiServiceVisitorInterface : OSGIServiceVisitorInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -82,6 +82,9 @@ class InputAutomationServiceConsumer(param_registryName : String, param_bundleCo
         this.osgiServiceVisitorInterface = osgiServiceVisitorInterface
     }
 
+}
+
+object InputAutomationServiceConsumer {
 }
 
 

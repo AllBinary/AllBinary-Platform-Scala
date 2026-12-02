@@ -5,6 +5,7 @@ package org.allbinary.graphics.color
 import _root_.org.allbinary.logic.util.event.AllBinaryEventObject
 
 class ColorChangeEvent(param_anyType : Object) extends AllBinaryEventObject(param_anyType) {
+    import _root_.org.allbinary.graphics.color.ColorChangeEvent.*
 
     private var basicColor : BasicColor = BasicColorFactory.getInstance().WHITE
 
@@ -21,6 +22,10 @@ class ColorChangeEvent(param_anyType : Object) extends AllBinaryEventObject(para
         return this.basicColor
     }
 
+}
+
+object ColorChangeEvent {
+    export AllBinaryEventObject.{*}
 }
 
 

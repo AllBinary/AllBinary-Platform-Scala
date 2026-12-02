@@ -18,6 +18,7 @@ import _root_.org.allbinary.logic.system.security.licensing.AbeClientInformation
 import _root_.org.allbinary.util.ABHashtable
 
 class XmlRpcRemoteLicenseRegistrationClient(param_clientInfo : AbeClientInformationInterface) extends XmlRpcAbeClient(param_clientInfo, "LicenseRegistrationServer.process") {
+    import _root_.org.allbinary.logic.system.security.licensing.registration.XmlRpcRemoteLicenseRegistrationClient.*
 
     val logUtil_XmlRpcRemoteLicenseRegistrationClient : LogUtil = LogUtil.getInstance()
 
@@ -88,6 +89,10 @@ class XmlRpcRemoteLicenseRegistrationClient(param_clientInfo : AbeClientInformat
         throw new IllegalStateException()
     }
 
+}
+
+object XmlRpcRemoteLicenseRegistrationClient {
+    export XmlRpcAbeClient.{*}
 }
 
 

@@ -9,15 +9,15 @@ import _root_.org.allbinary.string.CommonStrings
 class PATH_GLOBALS private() {
     import _root_.org.allbinary.globals.PATH_GLOBALS.{*}
 
-    var DATA_PATH : String = null
+    var DATA_PATH : String = scala.compiletime.uninitialized
 
-    var INIT_PATH : String = null
+    var INIT_PATH : String = scala.compiletime.uninitialized
 
-    var VIEWS_PATH : String = null
+    var VIEWS_PATH : String = scala.compiletime.uninitialized
 
-    var LOG_PATH : String = null
+    var LOG_PATH : String = scala.compiletime.uninitialized
 
-    var BACKUP_PATH : String = null
+    var BACKUP_PATH : String = scala.compiletime.uninitialized
 
     //Constructor
     {

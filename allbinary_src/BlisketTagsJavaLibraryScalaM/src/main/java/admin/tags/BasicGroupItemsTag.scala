@@ -8,7 +8,7 @@ import _root_.admin.taghelpers.BasicGroupItemsRequestHelperFactory
 
 class BasicGroupItemsTag() extends TableTag {
 
-    private var propertiesHashMap : HashMap[Object, Object] = null
+    private var propertiesHashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -16,6 +16,9 @@ class BasicGroupItemsTag() extends TableTag {
         this.setTagRequestHelperFactory(new BasicGroupItemsRequestHelperFactory())
     }
 
+}
+
+object BasicGroupItemsTag {
 }
 
 

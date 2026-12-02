@@ -8,8 +8,9 @@ import _root_.org.allbinary.graphics.form.PaintableForm
 import _root_.org.allbinary.graphics.form.ScrollCurrentSelectionForm
 
 class PreGameLockableFormPaintableFactory(param_lockedIndex : Int) extends ItemPaintableFactory {
+    import _root_.org.allbinary.game.displayable.canvas.PreGameLockableFormPaintableFactory.*
 
-    private var lockedIndex : Int = 0
+    private var lockedIndex : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -21,6 +22,10 @@ class PreGameLockableFormPaintableFactory(param_lockedIndex : Int) extends ItemP
         return new PreGameLockablePaintable(paintableForm.asInstanceOf[ScrollCurrentSelectionForm], this.lockedIndex)
     }
 
+}
+
+object PreGameLockableFormPaintableFactory {
+    export ItemPaintableFactory.{*}
 }
 
 

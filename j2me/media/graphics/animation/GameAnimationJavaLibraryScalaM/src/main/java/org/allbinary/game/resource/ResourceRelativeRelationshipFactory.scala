@@ -15,7 +15,7 @@ class ResourceRelativeRelationshipFactory extends ResourceRelativeRelationshipFa
 
     private val hashtable : ABHashtable[Object, Object] = StdUtil.getInstance().createHashtable()
 
-    private var initialized : Boolean = false
+    private var initialized : Boolean = scala.compiletime.uninitialized
 
     override def init(level : Int) : Unit = {
         this.setInitialized(true)
@@ -54,6 +54,9 @@ class ResourceRelativeRelationshipFactory extends ResourceRelativeRelationshipFa
         return this.initialized
     }
 
+}
+
+object ResourceRelativeRelationshipFactory {
 }
 
 

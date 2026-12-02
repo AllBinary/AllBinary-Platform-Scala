@@ -7,7 +7,7 @@ import _root_.android.graphics.Bitmap
 /**  * The bitmap config of OpenGLBitmapFactory.createBitmap. It was the nested class OpenGLBitmapFactory.Config, which is  * its own class since most of the polyglot languages do not have nested classes.  */
 class OpenGLBitmapConfig(param_bitmapConfig : Bitmap.Config) {
 
-    var bitmapConfig : Bitmap.Config = null
+    var bitmapConfig : Bitmap.Config = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -15,6 +15,9 @@ class OpenGLBitmapConfig(param_bitmapConfig : Bitmap.Config) {
         this.bitmapConfig = bitmapConfig
     }
 
+}
+
+object OpenGLBitmapConfig {
 }
 
 

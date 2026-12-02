@@ -19,13 +19,13 @@ class BaseImageAnimationFactory(param_image : Image, param_sequenceArray : Array
 
     val animationFactoryImageScaleUtil : AnimationFactoryImageScaleUtil = AnimationFactoryImageScaleUtil.getInstance()
 
-    private var image : Image = null
+    private var image : Image = scala.compiletime.uninitialized
 
-    var animationBehaviorFactory : AnimationBehaviorFactory = null
+    var animationBehaviorFactory : AnimationBehaviorFactory = scala.compiletime.uninitialized
 
-    private var sequenceArray : Array[Int] = null
+    private var sequenceArray : Array[Int] = scala.compiletime.uninitialized
 
-    var animationFactoryInitializationVisitor : AnimationFactoryInitializationVisitor = null
+    var animationFactoryInitializationVisitor : AnimationFactoryInitializationVisitor = scala.compiletime.uninitialized
 
     var scaleProperties : ScaleProperties = ScaleProperties.instance
 

@@ -33,9 +33,9 @@ class UserEmailEventNameData(param_eventHandlerName : String) {
     def QUOTEREQUEST : UserEmailEventNameData = _root_.org.allbinary.logic.communication.smtp.event.UserEmailEventNameData.QUOTEREQUEST
     def NEWPASSWORD : UserEmailEventNameData = _root_.org.allbinary.logic.communication.smtp.event.UserEmailEventNameData.NEWPASSWORD
 
-    private var eventNameId : Int = 0
+    private var eventNameId : Int = scala.compiletime.uninitialized
 
-    private var eventHandlerName : String = null
+    private var eventHandlerName : String = scala.compiletime.uninitialized
 
     //Constructor
     {

@@ -10,17 +10,19 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class StoreFrontView(param_storeFrontInterface : StoreFrontInterface) extends DomNodeInterface {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var storeFrontInterface : StoreFrontInterface = null
+    private var storeFrontInterface : StoreFrontInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
         val storeFrontInterface : StoreFrontInterface = param_storeFrontInterface
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             val commonStrings : CommonStrings = CommonStrings.getInstance()
             this.logUtil.putF("Constructing: StoreFrontView for: " + storeFrontInterface.getName(), this, commonStrings.GET_INSTANCE)
         }
@@ -39,6 +41,9 @@ class StoreFrontView(param_storeFrontInterface : StoreFrontInterface) extends Do
         return node
     }
 
+}
+
+object StoreFrontView {
 }
 
 

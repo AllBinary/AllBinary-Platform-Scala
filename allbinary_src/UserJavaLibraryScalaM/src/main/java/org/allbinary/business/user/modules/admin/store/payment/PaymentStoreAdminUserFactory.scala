@@ -18,4 +18,7 @@ class PaymentStoreAdminUserFactory() extends UserFactoryInterface {
 
 }
 
+object PaymentStoreAdminUserFactory {
+}
+
 

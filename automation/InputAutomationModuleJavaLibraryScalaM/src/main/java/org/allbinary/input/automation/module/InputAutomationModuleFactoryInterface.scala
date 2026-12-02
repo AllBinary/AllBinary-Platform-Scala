@@ -26,4 +26,7 @@ class InputAutomationModuleFactoryInterface {
 
 }
 
+object InputAutomationModuleFactoryInterface {
+}
+
 

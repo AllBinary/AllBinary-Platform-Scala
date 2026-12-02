@@ -88,6 +88,7 @@ class WaypointLayer(param_remoteInfo : RemoteInfo, param_parentLayer : PathFindi
 }
 
 object WaypointLayer {
+    export AdvancedRTSGameLayer.{*}
     def getStaticType() : Int = {
         return 4
     }

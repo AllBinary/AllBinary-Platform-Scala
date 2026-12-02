@@ -12,11 +12,11 @@ import _root_.org.allbinary.graphics.paint.PaintableInterface
 
 class LivesHudWidget(param_animationInterface : Animation, param_lifeInterface : Life, param_location : Int, param_direction : Int) extends BasicHud(param_location, param_direction, 2, BasicColorFactory.getInstance().WHITE) with PaintableInterface {
 
-    private var lifeInterface : Life = null
+    private var lifeInterface : Life = scala.compiletime.uninitialized
 
-    private var xArray : Array[Int] = null
+    private var xArray : Array[Int] = scala.compiletime.uninitialized
 
-    private var animationInterface : Animation = null
+    private var animationInterface : Animation = scala.compiletime.uninitialized
 
     //, BasicColor basicColor
     //Constructor
@@ -75,6 +75,9 @@ class LivesHudWidget(param_animationInterface : Animation, param_lifeInterface :
         return this.lifeInterface
     }
 
+}
+
+object LivesHudWidget {
 }
 
 

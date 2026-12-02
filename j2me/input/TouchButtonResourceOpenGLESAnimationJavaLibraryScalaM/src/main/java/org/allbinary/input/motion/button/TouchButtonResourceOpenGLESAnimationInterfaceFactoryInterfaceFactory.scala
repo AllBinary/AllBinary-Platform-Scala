@@ -7,6 +7,7 @@ import _root_.org.allbinary.graphics.opengles.OpenGLFeatureFactory
 import _root_.org.allbinary.image.opengles.OpenGLImageCacheFactory
 
 class TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory() extends TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory("OpenGL TouchButton Animations") {
+    import _root_.org.allbinary.input.motion.button.TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory.*
 
     override def init(level : Int) : Unit = {
         super.initImageCache(OpenGLImageCacheFactory.getInstance(), level)
@@ -21,6 +22,10 @@ class TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory() ext
         throw new IllegalStateException()
     }
 
+}
+
+object TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory {
+    export TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.{*}
 }
 
 

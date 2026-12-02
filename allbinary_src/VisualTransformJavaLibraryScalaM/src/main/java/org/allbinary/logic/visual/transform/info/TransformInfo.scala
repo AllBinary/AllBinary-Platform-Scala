@@ -34,6 +34,8 @@ import _root_.org.allbinary.logic.visual.transform.info.viewObject.TransformInfo
 import _root_.org.allbinary.string.CommonSeps
 import _root_.org.allbinary.string.CommonStrings
 import _root_.org.w3c.dom.Document
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class TransformInfo() extends TransformInfoInterface {
 
@@ -45,23 +47,23 @@ class TransformInfo() extends TransformInfoInterface {
 
     private var isChild_TransformInfo : Boolean = false
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var storeName : String = null
+    private var storeName : String = scala.compiletime.uninitialized
 
-    private var objectFileName : String = null
+    private var objectFileName : String = scala.compiletime.uninitialized
 
-    private var anyType : Object = null
+    private var anyType : Object = scala.compiletime.uninitialized
 
-    private var objectConfigFileName : String = null
+    private var objectConfigFileName : String = scala.compiletime.uninitialized
 
-    private var objectConfigInterface : TransformInfoObjectConfigInterface = null
+    private var objectConfigInterface : TransformInfoObjectConfigInterface = scala.compiletime.uninitialized
 
-    private var template : String = null
+    private var template : String = scala.compiletime.uninitialized
 
-    private var templateFileName : String = null
+    private var templateFileName : String = scala.compiletime.uninitialized
 
-    private var dataFileName : String = null
+    private var dataFileName : String = scala.compiletime.uninitialized
 
     private var data : String = StringUtil.getInstance().EMPTY_STRING
 
@@ -86,7 +88,7 @@ class TransformInfo() extends TransformInfoInterface {
         if (!stringValidationUtil.isEmpty(aName)) {
             this.name = aName
         }
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             var stringBuffer : StringMaker = new StringMaker()
             stringBuffer.append("TransformInfo properties overridden for: ")
             stringBuffer.append(this.getName())
@@ -110,7 +112,7 @@ class TransformInfo() extends TransformInfoInterface {
         var fileAbPath : AbPath = new AbPath(stringBuffer.toString(), StringUtil.getInstance().EMPTY_STRING)
         var aObject : String = hashMap.get(transformInfoData.OBJECT).asInstanceOf[String]
         if (!stringValidationUtil.isEmpty(aObject)) {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("TransformInfo override view Object for: " + this.getName(), this, "override(HashMap hashMap)")
             }
             var fileDataString : String = new CryptFileReader(TransformInfoObjectData.getInstance().UNCRYPTED_EXTENSION, TransformInfoObjectData.getInstance().ENCRYPTED_EXTENSION).get(new AbPath(fileAbPath.toString(), aObject))
@@ -119,14 +121,14 @@ class TransformInfo() extends TransformInfoInterface {
             }
         }
         if (!stringValidationUtil.isEmpty(hashMap.get(transformInfoData.OBJECTCONFIG).asInstanceOf[String])) {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("TransformInfo override ObjectConfig for: " + this.getName(), this, "override(HashMap hashMap)")
             }
             this.setObjectConfig(hashMap.get(transformInfoData.OBJECTCONFIG).asInstanceOf[String])
         }
         var objectConfigFileName : String = hashMap.get(transformInfoData.OBJECTCONFIGFILENAME).asInstanceOf[String]
         if (!stringValidationUtil.isEmpty(objectConfigFileName)) {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("TransformInfo override ObjectConfig File for: " + this.getName(), this, "override(HashMap hashMap)")
             }
             this.setObjectConfigFile(objectConfigFileName)
@@ -145,7 +147,7 @@ class TransformInfo() extends TransformInfoInterface {
         }
         var aTemplate : String = hashMap.get(transformInfoData.TEMPLATE).asInstanceOf[String]
         if (!stringValidationUtil.isEmpty(aTemplate)) {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("TransformInfo override Template for: " + this.getName(), this, "override(HashMap hashMap)")
             }
             var fileDataString : String = new CryptFileReader(TransformInfoTemplateData.getInstance().UNCRYPTED_EXTENSION, TransformInfoTemplateData.getInstance().ENCRYPTED_EXTENSION).get(new AbPath(fileAbPath.toString(), aTemplate))
@@ -159,7 +161,7 @@ class TransformInfo() extends TransformInfoInterface {
         }
         var aData : String = hashMap.get(transformInfoData.DATA).asInstanceOf[String]
         if (!stringValidationUtil.isEmpty(aData)) {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                 this.logUtil.putF("TransformInfo override Data for: " + this.getName(), this, "override(HashMap hashMap)")
             }
             var fileDataString : String = new CryptFileReader(TransformInfoDataData.getInstance().UNCRYPTED_EXTENSION, TransformInfoDataData.getInstance().ENCRYPTED_EXTENSION).get(new AbPath(fileAbPath.toString(), aData))
@@ -167,7 +169,7 @@ class TransformInfo() extends TransformInfoInterface {
                 this.data = fileDataString
             }
         }
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             stringBuffer = new StringMaker()
             stringBuffer.append("Name: ")
             stringBuffer.append(aName)
@@ -186,7 +188,7 @@ class TransformInfo() extends TransformInfoInterface {
             stringBuffer.append("->TransformInfo")
             this.logUtil.putF(stringBuffer.toString(), this, "TransformInfoInterface(HashMap)")
         }
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY)) {
             this.logUtil.putF(this.log(), this, "override")
         }
     }
@@ -308,14 +310,14 @@ class TransformInfo() extends TransformInfoInterface {
             try {
                 var fileData : String = new CryptFileReader(TransformInfoDataData.getInstance().UNCRYPTED_EXTENSION, TransformInfoDataData.getInstance().ENCRYPTED_EXTENSION).get(this.getDataFilePath())
                 if (!stringValidationUtil.isEmpty(this.data)) {
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
                         this.logUtil.putF("Data File overriding existing data: " + this.getDataFilePath(), this, "getData()")
                     }
                 }
                 this.data = fileData
             } catch {
                 case e : Exception => {
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                         this.logUtil.put("Could Not Load Data from: " + this.getDataFile(), this, "getData()", e)
                     }
                 }
@@ -323,11 +325,11 @@ class TransformInfo() extends TransformInfoInterface {
         }
         try {
             if (!stringValidationUtil.isEmpty(this.data)) {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil.putF("Data: " + XmlDocumentHelper.toString(DomDocumentHelper.create(data)), this, "getData()")
                 }
             } else {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     var stringBuffer : StringMaker = new StringMaker()
                     stringBuffer.append("Name: ")
                     stringBuffer.append(this.name)
@@ -335,14 +337,14 @@ class TransformInfo() extends TransformInfoInterface {
                     stringBuffer.append(dataFileString)
                     stringBuffer.append("\nPath: ")
                     stringBuffer.append(this.getDataFilePath().toFileSystemString())
-                    if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                         this.logUtil.putF(stringBuffer.toString(), this, "getData()")
                     }
                 }
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil.put("Could Not Preview Data: " + this.data, this, "getData()", e)
                 }
             }
@@ -355,7 +357,7 @@ class TransformInfo() extends TransformInfoInterface {
         var localData : String = this.getData()
         var stringValidationUtil : StringValidationUtil = StringValidationUtil.getInstance()
         if (stringValidationUtil.isEmpty(localData)) {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                 this.logUtil.putF("No Data So Creating New Document", this, "getDataDocument()")
             }
             return DomDocumentHelper.create()
@@ -431,6 +433,9 @@ class TransformInfo() extends TransformInfoInterface {
         this.objectConfigInterface = objectConfigInterface
     }
 
+}
+
+object TransformInfo {
 }
 
 

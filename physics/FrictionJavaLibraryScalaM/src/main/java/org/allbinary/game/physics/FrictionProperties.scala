@@ -14,4 +14,7 @@ class FrictionProperties() {
 
 }
 
+object FrictionProperties {
+}
+
 

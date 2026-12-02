@@ -14,4 +14,7 @@ class ActivityFractureUtil {
 
 }
 
+object ActivityFractureUtil {
+}
+
 

@@ -24,7 +24,7 @@ class CpuInfo private(param_name : String) {
     def FLAGS : CpuInfo = _root_.org.allbinary.logic.system.hardware.components.linux.CpuInfo.FLAGS
     def BOGOMIPS : CpuInfo = _root_.org.allbinary.logic.system.hardware.components.linux.CpuInfo.BOGOMIPS
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
     //Constructor
     {

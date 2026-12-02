@@ -27,4 +27,7 @@ class CollidableNeverCollideBehavior(param_isCollidable : Boolean) extends Colli
 
 }
 
+object CollidableNeverCollideBehavior {
+}
+
 

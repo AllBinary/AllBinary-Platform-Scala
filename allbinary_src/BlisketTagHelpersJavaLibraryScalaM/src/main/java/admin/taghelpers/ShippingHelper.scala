@@ -12,22 +12,24 @@ import _root_.org.allbinary.business.user.commerce.inventory.order.OrderInterfac
 import _root_.org.allbinary.business.user.commerce.shipping.ShippingMethodData
 import _root_.org.allbinary.logic.communication.http.request.session.WeblisketSession
 import _root_.org.allbinary.logic.communication.log.LogUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class ShippingHelper(param_hashMap : HashMap[Object, Object], param_pageContext : PageContext) extends TagHelper {
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
-    private var weblisketSession : WeblisketSession = null
+    private var weblisketSession : WeblisketSession = scala.compiletime.uninitialized
 
-    private var storeFrontInterface : StoreFrontInterface = null
+    private var storeFrontInterface : StoreFrontInterface = scala.compiletime.uninitialized
 
-    private var propertiesHashMap : HashMap[Object, Object] = null
+    private var propertiesHashMap : HashMap[Object, Object] = scala.compiletime.uninitialized
 
-    private var pageContext : PageContext = null
+    private var pageContext : PageContext = scala.compiletime.uninitialized
 
-    private var request : HttpServletRequest = null
+    private var request : HttpServletRequest = scala.compiletime.uninitialized
 
-    private var shippingType : String = null
+    private var shippingType : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -53,14 +55,14 @@ class ShippingHelper(param_hashMap : HashMap[Object, Object], param_pageContext 
             var success : String = "Successfully Set Shipping Type"
             var order : OrderInterface = this.weblisketSession.getOrder()
             order.setShippingMethod(this.shippingType)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "setShippingType()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to view Shipping Type"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "setShippingType()", e)
                 }
                 return error
@@ -69,6 +71,9 @@ class ShippingHelper(param_hashMap : HashMap[Object, Object], param_pageContext 
         throw new IllegalStateException()
     }
 
+}
+
+object ShippingHelper {
 }
 
 

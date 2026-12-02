@@ -7,9 +7,9 @@ import _root_.org.allbinary.logic.string.StringMaker
 class LapInfo(param_totalLaps : Int) {
     import _root_.org.allbinary.game.layer.hud.LapInfo.{*}
 
-    private var numberOfLaps : Int = 0
+    private var numberOfLaps : Int = scala.compiletime.uninitialized
 
-    private var totalLaps : Int = 0
+    private var totalLaps : Int = scala.compiletime.uninitialized
 
     //Constructor
     {

@@ -11,4 +11,7 @@ class ABPriorityQueue[E] extends PriorityQueue[E] {
 
 }
 
+object ABPriorityQueue {
+}
+
 

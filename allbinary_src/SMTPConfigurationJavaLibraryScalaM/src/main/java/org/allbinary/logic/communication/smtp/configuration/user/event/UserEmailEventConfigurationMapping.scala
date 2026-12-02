@@ -10,7 +10,7 @@ import _root_.org.allbinary.logic.StdUtil
 
 class UserEmailEventConfigurationMapping(param_userEmailEventConfigurationInterface : UserEmailEventConfigurationInterface) extends TableMappingInterface {
 
-    private var userEmailEventConfigurationInterface : UserEmailEventConfigurationInterface = null
+    private var userEmailEventConfigurationInterface : UserEmailEventConfigurationInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -36,6 +36,9 @@ class UserEmailEventConfigurationMapping(param_userEmailEventConfigurationInterf
         return vector
     }
 
+}
+
+object UserEmailEventConfigurationMapping {
 }
 
 

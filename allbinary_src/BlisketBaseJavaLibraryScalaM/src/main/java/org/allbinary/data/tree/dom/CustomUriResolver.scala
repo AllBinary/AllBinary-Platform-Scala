@@ -15,6 +15,8 @@ import _root_.org.allbinary.logic.io.path.AbPath
 import _root_.org.allbinary.logic.io.path.AbPathData
 import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.visual.transform.info.template.TransformInfoTemplateData
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class CustomUriResolver(param_path : String, param_basicURIResolver : BasicUriResolver) extends URIResolver {
 
@@ -22,9 +24,9 @@ class CustomUriResolver(param_path : String, param_basicURIResolver : BasicUriRe
 
     private val uriResolverStrings : URIResolverStrings = URIResolverStrings.getInstance()
 
-    private var path : String = null
+    private var path : String = scala.compiletime.uninitialized
 
-    private var basicURIResolver : BasicUriResolver = null
+    private var basicURIResolver : BasicUriResolver = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -41,7 +43,7 @@ class CustomUriResolver(param_path : String, param_basicURIResolver : BasicUriRe
             stringBuffer.append(AbPathData.getInstance().SEPARATOR)
             stringBuffer.append(href)
             val fileAbPath : AbPath = (new AbFilePath(stringBuffer.toString())).asInstanceOf[AbPath]
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().XMLLOGGING)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().XMLLOGGING)) {
                 stringBuffer.delete(0, stringBuffer.length())
                 stringBuffer.append(this.uriResolverStrings.ATTEMPT)
                 stringBuffer.append(href)
@@ -71,6 +73,9 @@ class CustomUriResolver(param_path : String, param_basicURIResolver : BasicUriRe
         return this.path
     }
 
+}
+
+object CustomUriResolver {
 }
 
 

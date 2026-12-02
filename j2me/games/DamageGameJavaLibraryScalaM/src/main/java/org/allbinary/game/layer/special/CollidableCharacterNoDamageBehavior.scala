@@ -35,4 +35,7 @@ class CollidableCharacterNoDamageBehavior(param_collidable : Boolean) extends Co
 
 }
 
+object CollidableCharacterNoDamageBehavior {
+}
+
 

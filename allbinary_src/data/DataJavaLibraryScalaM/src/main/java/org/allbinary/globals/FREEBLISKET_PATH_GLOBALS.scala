@@ -9,9 +9,9 @@ class FREEBLISKET_PATH_GLOBALS private() {
     import _root_.org.allbinary.globals.FREEBLISKET_PATH_GLOBALS.{*}
 
     //public static final String SERIALPATH = "serializeddata" + PathData.SEPARATOR;
-    var INSTALLPATH : String = null
+    var INSTALLPATH : String = scala.compiletime.uninitialized
 
-    var XSLPATH : String = null
+    var XSLPATH : String = scala.compiletime.uninitialized
 
     val TEMPLATEPATH : String = "template" + AbPathData.getInstance().SEPARATOR
 
@@ -23,11 +23,11 @@ class FREEBLISKET_PATH_GLOBALS private() {
 
     val LINEDATAPATH : String = (PATH_GLOBALS.getInstance().INIT_PATH + "lineData") + AbPathData.getInstance().SEPARATOR
 
-    var CONFIGURATIONPATH : String = null
+    var CONFIGURATIONPATH : String = scala.compiletime.uninitialized
 
-    var USERCONFIGURATIONPATH : String = null
+    var USERCONFIGURATIONPATH : String = scala.compiletime.uninitialized
 
-    var CONTEXTCONFIGURATIONPATH : String = null
+    var CONTEXTCONFIGURATIONPATH : String = scala.compiletime.uninitialized
 
     val LICENSEERRORPAGE : String = "LicensingError.jsp"
 

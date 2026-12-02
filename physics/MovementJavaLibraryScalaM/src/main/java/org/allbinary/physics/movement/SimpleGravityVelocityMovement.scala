@@ -24,4 +24,7 @@ class SimpleGravityVelocityMovement(param_speedBasicDecimal : BasicDecimal) exte
 
 }
 
+object SimpleGravityVelocityMovement {
+}
+
 

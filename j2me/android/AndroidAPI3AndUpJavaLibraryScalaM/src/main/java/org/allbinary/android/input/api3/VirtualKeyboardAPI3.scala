@@ -14,13 +14,13 @@ import _root_.org.allbinary.logic.util.event.EventStrings
 class VirtualKeyboardAPI3(param_activity : Activity) extends VirtualKeyboard() with VirtualKeyboardEventListenerInterface {
     import _root_.org.allbinary.android.input.api3.VirtualKeyboardAPI3.{*}
 
-    private var virtualKeyboard : Boolean = false
+    private var virtualKeyboard : Boolean = scala.compiletime.uninitialized
 
-    private var activity : Activity = null
+    private var activity : Activity = scala.compiletime.uninitialized
 
-    private var showVirtualKeyboardRunnable : Runnable = null
+    private var showVirtualKeyboardRunnable : Runnable = scala.compiletime.uninitialized
 
-    private var hideVirtualKeyboardRunnable : Runnable = null
+    private var hideVirtualKeyboardRunnable : Runnable = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -69,6 +69,7 @@ class VirtualKeyboardAPI3(param_activity : Activity) extends VirtualKeyboard() w
 }
 
 object VirtualKeyboardAPI3 {
+    export VirtualKeyboard.{*}
     //protected final LogUtil logUtil = LogUtil.getInstance();
     var MAX_API : Int = Integer.MAX_VALUE
 

@@ -10,7 +10,7 @@ import _root_.org.allbinary.layer.AllBinaryLayer
 class LayerCollisionUtil private() {
     import _root_.org.allbinary.game.collision.LayerCollisionUtil.{*}
 
-    private var collisionProcessor : CollisionProcessor = null
+    private var collisionProcessor : CollisionProcessor = scala.compiletime.uninitialized
 
     //Constructor
     {

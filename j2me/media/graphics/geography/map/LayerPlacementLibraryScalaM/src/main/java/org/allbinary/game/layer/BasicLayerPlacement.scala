@@ -5,11 +5,11 @@ package org.allbinary.game.layer
 
 class BasicLayerPlacement(param_layerType : LayerPlacementType, param_width : Int, param_height : Int) {
 
-    private var layerType : LayerPlacementType = null
+    private var layerType : LayerPlacementType = scala.compiletime.uninitialized
 
-    private var width : Int = 0
+    private var width : Int = scala.compiletime.uninitialized
 
-    private var height : Int = 0
+    private var height : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -37,6 +37,9 @@ class BasicLayerPlacement(param_layerType : LayerPlacementType, param_width : In
         this.layerType = layerType
     }
 
+}
+
+object BasicLayerPlacement {
 }
 
 

@@ -20,4 +20,7 @@ class SWTBlackPaintable extends Paintable {
 
 }
 
+object SWTBlackPaintable {
+}
+
 

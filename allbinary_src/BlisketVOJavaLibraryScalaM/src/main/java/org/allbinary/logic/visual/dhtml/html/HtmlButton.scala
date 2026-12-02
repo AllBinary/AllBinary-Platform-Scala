@@ -7,4 +7,7 @@ class HtmlButton() {
 
 }
 
+object HtmlButton {
+}
+
 

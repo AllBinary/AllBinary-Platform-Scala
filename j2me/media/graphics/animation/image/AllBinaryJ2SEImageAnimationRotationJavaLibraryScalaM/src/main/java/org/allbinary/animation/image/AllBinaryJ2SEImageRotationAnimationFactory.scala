@@ -16,9 +16,9 @@ import _root_.org.allbinary.media.image.ImageCopyUtil
 class AllBinaryJ2SEImageRotationAnimationFactory(param_image : Image, param_width : Int, param_height : Int, param_angleIncrement : Short, param_animationBehaviorFactory : AnimationBehaviorFactory, param_resizeCanvasForRotation : Boolean) extends BaseImageAnimationFactory(param_image, PrimitiveIntUtil.getArrayInstance(), param_width, param_height, 0, 0, param_animationBehaviorFactory) {
     import _root_.org.allbinary.animation.image.AllBinaryJ2SEImageRotationAnimationFactory.{*}
 
-    var angleIncrementP : Short = 0
+    var angleIncrementP : Short = scala.compiletime.uninitialized
 
-    private var resizeCanvasForRotation : Boolean = false
+    private var resizeCanvasForRotation : Boolean = scala.compiletime.uninitialized
 
     //    }
     //Constructor
@@ -69,6 +69,7 @@ class AllBinaryJ2SEImageRotationAnimationFactory(param_image : Image, param_widt
 }
 
 object AllBinaryJ2SEImageRotationAnimationFactory {
+    export BaseImageAnimationFactory.{*}
     def createDXY(image : Image, width : Int, height : Int, dx : Int, dy : Int, angleIncrement : Short, animationBehaviorFactory : AnimationBehaviorFactory, resizeCanvasForRotation : Boolean) : AllBinaryJ2SEImageRotationAnimationFactory = {
         val imageRotationAnimationFactory : AllBinaryJ2SEImageRotationAnimationFactory = new AllBinaryJ2SEImageRotationAnimationFactory(image, width, height, angleIncrement, animationBehaviorFactory, resizeCanvasForRotation)
         imageRotationAnimationFactory.animationFactoryInitializationVisitor.dx = dx

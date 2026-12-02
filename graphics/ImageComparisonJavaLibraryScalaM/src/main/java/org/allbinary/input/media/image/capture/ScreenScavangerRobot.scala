@@ -33,4 +33,7 @@ class ScreenScavangerRobot() {
 
 }
 
+object ScreenScavangerRobot {
+}
+
 

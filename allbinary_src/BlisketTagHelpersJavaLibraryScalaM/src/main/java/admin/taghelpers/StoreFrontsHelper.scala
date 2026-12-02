@@ -15,6 +15,8 @@ import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.logic.visual.dhtml.html.select.HtmlSelect
 import _root_.org.allbinary.string.CommonPhoneStrings
 import _root_.org.allbinary.string.CommonSeps
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class StoreFrontsHelper(param_hashMap : HashMap[Object, Object], param_pageContext : PageContext) extends BasicTable {
     import _root_.admin.taghelpers.StoreFrontsHelper.{*}
@@ -22,7 +24,7 @@ class StoreFrontsHelper(param_hashMap : HashMap[Object, Object], param_pageConte
     val logUtil : LogUtil = LogUtil.getInstance()
 
     //private StoreFrontInterface storeFrontInterface;
-    private var portion : Portion = null
+    private var portion : Portion = scala.compiletime.uninitialized
 
     private val commonPhoneStrings : CommonPhoneStrings = CommonPhoneStrings.getInstance()
 
@@ -36,14 +38,14 @@ class StoreFrontsHelper(param_hashMap : HashMap[Object, Object], param_pageConte
     override def drop() : String = {
         try {
             var success : String = StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance().dropTable()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, this.commonStrings.DROP)
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to drop storefronts table"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.DROP, e)
                 }
                 return error
@@ -55,14 +57,14 @@ class StoreFrontsHelper(param_hashMap : HashMap[Object, Object], param_pageConte
     override def create() : String = {
         try {
             var success : String = StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance().createTable()
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "create()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to create new storefronts table"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(commonStrings.EXCEPTION, this, "create()", e)
                 }
                 return error
@@ -75,14 +77,14 @@ class StoreFrontsHelper(param_hashMap : HashMap[Object, Object], param_pageConte
         try {
             val success : String = "Restore Successful"
             val result : String = AbSqlTableUtil.getInstance().restoreTable(StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance(), this.portion)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "restore()")
             }
             return result
         } catch {
             case e : Exception => {
                 var error : String = "Failed to restore backup"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(commonStrings.EXCEPTION, this, "restore()", e)
                 }
                 return error
@@ -95,14 +97,14 @@ class StoreFrontsHelper(param_hashMap : HashMap[Object, Object], param_pageConte
         try {
             val success : String = "Restore Successful"
             val result : String = AbSqlTableUtil.getInstance().backupTable(StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance())
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "backup()")
             }
             return result
         } catch {
             case e : Exception => {
                 var error : String = "Failed to make backup"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(commonStrings.EXCEPTION, this, "backup()", e)
                 }
                 return error
@@ -128,14 +130,14 @@ class StoreFrontsHelper(param_hashMap : HashMap[Object, Object], param_pageConte
                 }
             }
             success += storeSelect
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "generateSelect()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to generate storefronts select"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(commonStrings.EXCEPTION, this, "generateSelect()", e)
                 }
                 return error

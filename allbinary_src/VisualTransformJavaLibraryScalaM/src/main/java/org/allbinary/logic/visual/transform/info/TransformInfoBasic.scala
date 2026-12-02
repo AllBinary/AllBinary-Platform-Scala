@@ -16,7 +16,7 @@ import _root_.org.allbinary.logic.communication.http.request.session.WeblisketSe
 //Hack class should not exist
 class TransformInfoBasic(param_storeFrontInterface : StoreFrontInterface, param_propertiesHashMap : HashMap[Object, Object], param_pageContext : PageContext) extends AbContext(param_propertiesHashMap, param_pageContext) with TransformInfoHttpInterface {
 
-    private var storeFrontInterface : StoreFrontInterface = null
+    private var storeFrontInterface : StoreFrontInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -145,9 +145,12 @@ class TransformInfoBasic(param_storeFrontInterface : StoreFrontInterface, param_
 
     //Needed for polyglot do not remove
     override def getPropertiesHashMap() : HashMap[Object, Object] = {
-        return super.getPropertiesHashMap()
+        return super.getPropertiesHashMap().asInstanceOf[HashMap[Object, Object]]
     }
 
+}
+
+object TransformInfoBasic {
 }
 
 

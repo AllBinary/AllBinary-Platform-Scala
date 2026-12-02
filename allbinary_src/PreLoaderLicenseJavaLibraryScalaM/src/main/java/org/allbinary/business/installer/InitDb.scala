@@ -9,7 +9,7 @@ import _root_.org.allbinary.logic.system.security.licensing.LicensingException
 //Warning you must have sql root access
 class InitDb() {
 
-    private var anyType : Object = null
+    private var anyType : Object = scala.compiletime.uninitialized
 
     private val METHOD_CALL_GET_HOST_NAME : String = "getHostName"
 
@@ -119,6 +119,9 @@ class InitDb() {
         throw new IllegalStateException()
     }
 
+}
+
+object InitDb {
 }
 
 

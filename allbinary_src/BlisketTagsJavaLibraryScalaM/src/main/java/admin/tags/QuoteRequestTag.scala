@@ -10,12 +10,14 @@ import _root_.org.allbinary.business.context.modules.storefront.StoreFrontData
 import _root_.org.allbinary.logic.communication.http.request.AbResponseHandler
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.system.security.licensing.LicensingException
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class QuoteRequestTag() extends TableTag {
 
     val logUtil_QuoteRequestTag : LogUtil = LogUtil.getInstance()
 
-    private var storeName : String = null
+    private var storeName : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -40,7 +42,7 @@ class QuoteRequestTag() extends TableTag {
             }
             case e : Exception => {
                 var error : String = "Failed to send QuoteRequest emails"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil_QuoteRequestTag.put(this.commonStrings.EXCEPTION, this, "sendEmail()", e)
                 }
                 return error
@@ -60,20 +62,23 @@ class QuoteRequestTag() extends TableTag {
                     return super.doStartTag()
                 }
             }
-            return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+            return SKIP_BODY
         } catch {
             case e : LicensingException => {
                 AbResponseHandler.sendJspTagLicensingRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
             case e : Exception => {
                 AbResponseHandler.sendJspTagRedirect(this.pageContext, e)
-                return _root_.javax.servlet.jsp.tagext.Tag.SKIP_BODY
+                return SKIP_BODY
             }
         }
         throw new IllegalStateException()
     }
 
+}
+
+object QuoteRequestTag {
 }
 
 

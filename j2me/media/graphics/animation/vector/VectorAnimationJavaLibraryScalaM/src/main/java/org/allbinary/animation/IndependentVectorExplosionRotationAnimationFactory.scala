@@ -10,11 +10,11 @@ class IndependentVectorExplosionRotationAnimationFactory(param_vectorInfo : Vect
 
     private var framePoints : Array[Array[Array[Int]]] = NullUtil.getInstance().NULL_INT_ARRAY_ARRAY_ARRAY
 
-    private var vectorInfo : VectorInfo = null
+    private var vectorInfo : VectorInfo = scala.compiletime.uninitialized
 
-    private var basicColor : BasicColor = null
+    private var basicColor : BasicColor = scala.compiletime.uninitialized
 
-    private var vectorAnimationFactoryInterface : VectorAnimationFactoryInterface = null
+    private var vectorAnimationFactoryInterface : VectorAnimationFactoryInterface = scala.compiletime.uninitialized
 
     private val vectorExplosionGenerator : VectorExplosionGenerator = VectorExplosionGenerator.getInstance()
 
@@ -43,6 +43,9 @@ class IndependentVectorExplosionRotationAnimationFactory(param_vectorInfo : Vect
         return this.vectorAnimationFactoryInterface.getInstance(points, this.basicColor)
     }
 
+}
+
+object IndependentVectorExplosionRotationAnimationFactory {
 }
 
 

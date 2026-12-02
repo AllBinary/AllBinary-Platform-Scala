@@ -10,8 +10,11 @@ import _root_.org.allbinary.logic.visual.transform.template.customizer.bodies.ti
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 import _root_.views.business.context.modules.storefront.customizer.CustomizerUtil
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class EditTitleBodyValidationView(param_transformInfoInterface : TransformInfoInterface) extends TitleBodyCustomizerView(param_transformInfoInterface) with ValidationComponentInterface {
+    import _root_.views.business.context.modules.storefront.customizer.bodies.generic.title.EditTitleBodyValidationView.*
 
     val logUtil_EditTitleBodyValidationView : LogUtil = LogUtil.getInstance()
 
@@ -28,7 +31,7 @@ class EditTitleBodyValidationView(param_transformInfoInterface : TransformInfoIn
             return isValid
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_EditTitleBodyValidationView.put("Failed to validate", this, this.commonStrings.IS_VALID, e)
                 }
                 return _root_.java.lang.Boolean.FALSE
@@ -44,7 +47,7 @@ class EditTitleBodyValidationView(param_transformInfoInterface : TransformInfoIn
             return stringBuffer.toString()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_EditTitleBodyValidationView.put("Failed to generate validation error info", this, "validationInfo()", e)
                 }
                 return "Error Getting Validation Info"
@@ -66,6 +69,10 @@ class EditTitleBodyValidationView(param_transformInfoInterface : TransformInfoIn
         return super.getTransformInfoInterface()
     }
 
+}
+
+object EditTitleBodyValidationView {
+    export TitleBodyCustomizerView.{*}
 }
 
 

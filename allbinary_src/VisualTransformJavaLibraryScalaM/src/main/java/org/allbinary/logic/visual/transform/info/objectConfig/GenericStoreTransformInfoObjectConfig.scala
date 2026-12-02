@@ -21,34 +21,55 @@ import _root_.org.allbinary.logic.visual.transform.template.TransformTemplateInt
 import _root_.org.allbinary.logic.visual.transform.template.util.TransformTemplateCustomizerUtil
 import _root_.org.allbinary.string.CommonSeps
 import _root_.org.w3c.dom.Document
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
-class GenericStoreTransformInfoObjectConfig private (super_1 : TransformInfoInterface, super_2 : String, super_3 : String, constructor_ : Unit) extends TransformInfoObjectConfig(super_1, super_2, super_3) {
+class GenericStoreTransformInfoObjectConfig protected (jsel_ : Unit, jsel : String, jargs : Array[Any]) extends TransformInfoObjectConfig((), if (jsel == "AbeClientInformationInterface|TransformInfoInterface|") "TransformInfoInterface|" else if (jsel == "AbeClientInformationInterface|TransformInfoInterface|Document|") "TransformInfoInterface|Document|" else if (jsel == "AbeClientInformationInterface|TransformInfoInterface|String|String|") "TransformInfoInterface|String|String|" else "", if (jsel == "AbeClientInformationInterface|TransformInfoInterface|") { val abeClientInformation : AbeClientInformationInterface = jargs(0).asInstanceOf[AbeClientInformationInterface]; val transformInfoInterface : TransformInfoInterface = jargs(1).asInstanceOf[TransformInfoInterface]; Array[Any](transformInfoInterface) } else if (jsel == "AbeClientInformationInterface|TransformInfoInterface|Document|") { val abeClientInformation : AbeClientInformationInterface = jargs(0).asInstanceOf[AbeClientInformationInterface]; val transformInfoInterface : TransformInfoInterface = jargs(1).asInstanceOf[TransformInfoInterface]; val document : Document = jargs(2).asInstanceOf[Document]; Array[Any](transformInfoInterface, document) } else if (jsel == "AbeClientInformationInterface|TransformInfoInterface|String|String|") { val abeClientInformation : AbeClientInformationInterface = jargs(0).asInstanceOf[AbeClientInformationInterface]; val transformInfoInterface : TransformInfoInterface = jargs(1).asInstanceOf[TransformInfoInterface]; val name : String = jargs(2).asInstanceOf[String]; val `type` : String = jargs(3).asInstanceOf[String]; Array[Any](transformInfoInterface, name, type) } else null) {
 
     val logUtil_GenericStoreTransformInfoObjectConfig : LogUtil = LogUtil.getInstance()
 
-    var abeClientInformation : AbeClientInformationInterface = null
+    var abeClientInformation : AbeClientInformationInterface = scala.compiletime.uninitialized
 
-    def this(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface, name : String, `type` : String) = {
-        this(transformInfoInterface, name, type, ())
-        this.abeClientInformation = abeClientInformation
-        this.setDocument(this.generate(this.toXmlDoc()))
-    }
-
-    def this(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface, document : Document) = {
-        this(transformInfoInterface, document, null, ())
-        this.abeClientInformation = abeClientInformation
-        this.setDocument(this.generate(this.toXmlDoc()))
+    //Constructor
+    {
+        if (jsel == "AbeClientInformationInterface|TransformInfoInterface|") {
+            val abeClientInformation : AbeClientInformationInterface = jargs(0).asInstanceOf[AbeClientInformationInterface]
+            val transformInfoInterface : TransformInfoInterface = jargs(1).asInstanceOf[TransformInfoInterface]
+            this.abeClientInformation = abeClientInformation
+        }
+        if (jsel == "AbeClientInformationInterface|TransformInfoInterface|Document|") {
+            val abeClientInformation : AbeClientInformationInterface = jargs(0).asInstanceOf[AbeClientInformationInterface]
+            val transformInfoInterface : TransformInfoInterface = jargs(1).asInstanceOf[TransformInfoInterface]
+            val document : Document = jargs(2).asInstanceOf[Document]
+            this.abeClientInformation = abeClientInformation
+            this.setDocument(this.generate(this.toXmlDoc()))
+        }
+        if (jsel == "AbeClientInformationInterface|TransformInfoInterface|String|String|") {
+            val abeClientInformation : AbeClientInformationInterface = jargs(0).asInstanceOf[AbeClientInformationInterface]
+            val transformInfoInterface : TransformInfoInterface = jargs(1).asInstanceOf[TransformInfoInterface]
+            val name : String = jargs(2).asInstanceOf[String]
+            val `type` : String = jargs(3).asInstanceOf[String]
+            this.abeClientInformation = abeClientInformation
+            this.setDocument(this.generate(this.toXmlDoc()))
+        }
     }
 
     def this(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface) = {
-        this(transformInfoInterface, null, null, ())
-        this.abeClientInformation = abeClientInformation
+        this((), "AbeClientInformationInterface|TransformInfoInterface|", Array[Any](abeClientInformation, transformInfoInterface))
+    }
+
+    def this(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface, document : Document) = {
+        this((), "AbeClientInformationInterface|TransformInfoInterface|Document|", Array[Any](abeClientInformation, transformInfoInterface, document))
+    }
+
+    def this(abeClientInformation : AbeClientInformationInterface, transformInfoInterface : TransformInfoInterface, name : String, `type` : String) = {
+        this((), "AbeClientInformationInterface|TransformInfoInterface|String|String|", Array[Any](abeClientInformation, transformInfoInterface, name, `type`))
     }
 
     //private final int HACK = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx".length();
     def generate(objectConfigDocument : Document) : Document = {
         //final String docString = XmlDocumentHelper.toString(objectConfigDocument);
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             var stringBuffer : StringMaker = new StringMaker()
             stringBuffer.append("TransformInfo: ")
             if (this.getTransformInfoInterface() != null) {
@@ -85,7 +106,7 @@ class GenericStoreTransformInfoObjectConfig private (super_1 : TransformInfoInte
         //by itself unless it is using a objectconfig that specifies preview as the parent
         var propertiesHashMap : HashMap[Object, Object] = transformInfoHttpStoreInterface.getPropertiesHashMap().asInstanceOf[HashMap[Object, Object]]
         var templateNameOverride : String = StringUtil.getInstance().getNonNull(propertiesHashMap.get(TransformInfoData.getInstance().PARTIAL).asInstanceOf[String])
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil_GenericStoreTransformInfoObjectConfig.putF("TemplateNameOverride: " + templateNameOverride, this, "generate()")
         }
         var templateNameStringBuffer : StringMaker = new StringMaker()
@@ -105,12 +126,15 @@ class GenericStoreTransformInfoObjectConfig private (super_1 : TransformInfoInte
     private def generate(objectConfigDocumentString : String, hashMap : HashMap[Object, Object]) : Document = {
         var replace : Replace = new Replace(hashMap)
         var newObjectConfigDocument : Document = DomDocumentHelper.create(replace.all(objectConfigDocumentString))
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil_GenericStoreTransformInfoObjectConfig.putF("Final ObjectConfig: " + XmlDocumentHelper.toString(newObjectConfigDocument), this, "generate()")
         }
         return newObjectConfigDocument
     }
 
+}
+
+object GenericStoreTransformInfoObjectConfig {
 }
 
 

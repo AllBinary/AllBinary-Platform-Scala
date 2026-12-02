@@ -7,12 +7,13 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
 
 class StartIntermissionProcessor(param_gameCanvas : AllBinaryGameCanvas) extends Processor {
+    import _root_.org.allbinary.game.displayable.canvas.StartIntermissionProcessor.*
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var gameCanvas : AllBinaryGameCanvas = null
+    private var gameCanvas : AllBinaryGameCanvas = scala.compiletime.uninitialized
 
     private val WAIT : Long = 5000
 
@@ -29,6 +30,10 @@ class StartIntermissionProcessor(param_gameCanvas : AllBinaryGameCanvas) extends
         }
     }
 
+}
+
+object StartIntermissionProcessor {
+    export Processor.{*}
 }
 
 

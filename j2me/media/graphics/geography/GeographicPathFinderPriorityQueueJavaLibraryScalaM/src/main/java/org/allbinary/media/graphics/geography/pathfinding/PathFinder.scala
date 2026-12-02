@@ -19,6 +19,7 @@ import _root_.org.allbinary.util.BasicArrayListD
 import _root_.org.allbinary.util.BasicArrayListUtil
 
 class PathFinder extends GeographicPathFinderBase {
+    import _root_.org.allbinary.media.graphics.geography.pathfinding.PathFinder.*
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
@@ -168,11 +169,11 @@ class PathFinder extends GeographicPathFinderBase {
                         {
                             var row : Int = current.geographicMapCellPosition.getRow() - 1
                             while (row < (current.geographicMapCellPosition.getRow() + 2)) {
-                                scala.util.boundary { (continue_N74562 : scala.util.boundary.Label[Unit]) ?=>
+                                scala.util.boundary { (continue_N75310 : scala.util.boundary.Label[Unit]) ?=>
                                     if (((((column > 0) && (row > 0)) && (column < allBinaryTiledLayer.getColumns())) && (row < allBinaryTiledLayer.getRows())) && geographicMapInterface.isOnMap(basicGeographicMapCellPositionFactory.getAt(column, row))) {
                                         neighbor = this.costArray(column)(row)
                                         if (this.closedSet.contains(neighbor)) {
-                                            scala.util.boundary.break()(using continue_N74562)
+                                            scala.util.boundary.break()(using continue_N75310)
                                         }
                                         neighborInfo = neighbor.pathFindingNodeCostInfoP
                                         calculatedCost = (neighborInfo.costToEndP + neighborInfo.costFromStartP) + current.pathFindingNodeCostInfoP.totalCostP
@@ -260,11 +261,11 @@ class PathFinder extends GeographicPathFinderBase {
                         {
                             var row : Int = current.geographicMapCellPosition.getRow() - 1
                             while (row < (current.geographicMapCellPosition.getRow() + 2)) {
-                                scala.util.boundary { (continue_N77108 : scala.util.boundary.Label[Unit]) ?=>
+                                scala.util.boundary { (continue_N77856 : scala.util.boundary.Label[Unit]) ?=>
                                     if (((((column > 0) && (row > 0)) && (column < allBinaryTiledLayer.getColumns())) && (row < allBinaryTiledLayer.getRows())) && geographicMapInterface.isOnMap(basicGeographicMapCellPositionFactory.getAt(column, row))) {
                                         neighbor = this.costArray(column)(row)
                                         if (this.closedSet.contains(neighbor)) {
-                                            scala.util.boundary.break()(using continue_N77108)
+                                            scala.util.boundary.break()(using continue_N77856)
                                         }
                                         neighborInfo = neighbor.pathFindingNodeCostInfoP
                                         calculatedCost = (neighborInfo.costToEndP + neighborInfo.costFromStartP) + current.pathFindingNodeCostInfoP.totalCostP
@@ -311,6 +312,10 @@ class PathFinder extends GeographicPathFinderBase {
         return path
     }
 
+}
+
+object PathFinder {
+    export GeographicPathFinderBase.{*}
 }
 
 

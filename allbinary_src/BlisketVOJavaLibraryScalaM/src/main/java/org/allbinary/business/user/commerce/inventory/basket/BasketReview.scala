@@ -82,7 +82,7 @@ class BasketReview() {
     }
 
     def getIds() : Set[Object] = {
-        var idSet : HashSet[Object] = new HashSet[Object]()
+        var idSet : HashSet[Object] = new HashSet()
         val itemArray : Array[Object] = this.items.toArray()
         val size : Int = itemArray.length
 
@@ -130,6 +130,9 @@ class BasketReview() {
         return node
     }
 
+}
+
+object BasketReview {
 }
 
 

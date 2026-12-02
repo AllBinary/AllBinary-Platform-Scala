@@ -10,6 +10,8 @@ import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.io.file.AbFile
 import _root_.org.allbinary.logic.io.path.AbPath
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class HttpFilePermissions(param_fullPath : AbPath) {
 
@@ -17,7 +19,7 @@ class HttpFilePermissions(param_fullPath : AbPath) {
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var file : AbFile = null
+    private var file : AbFile = scala.compiletime.uninitialized
 
     private val userRoles : BasicArrayList = new BasicArrayListD()
 
@@ -25,14 +27,14 @@ class HttpFilePermissions(param_fullPath : AbPath) {
     {
         val fullPath : AbPath = param_fullPath
         this.file = AbFile.createAbFileFromAbPath(new AbPath(fullPath.toFileSystemString(), FileUploadData.getInstance().FILE))
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
             this.logUtil.putF("Loading Privileges: " + fullPath.toFileSystemString(), this, this.commonStrings.CONSTRUCTOR)
         }
         if (this.isFile()) {
             //load file and add user roles
             this.userRoles.add(BasicUserRoleFactory.getInstance().ADMINISTRATOR)
         }
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
             this.logUtil.putF("User Roles: " + this.userRoles, this, this.commonStrings.CONSTRUCTOR)
         }
     }
@@ -46,6 +48,9 @@ class HttpFilePermissions(param_fullPath : AbPath) {
         return this.userRoles
     }
 
+}
+
+object HttpFilePermissions {
 }
 
 

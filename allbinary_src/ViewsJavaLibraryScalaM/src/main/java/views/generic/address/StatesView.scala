@@ -12,6 +12,8 @@ import _root_.org.allbinary.logic.io.LineReader
 import _root_.org.allbinary.string.CommonStrings
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class StatesView() extends DomNodeInterface {
 
@@ -34,7 +36,7 @@ class StatesView() extends DomNodeInterface {
             return node
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil.put(this.commonStrings.FAILURE, this, "toXmlNode", e)
                 }
                 //throw e;
@@ -44,6 +46,9 @@ class StatesView() extends DomNodeInterface {
         throw new IllegalStateException()
     }
 
+}
+
+object StatesView {
 }
 
 

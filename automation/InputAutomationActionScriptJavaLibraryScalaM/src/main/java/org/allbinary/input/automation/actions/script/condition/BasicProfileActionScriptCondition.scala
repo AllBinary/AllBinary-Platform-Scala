@@ -25,13 +25,14 @@ import _root_.org.w3c.dom.Node
 import _root_.org.w3c.dom.NodeList
 
 class BasicProfileActionScriptCondition private (super_1 : String, super_2 : Node, constructor_ : Unit) extends ProfileActionScriptItem(super_1, super_2) with ProfileActionScriptConditionInterface {
+    import _root_.org.allbinary.input.automation.actions.script.condition.BasicProfileActionScriptCondition.*
 
     val logUtil_BasicProfileActionScriptCondition : LogUtil = LogUtil.getInstance()
 
     //private BasicProfileActionScriptProcessorNode basicProfileActionScriptProcessorNode;
-    private var profileActionProcessorInterfaceVector : BasicArrayList = null
+    private var profileActionProcessorInterfaceVector : BasicArrayList = scala.compiletime.uninitialized
 
-    private var profileActionConditionInterfaceVector : BasicArrayList = null
+    private var profileActionConditionInterfaceVector : BasicArrayList = scala.compiletime.uninitialized
 
     def this(label : String, node : Node) = {
         this(label, node, ())
@@ -57,7 +58,7 @@ class BasicProfileActionScriptCondition private (super_1 : String, super_2 : Nod
     }
 
     def this(label : String) = {
-        this(label, null, ())
+        this(label, null.asInstanceOf[Node], ())
         this.init()
     }
 
@@ -264,6 +265,10 @@ class BasicProfileActionScriptCondition private (super_1 : String, super_2 : Nod
         }
     }
 
+}
+
+object BasicProfileActionScriptCondition {
+    export ProfileActionScriptItem.{*}
 }
 
 

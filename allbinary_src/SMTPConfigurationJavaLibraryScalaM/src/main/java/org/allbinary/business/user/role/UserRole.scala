@@ -7,9 +7,9 @@ import _root_.org.allbinary.business.user.UserFactoryInterface
 
 class UserRole(param_aBasicUserRole : BasicUserRole, param_aUserFactoryInterface : UserFactoryInterface) extends Serializable {
 
-    private var basicUserRole : BasicUserRole = null
+    private var basicUserRole : BasicUserRole = scala.compiletime.uninitialized
 
-    private var userFactoryInterface : UserFactoryInterface = null
+    private var userFactoryInterface : UserFactoryInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -39,6 +39,9 @@ class UserRole(param_aBasicUserRole : BasicUserRole, param_aUserFactoryInterface
         return this.basicUserRole.getSessionInactivityTimeout()
     }
 
+}
+
+object UserRole {
 }
 
 

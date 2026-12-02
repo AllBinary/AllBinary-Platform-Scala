@@ -5,7 +5,7 @@ package org.allbinary.logic.system.security.licensing
 
 class LockableFeature(param_name : String) {
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -18,6 +18,9 @@ class LockableFeature(param_name : String) {
         return this.name
     }
 
+}
+
+object LockableFeature {
 }
 
 

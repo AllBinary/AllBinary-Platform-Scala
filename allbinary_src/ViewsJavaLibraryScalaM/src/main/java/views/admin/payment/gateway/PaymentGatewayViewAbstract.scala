@@ -10,7 +10,7 @@ import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 
 class PaymentGatewayViewAbstract(param_transformInfoInterface : TransformInfoInterface) extends TransformInfoHttpComposite(param_transformInfoInterface) {
 
-    private var paymentGatewayPrimaryKey : PaymentGatewayPrimaryKey = null
+    private var paymentGatewayPrimaryKey : PaymentGatewayPrimaryKey = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -35,6 +35,9 @@ class PaymentGatewayViewAbstract(param_transformInfoInterface : TransformInfoInt
         this.paymentGatewayPrimaryKey = paymentGatewayPrimaryKey
     }
 
+}
+
+object PaymentGatewayViewAbstract {
 }
 
 

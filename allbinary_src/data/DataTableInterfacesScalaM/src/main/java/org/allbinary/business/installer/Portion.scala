@@ -7,10 +7,10 @@ import _root_.java.util.HashMap
 class Portion(param_hashMap : HashMap[Object, Object]) {
 
     // = Integer.valueOf(0);
-    private var current : Integer = null
+    private var current : Integer = scala.compiletime.uninitialized
 
     // = Integer.valueOf(1);
-    private var total : Integer = null
+    private var total : Integer = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -27,6 +27,9 @@ class Portion(param_hashMap : HashMap[Object, Object]) {
         return this.total
     }
 
+}
+
+object Portion {
 }
 
 

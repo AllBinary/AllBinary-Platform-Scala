@@ -18,9 +18,9 @@ class TimeIntervalActionScriptCondition private (super_1 : String, super_2 : Nod
 
     val logUtil_TimeIntervalActionScriptCondition : LogUtil = LogUtil.getInstance()
 
-    private var timeIntervalActionScriptConditionJPanel : TimeIntervalActionScriptConditionJPanel = null
+    private var timeIntervalActionScriptConditionJPanel : TimeIntervalActionScriptConditionJPanel = scala.compiletime.uninitialized
 
-    private var timeHelper : TimeDelayHelper = null
+    private var timeHelper : TimeDelayHelper = scala.compiletime.uninitialized
 
     def this(node : Node) = {
         this(TimeIntervalActionScriptCondition.NAME, node, ())
@@ -48,7 +48,7 @@ class TimeIntervalActionScriptCondition private (super_1 : String, super_2 : Nod
     }
 
     def this() = {
-        this(TimeIntervalActionScriptCondition.NAME, null, ())
+        this(TimeIntervalActionScriptCondition.NAME, null.asInstanceOf[Node], ())
         this.setTimeDelayHelper(new TimeDelayHelper(0))
         this.init()
     }

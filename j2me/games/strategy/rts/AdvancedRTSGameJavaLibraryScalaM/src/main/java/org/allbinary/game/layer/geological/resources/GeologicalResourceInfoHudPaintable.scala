@@ -13,7 +13,7 @@ import _root_.org.allbinary.graphics.draw.KeyValueDrawCharArray
 class GeologicalResourceInfoHudPaintable() extends WaypointInfoHudPaintable {
     import _root_.org.allbinary.game.layer.geological.resources.GeologicalResourceInfoHudPaintable.{*}
 
-    private var keyvalueDrawString : KeyValueDrawCharArray = null
+    private var keyvalueDrawString : KeyValueDrawCharArray = scala.compiletime.uninitialized
 
     private var fontHeight : Int = 0
 

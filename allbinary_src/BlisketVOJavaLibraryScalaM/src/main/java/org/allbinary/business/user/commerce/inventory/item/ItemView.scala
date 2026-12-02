@@ -14,9 +14,9 @@ import _root_.org.w3c.dom.Node
 
 class ItemView(param_itemInterface : OrderItemInterface, param_vector : BasicArrayList) {
 
-    private var itemInterface : OrderItemInterface = null
+    private var itemInterface : OrderItemInterface = scala.compiletime.uninitialized
 
-    private var vector : BasicArrayList = null
+    private var vector : BasicArrayList = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -51,6 +51,9 @@ class ItemView(param_itemInterface : OrderItemInterface, param_vector : BasicArr
         return node
     }
 
+}
+
+object ItemView {
 }
 
 

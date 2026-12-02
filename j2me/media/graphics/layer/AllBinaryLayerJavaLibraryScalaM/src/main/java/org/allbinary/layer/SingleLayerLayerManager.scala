@@ -8,4 +8,7 @@ class SingleLayerLayerManager() extends LayerManager(LayerManagerNoDebug.getInst
 
 }
 
+object SingleLayerLayerManager {
+}
+
 

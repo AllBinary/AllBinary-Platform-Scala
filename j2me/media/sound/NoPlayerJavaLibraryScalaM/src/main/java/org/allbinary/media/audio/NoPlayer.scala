@@ -27,6 +27,7 @@ class NoPlayer() extends BasicPlayer {
 }
 
 object NoPlayer {
+    export BasicPlayer.{*}
     val NO_PLAYER : NoPlayer = new NoPlayer()
 
 }

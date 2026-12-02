@@ -10,7 +10,7 @@ import _root_.org.allbinary.business.advertisement.search.AdvertisementSearchInt
 
 class AdvertisementCampaigns(param_vector : BasicArrayList) extends AdvertisementCampaignsInterface {
 
-    private var advertisementsVector : BasicArrayList = null
+    private var advertisementsVector : BasicArrayList = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -38,6 +38,9 @@ class AdvertisementCampaigns(param_vector : BasicArrayList) extends Advertisemen
         return null
     }
 
+}
+
+object AdvertisementCampaigns {
 }
 
 

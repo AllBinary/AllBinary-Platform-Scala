@@ -26,7 +26,7 @@ class PopupMenuInputProcessor(param_gameKeyEventList : BasicArrayList, param_pla
 
     private val clickTimeHelper : TimeDelayHelper = new TimeDelayHelper(this.CLICK_DELAY)
 
-    private var rectangle : Rectangle = null
+    private var rectangle : Rectangle = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -62,13 +62,13 @@ class PopupMenuInputProcessor(param_gameKeyEventList : BasicArrayList, param_pla
 
             {
                 var index : Int = 0
-                scala.util.boundary { (break_N77317 : scala.util.boundary.Label[Unit]) ?=>
+                scala.util.boundary { (break_N79422 : scala.util.boundary.Label[Unit]) ?=>
                     while (index < size) {
                         gameKeyEvent = list.objectArray(index).asInstanceOf[GameKeyEvent]
                         if (gameKeyEvent != null) {
                             key = gameKeyEvent.getKey()
                             if (this.processInput(key) == 1) {
-                                scala.util.boundary.break()(using break_N77317)
+                                scala.util.boundary.break()(using break_N79422)
                             }
                         }
                         index += 1
@@ -124,6 +124,9 @@ class PopupMenuInputProcessor(param_gameKeyEventList : BasicArrayList, param_pla
         }
     }
 
+}
+
+object PopupMenuInputProcessor {
 }
 
 

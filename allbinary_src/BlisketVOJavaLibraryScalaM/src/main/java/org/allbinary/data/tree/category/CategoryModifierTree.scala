@@ -9,6 +9,8 @@ import _root_.org.allbinary.logic.io.file.directory.Directory
 import _root_.org.allbinary.logic.io.path.AbPath
 import _root_.org.allbinary.logic.string.StringUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class CategoryModifierTree(param_categoryFactoryInterface : CategoryFactoryInterface) extends CategoryPrivateTree(param_categoryFactoryInterface) with CategoryModifierTreeInterface {
 
@@ -21,7 +23,7 @@ class CategoryModifierTree(param_categoryFactoryInterface : CategoryFactoryInter
     //Constructor
     {
         val categoryFactoryInterface : CategoryFactoryInterface = param_categoryFactoryInterface
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().CATEGORY)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
             this.logUtil_CategoryModifierTree.putF(this.commonStrings.START, this, "CategoryModifierTree(CategoryFactoryInterface categoryFactoryInterface)")
         }
     }
@@ -29,7 +31,7 @@ class CategoryModifierTree(param_categoryFactoryInterface : CategoryFactoryInter
     //Add Category
     def insert(parentCategoryInterface : CategoryInterface, newChildCategoryInterface : CategoryInterface) : Unit = this.synchronized {
         try {
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().CATEGORY)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
                 this.logUtil_CategoryModifierTree.putF("Inserting", this, "insert()")
             }
             if (parentCategoryInterface.isValid().booleanValue()) {
@@ -37,7 +39,7 @@ class CategoryModifierTree(param_categoryFactoryInterface : CategoryFactoryInter
                 parentCategoryInterface.addChild(newChildCategoryInterface)
                 var directoryToBeCreatedAbPath : AbPath = new AbPath(newChildCategoryInterface.getRootFilePath().toString() + newChildCategoryInterface.getPath().toString(), StringUtil.getInstance().EMPTY_STRING)
                 this.directory.create(directoryToBeCreatedAbPath)
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().CATEGORY)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
                     this.logUtil_CategoryModifierTree.putF("Saving", this, "insert()")
                 }
                 this.save(parentCategoryInterface)
@@ -47,7 +49,7 @@ class CategoryModifierTree(param_categoryFactoryInterface : CategoryFactoryInter
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_CategoryModifierTree.put(this.commonStrings.FAILURE, this, "insert", e)
                 }
             }
@@ -68,13 +70,16 @@ class CategoryModifierTree(param_categoryFactoryInterface : CategoryFactoryInter
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLLOGGING)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING)) {
                     this.logUtil_CategoryModifierTree.put(this.commonStrings.FAILURE, this, this.commonStrings.delete, e)
                 }
             }
         }
     }
 
+}
+
+object CategoryModifierTree {
 }
 
 

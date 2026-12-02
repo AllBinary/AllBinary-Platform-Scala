@@ -10,4 +10,7 @@ class CollidableInterfaceLayerManager() extends LayerManager(LayerManagerNoDebug
 
 }
 
+object CollidableInterfaceLayerManager {
+}
+
 

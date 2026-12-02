@@ -7,9 +7,9 @@ import _root_.org.allbinary.input.media.image.InputImageType
 class SavedCaptureGenericProfileDataWorkerType(param_name : String, param_path : String, param_lastFrame : Int) extends GenericProfileDataWorkerType(param_name) {
     import _root_.org.allbinary.input.automation.module.generic.configuration.profile.SavedCaptureGenericProfileDataWorkerType.{*}
 
-    private var path : String = null
+    private var path : String = scala.compiletime.uninitialized
 
-    private var lastFrame : Int = 0
+    private var lastFrame : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -39,6 +39,7 @@ class SavedCaptureGenericProfileDataWorkerType(param_name : String, param_path :
 }
 
 object SavedCaptureGenericProfileDataWorkerType {
+    export GenericProfileDataWorkerType.{SAVED_CAPTURE as _, SAVED_CAPTURE_= as _, *}
     var SAVED_CAPTURE : SavedCaptureGenericProfileDataWorkerType = new SavedCaptureGenericProfileDataWorkerType("Saved " + InputImageType.CAPTURE.getName(), "c:\\share\\captures\\2\\", 100)
 
 }

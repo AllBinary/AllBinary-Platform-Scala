@@ -5,9 +5,9 @@ package org.allbinary.game.resource
 
 class ResourceLoadingLevel(param_name : String, param_level : Int) {
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var level : Int = 0
+    private var level : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -25,6 +25,9 @@ class ResourceLoadingLevel(param_name : String, param_level : Int) {
         return this.name
     }
 
+}
+
+object ResourceLoadingLevel {
 }
 
 

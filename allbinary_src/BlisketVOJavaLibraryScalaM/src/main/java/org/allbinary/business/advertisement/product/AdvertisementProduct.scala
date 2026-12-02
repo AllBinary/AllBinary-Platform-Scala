@@ -6,13 +6,13 @@ import _root_.org.allbinary.logic.control.contraints.size.TwoDimensionalConstrai
 
 class AdvertisementProduct() extends AdvertisementProductInterface {
 
-    private var `type` : String = null
+    private var `type` : String = scala.compiletime.uninitialized
 
-    private var link : String = null
+    private var link : String = scala.compiletime.uninitialized
 
-    private var number : Int = 0
+    private var number : Int = scala.compiletime.uninitialized
 
-    private var constraint : TwoDimensionalConstraintInterface = null
+    private var constraint : TwoDimensionalConstraintInterface = scala.compiletime.uninitialized
 
     def getType() : String = {
         return this.`type`
@@ -30,6 +30,9 @@ class AdvertisementProduct() extends AdvertisementProductInterface {
         return this.constraint
     }
 
+}
+
+object AdvertisementProduct {
 }
 
 

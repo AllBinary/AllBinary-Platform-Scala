@@ -5,22 +5,23 @@ package tags.admin
 import _root_.javax.servlet.jsp.JspTagException
 import _root_.org.allbinary.logic.communication.http.request.AbResponseHandler
 import _root_.tags.StoreValidationTransformTag
+import _root_.org.allbinary.globals.GLOBALS2
 
 class WorkFlowsTag() extends StoreValidationTransformTag {
 
     override def doStartTag() : Int = {
         try {
             if (this.getCommand() != null) {
-                if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.NEW) == 0) {
+                if (this.getCommand().compareTo(GLOBALS2.NEW) == 0) {
                     this.setName("New WorkFlow View")
                     this.setObjectFile("views.admin.workflow.NewView")
                 } else if (this.getCommand().compareTo(this.commonStrings.INSERT) == 0) {
                     this.setName("Add Validation WorkFlow View")
                     this.setObjectFile("views.admin.workflow.AddValidationView")
-                } else if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.VIEW) == 0) {
+                } else if (this.getCommand().compareTo(GLOBALS2.VIEW) == 0) {
                     this.setName("Validation WorkFlow View")
                     this.setObjectFile("views.admin.workflow.WorkflowsValidationView")
-                } else if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.EDIT) == 0) {
+                } else if (this.getCommand().compareTo(GLOBALS2.EDIT) == 0) {
                     this.setName("Validation WorkFlow View")
                     this.setObjectFile("views.admin.workflow.EditValidationView")
                 } else if (this.getCommand().compareTo(this.commonStrings.UPDATE) == 0) {
@@ -29,9 +30,9 @@ class WorkFlowsTag() extends StoreValidationTransformTag {
                 } else if (this.getCommand().compareTo(this.commonStrings.DELETE) == 0) {
                     this.setName("Delete Validation WorkFlow View")
                     this.setObjectFile("views.admin.workflow.DeleteValidationView")
-                } else if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.BACKUP) == 0) {
+                } else if (this.getCommand().compareTo(GLOBALS2.BACKUP) == 0) {
                     throw new Exception("View not implemented")
-                } else if (this.getCommand().compareTo(_root_.org.allbinary.globals.GLOBALS2.RESTORE) == 0) {
+                } else if (this.getCommand().compareTo(GLOBALS2.RESTORE) == 0) {
                     throw new Exception("View not implemented")
                 } else if (this.getCommand().compareTo(this.commonStrings.DROP) == 0) {
                     throw new Exception("View not implemented")
@@ -52,6 +53,9 @@ class WorkFlowsTag() extends StoreValidationTransformTag {
         throw new IllegalStateException()
     }
 
+}
+
+object WorkFlowsTag {
 }
 
 

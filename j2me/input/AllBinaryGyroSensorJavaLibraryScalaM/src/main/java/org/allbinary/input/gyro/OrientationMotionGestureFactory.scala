@@ -9,17 +9,17 @@ import _root_.org.allbinary.logic.NullUtil
 class OrientationMotionGestureFactory private() {
     import _root_.org.allbinary.input.gyro.OrientationMotionGestureFactory.{*}
 
-    var LEFT : MotionGestureInput = null
+    var LEFT : MotionGestureInput = scala.compiletime.uninitialized
 
-    var RIGHT : MotionGestureInput = null
+    var RIGHT : MotionGestureInput = scala.compiletime.uninitialized
 
-    var UP : MotionGestureInput = null
+    var UP : MotionGestureInput = scala.compiletime.uninitialized
 
-    var DOWN : MotionGestureInput = null
+    var DOWN : MotionGestureInput = scala.compiletime.uninitialized
 
-    var ROLL_LEFT : MotionGestureInput = null
+    var ROLL_LEFT : MotionGestureInput = scala.compiletime.uninitialized
 
-    var ROLL_RIGHT : MotionGestureInput = null
+    var ROLL_RIGHT : MotionGestureInput = scala.compiletime.uninitialized
 
     //Constructor
     {

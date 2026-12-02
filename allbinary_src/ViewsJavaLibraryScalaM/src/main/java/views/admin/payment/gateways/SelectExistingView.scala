@@ -9,6 +9,8 @@ import _root_.org.allbinary.data.tables.user.commerce.money.payment.gateway.Paym
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.views.admin.payment.gateway.PaymentGatewayViewAbstract
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class SelectExistingView(param_transformInfoInterface : TransformInfoInterface) extends PaymentGatewayViewAbstract(param_transformInfoInterface) {
 
@@ -26,7 +28,7 @@ class SelectExistingView(param_transformInfoInterface : TransformInfoInterface) 
             return new PaymentGatewaysView(this.getTransformInfoInterface(), existingGateways).view()
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEWERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR)) {
                     this.logUtil_SelectExistingView.put(this.commonStrings.EXCEPTION, this, "view", e)
                 }
                 throw e
@@ -35,6 +37,9 @@ class SelectExistingView(param_transformInfoInterface : TransformInfoInterface) 
         throw new IllegalStateException()
     }
 
+}
+
+object SelectExistingView {
 }
 
 

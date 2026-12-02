@@ -6,7 +6,7 @@ import _root_.org.allbinary.time.TimeDelayHelper
 
 class Intermission() extends IntermissionInterface {
 
-    private var enabled : Boolean = false
+    private var enabled : Boolean = scala.compiletime.uninitialized
 
     private val timeElapsedHelper : TimeDelayHelper = new TimeDelayHelper(0)
 
@@ -32,6 +32,9 @@ class Intermission() extends IntermissionInterface {
         return this.enabled
     }
 
+}
+
+object Intermission {
 }
 
 

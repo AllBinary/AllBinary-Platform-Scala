@@ -13,11 +13,11 @@ import _root_.org.allbinary.graphics.draw.KeyValueDrawString
 /**  *   * @author user  */
 class WaypointInfoHudPaintable() extends SelectionHudPaintable {
 
-    private var keyvalueDrawString : KeyValueDrawString = null
+    private var keyvalueDrawString : KeyValueDrawString = scala.compiletime.uninitialized
 
     var rtsLayerP : PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
 
-    private var textLine2Y : Int = 0
+    private var textLine2Y : Int = scala.compiletime.uninitialized
 
     //protected
     //Constructor
@@ -53,6 +53,9 @@ class WaypointInfoHudPaintable() extends SelectionHudPaintable {
         this.getAnimationInterface().paintXY(graphics, this.imageX, this.y)
     }
 
+}
+
+object WaypointInfoHudPaintable {
 }
 
 

@@ -16,6 +16,7 @@ import _root_.org.allbinary.platform.opengles.PlatformTextureBaseFactory
 
 //This is not actually VBO impl
 class OpenGLESGL11VBOImage(param_image : Image, param_bitmapFactory : PlatformBitmapBaseFactory, param_textureFactory : PlatformTextureBaseFactory) extends OpenGLESImage(param_image, param_bitmapFactory, param_textureFactory) {
+    import _root_.org.allbinary.image.opengles.OpenGLESGL11VBOImage.*
 
     //protected final LogUtil logUtil = LogUtil.getInstance();
     private val glUtil : GLUtil = GLUtil.getInstance()
@@ -122,6 +123,10 @@ class OpenGLESGL11VBOImage(param_image : Image, param_bitmapFactory : PlatformBi
         gl.glDisable(GL10.GL_TEXTURE_2D)
     }
 
+}
+
+object OpenGLESGL11VBOImage {
+    export OpenGLESImage.{*}
 }
 
 

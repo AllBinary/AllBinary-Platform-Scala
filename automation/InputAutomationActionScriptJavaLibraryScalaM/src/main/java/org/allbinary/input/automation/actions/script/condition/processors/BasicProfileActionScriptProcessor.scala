@@ -10,13 +10,14 @@ import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 
 class BasicProfileActionScriptProcessor private (super_1 : String, super_2 : Node, constructor_ : Unit) extends ProfileActionScriptItem(super_1, super_2) with ProfileActionScriptProcessorInterface {
+    import _root_.org.allbinary.input.automation.actions.script.condition.processors.BasicProfileActionScriptProcessor.*
 
     def this(label : String, node : Node) = {
         this(label, node, ())
     }
 
     def this(label : String) = {
-        this(label, null, ())
+        this(label, null.asInstanceOf[Node], ())
     }
 
     override def actionPerformed(actionEvent : ActionEvent) : Unit = {
@@ -36,6 +37,10 @@ class BasicProfileActionScriptProcessor private (super_1 : String, super_2 : Nod
         return node
     }
 
+}
+
+object BasicProfileActionScriptProcessor {
+    export ProfileActionScriptItem.{*}
 }
 
 

@@ -7,6 +7,8 @@ import _root_.javax.servlet.jsp.PageContext
 import _root_.org.allbinary.logic.communication.http.request.session.WeblisketSession
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class TransformInfoHttpComposite(param_transformInfoInterface : TransformInfoInterface) {
 
@@ -14,12 +16,12 @@ class TransformInfoHttpComposite(param_transformInfoInterface : TransformInfoInt
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var transformInfoInterface : TransformInfoHttpInterface = null
+    private var transformInfoInterface : TransformInfoHttpInterface = scala.compiletime.uninitialized
 
     //Constructor
     {
         val transformInfoInterface : TransformInfoInterface = param_transformInfoInterface
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().VIEW)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW)) {
             this.logUtil.putF("View Name: " + transformInfoInterface.getName(), this, this.commonStrings.CONSTRUCTOR)
         }
         this.transformInfoInterface = transformInfoInterface.asInstanceOf[TransformInfoHttpInterface]
@@ -38,9 +40,12 @@ class TransformInfoHttpComposite(param_transformInfoInterface : TransformInfoInt
     }
 
     def getPropertiesHashMap() : HashMap[Object, Object] = {
-        return this.transformInfoInterface.getPropertiesHashMap()
+        return this.transformInfoInterface.getPropertiesHashMap().asInstanceOf[HashMap[Object, Object]]
     }
 
+}
+
+object TransformInfoHttpComposite {
 }
 
 

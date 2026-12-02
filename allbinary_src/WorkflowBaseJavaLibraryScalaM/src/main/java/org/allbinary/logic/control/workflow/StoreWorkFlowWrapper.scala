@@ -5,6 +5,8 @@ package org.allbinary.logic.control.workflow
 import _root_.java.lang.reflect.Method
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.string.CommonStrings
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class StoreWorkFlowWrapper(param_anyType : Object) extends WorkFlowWrapper(param_anyType) {
 
@@ -24,7 +26,7 @@ class StoreWorkFlowWrapper(param_anyType : Object) extends WorkFlowWrapper(param
         } catch {
             case e : Exception => {
                 var error : String = "Reflection Exception"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     val commonStrings : CommonStrings = CommonStrings.getInstance()
                     this.logUtil_StoreWorkFlowWrapper.put(commonStrings.EXCEPTION, this, "getStoreName()", e)
                 }
@@ -34,6 +36,9 @@ class StoreWorkFlowWrapper(param_anyType : Object) extends WorkFlowWrapper(param
         throw new IllegalStateException()
     }
 
+}
+
+object StoreWorkFlowWrapper {
 }
 
 

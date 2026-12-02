@@ -13,12 +13,13 @@ import _root_.org.allbinary.time.GameTickTimeDelayHelperFactory
 import _root_.org.allbinary.time.TimeDelayHelper
 
 class CaptionAnimationHelper(param_captionAnimation : Animation, param_captionDx : Int, param_captionDy : Int, param_dx : Int, param_dy : Int) extends CaptionAnimationHelperBase {
+    import _root_.org.allbinary.animation.caption.CaptionAnimationHelper.*
 
     private val timeHelper : TimeDelayHelper = new TimeDelayHelper(620)
 
     private val textAnimation : TextAnimation = new TextAnimation(StringUtil.getInstance().EMPTY_STRING, AnimationBehavior.getInstance())
 
-    private var captionAnimation : Animation = null
+    private var captionAnimation : Animation = scala.compiletime.uninitialized
 
     private var animation : Animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
 
@@ -58,6 +59,10 @@ class CaptionAnimationHelper(param_captionAnimation : Animation, param_captionDx
         this.animation.paintXY(graphics, x, y)
     }
 
+}
+
+object CaptionAnimationHelper {
+    export CaptionAnimationHelperBase.{*}
 }
 
 

@@ -11,9 +11,9 @@ import _root_.org.allbinary.graphics.color.BasicColorUtil
 
 class AdjustedSpriteIndexedAnimation(param_sprite : Sprite, param_image : Image, param_basicColorArray : Array[BasicColor], param_dx : Int, param_dy : Int, param_animationBehavior : AnimationBehavior) extends SpriteIndexedAnimation(param_sprite, param_image, param_basicColorArray, param_animationBehavior) {
 
-    private var dx : Int = 0
+    private var dx : Int = scala.compiletime.uninitialized
 
-    private var dy : Int = 0
+    private var dy : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -43,6 +43,9 @@ class AdjustedSpriteIndexedAnimation(param_sprite : Sprite, param_image : Image,
         super.paint(g)
     }
 
+}
+
+object AdjustedSpriteIndexedAnimation {
 }
 
 

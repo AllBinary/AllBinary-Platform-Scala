@@ -6,15 +6,20 @@ import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
 
 class GenericValidator() extends ValidatorBase {
+    import _root_.org.allbinary.logic.control.validate.GenericValidator.*
 
     def toValidationInfoDoc() : Document = {
         return null
     }
 
-    def toValidationInfoNode(document : _root_.org.w3c.dom.Document) : Node = {
+    def toValidationInfoNode(document : Document) : Node = {
         return null
     }
 
+}
+
+object GenericValidator {
+    export ValidatorBase.{*}
 }
 
 

@@ -20,15 +20,15 @@ class BaseResourceAnimationInterfaceFactoryInterfaceFactory(param_name : String,
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var hashtable : ABHashtable[Object, Object] = null
+    private var hashtable : ABHashtable[Object, Object] = scala.compiletime.uninitialized
 
-    private var rectangleHashtable : ABHashtable[Object, Object] = null
+    private var rectangleHashtable : ABHashtable[Object, Object] = scala.compiletime.uninitialized
 
-    private var rectangleArrayOfArraysHashtable : ABHashtable[Object, Object] = null
+    private var rectangleArrayOfArraysHashtable : ABHashtable[Object, Object] = scala.compiletime.uninitialized
 
-    private var name : String = null
+    private var name : String = scala.compiletime.uninitialized
 
-    private var initialized : Boolean = false
+    private var initialized : Boolean = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -137,6 +137,9 @@ class BaseResourceAnimationInterfaceFactoryInterfaceFactory(param_name : String,
         return this.initialized
     }
 
+}
+
+object BaseResourceAnimationInterfaceFactoryInterfaceFactory {
 }
 
 

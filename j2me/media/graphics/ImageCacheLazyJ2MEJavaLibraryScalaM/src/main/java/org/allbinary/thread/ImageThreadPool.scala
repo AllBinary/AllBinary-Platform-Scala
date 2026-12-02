@@ -34,6 +34,7 @@ class ImageThreadPool(param_poolName : String, param_numThreads : Int, param_pri
 }
 
 object ImageThreadPool {
+    export ThreadPool.{*}
     private val instance : ThreadPool = new ImageThreadPool("ImageLoader", 1, ThreadPool.NORMAL_PRIORITY)
 
     def getInstance() : ThreadPool = {

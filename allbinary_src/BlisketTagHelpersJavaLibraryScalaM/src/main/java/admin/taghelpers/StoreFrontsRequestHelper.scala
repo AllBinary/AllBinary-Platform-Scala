@@ -24,6 +24,8 @@ import _root_.org.allbinary.logic.communication.smtp.info.StoreEmailInfo
 import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 import _root_.org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class StoreFrontsRequestHelper(param_hashMap : HashMap[Object, Object], param_pageContext : PageContext) extends ModifyTable {
 
@@ -31,18 +33,18 @@ class StoreFrontsRequestHelper(param_hashMap : HashMap[Object, Object], param_pa
 
     private val abeClientInformation : AbeClientInformationInterface = ServiceClientInformationInterfaceFactory.getInstance()
 
-    private var pageContext : PageContext = null
+    private var pageContext : PageContext = scala.compiletime.uninitialized
 
-    private var request : HttpServletRequest = null
+    private var request : HttpServletRequest = scala.compiletime.uninitialized
 
     //private StoreFrontInterface storeFrontInterface;
-    private var weblisketSession : WeblisketSession = null
+    private var weblisketSession : WeblisketSession = scala.compiletime.uninitialized
 
-    private var storeName : String = null
+    private var storeName : String = scala.compiletime.uninitialized
 
-    private var modifyingStoreFrontInterface : StoreFrontInterface = null
+    private var modifyingStoreFrontInterface : StoreFrontInterface = scala.compiletime.uninitialized
 
-    private var portion : Portion = null
+    private var portion : Portion = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -66,14 +68,14 @@ class StoreFrontsRequestHelper(param_hashMap : HashMap[Object, Object], param_pa
             var success : String = "Updated Successfully"
             var hashMapData : HashMap[Object, Object] = this.modifyingStoreFrontInterface.toHashMap().asInstanceOf[HashMap[Object, Object]]
             StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance().update(hashMapData)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "update()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to update storefronts table"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "update()", e)
                 }
                 return error
@@ -120,14 +122,14 @@ class StoreFrontsRequestHelper(param_hashMap : HashMap[Object, Object], param_pa
             stringBuffer.appendint(this.portion.getTotal().intValue())
             var success : String = stringBuffer.toString()
             this.modifyingStoreFrontInterface.install(this.portion.getCurrent().intValue(), this.portion.getTotal().intValue())
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "install()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to Install storefront"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "install()", e)
                 }
                 return error
@@ -141,14 +143,14 @@ class StoreFrontsRequestHelper(param_hashMap : HashMap[Object, Object], param_pa
             var success : String = "Added Successfully"
             var values : BasicArrayList = this.modifyingStoreFrontInterface.toVector()
             StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance().insert(values)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "insert()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to add storefront"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "insert()", e)
                 }
                 return error
@@ -161,14 +163,14 @@ class StoreFrontsRequestHelper(param_hashMap : HashMap[Object, Object], param_pa
         try {
             var success : String = "Delete Successfully"
             StoreFrontsEntityFactory.getInstance().getStoreFrontsEntityInstance().delete(this.storeName)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGS)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS)) {
                 this.logUtil.putF(success, this, "delete()")
             }
             return success
         } catch {
             case e : Exception => {
                 var error : String = "Failed to delete storefronts table"
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, "delete()", e)
                 }
                 return error
@@ -177,6 +179,9 @@ class StoreFrontsRequestHelper(param_hashMap : HashMap[Object, Object], param_pa
         throw new IllegalStateException()
     }
 
+}
+
+object StoreFrontsRequestHelper {
 }
 
 

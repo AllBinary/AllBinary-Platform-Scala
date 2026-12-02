@@ -13,4 +13,7 @@ class CharacterSet() {
 
 }
 
+object CharacterSet {
+}
+
 

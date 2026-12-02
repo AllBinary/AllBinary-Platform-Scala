@@ -30,26 +30,26 @@ class WeaponLayer(param_name : String, param_remoteInfo : RemoteInfo, param_mult
     // private static final int MIN = 200;
     private var animationInterface : Animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
 
-    var initAnimationInterface : Animation = null
+    var initAnimationInterface : Animation = scala.compiletime.uninitialized
 
-    private var destroyedAnimationInterface : Animation = null
+    private var destroyedAnimationInterface : Animation = scala.compiletime.uninitialized
 
     private var sourceLayerInterface : AllBinaryLayer = AllBinaryLayer.NULL_ALLBINARY_LAYER
 
     // private int angle;
-    var totalDamage : Int = 0
+    var totalDamage : Int = scala.compiletime.uninitialized
 
-    private var initDamage : Int = 0
+    private var initDamage : Int = scala.compiletime.uninitialized
 
     private var destroyed : Boolean = true
 
     var scoreableInterface : ScoreableInterface = NoScoreable.getInstance()
 
-    private var movement : Movement = null
+    private var movement : Movement = scala.compiletime.uninitialized
 
     private var weaponProperties : WeaponProperties = WeaponProperties.NULL_WEAPON_PROPERTIES
 
-    private var multiPlayerType : Int = 0
+    private var multiPlayerType : Int = scala.compiletime.uninitialized
 
     private var collidableWeaponBehavior : CollidableWeaponBehavior = CollidableWeaponBehavior.getNullInstance()
 

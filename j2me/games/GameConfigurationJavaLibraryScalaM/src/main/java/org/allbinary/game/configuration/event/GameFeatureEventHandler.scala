@@ -17,6 +17,7 @@ class GameFeatureEventHandler private() extends BasicEventHandler {
 }
 
 object GameFeatureEventHandler {
+    export BasicEventHandler.{*}
     private val gameKeyEventHandler : GameFeatureEventHandler = new GameFeatureEventHandler()
 
     def getInstance() : GameFeatureEventHandler = {

@@ -59,4 +59,7 @@ class HighScoresHelper extends HighScoresHelperBase {
 
 }
 
+object HighScoresHelper {
+}
+
 

@@ -9,6 +9,8 @@ import _root_.org.allbinary.logic.string.StringMaker
 import _root_.org.allbinary.string.CommonStrings
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 class TransformDocument() extends TransformDocumentInterface {
 
@@ -16,9 +18,9 @@ class TransformDocument() extends TransformDocumentInterface {
 
     private val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var baseNode : Node = null
+    private var baseNode : Node = scala.compiletime.uninitialized
 
-    private var document : Document = null
+    private var document : Document = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -27,12 +29,12 @@ class TransformDocument() extends TransformDocumentInterface {
             var allbinaryNode : Node = this.document.createElement("allbinary")
             this.baseNode = allbinaryNode
             this.document.appendChild(this.baseNode)
-            if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+            if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                 this.logUtil.putF(this.log(), this, this.commonStrings.CONSTRUCTOR)
             }
         } catch {
             case e : Exception => {
-                if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
+                if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGSERROR)) {
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
                 }
                 throw e
@@ -61,6 +63,9 @@ class TransformDocument() extends TransformDocumentInterface {
         return stringBuffer.toString()
     }
 
+}
+
+object TransformDocument {
 }
 
 

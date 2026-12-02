@@ -5,12 +5,17 @@ package org.allbinary.graphics.displayable.event
 import _root_.org.allbinary.logic.util.event.AllBinaryEventObject
 
 class DisplayChangeEvent(param_anyType : Object) extends AllBinaryEventObject(param_anyType) {
+    import _root_.org.allbinary.graphics.displayable.event.DisplayChangeEvent.*
 
     //Constructor
     {
         val anyType : Object = param_anyType
     }
 
+}
+
+object DisplayChangeEvent {
+    export AllBinaryEventObject.{*}
 }
 
 

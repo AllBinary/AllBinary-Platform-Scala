@@ -8,8 +8,9 @@ import _root_.org.allbinary.layer.AllBinaryLayer
 import _root_.org.allbinary.layer.AllBinaryLayerManager
 
 class NumberLayersSequenceAI(param_numberOfEnemiesLeft : Int, param_artificialIntelligenceInterface : Array[ArtificialIntelligenceInterface], param_ownerLayerInterface : AllBinaryLayer, param_gameInput : GameInput) extends SequenceAI(param_artificialIntelligenceInterface, param_ownerLayerInterface, param_gameInput) {
+    import _root_.org.allbinary.game.ag.ai.sequence.NumberLayersSequenceAI.*
 
-    private var numberOfLayersLeft : Int = 0
+    private var numberOfLayersLeft : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -29,6 +30,10 @@ class NumberLayersSequenceAI(param_numberOfEnemiesLeft : Int, param_artificialIn
         super.processAI(allBinaryLayerManager)
     }
 
+}
+
+object NumberLayersSequenceAI {
+    export SequenceAI.{*}
 }
 
 

@@ -17,6 +17,7 @@ class ScrolledMotionGesturesHandler() extends BasicEventHandler {
 }
 
 object ScrolledMotionGesturesHandler {
+    export BasicEventHandler.{*}
     //protected final LogUtil logUtil = LogUtil.getInstance();
     private val SINGLETON : ScrolledMotionGesturesHandler = new ScrolledMotionGesturesHandler()
 

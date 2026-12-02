@@ -25,6 +25,8 @@ import _root_.org.allbinary.logic.visual.transform.info.TransformInfoHttpInterfa
 import _root_.org.allbinary.logic.visual.transform.info.TransformInfoInterface
 import _root_.org.w3c.dom.Document
 import _root_.org.w3c.dom.Node
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory
+import _root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes
 
 /*  *Nothing more than a parent category reference to a category on the fs.    *i.e. unloaded category.  */
 class RootStoreCategoryProperties private () extends RootCategoryPropertiesInterface with CategoryPropertiesInterface {
@@ -33,17 +35,17 @@ class RootStoreCategoryProperties private () extends RootCategoryPropertiesInter
 
     private val pathData : AbPathData = AbPathData.getInstance()
 
-    private var fileAbPath : AbPath = null
+    private var fileAbPath : AbPath = scala.compiletime.uninitialized
 
-    private var abPath : AbPath = null
+    private var abPath : AbPath = scala.compiletime.uninitialized
 
-    private var category : String = null
+    private var category : String = scala.compiletime.uninitialized
 
-    private var isRealRoot_RootStoreCategoryProperties : Boolean = false
+    private var isRealRoot_RootStoreCategoryProperties : Boolean = scala.compiletime.uninitialized
 
-    var webAppAbPath : AbPath = null
+    var webAppAbPath : AbPath = scala.compiletime.uninitialized
 
-    var transformInfoInterface : TransformInfoInterface = null
+    var transformInfoInterface : TransformInfoInterface = scala.compiletime.uninitialized
 
     //will be storeCategoryPath/Category/Category.xml which is a sub category of the root
     def this(transformInfoInterface : TransformInfoInterface, categoryAbPath : AbPath) = {
@@ -98,12 +100,66 @@ class RootStoreCategoryProperties private () extends RootCategoryPropertiesInter
         this.log()
     }
 
+    def this(jsel_ : Unit, jsel : String, jargs : Array[Any]) = {
+        this()
+        if (jsel == "TransformInfoInterface|") {
+            val transformInfoInterface : TransformInfoInterface = jargs(0).asInstanceOf[TransformInfoInterface]
+            this.transformInfoInterface = transformInfoInterface
+            this.abPath = AbPath.createAbPath()
+            this.category = CategoryData.getInstance().ROOTCATEGORY
+            this.isRealRoot_RootStoreCategoryProperties = true
+            this.initPath()
+            this.log()
+        }
+        if (jsel == "TransformInfoInterface|AbPath|") {
+            val transformInfoInterface : TransformInfoInterface = jargs(0).asInstanceOf[TransformInfoInterface]
+            val categoryAbPath : AbPath = jargs(1).asInstanceOf[AbPath]
+            this.transformInfoInterface = transformInfoInterface
+            this.abPath = categoryAbPath
+            this.category = this.pathData.getNameFromPath(categoryAbPath.toString())
+            if (StringValidationUtil.getInstance().isEmpty(this.category)) {
+                this.isRealRoot_RootStoreCategoryProperties = true
+                this.category = CategoryData.getInstance().ROOTCATEGORY
+            }
+            this.initPath()
+            this.log()
+        }
+        if (jsel == "TransformInfoInterface|Node|") {
+            val transformInfoInterface : TransformInfoInterface = jargs(0).asInstanceOf[TransformInfoInterface]
+            val node : Node = jargs(1).asInstanceOf[Node]
+            this.transformInfoInterface = transformInfoInterface
+            val categoryPath : String = CategoryUtil.getNameFromNode(node)
+            this.abPath = new AbPath(categoryPath, StringUtil.getInstance().EMPTY_STRING)
+            this.category = this.pathData.getNameFromPath(categoryPath)
+            if (StringValidationUtil.getInstance().isEmpty(this.category)) {
+                this.isRealRoot_RootStoreCategoryProperties = true
+                this.category = CategoryData.getInstance().ROOTCATEGORY
+            }
+            this.initPath()
+            this.log()
+        }
+        if (jsel == "TransformInfoInterface|HashMap|") {
+            val transformInfoInterface : TransformInfoInterface = jargs(0).asInstanceOf[TransformInfoInterface]
+            val categoryPropertiesHashMap : HashMap[Object, Object] = jargs(1).asInstanceOf[HashMap[Object, Object]]
+            this.transformInfoInterface = transformInfoInterface
+            val categoryPath : String = new String(categoryPropertiesHashMap.get(CategoryData.getInstance().NAME).asInstanceOf[String])
+            this.abPath = new AbPath(categoryPath, StringUtil.getInstance().EMPTY_STRING)
+            this.category = this.pathData.getNameFromPath(categoryPath)
+            if (StringValidationUtil.getInstance().isEmpty(this.category)) {
+                this.isRealRoot_RootStoreCategoryProperties = true
+                this.category = CategoryData.getInstance().ROOTCATEGORY
+            }
+            this.initPath()
+            this.log()
+        }
+    }
+
     def initPath() : Unit = {
         val transformInfoHttpStoreInterface : TransformInfoHttpInterface = this.transformInfoInterface.asInstanceOf[TransformInfoHttpInterface]
         val storeFrontInterface : StoreFrontInterface = StoreFrontFactory.getInstance(transformInfoHttpStoreInterface.getStoreName())
         val postPath : String = storeFrontInterface.getCurrentHostNamePath() + storeFrontInterface.getCategoryPath()
         val httpServletRequest : HttpServletRequest = transformInfoHttpStoreInterface.getPageContext().getRequest().asInstanceOf[HttpServletRequest]
-        this.webAppAbPath = new AbPath(httpServletRequest.getContextPath() + postPath, StringUtil.getInstance().EMPTY_STRING)
+        this.webAppAbPath = new AbPath(String.valueOf(httpServletRequest.getContextPath()) + postPath, StringUtil.getInstance().EMPTY_STRING)
         this.setRootFilePath(new AbPath(URLGLOBALS.getMainPath() + postPath, StringUtil.getInstance().EMPTY_STRING))
     }
 
@@ -183,11 +239,14 @@ class RootStoreCategoryProperties private () extends RootCategoryPropertiesInter
     }
 
     def log() : Unit = {
-        if (_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypes.LOGGING.contains(_root_.org.allbinary.logic.communication.log.config.`type`.LogConfigTypeFactory.getInstance().CATEGORY)) {
+        if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY)) {
             this.logUtil.putF(new StringMaker().append("filePath = ").append(this.fileAbPath.toString()).append("\npath = ").append(this.abPath.toString()).append("\ncategory = ").append(this.category).toString(), this, "log()")
         }
     }
 
+}
+
+object RootStoreCategoryProperties {
 }
 
 

@@ -18,4 +18,7 @@ class SpecialFireGameInputInterfaceProcessor(param_collidableDestroyableDamageab
 
 }
 
+object SpecialFireGameInputInterfaceProcessor {
+}
+
 

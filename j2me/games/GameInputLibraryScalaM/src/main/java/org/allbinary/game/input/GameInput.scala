@@ -15,11 +15,11 @@ class GameInput(param_gameKeyEventList : BasicArrayList, param_removalGameKeyEve
 
     val commonStrings : CommonStrings = CommonStrings.getInstance()
 
-    private var gameKeyEventList : BasicArrayList = null
+    private var gameKeyEventList : BasicArrayList = scala.compiletime.uninitialized
 
-    private var removalGameKeyEventList : BasicArrayList = null
+    private var removalGameKeyEventList : BasicArrayList = scala.compiletime.uninitialized
 
-    var isRemoveDuplicateKeyPresses : Boolean = false
+    var isRemoveDuplicateKeyPresses : Boolean = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -108,6 +108,9 @@ class GameInput(param_gameKeyEventList : BasicArrayList, param_removalGameKeyEve
         return this.gameKeyEventList
     }
 
+}
+
+object GameInput {
 }
 
 

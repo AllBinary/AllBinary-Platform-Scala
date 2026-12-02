@@ -42,4 +42,7 @@ class DynamicRaceTracksPathPrinter extends RaceTracksPathPrinter {
 
 }
 
+object DynamicRaceTracksPathPrinter {
+}
+
 

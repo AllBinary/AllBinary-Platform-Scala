@@ -9,8 +9,9 @@ import _root_.org.allbinary.layer.AllBinaryLayerManager
 import _root_.org.allbinary.game.ai.BasicAI
 
 class ArrayAI(param_artificialIntelligenceInterface : Array[ArtificialIntelligenceInterface], param_ownerLayerInterface : AllBinaryLayer, param_gameInput : GameInput) extends BasicAI(param_ownerLayerInterface, param_gameInput) {
+    import _root_.org.allbinary.game.ag.ai.ArrayAI.*
 
-    private var artificialIntelligenceInterfaceArray : Array[ArtificialIntelligenceInterface] = null
+    private var artificialIntelligenceInterfaceArray : Array[ArtificialIntelligenceInterface] = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -36,6 +37,10 @@ class ArrayAI(param_artificialIntelligenceInterface : Array[ArtificialIntelligen
         return this.artificialIntelligenceInterfaceArray
     }
 
+}
+
+object ArrayAI {
+    export BasicAI.{*}
 }
 
 

@@ -7,7 +7,7 @@ import _root_.org.allbinary.media.graphics.geography.map.GeographicMapCellPositi
 /**  *  * @author user  */
 class GeologicalGeographicMapCellPosition(param_column : Int, param_row : Int, param_columns : Int, param_rows : Int, param_width : Int, param_height : Int, param_geologicalResource : GeologicalResource) extends GeographicMapCellPosition(param_column, param_row, param_columns, param_rows, param_width, param_height) {
 
-    private var geologicalResource : GeologicalResource = null
+    private var geologicalResource : GeologicalResource = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -26,6 +26,9 @@ class GeologicalGeographicMapCellPosition(param_column : Int, param_row : Int, p
         return this.geologicalResource
     }
 
+}
+
+object GeologicalGeographicMapCellPosition {
 }
 
 

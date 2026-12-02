@@ -8,11 +8,11 @@ import _root_.org.allbinary.string.CommonSeps
 
 class Rectangle(param_point : GPoint, param_width : Int, param_height : Int) {
 
-    private var point : GPoint = null
+    private var point : GPoint = scala.compiletime.uninitialized
 
-    private var width : Int = 0
+    private var width : Int = scala.compiletime.uninitialized
 
-    private var height : Int = 0
+    private var height : Int = scala.compiletime.uninitialized
 
     //Constructor
     {
@@ -73,6 +73,9 @@ class Rectangle(param_point : GPoint, param_width : Int, param_height : Int) {
         return stringBuffer.toString()
     }
 
+}
+
+object Rectangle {
 }
 
 

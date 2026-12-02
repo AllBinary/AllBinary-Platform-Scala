@@ -39,6 +39,7 @@ class GeologicalGameResources private() extends BasicGameResources {
 }
 
 object GeologicalGameResources {
+    export BasicGameResources.{*}
     private var instance : Object = NullUtil.getInstance().NULL_OBJECT
 
     def getInstance() : BasicGameResources = {

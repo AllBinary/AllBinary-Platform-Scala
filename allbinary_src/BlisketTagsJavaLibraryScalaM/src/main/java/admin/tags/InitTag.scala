@@ -14,4 +14,7 @@ class InitTag() extends TableTag {
 
 }
 
+object InitTag {
+}
+
 

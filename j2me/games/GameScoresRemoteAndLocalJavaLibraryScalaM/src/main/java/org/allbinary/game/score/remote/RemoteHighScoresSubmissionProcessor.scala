@@ -54,4 +54,7 @@ class RemoteHighScoresSubmissionProcessor() extends RemoteHighScoresSubmissionPr
 
 }
 
+object RemoteHighScoresSubmissionProcessor {
+}
+
 
